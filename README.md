@@ -58,4 +58,4 @@ python3 check.py
 
 这是借助 AI 整理的非官方中文学习笔记。学位与考核参考 [2027 本科 Handbook](https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1)，工具示例参考 2026 年实际教学资料，整理于 2026 年 12 月。请按自己的入学年份核对学位要求，按[当期 Course Outline](https://www.unsw.edu.au/course-outlines)核对考核与工具。
 
-欢迎把这份手册分享给刚开始学编程的同学。发现错误或失效链接时，欢迎在 [Issues](https://github.com/liyuxuan719/liyuxuan719/issues) 留下页面、课程代码和更正依据。请勿公开学号、个人成绩、在评分的作业或受限课件。
+欢迎把这份手册分享给刚开始学编程的同学。发现错误或失效链接时，欢迎在 [Issues](https://github.com/liyuxuan719/UNSW-CS-AI/issues) 留下页面、课程代码和更正依据。请勿公开学号、个人成绩、在评分的作业或受限课件。
