@@ -1,0 +1,102 @@
+[学习首页](../README.md) · [36 章目录](syllabus.md) · [第 1 章](../chapter-01/README.md)
+
+# 数学与计算机中英术语表
+
+每天选 5 个词，遮住中文栏试着解释含义。再挑一个词，用当天的代码或算式举例。遇到英文题干先找动词，判断题目要求你计算、实现还是给出证明。
+
+## 常见课堂和题目指令
+
+| English | 中文 |
+| --- | --- |
+| Assume that… | 假设…… |
+| Suppose that… | 假定…… |
+| Determine whether… | 判断是否…… |
+| Hence, find… | 利用前面的结果求出…… |
+| Show that… | 证明或说明…… |
+| Prove that… | 证明…… |
+| Justify your answer. | 说明答案成立的理由。 |
+| Implement a function. | 编写一个满足要求的函数。 |
+| Consider the following code. | 阅读并分析以下代码。 |
+| What is the output? | 输出结果是什么？ |
+| Identify the error. | 找出错误。 |
+| Explain your reasoning. | 解释推理过程。 |
+
+## 计算机与开发工具
+
+| English | 中文 | English | 中文 |
+| --- | --- | --- | --- |
+| Hardware | 硬件 | Software | 软件 |
+| Processor | 处理器 | Memory | 内存 |
+| Storage | 存储 | Operating system | 操作系统 |
+| File | 文件 | Directory | 目录 |
+| Path | 路径 | Terminal | 终端 |
+| Command | 命令 | Argument | 参数、实参 |
+| Source code | 源代码 | Compiler | 编译器 |
+| Executable | 可执行文件 | Process | 进程 |
+| Input | 输入 | Output | 输出 |
+| Error | 错误 | Warning | 警告 |
+| Debugging | 调试 | Testing | 测试 |
+| Repository | 仓库 | Commit | 提交 |
+| Branch | 分支 | Merge | 合并 |
+| Shell | 命令解释器 | Linker | 链接器 |
+| Absolute path | 绝对路径 | Relative path | 相对路径 |
+| Working tree | 工作区 | Staging area | 暂存区 |
+
+## 编程与算法
+
+| English | 中文 | English | 中文 |
+| --- | --- | --- | --- |
+| Variable | 变量 | Constant | 常量 |
+| Integer | 整数 | Floating-point number | 浮点数 |
+| Character | 字符 | String | 字符串 |
+| Expression | 表达式 | Statement | 语句 |
+| Condition | 条件 | Loop | 循环 |
+| Iteration | 迭代 | Function | 函数 |
+| Parameter | 形式参数 | Return value | 返回值 |
+| Array | 数组 | Index | 下标、索引 |
+| Pointer | 指针 | Address | 地址 |
+| Dereference | 解引用 | Structure | 结构体 |
+| Linked list | 链表 | Node | 节点 |
+| Recursion | 递归 | Algorithm | 算法 |
+| Stack | 栈 | Queue | 队列 |
+| Complexity | 复杂度 | Boundary case | 边界情况 |
+| Breadth-first search (BFS) | 广度优先搜索 | Depth-first search (DFS) | 深度优先搜索 |
+
+## 微积分与线性代数
+
+| English | 中文 | English | 中文 |
+| --- | --- | --- | --- |
+| Equation | 方程 | Inequality | 不等式 |
+| Function | 函数 | Domain | 定义域 |
+| Range | 值域 | Limit | 极限 |
+| Continuity | 连续性 | Derivative | 导数 |
+| Differentiation | 求导 | Integration | 积分 |
+| Partial derivative | 偏导数 | Gradient | 梯度 |
+| Chain rule | 链式法则 | Sequence | 数列 |
+| Series | 级数 | Vector | 向量 |
+| Matrix | 矩阵 | Scalar | 标量 |
+| Dot product | 点积 | Determinant | 行列式 |
+| Inverse matrix | 逆矩阵 | Transpose | 转置 |
+| Eigenvalue | 特征值 | Eigenvector | 特征向量 |
+| Linear independence | 线性无关 | Linear transformation | 线性变换 |
+
+## 离散数学、概率与 AI
+
+| English | 中文 | English | 中文 |
+| --- | --- | --- | --- |
+| Set | 集合 | Subset | 子集 |
+| Union | 并集 | Intersection | 交集 |
+| Proposition | 命题 | Implication | 蕴含 |
+| Proof | 证明 | Contradiction | 矛盾 |
+| Mathematical induction | 数学归纳法 | Counterexample | 反例 |
+| Graph | 图 | Vertex | 顶点 |
+| Edge | 边 | Probability | 概率 |
+| Random variable | 随机变量 | Expectation | 期望 |
+| Variance | 方差 | Distribution | 分布 |
+| Feature | 特征 | Label | 标签 |
+| Training | 训练 | Inference | 推理 |
+| Loss function | 损失函数 | Optimisation | 优化 |
+| Overfitting | 过拟合 | Generalisation | 泛化 |
+| Neural network | 神经网络 | Backpropagation | 反向传播 |
+
+[返回学习首页](../README.md) · [开始第 1 章 →](../chapter-01/README.md)

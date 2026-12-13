@@ -1,0 +1,317 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNSW CS · 人工智能预习手册</title><style>body{margin:auto;max-width:1000px;padding:24px 5%;font:16px/1.8 system-ui,'Noto Sans CJK SC',sans-serif;color:#172d40;background:#fdfdfb}h1{font-size:1.9em;border-top:6px solid #f5bd36;padding-top:18px;margin-top:44px}h2,summary{color:#005d62}h2{margin-top:32px}a{color:#005d8d;text-underline-offset:4px}pre,code{background:#edf3f4;font: .94em/1.7 Consolas,monospace}pre{padding:16px;overflow:auto;border-left:4px solid #006970}table{border-collapse:collapse;width:100%;font-size:.91em}td,th{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #cedbdc}th,nav{background:#14344b;color:white}nav{padding:14px}nav a{color:#fff;margin:0 10px}tr:nth-child(even){background:#f0f5f5}li{margin-bottom:8px}b{color:#006970}article{border-bottom:1px solid #cedbdc;padding:12px 0}article p{margin:6px 0}.scroll{overflow:auto}header{letter-spacing:1px;font-weight:bold}@media print{nav{display:none}body{font-size:10pt;padding:0}h1{break-before:page}h2{break-after:avoid}article,pre,tr{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style><body><header>UNSW SYDNEY　/　3778　+　COMPI1　　独立学习资料　·　2026.12.13</header><nav><a href="#courses">课程与考核</a><a href="#plan">20 周计划</a><a href="#books">学习资源</a><a href="#lesson">第一章及五题</a></nav>
+<h2>从零开始，先做哪三件事</h2>
+<p>先练 COMP1511 的 C 语言，特别是数组和链表。并行练 MATH1131 的函数、微积分与向量，以及 MATH1081 的逻辑和证明。数学 1A 也可选高阶版。若只剩八周，先做第 1–8 周，每天抽 45 分钟交替做第 9–12 周的基础数学题。</p>
+<p><a href="https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3778">3778 单学位</a> 全日制三年，共 144 学分。<a href="https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1">COMPI1</a> 占 96，包括 72 核心、至少 18 AI 指定选修、6 计算机选修。另有自由选修 36 和通识 12。MATH、DATA 不能抵本项目通识。2027 年 AI 选修较 <a href="https://www.handbook.unsw.edu.au/undergraduate/specialisations/2026/COMPI1">2026 年</a> 多 COMP3110、6713。COMP2020 不在上述核心或 AI 指定选修中。</p>
+<p>2027 仍有三个主要学期，悉尼 2028 年起采用两个 12 周教学学期和可选的夏、冬短学期。以<a href="https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar">校历</a>及当年开课安排复核。不要照搬往年学期编号。</p>
+<h1 id="courses">课程与考核　/　2027 本科版</h1><p>每门 6 学分。点击代码查官方要求。下方工具参考 2026 实际授课或课程说明，考核取 2027 Handbook，最终按<a href="https://www.unsw.edu.au/course-outlines">当期大纲</a>执行。CR 为 Credit 等级，WAM 为加权平均分。COMP1511 期末的数组、链表两类各须至少一道达该题 50%。</p><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1511">COMP1511</a>　<strong>编程基础</strong>　Programming Fundamentals<p>先修　未列正式先修</p><p>工具或形式　C、Linux、dcc　·　<a href="https://timetable.unsw.edu.au/2027/COMP1511.html">T1 / T2 / T3</a></p>考核　期末 40%、作业二 25%、作业一 20%、习题集 15%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1521">COMP1521</a>　<strong>计算机系统基础</strong>　Computer Systems Fundamentals<p>先修　COMP1511 或 DPST1091 或 COMP1911 或 COMP1917</p><p>工具或形式　C、MIPS 汇编　·　<a href="https://timetable.unsw.edu.au/2027/COMP1521.html">T1 / T2 / T3</a></p>考核　实验 15%、两次作业合计 30%、测试 10%、期末 45%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1531">COMP1531</a>　<strong>软件工程基础</strong>　Software Engineering Fundamentals<p>先修　COMP1511 或 DPST1091 或 COMP1917 或 COMP1921</p><p>工具或形式　JavaScript、TypeScript、GitLab　·　<a href="https://timetable.unsw.edu.au/2027/COMP1531.html">T1 / T2 / T3</a></p>考核　小组项目 45%、实验 10%、期末 45%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1081">MATH1081</a>　<strong>离散数学</strong>　Discrete Mathematics<p>先修　未列正式先修</p><p>工具或形式　Numbas、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1081.html">T1 / T2 / T3</a></p>考核　上机测试 20%、作业 15%、每周练习 15%、期末 50%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2521">COMP2521</a>　<strong>数据结构与算法</strong>　Data Structures and Algorithms<p>先修　COMP1511 或 DPST1091 或 COMP1917 或 COMP1921</p><p>工具或形式　C、make、内存检测　·　<a href="https://timetable.unsw.edu.au/2027/COMP2521.html">U1 / T1 / T2 / T3</a></p>考核　小测 10%、期中 20%、期末 40%、实验 30%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2511">COMP2511</a>　<strong>软件设计与架构</strong>　Software Design and Architecture<p>先修　COMP1531 且 (COMP2521 或 COMP1927)</p><p>工具或形式　Java、Gradle　·　<a href="https://timetable.unsw.edu.au/2027/COMP2511.html">T1 / T2 / T3</a></p>考核　面向对象设计 15%、重构与设计模式 20%、平时任务 15%、期末 50%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3411">COMP3411</a>　<strong>人工智能</strong>　Artificial Intelligence<p>先修　COMP2521 或 COMP1927</p><p>工具或形式　Python　·　<a href="https://timetable.unsw.edu.au/2027/COMP3411.html">T1 / T3</a></p>考核　期末 50%、辅导课练习 10%、作业一 20%、作业二 20%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3900">COMP3900</a>　<strong>计算机科学项目</strong>　Computer Science Project<p>先修　COMP1531 且（COMP2521 或 COMP1927），修读 BSc 计算机科学或高级计算机科学荣誉专业，已完成 102 UOC</p><p>工具或形式　按项目选工具　·　<a href="https://timetable.unsw.edu.au/2027/COMP3900.html">T1 / T2 / T3</a></p>考核　提案 10%、项目交付 55%、阶段检查 15%、个人贡献与互评 20%</article><article><b>核心</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP4920">COMP4920</a>　<strong>信息技术职业议题与伦理</strong>　Professional Issues and Ethics in Information Technology<p>先修　已完成 18 UOC 的 COMP 课程</p><p>工具或形式　案例写作与论证　·　<a href="https://timetable.unsw.edu.au/2027/COMP4920.html">T1 / T3</a></p>考核　小组展示、辅导课练习、小组报告、期末（有门槛）</article><article><b>1A 二选一</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1131">MATH1131</a>　<strong>数学 1A</strong>　Mathematics 1A<p>先修　未列正式先修</p><p>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1131.html">T1 / T2 / T3</a></p>考核　作业 10%、期末 50%、上机测试 25%、每周练习 15%</article><article><b>1A 二选一</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1141">MATH1141</a>　<strong>高阶数学 1A</strong>　Higher Mathematics 1A<p>先修　未列正式先修</p><p>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1141.html">T1 / T3</a></p>考核　每周练习 15%、作业 10%、期末 50%、上机测试 25%</article><article><b>1B 二选一</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1231">MATH1231</a>　<strong>数学 1B</strong>　Mathematics 1B<p>先修　MATH1131 或 MATH1141 或 DPST1013</p><p>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1231.html">T1 / T2 / T3</a></p>考核　期末 50%、每周练习 15%、上机测试 25%、作业 10%</article><article><b>1B 二选一</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1241">MATH1241</a>　<strong>高阶数学 1B</strong>　Higher Mathematics 1B<p>先修　MATH1131 (CR) 或 MATH1141 (CR) 或 DPST1013 (CR)</p><p>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1241.html">T1 / T2</a></p>考核　上机测试 25%、作业 10%、每周练习 15%、期末 50%</article><article><b>算法二选一</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3121">COMP3121</a>　<strong>算法设计与分析</strong>　Algorithm Design and Analysis<p>先修　(MATH1081 或 就读 3785) 且 (COMP1927 或 COMP2521)</p><p>工具或形式　伪代码与证明　·　<a href="https://timetable.unsw.edu.au/2027/COMP3121.html">T1 / T2 / T3</a></p>考核　学习档案 60%、期末 40%</article><article><b>算法二选一</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3821">COMP3821</a>　<strong>拓展算法设计与分析</strong>　Extended Algorithm Design and Analysis<p>先修　COMP1927 或 COMP2521 至少 70 分，且 MATH1081 至少 70 分或就读 3785</p><p>工具或形式　算法论证与项目　·　<a href="https://timetable.unsw.edu.au/2027/COMP3821.html">T3</a></p>考核　学习档案 20%、项目 20%、期中 20%、期末 40%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3110">COMP3110</a>　<strong>机器学习工程</strong>　Machine Learning Engineering<p>先修　COMP1531</p><p>工具或形式　按项目选工具　·　<a href="https://timetable.unsw.edu.au/2027/COMP3110.html">T3</a></p>考核　任务档案 60%、期末项目 40%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3431">COMP3431</a>　<strong>机器人软件架构</strong>　Robotic Software Architecture<p>先修　（COMP2521 或 COMP1927）且 WAM ≥ 70</p><p>工具或形式　ROS 机器人软件框架　·　<a href="https://timetable.unsw.edu.au/2027/COMP3431.html">T3</a></p>考核　作业 40%、作业 20%、最终报告 40%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP4418">COMP4418</a>　<strong>知识表示与推理</strong>　Knowledge Representation and Reasoning<p>先修　COMP3411</p><p>工具或形式　声明式编程与逻辑　·　<a href="https://timetable.unsw.edu.au/2027/COMP4418.html">T2</a></p>考核　作业一 15%、期末 55%、作业三 15%、作业二 15%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP6713">COMP6713</a>　<strong>自然语言处理</strong>　Natural Language Processing<p>先修　COMP3411</p><p>工具或形式　Jupyter Notebook　·　<a href="https://timetable.unsw.edu.au/2027/COMP6713.html">T1</a></p>考核　期末 45%、小测 20%、小组项目 25%、编程作业 10%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9417">COMP9417</a>　<strong>机器学习</strong>　Machine Learning<p>先修　(MATH1081 且 (COMP1531 或 COMP2041)) 或 (COMP1927 或 COMP2521)</p><p>工具或形式　Python　·　<a href="https://timetable.unsw.edu.au/2027/COMP9417.html">T1 / T2 / T3</a></p>考核　项目 20%、作业二 15%、期末 50%、作业一 15%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9418">COMP9418</a>　<strong>高级机器学习</strong>　Advanced Machine Learning<p>先修　MATH5836 或 COMP9417</p><p>工具或形式　NumPy　·　<a href="https://timetable.unsw.edu.au/2027/COMP9418.html">T2</a></p>考核　小测 10%、作业二 15%、作业一 15%、期末 60%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9444">COMP9444</a>　<strong>神经网络与深度学习</strong>　Neural Networks and Deep Learning<p>先修　COMP1927 或 COMP2521 或 MTRN3500</p><p>工具或形式　Python、Jupyter　·　<a href="https://timetable.unsw.edu.au/2027/COMP9444.html">T2 / T3</a></p>考核　期末 50%、辅导课练习 10%、作业 15%、小组项目 25%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9491">COMP9491</a>　<strong>应用人工智能</strong>　Applied Artificial Intelligence<p>先修　COMP3411 加上 COMP9444、9417、9517、4418 中的 12 UOC，且 WAM ≥ 70</p><p>工具或形式　按项目选工具　·　<a href="https://timetable.unsw.edu.au/2027/COMP9491.html">暂未查到</a></p>考核　项目提案 10%、文献综述展示 20%、项目报告 40%、项目演示 30%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9517">COMP9517</a>　<strong>计算机视觉</strong>　Computer Vision<p>先修　COMP2521 或 COMP1927</p><p>工具或形式　Python、OpenCV　·　<a href="https://timetable.unsw.edu.au/2027/COMP9517.html">T1 / T2 / T3</a></p>考核　实验 10%、小组项目 30%、期末 60%</article><article><b>AI 指定选修</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9727">COMP9727</a>　<strong>推荐系统</strong>　Recommender Systems<p>先修　COMP1927 或 COMP2020 或 COMP2521</p><p>工具或形式　Python、NLTK、scikit-learn　·　<a href="https://timetable.unsw.edu.au/2027/COMP9727.html">T2</a></p>考核　作业 30%、项目设计 20%、系统与评估 50%</article><article><b>补充参考</b>　<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2020">COMP2020</a>　<strong>人工智能基础</strong>　Foundations of Artificial Intelligence<p>先修　COMP1010 或 COMP1511 或 COMP1911 或 ENGG1811</p><p>工具或形式　Python　·　<a href="https://timetable.unsw.edu.au/2027/COMP2020.html">暂未查到</a></p>考核　测验二 15%、实验 10%、测验一 15%、期末 60%</article><h1 id="plan">20 周计划</h1><p>周一至六每天 90 分钟学概念，210 分钟练习。周日复盘 60 分钟。周六先独立做，再分析错因。达不到标准先换一道同类题复测。</p><article><b>W01　终端与工具</b><p>安装环境并检查 cc、git　→　画目录树并切换路径　→　复制、搜索和重定向　→　编译 C 并修复错误</p>周五　建 Git 仓库并提交两版<br>周六　完成第 1 章五题，能解释错误原因<br>周日　重建目录并复述编译流程</article><article><b>W02　C 输入与类型</b><p>整数与小数　→　字符和格式符　→　读入与返回值　→　分式、指数与对数</p>周五　温度转换器<br>周六　通过 5 组测试含小数、负数和非法输入<br>周日　重写一次输入校验</article><article><b>W03　条件与逻辑</b><p>比较和布尔值　→　分段函数　→　与、或、非真值表　→　区间和边界</p>周五　分段计费器<br>周六　每个分界点测左、中、右，真值表全对<br>周日　用英文解释一个条件</article><article><b>W04　循环与求和</b><p>while 循环　→　for 循环　→　计数、求和与终止　→　数列和求和公式</p>周五　可连续录入的平均分工具<br>周六　空输入不除零，5 组测试通过<br>周日　手推 5 轮变量变化</article><article><b>W05　数组与向量</b><p>下标和遍历　→　查找与极值　→　反转和频数　→　向量点积</p>周五　分数直方图<br>周六　30 分钟独写频数统计，通过空、单、重复、边界测试<br>周日　重做一次越界错题</article><article><b>W06　函数与字符串</b><p>参数和返回值　→　作用域与拆函数　→　字符数组和结束符　→　整行读入及换行</p>周五　单词统计器<br>周六　连续空格、空行、末尾无换行均正确<br>周日　用一张图解释字符串结尾</article><article><b>W07　结构体与指针</b><p>记录与结构体　→　地址和解引用　→　按值传递与指针参数　→　指针、数组与长度</p>周五　原地更新成绩记录<br>周六　画图解释交换变量，独立写出交换函数<br>周日　重做指针追踪 3 题</article><article><b>W08　动态内存与链表</b><p>分配与释放　→　节点和空指针　→　头插与遍历　→　删除和释放整表</p>周五　链表待办清单<br>周六　不看答案完成数组、链表各一题，覆盖空表、单节点和删头<br>周日　重画删除前后箭头</article><article><b>W09　微积分 1A</b><p>函数、弧度与图像　→　极限和连续　→　导数与链式法则　→　单调、极值和定理条件</p>周五　用 C 比较差商与解析导数<br>周六　10 题对 8，解释一次步长过小的误差<br>周日　重做极值题</article><article><b>W10　积分与矩阵</b><p>原函数和定积分　→　黎曼和与面积　→　矩阵乘法和维度　→　高斯消元</p>周五　手算与 C 验证线性方程组<br>周六　解两组方程并回代，能辨认无解<br>周日　重做一次消元</article><article><b>W11　离散证明</b><p>集合、关系和函数　→　量词与否定　→　直接证明与逆否　→　数学归纳法</p>周五　写两份证明及一个反例<br>周六　两份证明都写清假设、推理与结论<br>周日　修订一份英文短证明</article><article><b>W12　计数与图论</b><p>整除和模运算　→　排列与组合　→　容斥和鸽巢　→　图、度数和路径</p>周五　画校园路线图并写邻接矩阵<br>周六　计数 5 题对 4，验证度数和<br>周日　枚举小例验证计数</article><article><b>W13　计算机系统</b><p>二进制与补码　→　位运算和掩码　→　文件与字节　→　寄存器及 MIPS 分支</p>周五　C 字节查看器与手推汇编循环<br>周六　正确转换 8 个字节并追踪 3 轮寄存器<br>周日　重做符号位题</article><article><b>W14　数据结构和复杂度</b><p>递归和调用栈　→　大 O 与二分查找　→　栈和队列　→　二叉搜索树</p>周五　在 C 中实现有序查找<br>周六　用 6 个边界样例验证，能解释最坏复杂度<br>周日　画一棵退化树</article><article><b>W15　算法与搜索</b><p>广度优先搜索　→　深度优先搜索　→　贪心与反例　→　动态规划入门</p>周五　用队列走无权迷宫<br>周六　给出最短路径及理由，正确处理无解<br>周日　重画访问顺序</article><article><b>W16　软件工程</b><p>Git 分支和合并　→　JavaScript 与 TypeScript 类型　→　接口、单元测试和失败用例　→　Java 类与封装</p>周五　给成绩工具写接口说明与测试<br>周六　另一个目录按说明复现，至少 6 个测试<br>周日　复盘一次接口变更</article><article><b>W17　Python 与数据</b><p>列表和字典　→　函数、文件和异常　→　虚拟环境及 NumPy　→　形状、切片和矩阵乘法</p>周五　用 Python 重写 C 统计器<br>周六　同样 5 组输入结果一致，解释整数除法差别<br>周日　重做维度题</article><article><b>W18　数学 1B 与概率</b><p>偏导与多元链式法则　→　线性变换和特征向量　→　条件概率和贝叶斯　→　期望、方差与模拟</p>周五　模拟筛查结果，比较手算概率<br>周六　算对一个后验，解释模拟波动及一个梯度<br>周日　复盘分母选择</article><article><b>W19　机器学习入门</b><p>特征、标签及数据划分　→　基准模型与均方误差　→　梯度下降　→　过拟合、验证与泄漏</p>周五　用 NumPy 拟合小型线性回归<br>周六　手算一步更新，在验证集和基准比较并解释<br>周日　重做一次梯度推导</article><article><b>W20　综合验收</b><p>闭卷数组题　→　闭卷链表题　→　微积分与证明限时卷　→　检查模型、隐私和偏差</p>周五　提交本地项目说明、测试和英文摘要<br>周六　90 分钟各做一题数组和链表，数学 8/10，3 分钟讲实验<br>周日　按错因排下两周计划</article><h1 id="books">免费资源与使用顺序</h1><article><b>编程 · 1511</b>　<a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a>　先学 1–4，之后补 7。</article><article><b>编程 · 1511、2521</b>　<a href="https://cs50.harvard.edu/x/2026/">CS50x</a>　学第 1–5 周，先略过专用库、网页和 SQL。</article><article><b>编程 · 3411</b>　<a href="https://docs.python.org/3/tutorial/">Python Tutorial</a>　已有 C 基础后学第 3–5、7、8、12 章。</article><article><b>数学 · 1A、1B</b>　<a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/">MIT 18.01SC</a>　1A、2B、3A，之后学 5B。</article><article><b>数学 · 1A、1B</b>　<a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">MIT 18.06SC</a>　Unit I 消元、矩阵乘法，Unit II 投影和特征值。</article><article><b>数学 · 1081、3121</b>　<a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MIT Mathematics for Computer Science</a>　1、3、4、5、9、12、15 章，概率补 17–19。</article><article><b>AI · 3411</b>　<a href="https://cs50.harvard.edu/ai/">CS50 AI</a>　先 Search、Knowledge、Uncertainty，再 Learning。</article><article><b>AI · 9417、9444</b>　<a href="https://developers.google.com/machine-learning/crash-course">Google ML Crash Course</a>　线性回归、分类、数据与过拟合，最后神经网络。</article><article><b>AI · 9417、9517</b>　<a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy</a>　数组、形状、切片、广播和轴，先手算再执行。</article><article><b>实战 · 1511</b>　<a href="https://www.hackerrank.com/domains/c">HackerRank C</a>　从输入输出到条件、循环、函数，稍后练指针。</article><article><b>实战 · 1511、2521</b>　<a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">UNSW 第一周实验</a>　先做本地编译，再看 2521 的 C 内存调试。</article><article><b>实战 · 1081、1A、1B</b>　<a href="https://www.unswmathsoc.org/resources">UNSW MathSoc</a>　先看对应课号的 Revision Seminars Slides，再练 Exam Bank。学生社团材料。</article><section id="lesson"><h1
+id="第一章-从空文件夹到第一次提交">第一章　从空文件夹到第一次提交</h1>
+<p>UNSW Sydney · 3778 / COMPI1
+预习笔记　｜　独立学习材料　｜　2026-12-13</p>
+<p><strong>目标</strong>　离开教程后，能在一个新目录里创建源文件，编译、运行、核对输出，再保存两个版本。遇到问题，先分清是路径、编译、运行还是结果不对。</p>
+<h2 id="1-电脑怎样执行一行-c">1　电脑怎样执行一行 C</h2>
+<p>课本放在书架上，打开后放到书桌上，人逐行读并操作。书架像长期保存文件的磁盘（disk），书桌像断电后通常丢失内容的内存（RAM），执行操作的是中央处理器（CPU）。操作系统（operating
+system，OS）负责安排程序使用 CPU、内存和文件等资源。</p>
+<p>你把文字保存成
+hello.c。编译器（compiler）和链接器（linker）把程序翻译并与所需库连接，生成本机可以执行的文件
+hello。输入 ./hello
+后，操作系统把它启动为进程（process）。一个文件能同时启动多个进程。程序把字符写到标准输出，通常就显示在终端里。进程结束，源文件还在。</p>
+<p><strong>今天最容易犯的错</strong>　编辑器里改了文字、文件已保存、重新生成可执行文件、启动新程序，是四个不同动作。只做前两个，旧程序仍会给旧结果。</p>
+<h2 id="2-选一条环境路线">2　选一条环境路线</h2>
+<ul>
+<li>Windows 10 较新版本或 11　先看<a
+href="https://learn.microsoft.com/en-us/windows/wsl/install">微软 WSL
+安装说明</a>。以管理员身份打开 PowerShell，运行
+<code>wsl --install -d Ubuntu</code>，按提示重启并设置 Linux
+用户名、密码。键入密码时不回显是正常现象。之后打开
+<strong>Ubuntu</strong>，按下一条操作。在 Windows 安装 VS Code 和
+Microsoft 的 <a href="https://code.visualstudio.com/docs/remote/wsl">WSL
+扩展</a>，在 Ubuntu 家目录下练习。</li>
+<li>Ubuntu 或 WSL Ubuntu　分别执行 <code>sudo apt update</code> 和
+<code>sudo apt install build-essential git</code>。sudo
+表示以管理员权限运行这一条命令，平时编辑和编译不用它。</li>
+<li>macOS　打开 Terminal，运行
+<code>xcode-select --install</code>，按提示安装命令行工具。macOS 是类
+Unix 系统，以下基本命令通用，开学后仍须到课程指定 Linux 环境复测。</li>
+<li>已有 UNSW CSE 账号　参考 <a
+href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">26T3
+第一周实验</a> 进入课程环境，使用学校配置，跳过系统安装。</li>
+</ul>
+<p>在准备写代码的那个终端分别输入以下两行。能看到版本信息再继续。</p>
+<pre class="bash"><code>cc --version
+git --version</code></pre>
+<p>终端（Terminal）像输入和显示窗口，命令解释器（Shell）负责读懂命令。看到示例开头的
+$ 或 %
+通常不要照抄。每行按一次回车。没有输出也可能成功。按上箭头取回上一条，Tab
+补全路径，Ctrl+C 中断当前前台命令。</p>
+<h2 id="3-你现在在哪儿">3　你现在在哪儿</h2>
+<p>文件系统像一棵倒挂的树。/ 是根目录，~ 代表当前用户的家目录，.
+是当前目录，.. 是上一级。以 / 开始的是绝对路径（absolute path），如
+/home/lin/ai-prep/src；相对路径（relative
+path）从当前目录出发。终端各自记住自己的位置。Linux 一般区分大小写。</p>
+<p>第一次演示请使用全新目录。若 ai-prep 已存在，请改用
+ai-prep-02。每次执行后先预测下一行结果。</p>
+<pre class="bash"><code>cd ~
+mkdir ai-prep
+cd ai-prep
+mkdir src notes
+pwd
+ls -la
+touch notes/day1.txt
+echo &quot;first run&quot; &gt; notes/day1.txt
+echo &quot;check output&quot; &gt;&gt; notes/day1.txt
+cat notes/day1.txt
+grep -n &quot;run&quot; notes/day1.txt
+wc -l notes/day1.txt
+cp -i notes/day1.txt notes/copy.txt
+mv -i notes/copy.txt notes/backup.txt
+find . -name &quot;*.txt&quot;
+diff -u notes/day1.txt notes/backup.txt</code></pre>
+<p>预测检查　现在有两个文本文件，每个两行。diff
+没有输出表示内容相同。&gt; 会清空同名文件后写入，&gt;&gt; 在末尾追加。|
+把左边的标准输出送给右边作为标准输入，例如
+<code>cat notes/day1.txt | wc -l</code>。文件名有空格时加双引号。确认
+backup.txt 是刚创建的副本后，可运行 <code>rm -i notes/backup.txt</code>
+并按提示决定是否删除。删除通常不会进入回收站。</p>
+<h2 id="4-十五个命令速查">4　十五个命令速查</h2>
+<p>命令一般按「动作　选项　对象」排列。<code>ls -la</code> 中 l
+表示长格式，a 表示包含隐藏项。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">小例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pwd</td>
+<td style="text-align: left;">显示当前目录</td>
+<td style="text-align: left;"><code>pwd</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ls</td>
+<td style="text-align: left;">列目录</td>
+<td style="text-align: left;"><code>ls -la</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cd</td>
+<td style="text-align: left;">切换目录</td>
+<td style="text-align: left;"><code>cd ..</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mkdir</td>
+<td style="text-align: left;">新建目录</td>
+<td style="text-align: left;"><code>mkdir src</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">touch</td>
+<td style="text-align: left;">创建空文件或更新时间</td>
+<td style="text-align: left;"><code>touch memo.txt</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cp</td>
+<td style="text-align: left;">复制，原件保留</td>
+<td style="text-align: left;"><code>cp -i a.txt b.txt</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mv</td>
+<td style="text-align: left;">改名或移动</td>
+<td style="text-align: left;"><code>mv -i a.txt b.txt</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rm</td>
+<td style="text-align: left;">删除，-i 先询问</td>
+<td style="text-align: left;"><code>rm -i b.txt</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cat</td>
+<td style="text-align: left;">显示文本</td>
+<td style="text-align: left;"><code>cat hello.c</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">echo</td>
+<td style="text-align: left;">输出短文本</td>
+<td style="text-align: left;"><code>echo "hello"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">grep</td>
+<td style="text-align: left;">找到匹配行</td>
+<td style="text-align: left;"><code>grep -n "main" hello.c</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">find</td>
+<td style="text-align: left;">按名称等查找文件</td>
+<td style="text-align: left;"><code>find . -name "*.c"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">wc</td>
+<td style="text-align: left;">统计，-l 数换行符</td>
+<td style="text-align: left;"><code>wc -l hello.c</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diff</td>
+<td style="text-align: left;">比较文本</td>
+<td style="text-align: left;"><code>diff -u a.txt b.txt</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">man</td>
+<td style="text-align: left;">查看命令手册，q 退出</td>
+<td style="text-align: left;"><code>man ls</code></td>
+</tr>
+</tbody>
+</table>
+<p>本表是速查表，各行独立。精简 Linux 可能没有 man，可在 Ubuntu 试
+<code>ls --help</code>。切换目录请输入
+<code>cd ..</code>，中间有一个空格。</p>
+<h2 id="5-用-vs-code-写第一份程序">5　用 VS Code 写第一份程序</h2>
+<p>保持终端在 ai-prep 下。运行 <code>code .</code> 或用 VS Code 的 File
+→ Open Folder 打开这个文件夹。WSL 用户确认左下角显示 WSL。点开 src，创建
+hello.c，确认文件名末尾没有 .txt。可装 Microsoft C/C++
+扩展做提示，实际编译仍由 cc 完成。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;Hello, UNSW!\n&quot;);
+    printf(&quot;2 + 3 = %d\n&quot;, 2 + 3);
+    return 0;
+}</code></pre>
+<p>第一行让编译器知道 printf 的声明。main 是程序入口，void
+表示这里不接收参数，花括号划出函数体。双引号里是字符串，反斜杠加 n
+表示换行，%d 在这里用来输出十进制整数。引号外的 2 + 3
+会被求值。分号结束一条语句。return 0
+表示正常结束，屏幕不会因此多出一个零。</p>
+<p>按 Ctrl+S 或 Mac 的 Cmd+S。回到刚才的终端，在 ai-prep
+内执行。若打开新终端，先用 pwd 和 ls 确认位置。</p>
+<pre class="bash"><code>cd src
+ls
+cc -std=c11 -Wall -Wextra hello.c -o hello
+./hello</code></pre>
+<p>-std=c11 选择 C11 标准，-Wall 和 -Wextra 开启多种警告。-o
+后面写输出文件名，不要写成 hello.c。./ 指当前目录，Shell
+通常不会自动到它里面找命令。预期输出如下。</p>
+<pre class="text"><code>Hello, UNSW!
+2 + 3 = 5</code></pre>
+<p>下一步，先在 VS Code 的 src 下建立
+expected.txt，内容为上面两行，每行末尾各有一次换行。另存为 LF
+行尾格式。让程序自己写出结果并比较。</p>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra hello.c -o hello &amp;&amp; ./hello &gt; actual.txt
+diff -u expected.txt actual.txt
+echo $?</code></pre>
+<p>&amp;&amp;
+只在左侧成功时执行右侧，避免编译失败还运行旧版本。先确认编译通过，再看
+diff。最后一行显示上一条命令的退出状态，diff 的 0 表示一致，1
+表示有差异，大于 1 表示出错。&gt;
+已把正常输出写到文件，所以终端没有问候语。错误信息通常走另一条通道，即标准错误（stderr）。</p>
+<h2 id="6-学会读错">6　学会读错</h2>
+<p>一次只故意制造一种错误。删掉第一条 printf
+末尾的分号，保存，编译。看第一条错误，找到文件、行和列。编译器常在读到下一行时才发现问题，所以也检查上一行。恢复分号后再编译。接着把加法改成减法，保留输出文字，再比较结果。代码能运行，测试仍会发现逻辑错误。练完恢复原样。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">现象</th>
+<th style="text-align: left;">首先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">command not found</td>
+<td
+style="text-align: left;">是不是打错了命令、没装工具或在本地用了学校专用命令</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No such file or directory</td>
+<td style="text-align: left;">用 pwd、ls、find
+查当前位置、大小写和扩展名</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Permission denied</td>
+<td
+style="text-align: left;">是否把源码当成程序运行，是否在自己的可写目录</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">expected ... before ...</td>
+<td
+style="text-align: left;">查看最先报错的一行和上一行的分号、括号、英文引号</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">undefined reference to main</td>
+<td style="text-align: left;">文件是否保存，main
+拼写和编译的文件是否正确</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">旧输出或 diff 有差异</td>
+<td
+style="text-align: left;">先保存并重新编译，核对空格、换行、计算结果</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Segmentation fault</td>
+<td
+style="text-align: left;">程序运行时访问内存出错，保留触发输入，检查数组边界及指针</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-git-保存可回看的版本">7　Git 保存可回看的版本</h2>
+<p>先确认你位于 ai-prep/src。回到 ai-prep 后才初始化仓库。Git
+是本地版本控制工具，GitHub 和 GitLab
+提供远程托管。你可以离线完成这一节。</p>
+<pre class="bash"><code>cd ..
+pwd
+git init
+git status</code></pre>
+<p>如果还没配置提交身份，在新仓库里分别执行
+<code>git config user.name "Study Learner"</code> 和
+<code>git config user.email "learner@example.invalid"</code>。这是本地示例身份，提交会记录它。以后公开前先处理邮箱隐私。</p>
+<pre class="bash"><code>git add src/hello.c src/expected.txt notes/day1.txt
+git diff --staged
+git commit -m &quot;Add greeting and expected output&quot;
+echo &quot;first comparison passed&quot; &gt;&gt; notes/day1.txt
+git diff
+git add notes/day1.txt
+git commit -m &quot;Record output check&quot;
+git log --oneline -2
+git status --short</code></pre>
+<p>工作区（working tree）像桌上所有草稿，暂存区（staging
+area）像选好准备归档的几页，提交（commit）像一本带编号的档案。第一次 add
+后再编辑，新修改需要再次 add 才会进这次提交。git diff
+看未暂存的改动，git diff --staged 看准备提交的内容。看到 ?? src/hello 和
+?? src/actual.txt 是正常的，这两个生成物未跟踪。可在仓库根目录创建
+.gitignore，每行分别写 /src/hello 和
+/src/actual.txt，再单独提交该文件。</p>
+<p><strong>可选的 GitHub 练习</strong>　按 <a
+href="https://docs.github.com/en/get-started/start-your-journey/hello-world">GitHub
+Hello World</a> 建一个私人练习仓库并初始化
+README。在新分支（branch）改一句说明，提交后创建合并请求（pull
+request），核对差异后合并。它与前面的离线仓库相互独立。若将来要把本地提交同步到已关联的远端，使用
+git
+push。仅上传自己允许公开或分享的材料。不要把课程答案、密钥、学号或小组代码放进个人公开仓库。</p>
+<h2 id="8-到校后的变化">8　到校后的变化</h2>
+<p><a
+href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">COMP1511
+26T3 实验</a> 用 dcc 编译，例子有 <code>dcc bunny.c -o bunny</code> 和
+<code>1511 autotest bunny</code>。前者构建程序，后者运行教学测试。实际交作业还有单独的
+give 步骤，按当期题面核对回执。请勿照抄旧提交命令。 <a
+href="https://cgi.cse.unsw.edu.au/~cs2521/26T3/lab/01/questions">COMP2521
+26T3 实验</a> 还会接触 make
+和内存错误检测工具。自测通过后，也要能向助教解释自己的逻辑。</p>
+<h2 id="9-五道独立练习">9　五道独立练习</h2>
+<p>在全新的 practice
+目录练习。不给参考答案。各题保留命令、输出和一句解释。</p>
+<ol type="1">
+<li><strong>导航</strong>　建立 practice 下的 code 和 data
+两个同级目录。进入 code，仅用相对路径切到
+data，展示切换前后的绝对路径。说明 . 与 .. 的区别。</li>
+<li><strong>文件</strong>　在 data
+写三行自选英文学习记录，其中恰好两行包含小写
+cse。显示匹配行及行号，统计全文件行数，另存副本后只重命名副本。证明两份内容相同。</li>
+<li><strong>程序</strong>　在 code 建 start.c。第一行输出 Study day
+1，第二行输出 6 * 7 =
+后接程序计算的整数。把结果写入文件，与自己预先写的期望文件比较，保留退出状态。</li>
+<li><strong>诊断</strong>　给第 3
+题制造一次编译错误和一次能编译的逻辑错误。分别记录第一条报错或差异、你的判断、修复方法和复测结果。</li>
+<li><strong>版本</strong>　在 practice 建一个本地 Git
+仓库。第一次只提交源码与期望文件。第二次只提交一份说明如何编译和测试的
+README.md。展示最近两次提交以及第二次改动的文件，解释为什么保存文件后提交历史不会自动变化。</li>
+</ol>
+<p>反馈格式　题号、系统、所在目录、输入命令、完整输出、自己的判断。可替换路径中的真实姓名或学号。请勿发送密码、令牌或私钥。</p>
+</section></body></html>
