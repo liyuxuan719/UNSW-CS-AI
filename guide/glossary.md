@@ -62,6 +62,21 @@
 | Complexity | 复杂度 | Boundary case | 边界情况 |
 | Breadth-first search (BFS) | 广度优先搜索 | Depth-first search (DFS) | 深度优先搜索 |
 
+### 读懂第 2–4 章的英文题面
+
+| 题目里出现的词 | 需要留意的细节 |
+| --- | --- |
+| to two decimal places | 保留小数点后两位，末尾的 0 也要显示 |
+| integer division / remainder | 整数除法 / 余数。留意操作数类型 |
+| inclusive / exclusive | 包含 / 不包含边界，用边界值验证 |
+| at least / at most | 至少 / 至多，都允许恰好等于 |
+| strictly greater than | 严格大于，等于时条件不成立 |
+| short-circuit evaluation | 短路求值。先判断右边有没有机会被执行 |
+| until EOF | 一直读取到输入流结束，注意区分读取失败和正常结束 |
+| running total / counter | 累加值 / 计数器。手推循环时各画一栏 |
+| off-by-one error | 差一错误。先试 0 次、1 次、刚好到上限 |
+| exit status | 退出状态。与打印在终端上的数值分别检查 |
+
 ## 微积分与线性代数
 
 | English | 中文 | English | 中文 |

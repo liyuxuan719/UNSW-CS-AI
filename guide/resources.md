@@ -34,6 +34,14 @@
 
 - **[UNSW MathSoc](https://www.unswmathsoc.org/resources)**（实战 · 1081、1A、1B）　先看对应课号的 Revision Seminars Slides，再练 Exam Bank。学生社团材料。
 
+## 怎样对照 COMP1511 的公开实验
+
+本手册的四个预习周可以根据基础放慢或加快。UNSW 2026 T3 实际课程推进得更快，下方按知识点对应，练习时不用强求同一周全部做完。
+
+- [第 2 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/02/questions) 涵盖 C 输入输出、算术表达式、比较和 if。学完手册第 2、3 章后，读英文题面，分别列出输入、输出与边界。
+- [第 3 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/03/questions) 开始组合条件与 while 循环，也涉及枚举和结构体。先练习追踪循环变量。
+- [第 4 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/04/questions) 已涉及数组、结构体数组和函数。刚完成平均分项目的同学可以先思考，要按输入顺序重新查看所有成绩，需要保存什么数据？
+
 ## 使用 MathSoc
 
 在 [UNSW MathSoc](https://www.unswmathsoc.org/resources) 选择 Revision Seminars Slides，再找 MATH1081、MATH1131/1141 或 MATH1231/1241。复习后进入 First Year Exam Bank 2026，限时完成对应的 Lab Test 练习。社团材料用于练习，范围以当期大纲为准。

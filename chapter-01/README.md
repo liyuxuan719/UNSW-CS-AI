@@ -285,5 +285,5 @@ git status --short
 
 反馈格式　题号、系统、所在目录、输入命令、完整输出、自己的判断。可替换路径中的真实姓名或学号。请勿发送密码、令牌或私钥。
 
-[← 回到学习首页](../README.md)　·　[第一章](../chapter-01/README.md)　·　[学习计划](../guide/plan.md)
+[← 回到学习首页](../README.md)　·　[下一章 · C 输入与类型 →](../chapter-02/README.md)　·　[学习计划](../guide/plan.md)
 

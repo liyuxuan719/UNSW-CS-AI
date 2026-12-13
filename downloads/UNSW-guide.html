@@ -1,17 +1,17 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNSW CS · AI 中文预习手册</title><style>
 body{margin:0 auto;max-width:960px;padding:0 5% 60px;font:16px/1.85 system-ui,sans-serif;background:#fffefa;color:#142e41}nav{position:sticky;top:0;display:flex;gap:20px;overflow:auto;white-space:nowrap;background:#15384c;padding:10px 15px}nav a{color:white}a{color:#006285;text-underline-offset:.22em}h1{border-top:5px solid #efbd4a;padding-top:15px}h2{color:#006766}section,h1,h2,h3{scroll-margin-top:90px}table{border-collapse:collapse;display:block;overflow:auto;font-size:.94em}td,th{border:1px solid #cddfdf;text-align:left;vertical-align:top;padding:6px 10px}th,pre,code,blockquote{background:#eef4f3}pre,blockquote{overflow:auto;margin:10px 0;padding:12px;border-left:4px solid #307071}li{margin-bottom:6px}@media print{nav{display:none}section{break-before:page}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}pre{white-space:pre-wrap}}
-</style><body><nav><a href="#start">首页</a><a href="#chapter1">第一章</a><a href="#courses">选课</a><a href="#plan">计划</a><a href="#resources">资源</a><a href="#syllabus">大纲</a><a href="#glossary">术语</a></nav><section id="start"><h1 id="unsw-计算机科学与人工智能--中文预习手册">UNSW 计算机科学与人工智能 · 中文预习手册</h1>
+pre,code{font-family:ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}a{overflow-wrap:anywhere}body{padding-bottom:120px}section>h1{line-height:1.45}h2{line-height:1.5}article{scroll-margin-top:86px}@media(max-width:600px){h1{font-size:1.6em}h2{font-size:1.35em}td,th{min-width:5em}td:last-child{min-width:10em}nav{gap:14px;padding:8px}pre{font-size:14px}}</style><body><nav><a href="#start">首页</a><a href="#chapter1">01 工具</a><a href="#chapter2">02 输入</a><a href="#chapter3">03 条件</a><a href="#chapter4">04 循环</a><a href="#courses">选课</a><a href="#plan">计划</a><a href="#resources">资源</a><a href="#syllabus">大纲</a><a href="#glossary">术语</a></nav><section id="start"><h1 id="start-unsw-计算机科学与人工智能--中文预习手册">UNSW 计算机科学与人工智能 · 中文预习手册</h1>
 <p><strong>UNSW Sydney · Bachelor of Science (Computer Science) · 3778 / COMPI1</strong></p>
 <p>选了 AI 方向，开学前该先学 Python 还是 C？第一周的实验里，<code>dcc</code>、<code>autotest</code> 和提交作业又有什么区别？</p>
 <p>这份手册写给准备入读 UNSW 计算机科学、第一次用英文上编程课的同学。哪怕从没打开过终端，也可以从写出第一个 C 程序开始。已经学过 Python 的同学，可以用课后五道练习找出自己在编译、调试和 Git 上的薄弱点。</p>
 <p><strong><a href="#chapter1">从第一章开始 →</a></strong>　·　<a href="#courses">先看课程地图</a>　·　<a href="#plan">选一份预习计划</a></p>
-<h2 id="第一次来今天做什么">第一次来，今天做什么？</h2>
+<h2 id="start-第一次来今天做什么">第一次来，今天做什么？</h2>
 <ol type="1">
 <li>打开<a href="#chapter1">第一章</a>，按自己的系统选择 Windows、macOS 或 Linux 环境。还没有学校账号也能练。</li>
 <li>在终端运行 <code>cc --version</code> 和 <code>git --version</code>。能看到两个版本号，就可以开始写程序了。</li>
-<li>亲手输入 <a href="#source">hello.c</a>，编译后把结果与<a href="#source">预期输出</a>逐行对照。再改一句问候语，保存、重新编译，看看输出发生了什么变化。</li>
+<li>亲手输入 <a href="#file0">hello.c</a>，编译后把结果与<a href="#file1">预期输出</a>逐行对照。再改一句问候语，保存、重新编译，看看输出发生了什么变化。</li>
 </ol>
-<h2 id="按需要查阅">按需要查阅</h2>
+<h2 id="start-按需要查阅">按需要查阅</h2>
 <table>
 <thead>
 <tr class="header">
@@ -46,19 +46,56 @@ body{margin:0 auto;max-width:960px;padding:0 5% 60px;font:16px/1.85 system-ui,sa
 </tr>
 </tbody>
 </table>
-<p><strong>目前进度</strong>　第一章已有完整讲义、代码和自测题。第 2–36 章目前提供学习大纲和配套资源，适合对照周计划自学。</p>
-<h2 id="下载保存">下载保存</h2>
+<h2 id="start-第一个月--每周写一个-c-程序">第一个月 · 每周写一个 C 程序</h2>
+<p>每章有讲义、可编译的示例和 5 道不附答案的独立练习。建议先手算，自己写，再对照示例。第 5–36 章目前提供大纲和配套资源。</p>
+<table>
+<thead>
+<tr class="header">
+<th>阅读顺序</th>
+<th>动手项目</th>
+<th>读完试着解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#chapter1">第 1 章 · 终端与 Git</a></td>
+<td><a href="#file0">第一次编译</a></td>
+<td>为什么保存后运行的还是旧程序？</td>
+</tr>
+<tr class="even">
+<td><a href="#chapter2">第 2 章 · 变量、类型、输入输出</a></td>
+<td><a href="#file2">温度转换器</a></td>
+<td>为什么只测 0 °C 会漏掉整数除法错误？</td>
+</tr>
+<tr class="odd">
+<td><a href="#chapter3">第 3 章 · 条件判断</a></td>
+<td><a href="#file3">单车分段计费</a></td>
+<td>第 31 分钟的折扣适用于哪几分钟？</td>
+</tr>
+<tr class="even">
+<td><a href="#chapter4">第 4 章 · 循环与求和</a></td>
+<td><a href="#file4">平均分统计</a></td>
+<td>输入零分和没有输入有什么区别？</td>
+</tr>
+</tbody>
+</table>
+<h2 id="start-在自己的电脑上检查示例">在自己的电脑上检查示例</h2>
+<p>解压下方 ZIP，在含有 <a href="#file5">check.py</a> 的目录打开终端，运行以下命令。适用于装有 Python 3.8 及以上版本和 C 编译器 <code>cc</code> 的 Linux、WSL Ubuntu 或 macOS。</p>
+<pre class="bash"><code>python3 check.py</code></pre>
+<p>脚本在临时目录编译 4 个示例，逐项比对输出、错误信息和退出状态，不需要联网。正常结束会显示 <strong>全部通过，共 4 个示例、31 个测试</strong>。它只检查示例，不会给 20 道独立练习评分。没有 Python 也可以直接按各章的输入输出表手动验证。</p>
+<p>想看看测试能抓住什么错误？先复制一份解压目录，在副本的 <code>chapter-02/temperature.c</code> 把 <code>9.0 / 5.0</code> 换成 <code>9 / 5</code>，重新运行测试。根据第一条失败提示修复，再跑一次。</p>
+<h2 id="start-下载保存">下载保存</h2>
 <p><a href="https://github.com/liyuxuan719/liyuxuan719/blob/main/UNSW-CS-AI/downloads/UNSW-AI-pack.zip">离线资料包 ZIP</a>　·　<a href="https://github.com/liyuxuan719/liyuxuan719/blob/main/UNSW-CS-AI/downloads/UNSW-AI.xlsx">140 天打卡表 Excel</a>　·　<a href="https://github.com/liyuxuan719/liyuxuan719/blob/main/UNSW-CS-AI/downloads/UNSW-guide.html">单页离线手册 HTML</a></p>
 <p>点击文件后选择 <strong>Download raw file</strong>。解压后用浏览器打开 <code>UNSW-guide.html</code> 即可离线阅读。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。网页复选框仅供对照，个人进度请保存在自己的副本里。</p>
-<h2 id="关于这份资料">关于这份资料</h2>
+<h2 id="start-关于这份资料">关于这份资料</h2>
 <p>这是借助 AI 整理的非官方中文学习笔记。学位与考核参考 <a href="https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1">2027 本科 Handbook</a>，工具示例参考 2026 年实际教学资料，整理于 2026 年 12 月。请按自己的入学年份核对学位要求，按<a href="https://www.unsw.edu.au/course-outlines">当期 Course Outline</a>核对考核与工具。</p>
 <p>欢迎把这份手册分享给刚开始学编程的同学。发现错误或失效链接时，欢迎在 <a href="https://github.com/liyuxuan719/liyuxuan719/issues">Issues</a> 留下页面、课程代码和更正依据。请勿公开学号、个人成绩、在评分的作业或受限课件。</p>
-</section><section id="chapter1"><p><a href="#start">← 回到学习首页</a>　·　<a href="#source">示例源码</a>　·　<a href="#source">预期输出</a>　·　<a href="#glossary">术语表</a></p>
-<h1 id="第一章-从空文件夹到第一次提交">第一章　从空文件夹到第一次提交</h1>
+</section><section id="chapter1"><p><a href="#start">← 回到学习首页</a>　·　<a href="#file0">示例源码</a>　·　<a href="#file1">预期输出</a>　·　<a href="#glossary">术语表</a></p>
+<h1 id="chapter1-第一章-从空文件夹到第一次提交">第一章　从空文件夹到第一次提交</h1>
 <p>UNSW Sydney · 3778 / COMPI1 预习笔记　｜　独立学习材料　｜　2026-12-13</p>
 <p><strong>目标</strong>　离开教程后，能在一个新目录里创建源文件，编译、运行、核对输出，再保存两个版本。遇到问题，先分清是路径、编译、运行还是结果不对。</p>
-<h2 id="1-电脑怎样执行一行-c">1　电脑怎样执行一行 C</h2>
-<h3 id="先用纸笔做一次计算">先用纸笔做一次计算</h3>
+<h2 id="chapter1-1-电脑怎样执行一行-c">1　电脑怎样执行一行 C</h2>
+<h3 id="chapter1-先用纸笔做一次计算">先用纸笔做一次计算</h3>
 <p>在 <code>12, 8, 35, 17, 4</code> 这五个数中找最大值。想象每次只允许你看一个数，手上有张小纸条可以记下当前最大的数。先写上第一个数，接着只在新数更大时改写纸条。</p>
 <table>
 <thead>
@@ -97,11 +134,11 @@ body{margin:0 auto;max-width:960px;padding:0 5% 60px;font:16px/1.85 system-ui,sa
 </tbody>
 </table>
 <p>五个数是<strong>数据（data）</strong>。找到最大值的步骤是<strong>算法（algorithm）</strong>。把这些步骤用 C 等语言写成计算机能执行的指令，就得到<strong>程序（program）</strong>。这个做法要求至少有一个数。用第一个数作起点有个优点，即使这组数据全部为负数也能工作。试换成 <code>-9, -3, -7</code>，想想若纸条最初写着 0，会发生什么。</p>
-<h3 id="数据放在哪里">数据放在哪里</h3>
+<h3 id="chapter1-数据放在哪里">数据放在哪里</h3>
 <p>课本放在书架上，打开后放到书桌上，人逐行读并操作。书架像长期保存文件的磁盘（disk），书桌像断电后通常丢失内容的内存（RAM），执行操作的是中央处理器（CPU）。操作系统（operating system，OS）负责安排程序使用 CPU、内存和文件等资源。</p>
 <p>你把文字保存成 hello.c。编译器（compiler）和链接器（linker）把程序翻译并与所需库连接，生成本机可以执行的文件 hello。输入 ./hello 后，操作系统把它启动为进程（process）。一个文件能同时启动多个进程。程序把字符写到标准输出，通常就显示在终端里。进程结束，源文件还在。</p>
 <p><strong>今天最容易犯的错</strong>　编辑器里改了文字、文件已保存、重新生成可执行文件、启动新程序，是四个不同动作。只做前两个，旧程序仍会给旧结果。</p>
-<h3 id="数字字母和比特">数字、字母和比特</h3>
+<h3 id="chapter1-数字字母和比特">数字、字母和比特</h3>
 <p>一个比特（bit）有 0 和 1 两种状态。这里使用的电脑上，八个比特组成一个字节（byte）。十进制的位值从右往左是 1、10、100……，二进制（binary）的位值则每次翻倍。</p>
 <table>
 <thead>
@@ -133,7 +170,7 @@ body{margin:0 auto;max-width:960px;padding:0 5% 60px;font:16px/1.85 system-ui,sa
 </table>
 <p>把值为 1 的位置对应的位值加起来，<code>00000101</code> 就是 4 + 1 = 5。</p>
 <p>文字也需要编码（encoding）。ASCII 给常见英文字符分配了数字编号，例如大写 <code>A</code> 是 65，小写 <code>a</code> 是 97。数字 0 的值是 0，字符 <code>'0'</code> 的 ASCII 编码是 48。后续学习从键盘读取数字时，这个区别很重要。中文和更多字符可以用 Unicode 表示，文件常采用 UTF-8 编码保存。</p>
-<h2 id="2-选一条环境路线">2　选一条环境路线</h2>
+<h2 id="chapter1-2-选一条环境路线">2　选一条环境路线</h2>
 <ul>
 <li>Windows 10 较新版本或 11　先看<a href="https://learn.microsoft.com/en-us/windows/wsl/install">微软 WSL 安装说明</a>。以管理员身份打开 PowerShell，运行 <code>wsl --install -d Ubuntu</code>，按提示重启并设置 Linux 用户名、密码。键入密码时不回显是正常现象。之后打开 <strong>Ubuntu</strong>，按下一条操作。在 Windows 安装 VS Code 和 Microsoft 的 <a href="https://code.visualstudio.com/docs/remote/wsl">WSL 扩展</a>，在 Ubuntu 家目录下练习。</li>
 <li>Ubuntu 或 WSL Ubuntu　分别执行 <code>sudo apt update</code> 和 <code>sudo apt install build-essential git</code>。sudo 表示以管理员权限运行这一条命令，平时编辑和编译不用它。</li>
@@ -144,7 +181,7 @@ body{margin:0 auto;max-width:960px;padding:0 5% 60px;font:16px/1.85 system-ui,sa
 <pre class="bash"><code>cc --version
 git --version</code></pre>
 <p>终端（Terminal）像输入和显示窗口，命令解释器（Shell）负责读懂命令。看到示例开头的 $ 或 % 通常不要照抄。每行按一次回车。没有输出也可能成功。按上箭头取回上一条，Tab 补全路径，Ctrl+C 中断当前前台命令。</p>
-<h3 id="看懂命令行界面">看懂命令行界面</h3>
+<h3 id="chapter1-看懂命令行界面">看懂命令行界面</h3>
 <p>在图形用户界面（GUI）中，你可以右键新建文件夹，并取名为 <code>study</code>。在命令行界面（CLI）中，输入 <code>mkdir study</code> 就可以完成同样的事。这里的 <code>mkdir</code> 是命令，<code>study</code> 是参数。Ubuntu 常用 Bash，macOS 常用 Zsh，两者都是 Shell。Windows 用户请注意，安装 WSL 的命令在 PowerShell 中执行，后面的 Linux 命令在 Ubuntu 中执行。</p>
 <table>
 <thead>
@@ -180,7 +217,7 @@ git --version</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="3-你现在在哪儿">3　你现在在哪儿</h2>
+<h2 id="chapter1-3-你现在在哪儿">3　你现在在哪儿</h2>
 <p>文件系统像一棵倒挂的树。/ 是根目录，~ 代表当前用户的家目录，. 是当前目录，.. 是上一级。以 / 开始的是绝对路径（absolute path），如 /home/lin/ai-prep/src；相对路径（relative path）从当前目录出发。终端各自记住自己的位置。Linux 一般区分大小写。</p>
 <p>比如 Linux 用户 lin 的项目创建后可能长这样。</p>
 <pre class="text"><code>/home/lin/
@@ -214,7 +251,7 @@ diff -u notes/day1.txt notes/backup.txt</code></pre>
 <li>写入第二行后，<code>cat</code> 应依次显示两行文字。<code>grep -n</code> 中的 <code>-n</code> 要求显示行号，应当能看到 <code>1:first run</code>。<code>wc -l</code> 会数到两个换行符。</li>
 <li><code>cp</code> 会留下原文件，<code>mv</code> 则会把副本改名。<code>find</code> 从当前目录出发，按 <code>*.txt</code> 这个模式搜索。引号会让 Shell 把模式原样交给 find。</li>
 </ol>
-<h2 id="4-十五个命令速查">4　十五个命令速查</h2>
+<h2 id="chapter1-4-十五个命令速查">4　十五个命令速查</h2>
 <p>命令一般按「动作　选项　对象」排列。<code>ls -la</code> 中 l 表示长格式，a 表示包含隐藏项。</p>
 <table>
 <thead>
@@ -303,7 +340,7 @@ diff -u notes/day1.txt notes/backup.txt</code></pre>
 </tbody>
 </table>
 <p>本表是速查表，各行独立。精简 Linux 可能没有 man，可在 Ubuntu 试 <code>ls --help</code>。切换目录请输入 <code>cd ..</code>，中间有一个空格。</p>
-<h2 id="5-用-vs-code-写第一份程序">5　用 VS Code 写第一份程序</h2>
+<h2 id="chapter1-5-用-vs-code-写第一份程序">5　用 VS Code 写第一份程序</h2>
 <p>保持终端在 ai-prep 下。运行 <code>code .</code> 或用 VS Code 的 File → Open Folder 打开这个文件夹。WSL 用户确认左下角显示 WSL。点开 src，创建 hello.c，确认文件名末尾没有 .txt。可装 Microsoft C/C++ 扩展做提示，实际编译仍由 cc 完成。</p>
 <pre class="c"><code>#include &lt;stdio.h&gt;
 
@@ -312,7 +349,7 @@ int main(void) {
     printf(&quot;2 + 3 = %d\n&quot;, 2 + 3);
     return 0;
 }</code></pre>
-<h3 id="逐行读懂代码">逐行读懂代码</h3>
+<h3 id="chapter1-逐行读懂代码">逐行读懂代码</h3>
 <ul>
 <li><code>#include &lt;stdio.h&gt;</code> 引入标准输入输出（standard input/output）头文件，让编译器知道如何调用 <code>printf</code>。这行是预处理指令，结尾不用分号。</li>
 <li><code>int main(void)</code> 定义程序的入口函数。这里的 <code>int</code> 表示返回整数，<code>void</code> 表示不接收参数。花括号标出函数体的起止位置。</li>
@@ -320,7 +357,7 @@ int main(void) {
 <li>第二条 <code>printf</code> 同时有文字和计算。引号里的 <code>2 + 3</code> 原样显示，引号外的 <code>2 + 3</code> 算出 5。格式说明符（format specifier）<code>%d</code> 把这个整数按十进制插入对应位置。</li>
 <li><code>return 0;</code> 告诉操作系统程序正常结束，屏幕不会因此多出一个零。<code>printf</code> 调用和 <code>return</code> 语句都用英文分号结尾。</li>
 </ul>
-<h3 id="一条编译命令完成了什么">一条编译命令完成了什么</h3>
+<h3 id="chapter1-一条编译命令完成了什么">一条编译命令完成了什么</h3>
 <p>下面是常见 C 工具链的工作步骤。运行一条 <code>cc</code> 命令就能完成这些步骤，中间文件往往不会保留在目录里。</p>
 <table>
 <thead>
@@ -348,7 +385,7 @@ int main(void) {
 </tr>
 </tbody>
 </table>
-<h3 id="保存编译运行">保存、编译、运行</h3>
+<h3 id="chapter1-保存编译运行">保存、编译、运行</h3>
 <p>按 Ctrl+S 或 Mac 的 Cmd+S。回到刚才的终端，在 ai-prep 内执行。若打开新终端，先用 pwd 和 ls 确认位置。</p>
 <pre class="bash"><code>cd src
 ls
@@ -362,7 +399,7 @@ cc -std=c11 -Wall -Wextra hello.c -o hello
 diff -u expected.txt actual.txt
 echo $?</code></pre>
 <p>&amp;&amp; 只在左侧成功时执行右侧，避免编译失败还运行旧版本。先确认编译通过，再看 diff。最后一行显示上一条命令的退出状态，diff 的 0 表示一致，1 表示有差异，大于 1 表示出错。&gt; 已把正常输出写到文件，所以终端没有问候语。错误信息通常走另一条通道，即标准错误（stderr）。</p>
-<h2 id="6-学会读错">6　学会读错</h2>
+<h2 id="chapter1-6-学会读错">6　学会读错</h2>
 <p>一次只故意制造一种错误。删掉第一条 printf 末尾的分号，保存，编译。看第一条错误，找到文件、行和列。编译器常在读到下一行时才发现问题，所以也检查上一行。恢复分号后再编译。接着把加法改成减法，保留输出文字，再比较结果。代码能运行，测试仍会发现逻辑错误。练完恢复原样。</p>
 <table>
 <thead>
@@ -402,14 +439,14 @@ echo $?</code></pre>
 </tr>
 </tbody>
 </table>
-<h3 id="从报错走到修复">从报错走到修复</h3>
+<h3 id="chapter1-从报错走到修复">从报错走到修复</h3>
 <p>假如终端显示 <code>hello.c:5:5: error: expected ';' before 'return'</code>，先找到文件 hello.c，再看第 5 行第 5 列附近。读到 return 才发现语句没结束时，回头检查上一行。另一个常见陷阱是中文输入法打出的 <code>“ ”</code> 和 <code>；</code>。请在源码里使用英文直引号和英文分号。</p>
 <ul>
 <li><strong>编译错误（compilation error）</strong>　编译器没有成功生成新程序，先修第一条报错，保存后重新编译。</li>
 <li><strong>运行时错误（runtime error）</strong>　程序启动后异常退出。记下触发问题的输入，尝试用更小的输入重复同一个现象。</li>
 <li><strong>逻辑错误（logic error）</strong>　程序能运行，但结果不符合要求。先手算一个小例子，再核对每一步。用 <code>diff -u</code> 时，单个减号起头的内容来自第一个文件，单个加号起头的内容来自第二个文件。</li>
 </ul>
-<h2 id="7-git-保存可回看的版本">7　Git 保存可回看的版本</h2>
+<h2 id="chapter1-7-git-保存可回看的版本">7　Git 保存可回看的版本</h2>
 <p>先确认你位于 ai-prep/src。回到 ai-prep 后才初始化仓库。Git 是本地版本控制工具，GitHub 和 GitLab 提供远程托管。你可以离线完成这一节。</p>
 <pre class="bash"><code>cd ..
 pwd
@@ -428,9 +465,9 @@ git status --short</code></pre>
 <p>工作区（working tree）像桌上所有草稿，暂存区（staging area）像选好准备归档的几页，提交（commit）像一本带编号的档案。第一次 add 后再编辑，新修改需要再次 add 才会进这次提交。git diff 看未暂存的改动，git diff --staged 看准备提交的内容。看到 ?? src/hello 和 ?? src/actual.txt 是正常的，这两个生成物未跟踪。可在仓库根目录创建 .gitignore，每行分别写 /src/hello 和 /src/actual.txt，再单独提交该文件。</p>
 <p><strong>可选的 GitHub 练习</strong>　按 <a href="https://docs.github.com/en/get-started/start-your-journey/hello-world">GitHub Hello World</a> 建一个私人练习仓库并初始化 README。在新分支（branch）改一句说明，提交后创建合并请求（pull request），核对差异后合并。它与前面的离线仓库相互独立。若将来要把本地提交同步到已关联的远端，使用 git push。仅上传自己允许公开或分享的材料。不要把课程答案、密钥、学号或小组代码放进个人公开仓库。</p>
 <p>把提交历史想成一组照片。只保存文件，工作区就有了新内容。执行 <code>git add</code> 时选中要拍进照片的版本，<code>git commit</code> 才给这组内容留下记录。以后团队协作时，<code>git pull</code> 可以取回远端的变更并按仓库设置整合。初学时先用 <code>git status</code> 看清工作区状态，再决定下一步。</p>
-<h2 id="8-到校后的变化">8　到校后的变化</h2>
+<h2 id="chapter1-8-到校后的变化">8　到校后的变化</h2>
 <p><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">COMP1511 26T3 实验</a> 用 dcc 编译，例子有 <code>dcc bunny.c -o bunny</code> 和 <code>1511 autotest bunny</code>。前者构建程序，后者运行教学测试。实际交作业还有单独的 give 步骤，按当期题面核对回执。请勿照抄旧提交命令。 <a href="https://cgi.cse.unsw.edu.au/~cs2521/26T3/lab/01/questions">COMP2521 26T3 实验</a> 还会接触 make 和内存错误检测工具。自测通过后，也要能向助教解释自己的逻辑。</p>
-<h2 id="9-五道独立练习">9　五道独立练习</h2>
+<h2 id="chapter1-9-五道独立练习">9　五道独立练习</h2>
 <p>在家目录下新建独立的 <code>practice</code> 目录，与 <code>ai-prep</code> 同级，以免把一个 Git 仓库放进另一个。每题 20 分，不附参考答案。各题保留命令、输出和一句解释。</p>
 <ol type="1">
 <li><strong>导航</strong>　建立 practice 下的 code 和 data 两个同级目录。进入 code，仅用相对路径切到 data，展示切换前后的绝对路径。说明 . 与 .. 的区别。</li>
@@ -439,7 +476,7 @@ git status --short</code></pre>
 <li><strong>诊断</strong>　给第 3 题制造一次编译错误和一次能编译的逻辑错误。分别记录第一条报错或差异、你的判断、修复方法和复测结果。</li>
 <li><strong>版本</strong>　在 practice 建一个本地 Git 仓库。第一次只提交源码与期望文件。第二次只提交一份用简单英文说明程序用途、编译、运行和测试方式的 <code>README.md</code>。展示最近两次提交以及第二次改动的文件，解释为什么保存文件后提交历史不会自动变化。</li>
 </ol>
-<h3 id="练习自评">练习自评</h3>
+<h3 id="chapter1-练习自评">练习自评</h3>
 <p>每题按下面五项打分，总计 100 分。这是独立预习的参考标准，正式课以当期评分说明为准。</p>
 <table>
 <thead>
@@ -473,16 +510,1301 @@ git status --short</code></pre>
 </table>
 <p>拿到 85 分后，试着盖住讲义，在新目录里从头演示一遍。若有一项离开教程就做不出来，先重练那一项。</p>
 <p>反馈格式　题号、系统、所在目录、输入命令、完整输出、自己的判断。可替换路径中的真实姓名或学号。请勿发送密码、令牌或私钥。</p>
-<p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
+<p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter2">下一章 · C 输入与类型 →</a>　·　<a href="#plan">学习计划</a></p>
+</section><section id="chapter2"><p><a href="#chapter1">← 第一章</a>　·　<a href="#start">学习首页</a>　·　<a href="#file2">配套代码</a>　·　<a href="#chapter3">第三章 →</a></p>
+<h1 id="chapter2-第二章-让-c-程序读懂你输入的数字">第二章　让 C 程序读懂你输入的数字</h1>
+<p><strong>本周作品</strong>　写一个温度转换器。输入摄氏温度 <code>37</code>，程序打印 <code>Fahrenheit: 98.60</code>。换成 <code>-40</code> 或 <code>12.5</code>，同一个程序仍能工作。输入 <code>hello</code>，它应当停止计算并报告错误。</p>
+<p><strong>适合谁</strong>　已经能用终端编译和运行上一章的 <code>hello.c</code>。如果还没装好编译器，先回到<a href="#chapter1">第一章</a>。本章衔接 <a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/02/questions">COMP1511 26T3 第 2 周实验</a>中的输入输出、算术表达式和简单条件。练习均为自编，预习周次可按自己的进度调整。</p>
+<table>
+<thead>
+<tr class="header">
+<th>学习顺序</th>
+<th>读完后立刻动手</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第一天 · 变量</td>
+<td>先用纸笔跟踪每次赋值，再运行程序确认</td>
+</tr>
+<tr class="even">
+<td>第二天 · 类型和运算</td>
+<td>做三种除法，找出小数部分在哪一步丢失</td>
+</tr>
+<tr class="odd">
+<td>第三天 · 格式与输入</td>
+<td>试两次成功输入、一次输入错误、一次输入结束</td>
+</tr>
+<tr class="even">
+<td>第四天 · 从公式到代码</td>
+<td>先用两组已知温度推导公式，再用第三组验证</td>
+</tr>
+<tr class="odd">
+<td>周五至周日</td>
+<td>独立重写温度转换器，完成五道练习，记录一次调试过程</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chapter2-1-电脑怎样记住一个数">1　电脑怎样记住一个数</h2>
+<p>上一章的 <code>printf("Hello, UNSW!\n");</code> 每次都输出同一句话。想让程序根据用户输入作出不同计算，先要有地方保存那个输入。</p>
+<p>想象你管理一个自习室，手里有一块可以擦写的白板。上面有个格子贴着“空位数”的标签。开门时有 12 个空位，来了 3 人，又走了 1 人。你会擦掉旧数写上新数，标签始终不变。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int seats = 12;
+    seats = seats - 3;
+    seats = seats + 1;
+    printf(&quot;Seats: %d\n&quot;, seats);
+    return 0;
+}</code></pre>
+<p>在自己的练习目录创建 <code>seats.c</code>，输入代码并保存。先预测输出，再运行。</p>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra seats.c -o seats &amp;&amp; ./seats</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>刚执行的语句</th>
+<th>先算什么</th>
+<th style="text-align: right;">执行后 seats 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int seats = 12;</code></td>
+<td>给新格子一个初始值</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td><code>seats = seats - 3;</code></td>
+<td>取旧值 12，减去 3</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td><code>seats = seats + 1;</code></td>
+<td>取旧值 9，加上 1</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>**变量（variable）**有名字、有类型，可以在程序执行过程中保存不同的值。这里的 <code>int</code> 指整数类型，<code>seats</code> 是自己取的名字。创建变量时给它起始值叫初始化（initialisation）。之后用 <code>=</code> 更新它叫赋值（assignment）。</p>
+<p>数学里看到 <code>x = x + 1</code> 会觉得矛盾。在 C 中，先取右边旧值加 1，再把结果写回左边。要比较两个数是否相等，写 <code>==</code>，第三章再练。</p>
+<p><strong>动手 1</strong>　在两次更新之后各打印一次 <code>seats</code>，观察哪一个数字对应哪一行代码。然后只改初始值，猜新的两行输出。</p>
+<h3 id="chapter2-它会跟着另一个变量变化吗">它会跟着另一个变量变化吗？</h3>
+<pre class="c"><code>int seats = 12;
+int snapshot = seats;
+seats = 9;
+printf(&quot;%d %d\n&quot;, seats, snapshot);</code></pre>
+<p>这里会打印 <code>9 12</code>。第二行将当时的数值 12 复制到 <code>snapshot</code>。改动 <code>seats</code> 时，先前复制的数值依然保留。以后排查“为什么总分变了，平均分没变”时，先检查平均分在哪一行算的。</p>
+<p>命名建议用 <code>total_minutes</code>、<code>student_count</code> 这类看得出含义和单位的名字。不要用空格、连字符或数字开头。大小写有区别，<code>score</code> 和 <code>Score</code> 是两个名字。想要一个不能随意改动的值，可写 <code>const int minutes_per_hour = 60;</code>。</p>
+<blockquote>
+<p>局部变量只写 <code>int count;</code> 时，不能假定它自动等于 0。要么直接初始化，要么确保后面确实写入了值，成功后才能读取。未初始化的读取可能导致未定义行为（undefined behaviour）。</p>
+</blockquote>
+<h2 id="chapter2-2-给数据选一种合适的类型">2　给数据选一种合适的类型</h2>
+<p>同样写着“3”，它可能是 3 个座位、3.0 小时，或者键盘上的字符 '3'。类型（data type）决定如何理解一个值、允许哪些运算，以及它能表示怎样的范围和精度。</p>
+<table>
+<thead>
+<tr class="header">
+<th>C 类型</th>
+<th>合适的例子</th>
+<th>怎样初始化</th>
+<th>printf 输出</th>
+<th>scanf 读入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int</code> 整数</td>
+<td>人数、分钟数</td>
+<td><code>int n = 3;</code></td>
+<td><code>%d</code></td>
+<td><code>%d</code></td>
+</tr>
+<tr class="even">
+<td><code>double</code> 双精度浮点</td>
+<td>身高、均值</td>
+<td><code>double h = 1.72;</code></td>
+<td><code>%f</code> 或 <code>%.2f</code></td>
+<td><code>%lf</code></td>
+</tr>
+<tr class="odd">
+<td><code>float</code> 单精度浮点</td>
+<td>低精度近似值</td>
+<td><code>float v = 1.5f;</code></td>
+<td><code>%f</code></td>
+<td><code>%f</code></td>
+</tr>
+<tr class="even">
+<td><code>char</code> 单个字节</td>
+<td>一个英文字母</td>
+<td><code>char group = 'B';</code></td>
+<td><code>%c</code></td>
+<td><code>%c</code></td>
+</tr>
+</tbody>
+</table>
+<p>本章计算带小数的结果优先用 <code>double</code>。单引号括住字符常量，如 <code>'B'</code>。双引号括住字符串（string），如 <code>"B"</code>，存储时还有结尾的空字符。UTF-8 中一个汉字通常需要多个字节，先用英文字母练 <code>char</code>。</p>
+<h3 id="chapter2-数字到底要占多少内存">数字到底要占多少内存？</h3>
+<p>把下面三行放进已有的 <code>main</code> 函数里，放在 <code>return 0;</code> 之前。</p>
+<pre class="c"><code>printf(&quot;char: %zu\n&quot;, sizeof(char));
+printf(&quot;int: %zu\n&quot;, sizeof(int));
+printf(&quot;double: %zu\n&quot;, sizeof(double));</code></pre>
+<p><code>sizeof</code> 得到的是占用的字节数，结果类型为 <code>size_t</code>，所以用 <code>%zu</code> 输出。在常见的 64 位开发环境下可能看到 1、4、8。C 保证 <code>sizeof(char)</code> 为 1，其他两项以实现为准。位数有限，整数的范围也有限。对有符号整数做超出可表示范围的运算，结果不能依赖。</p>
+<p>回想第一章的二进制。以 13 为例，13 = 8 + 4 + 1，写成二进制是 <code>1101</code>。小数点右侧依次表示二分之一、四分之一、八分之一……所以 0.625 = 1/2 + 1/8，可以写成二进制的 <code>0.101</code>。十进制 0.1 在二进制里却无限循环，有限位浮点数只能存近似值。</p>
+<pre class="c"><code>printf(&quot;%.17f\n&quot;, 0.1 + 0.2);</code></pre>
+<p>常见输出为 <code>0.30000000000000004</code>。以后写计费程序，若规则能用整数分（cents）表示，直接用整数分计算会更容易逐项核对。</p>
+<h2 id="chapter2-3-为什么-7-除以-2-有时等于-3">3　为什么 7 除以 2 有时等于 3</h2>
+<p>试着给下表每行写一个预测。关键在于<strong>运算发生时两边的类型</strong>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>表达式</th>
+<th>C 的计算过程</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>7 / 2</code></td>
+<td>两个整数相除，商向零截断</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><code>-7 / 2</code></td>
+<td>向零截断，负数向零靠近</td>
+<td>-3</td>
+</tr>
+<tr class="odd">
+<td><code>7 % 2</code></td>
+<td>求整数除法的余数</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><code>7 / 2.0</code></td>
+<td>先把 7 转为浮点数再做除法</td>
+<td>3.5</td>
+</tr>
+<tr class="odd">
+<td><code>(double)7 / 2</code></td>
+<td>显式类型转换（cast）在除法前发生</td>
+<td>3.5</td>
+</tr>
+</tbody>
+</table>
+<pre class="c"><code>double a = 7 / 2;
+double b = (double)(7 / 2);
+double c = (double)7 / 2;
+printf(&quot;%.1f %.1f %.1f\n&quot;, a, b, c);</code></pre>
+<p>输出是 <code>3.0 3.0 3.5</code>。第一行先算完整数除法，接着把 3 转为 3.0。第二行转换的对象是括号里已经算出的 3。只有第三行在做除法之前改变了操作数类型。</p>
+<p><strong>从日常问题挑运算符</strong>　137 分钟包含多少个整小时，还剩多少分钟？每满 60 分钟凑一组，组数用整除 <code>137 / 60</code>，余下的量用取余 <code>137 % 60</code>。要把它写成带小数的小时数，就用 <code>137 / 60.0</code>。同一份输入，想回答的问题不同，运算也不同。</p>
+<ul>
+<li><code>*</code>、<code>/</code>、<code>%</code> 比 <code>+</code>、<code>-</code> 优先，同一层的这些二元运算符从左向右结合。写平均值时把分子整体放入括号。</li>
+<li><code>%</code> 只用于整数操作数。执行整数除法与取余之前必须排除除数为零。</li>
+<li>在 Python 3 中 <code>7 / 2</code> 得到 3.5，<code>-7 // 2</code> 向下取整得到 -4。遇到负数时，Python 的 <code>//</code> 和 C 的整数除法可能不同。</li>
+<li>C 中 <code>^</code> 表示按位异或。求平方时先写 <code>x * x</code>。</li>
+</ul>
+<h2 id="chapter2-4-把结果按题目要求显示出来">4　把结果按题目要求显示出来</h2>
+<p><code>printf</code> 的第一个参数叫格式字符串（format string）。可以把它理解成一张留有空格的成绩单，后面的参数按顺序把空填上。</p>
+<pre class="c"><code>char group = &#39;A&#39;;
+int count = 3;
+double average = 82.375;
+printf(&quot;Group %c: %d students, mean %.2f\n&quot;, group, count, average);
+printf(&quot;Attendance: 100%%\n&quot;);</code></pre>
+<p>输出为</p>
+<pre class="text"><code>Group A: 3 students, mean 82.38
+Attendance: 100%</code></pre>
+<p><code>%.2f</code> 要求按小数点后两位显示。它只控制这一行怎么打印，<code>average</code> 中保留的值没有因此变成 82.38。要显示一个百分号，格式字符串中写 <code>%%</code>。每个要取值的格式说明符（format specifier）都应当有类型相配的参数。忽略编译器的格式警告可能导致未定义行为。</p>
+<p><strong>动手 2</strong>　用同一个变量先打印两位小数，再打印三位小数。对比两次输出，解释为什么还看得到第三位。</p>
+<h2 id="chapter2-5-让键盘输入走进变量">5　让键盘输入走进变量</h2>
+<p>先在练习目录把下面的代码保存为 <code>read_score.c</code>。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int score;
+    int matched = scanf(&quot;%d&quot;, &amp;score);
+
+    if (matched != 1) {
+        printf(&quot;Invalid input\n&quot;);
+        return 1;
+    }
+
+    printf(&quot;Score: %d\n&quot;, score);
+    return 0;
+}</code></pre>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra read_score.c -o read_score
+./read_score</code></pre>
+<p>如果光标停在空白行，试着敲入 <code>85</code> 并按回车。程序正在等待标准输入（standard input，stdin）。这里省略了提示文字，便于把结果和期望输出文件逐字比较。</p>
+<h3 id="chapter2-逐行观察-85-的去向">逐行观察 85 的去向</h3>
+<ol type="1">
+<li><code>int score;</code> 为一个整数准备位置。此时还不能拿它算分数。</li>
+<li><code>scanf("%d", &amp;score)</code> 尝试从输入中读出一个十进制整数，并把它存进 <code>score</code>。</li>
+<li><code>score</code> 表示格子里的内容，<code>&amp;score</code> 提供这个格子的地址（address）。像寄送包裹时写地址，接收输入的函数需要知道把值存到哪里。第 9 章会深入讲指针。</li>
+<li><code>matched</code> 保存成功赋值的项数。输入 85 后，<code>matched</code> 是 1，<code>score</code> 才是 85。</li>
+<li><code>!=</code> 读作“不等于”。当成功项数不是 1 时，程序执行花括号内的报错和提前返回。其他情况才继续显示分数。</li>
+</ol>
+<p>分别运行下面三条命令。每条都会重新启动一次程序。</p>
+<pre class="bash"><code>printf &#39;85\n&#39; | ./read_score
+printf &#39;cat\n&#39; | ./read_score
+./read_score &lt; /dev/null</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>输入情形</th>
+<th>scanf 返回值</th>
+<th>后续行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>输入 <code>85</code></td>
+<td>1</td>
+<td>可以读取 score，打印分数</td>
+</tr>
+<tr class="even">
+<td>第一个字符是 <code>c</code></td>
+<td>0</td>
+<td>匹配失败，打印错误</td>
+</tr>
+<tr class="odd">
+<td>第一次转换前输入流已结束</td>
+<td><code>EOF</code></td>
+<td>没有读到值，打印错误</td>
+</tr>
+</tbody>
+</table>
+<p><code>EOF</code> 是 end of file（输入结束）的标记，属于负值。输入数字 0 时，成功项数仍然是 1。键盘上只按回车通常会让 <code>%d</code> 继续等待，因为它会跳过空白。Linux 和 macOS 可以在空行按 Ctrl+D 表示输入结束。</p>
+<h3 id="chapter2-一次读两项">一次读两项</h3>
+<pre class="c"><code>int day;
+double hours;
+if (scanf(&quot;%d %lf&quot;, &amp;day, &amp;hours) != 2) {
+    printf(&quot;Expected a day and a duration\n&quot;);
+    return 1;
+}
+printf(&quot;Day %d: %.1f hours\n&quot;, day, hours);</code></pre>
+<p>输入 <code>2 1.5</code> 应该成功两次。输入 <code>2 tea</code> 只成功一次，不能继续使用 <code>hours</code>。这里的 <code>%lf</code> 是小写字母 L 加 f，表示读入 <code>double</code>。输入用 <code>%f</code> 时需要提供 <code>float *</code>，两种地址类型不能混用。</p>
+<h3 id="chapter2-为什么读字符会读到回车">为什么读字符会读到回车？</h3>
+<pre class="c"><code>int number;
+char group;
+if (scanf(&quot;%d&quot;, &amp;number) != 1) {
+    return 1;
+}
+if (scanf(&quot; %c&quot;, &amp;group) != 1) {
+    return 1;
+}
+printf(&quot;%d %c\n&quot;, number, group);</code></pre>
+<p>第一行输入 <code>7</code> 再按回车，输入流里可能还留有换行。<code>%c</code> 会直接读下一个字符，包括空格和换行。<code>" %c"</code> 前面的空格让它跳过连续空白，再读一个字符。若任务要求读取空格本身，就不应加这个空格。同样不要随手把 <code>scanf("%d", ...)</code> 改为 <code>scanf("%d\n", ...)</code>，结尾的空白指令在交互模式下可能让程序继续等待下一个非空白字符。</p>
+<blockquote>
+<p><strong>本章的输入范围</strong>　只用可由相应类型表示的普通数值。一次转换成功仅说明成功读到了一个值。例如 <code>85abc</code> 中的 85 可能已经被 <code>%d</code> 接收，后面的字母仍留在输入流。若要求严格检查整行、溢出或特殊浮点值，需要进一步学习整行读取与数字转换。练习中请勿把 <code>scanf</code> 当成任意外部输入的完整校验器。</p>
+</blockquote>
+<h2 id="chapter2-6-周五项目--把摄氏度换算为华氏度">6　周五项目 · 把摄氏度换算为华氏度</h2>
+<p><strong>英文题面</strong>　Read a temperature in degrees Celsius and print the equivalent temperature in degrees Fahrenheit to two decimal places.</p>
+<p>先圈出动词。Read 决定输入，print 决定输出。to two decimal places 要求小数点后保留两位。</p>
+<h3 id="chapter2-先推导再写程序">先推导，再写程序</h3>
+<p>水的冰点为 0 °C，对应 32 °F。标准大气压下水的沸点为 100 °C，对应 212 °F。两种刻度之间是线性换算。把摄氏刻度向上走 100 格，华氏刻度就向上走 180 格。</p>
+<ul>
+<li>每升高 1 °C，华氏温度升高 <code>(212 - 32) / (100 - 0) = 1.8</code>。</li>
+<li>从 0 °C 起步时，华氏温度已经是 32 °F。</li>
+<li>设摄氏温度为 C，华氏温度为 F，得到 <strong>F = C × 1.8 + 32</strong>。</li>
+</ul>
+<p>写成 C 时，若使用 <code>(9 / 5)</code>，括号中先做整数除法，比例变成 1。用 <code>(9.0 / 5.0)</code> 保留正确比例。只测试冰点会漏掉这个错误，因为两种比例乘以 0 后都得到 0。</p>
+<h3 id="chapter2-先自己写再对照-temperaturec">先自己写，再对照 <a href="#file2">temperature.c</a></h3>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double celsius;
+    if (scanf(&quot;%lf&quot;, &amp;celsius) != 1) {
+        printf(&quot;Invalid input\n&quot;);
+        return 1;
+    }
+
+    double fahrenheit = celsius * (9.0 / 5.0) + 32.0;
+    printf(&quot;Fahrenheit: %.2f\n&quot;, fahrenheit);
+    return 0;
+}</code></pre>
+<p>进入保存有 <code>temperature.c</code> 的目录，用下面的命令编译。第一条成功后再运行后续测试。</p>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra temperature.c -o temperature
+printf &#39;37\n&#39; | ./temperature
+printf &#39;%s\n&#39; &#39;-40&#39; | ./temperature
+printf &#39;abc\n&#39; | ./temperature
+echo $?</code></pre>
+<p>最后一行检查错误用例的退出状态。这里返回 1 表示程序主动报告输入失败。它和前面 <code>scanf</code> 成功读取一项时返回的 1 含义不同。</p>
+<h3 id="chapter2-用不同的测试抓不同的错误">用不同的测试抓不同的错误</h3>
+<table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>一整行预期输出</th>
+<th>为什么选择它</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0</code></td>
+<td><code>Fahrenheit: 32.00</code></td>
+<td>是否加上起始偏移量</td>
+</tr>
+<tr class="even">
+<td><code>100</code></td>
+<td><code>Fahrenheit: 212.00</code></td>
+<td>换算比例是否正确</td>
+</tr>
+<tr class="odd">
+<td><code>-40</code></td>
+<td><code>Fahrenheit: -40.00</code></td>
+<td>负数、两种刻度交点</td>
+</tr>
+<tr class="even">
+<td><code>12.5</code></td>
+<td><code>Fahrenheit: 54.50</code></td>
+<td>是否保留输入的小数</td>
+</tr>
+<tr class="odd">
+<td><code>37</code></td>
+<td><code>Fahrenheit: 98.60</code></td>
+<td>是否显示末尾的 0</td>
+</tr>
+<tr class="even">
+<td><code>abc</code> 或空输入流</td>
+<td><code>Invalid input</code></td>
+<td>读取失败后是否停止</td>
+</tr>
+</tbody>
+</table>
+<p>项目约定输入为一个普通有限的十进制数，计算不会溢出。本例只检查能否读到它。屏幕上的 <code>Fahrenheit:</code>、冒号后的空格、行末换行都属于输出的一部分。</p>
+<h3 id="chapter2-用-python-读同一个公式">用 Python 读同一个公式</h3>
+<pre class="python"><code>celsius = float(input())
+fahrenheit = celsius * (9 / 5) + 32
+print(f&quot;Fahrenheit: {fahrenheit:.2f}&quot;)</code></pre>
+<p>这个 Python 3 片段只示范正常输入，<code>float(input())</code> 读取文本再转换。若你以前写过 Python，尤其留意 C 的 <code>9 / 5</code>。数学关系没有改变，运算符的规则却变了。</p>
+<h2 id="chapter2-7-排错时先看哪个环节">7　排错时先看哪个环节</h2>
+<table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>先检查</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>程序看似停住</td>
+<td>是否正在等 stdin，格式串末尾是否有空白</td>
+<td>用管道传入一行已知输入</td>
+</tr>
+<tr class="even">
+<td>编译器说 format expects argument</td>
+<td><code>%d</code>、<code>%lf</code> 和参数类型，输入地址前的 <code>&amp;</code></td>
+<td>从第一条警告所在行改起，重新编译</td>
+</tr>
+<tr class="odd">
+<td>均值总是整数字样</td>
+<td>除法两边的类型</td>
+<td>单独打印 <code>7/2</code> 与 <code>7/2.0</code></td>
+</tr>
+<tr class="even">
+<td>字符变量取到了换行</td>
+<td>上次输入留下的分隔符</td>
+<td>对比 <code>"%c"</code> 与 <code>" %c"</code></td>
+</tr>
+<tr class="odd">
+<td>自测数值对，文本比较失败</td>
+<td>提示文字、空格、小数位和换行</td>
+<td>把输出重定向到文件，用第一章的 <code>diff -u</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chapter2-8-五道独立练习">8　五道独立练习</h2>
+<p>每题 20 分，均不附答案。只提交自己的代码、实际输出、测试理由和一句英文解释。所有数字都在本章可表示范围内。</p>
+<ol type="1">
+<li><strong>状态追踪</strong>　设 <code>int a = 8;</code>、<code>int b = a;</code>，依次执行 <code>a = a + 5;</code>、<code>b = b * 2;</code>、<code>a = b - a;</code>。先画逐行变量表，再用 C 验证。说明为什么第一次改动 a 时 b 没有跟着更新。</li>
+<li><strong>时间拆分</strong>　读一个 0 到 10000 之间的整数分钟数，打印一行 <code>H h M min</code>，其中 H、M 替换为数字。测试 0、59、60、61 和一个自选值。解释整数除法和取余各承担哪一步。</li>
+<li><strong>平均分修复</strong>　输入两个 0 到 100 的整数分数，输出 <code>Mean: </code> 加两位小数。先故意写出会丢失小数的版本，找出一组能揭露错误的输入，再修复。若只读到一个数，打印 <code>Invalid input</code> 并以状态 1 退出。</li>
+<li><strong>分组标签</strong>　先读整数编号，再读一个英文字母。允许两个值在同一行或分两行输入。输出 <code>Group X / ID N</code>，X 和 N 分别换成实际值。两种输入方式都要测，并解释格式串里空格的作用。</li>
+<li><strong>反向温度转换</strong>　从本章公式自行推导反向换算。输入华氏温度，打印 <code>Celsius: </code> 加两位小数。写出五组测试，包括负数、小数和无法读出数字的情况。挑一组输入，手算后再用自己的程序检查。</li>
+</ol>
+<p><strong>每题自评</strong>　程序或推理正确 8 分，能解释类型和计算次序 4 分，边界测试 4 分，编译无警告及记录清晰 4 分。若只能改示例里的数字，隔天从空文件重新写一遍第 3 题。</p>
+<p><a href="#chapter1">← 第一章</a>　·　<a href="#chapter3">下一章 · 表达式与条件判断 →</a>　·　<a href="#plan">本周任务</a></p>
+</section><section id="chapter3"><p><a href="#chapter2">← 第二章</a>　·　<a href="#start">学习首页</a>　·　<a href="#plan">第 3 周计划</a>　·　<a href="#file3">示例源码</a></p>
+<h1 id="chapter3-第三章-用条件判断写一个分段计费器">第三章　用条件判断写一个分段计费器</h1>
+<p>假设校园单车前 10 分钟免费，第 11 到第 30 分钟每分钟 20 分，第 31 分钟起每分钟 10 分。你骑了 31 分钟。有人说应收 310 分，也有人说应收 410 分。<strong>多骑一分钟，会让之前的 30 分钟也变便宜吗？</strong></p>
+<p>把这个问题想清楚，程序就有了雏形。这是假设的练习规则，金额统一用整数分（cents）表示。我们只考虑已经按整分钟计好的时长，暂时不处理秒数。</p>
+<p><strong>本章目标</strong>　能把英文规则翻译成条件，判断一个程序会执行哪一段，遇到分界点知道该测什么。先跟着讲义敲代码，再关掉源码独立重写。结尾有 5 道不附答案的自测题。</p>
+<h2 id="chapter3-1-让计算机回答是或否">1　让计算机回答“是”或“否”</h2>
+<p>上一章的 <code>2 + 3</code> 会产生一个值 5。像这样能参与求值的式子叫表达式（expression）。比较两个数也会产生值。C 的比较运算符（comparison operator）给出整数 1 表示真（true），0 表示假（false）。</p>
+<p>先把下面的小程序保存为 <code>compare.c</code>，在运行前用纸写出你预测的两行输出。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int minutes = 10;
+    printf(&quot;%d %d %d\n&quot;, minutes &lt; 10, minutes == 10, minutes &lt;= 10);
+    minutes = minutes + 1;
+    printf(&quot;%d %d %d\n&quot;, minutes &lt; 10, minutes == 10, minutes &lt;= 10);
+    return 0;
+}</code></pre>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra compare.c -o compare &amp;&amp; ./compare</code></pre>
+<pre class="text"><code>0 1 1
+0 0 0</code></pre>
+<p>第一行，10 小于 10 为假，等于 10 为真，小于或等于 10 也为真。第二行，程序先取原来的 10，加一，再把结果 11 写回 <code>minutes</code>。三次比较的结果都变成 0。</p>
+<table>
+<thead>
+<tr class="header">
+<th>C 写法</th>
+<th>读法</th>
+<th>英文题目常见词</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x &lt; 10</code></td>
+<td>小于 10</td>
+<td>less than 10</td>
+</tr>
+<tr class="even">
+<td><code>x &lt;= 10</code></td>
+<td>至多 10，含 10</td>
+<td>at most 10 / up to and including 10</td>
+</tr>
+<tr class="odd">
+<td><code>x &gt; 10</code></td>
+<td>大于 10</td>
+<td>more than 10</td>
+</tr>
+<tr class="even">
+<td><code>x &gt;= 10</code></td>
+<td>至少 10，含 10</td>
+<td>at least 10</td>
+</tr>
+<tr class="odd">
+<td><code>x == 10</code></td>
+<td>等于 10</td>
+<td>equal to 10</td>
+</tr>
+<tr class="even">
+<td><code>x != 10</code></td>
+<td>不等于 10</td>
+<td>not equal to 10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>赋值（assignment）与相等判断（equality）</strong>　<code>minutes = 10</code> 会改变变量，<code>minutes == 10</code> 只询问当前值。手写 <code>if (minutes = 10)</code> 时，C 可以把它理解成一次有效赋值，再用赋值结果 10 作判断。编译器可能发出警告，程序却仍能运行。</p>
+<p>在 <code>if</code> 中，数值 0 算假，所有非零整数都算真，包括负数。因此 <code>if (minutes)</code> 会放行负时长，检查正数要明确写 <code>if (minutes &gt; 0)</code>。</p>
+<p>想给判断结果起名字时，C11 可以用 <code>&lt;stdbool.h&gt;</code> 提供的 <code>bool</code>（布尔类型）。例如，在已检查时长合法的前提下，可以写 <code>bool is_free = minutes &lt;= 10;</code>，之后用 <code>if (is_free)</code> 读取这次判断的结果。改变 <code>minutes</code> 后，之前存下的 <code>is_free</code> 不会自动重新计算。</p>
+<h2 id="chapter3-2-沿着程序走一次">2　沿着程序走一次</h2>
+<p>想象排队时工作人员依次问问题。一旦知道你应该去哪个柜台，后面的问题就不用再问了。下面的片段放在 <code>main</code> 里面，假设 <code>minutes</code> 已经读入并在 0 到 1440 之间。</p>
+<pre class="c"><code>if (minutes &lt;= 10) {
+    printf(&quot;Free\n&quot;);
+} else if (minutes &lt;= 30) {
+    printf(&quot;Standard\n&quot;);
+} else {
+    printf(&quot;Discounted extra minutes\n&quot;);
+}</code></pre>
+<ul>
+<li><code>if</code> 开始第一项判断。条件成立就执行花括号中的语句。</li>
+<li><code>else if</code> 只有在前面都没选中时才会检查。</li>
+<li><code>else</code> 接住剩余情况。执行完选中的分支（branch）后，程序继续执行整条判断链后面的语句。</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">输入</th>
+<th>检查 <code>&lt;= 10</code></th>
+<th>检查 <code>&lt;= 30</code></th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td>真</td>
+<td>跳过</td>
+<td>Free</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>真</td>
+<td>跳过</td>
+<td>Free</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>假</td>
+<td>真</td>
+<td>Standard</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td>假</td>
+<td>真</td>
+<td>Standard</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td>假</td>
+<td>假</td>
+<td>Discounted extra minutes</td>
+</tr>
+</tbody>
+</table>
+<p>第二项只写 <code>minutes &lt;= 30</code> 就足够了。程序能走到这里，已经知道 <code>minutes &gt; 10</code>。这种利用已知信息的写法能少写一个条件，也减少改错边界的机会。</p>
+<h3 id="chapter3-两个独立的-if-有什么不同">两个独立的 if 有什么不同？</h3>
+<pre class="c"><code>if (minutes &lt;= 10) {
+    printf(&quot;Free\n&quot;);
+}
+if (minutes &lt;= 30) {
+    printf(&quot;Within half an hour\n&quot;);
+}</code></pre>
+<p>输入 8 后，两句话都会打印。这里是两件可以同时成立的事实。如果任务要求给出一个互斥类别，就把条件连成一条 <code>if / else if / else</code> 链。</p>
+<p><strong>一个不易察觉的标点错误</strong>　<code>if (minutes &lt;= 10);</code> 末尾多出的分号让受条件控制的语句变成空语句。紧随其后的独立花括号块可能每次都会执行。练习时统一加花括号，留意编译器的 <code>empty body</code> 警告。</p>
+<h2 id="chapter3-3-把多个条件组合起来">3　把多个条件组合起来</h2>
+<p>活动室只允许持预约且带学生证的人进入。设 A 表示已有预约，B 表示已带证件。两个都满足写成 <code>A &amp;&amp; B</code>。如果规定改成任选一个满足即可，写成 <code>A || B</code>。要表达“没有预约”，写 <code>!A</code>。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">与 AND</th>
+<th style="text-align: right;">或 OR</th>
+<th style="text-align: right;">非 NOT A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>上表叫真值表（truth table）。逻辑或包含“两项都真”的情况。C 的单个 <code>&amp;</code> 和 <code>|</code> 在两个整数之间表示按位运算，组合判断请用双写的 <code>&amp;&amp;</code> 和 <code>||</code>。</p>
+<h3 id="chapter3-同一段范围的两种问法">同一段范围的两种问法</h3>
+<p>假设一天至多允许使用 1440 分钟。把 0 和 1440 两端也算进去，写成：</p>
+<pre class="c"><code>minutes &gt;= 0 &amp;&amp; minutes &lt;= 1440</code></pre>
+<p>若想问“哪些值要拒绝”，可以把上式整体取反，或者分别写出左右两种越界情况。</p>
+<pre class="c"><code>!(minutes &gt;= 0 &amp;&amp; minutes &lt;= 1440)
+minutes &lt; 0 || minutes &gt; 1440</code></pre>
+<p>两行是等价的表达式。这就是德摩根律（De Morgan’s law）的一个具体应用。把“同时满足两个条件”整体否定，就变成“至少有一个条件不满足”。</p>
+<p><strong>为什么不能照抄数学连写？</strong> 数学里的 <code>0 ≤ minutes ≤ 1440</code> 在 C 里若写成 <code>0 &lt;= minutes &lt;= 1440</code>，会先计算 <code>0 &lt;= minutes</code>，得到 0 或 1，再比较这个结果是否小于等于 1440。两种结果都通过。试把 <code>-5</code> 代入，错误会很明显。</p>
+<h3 id="chapter3-优先级与括号">优先级与括号</h3>
+<p>本章常用的运算从优先到靠后大致是 <code>!</code>，乘除和取余，加减，大小比较，相等比较，<code>&amp;&amp;</code>，<code>||</code>，最后才是赋值。拿不准时可以用括号直接表达意图。</p>
+<ul>
+<li><code>!minutes == 10</code> 先对时长取逻辑非，得到 0 或 1，再和 10 比。</li>
+<li><code>!(minutes == 10)</code> 先比较再取反，也可以直接写 <code>minutes != 10</code>。</li>
+</ul>
+<h3 id="chapter3-短路求值让程序在合适的时候停下">短路求值让程序在合适的时候停下</h3>
+<p>C 对逻辑与、逻辑或规定了从左向右的短路求值（short-circuit evaluation）。</p>
+<ul>
+<li><code>A &amp;&amp; B</code> 在 A 为假时跳过 B，因为整个结果已确定为假。</li>
+<li><code>A || B</code> 在 A 为真时跳过 B，因为整个结果已确定为真。</li>
+</ul>
+<p>例如，把 24 枚贴纸平均分给若干人，想判断能否分完且没有剩余。这里的 <code>%</code> 是取余运算符（remainder operator）。</p>
+<pre class="c"><code>if (people &gt; 0 &amp;&amp; 24 % people == 0) {
+    printf(&quot;Equal shares\n&quot;);
+}</code></pre>
+<p>当 <code>people</code> 为 0，左侧已经为假，右侧的取余不会执行。如果交换两个条件，程序会先尝试以 0 为除数，行为未定义（undefined behavior）。<strong>把保证后续运算有效的条件放在前面。</strong></p>
+<h2 id="chapter3-4-把文字收费规则翻译成数学">4　把文字收费规则翻译成数学</h2>
+<p>回到单车问题。先画一个长度为 31 分钟的行程，试着分成三张小账单。</p>
+<pre class="text"><code>0           10                    30   31
+|-- 10 min --|------- 20 min ------|--1--|
+    free          20 cents/min       10 cents/min</code></pre>
+<p>31 分钟的账单由 10 分钟免费、20 分钟标准价、1 分钟优惠价组成，总共 <code>0 + 20 × 20 + 1 × 10 = 410</code> 分。优惠只适用于超出的部分。用 31 乘以 10 会把此前的全部分钟都按优惠价重算。</p>
+<p>设时长为整数 m，总费用为 F(m)，单位为分。这就是一个分段函数（piecewise function）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>时长</th>
+<th>已知信息</th>
+<th>F(m)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 ≤ m ≤ 10</td>
+<td>全部免费</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>10 &lt; m ≤ 30</td>
+<td>只对超过 10 分钟的部分收费</td>
+<td>(m − 10) × 20</td>
+</tr>
+<tr class="odd">
+<td>30 &lt; m ≤ 1440</td>
+<td>标准价部分已满，单独计算超出部分</td>
+<td>(30 − 10) × 20 + (m − 30) × 10</td>
+</tr>
+</tbody>
+</table>
+<p>试在纸上代入 30，再代入 31。多出的一分钟只增加 10 分。若发现多骑一分钟反而便宜了，就应回头检查是否错把新费率用在全部时长上。</p>
+<h2 id="chapter3-5-周五项目--让规则变成-c-程序">5　周五项目 · 让规则变成 C 程序</h2>
+<p>先照着上面的表独立写一次，再打开 <a href="#file3">fare.c</a> 对照。这个程序只读一次输入，不打印提示语，便于用文件或管道测试。题目约定输入是一个可用 <code>int</code> 表示的十进制整数，合法时长为 0–1440。遇到读取失败或时长超出范围，输出一行 <code>Invalid input</code> 并返回 1。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+#define FREE_MINUTES 10
+#define DISCOUNT_AFTER 30
+#define MAX_MINUTES 1440
+#define STANDARD_RATE 20
+#define DISCOUNT_RATE 10
+
+int main(void) {
+    int minutes;
+    if (scanf(&quot;%d&quot;, &amp;minutes) != 1 || minutes &lt; 0 || minutes &gt; MAX_MINUTES) {
+        printf(&quot;Invalid input\n&quot;);
+        return 1;
+    }
+
+    int cents;
+    if (minutes &lt;= FREE_MINUTES) {
+        cents = 0;
+    } else if (minutes &lt;= DISCOUNT_AFTER) {
+        cents = (minutes - FREE_MINUTES) * STANDARD_RATE;
+    } else {
+        int standard_minutes = DISCOUNT_AFTER - FREE_MINUTES;
+        int extra_minutes = minutes - DISCOUNT_AFTER;
+        cents = standard_minutes * STANDARD_RATE + extra_minutes * DISCOUNT_RATE;
+    }
+
+    printf(&quot;Fare: %d cents\n&quot;, cents);
+    return 0;
+}</code></pre>
+<h3 id="chapter3-拆开读入这一行">拆开读入这一行</h3>
+<pre class="c"><code>if (scanf(&quot;%d&quot;, &amp;minutes) != 1 || minutes &lt; 0 || minutes &gt; MAX_MINUTES)</code></pre>
+<p>按顺序问三个问题。</p>
+<ol type="1">
+<li>有没有成功读到一个整数？<code>scanf</code> 返回成功赋值的项目数。这里期待 1，若结果为 0 或文件结束标记 <code>EOF</code>，最左侧就为真。短路规则会跳过后面的比较，因此不会读取尚未赋值的 <code>minutes</code>。</li>
+<li>成功读入后，时长是负的吗？若是，进入错误分支。</li>
+<li>如果前两项都为假，时长超过 1440 吗？若也为假，程序继续计费。</li>
+</ol>
+<p>错误分支中的 <code>return 1;</code> 会结束 <code>main</code>。正常结束时的 <code>return 0;</code> 则通知终端执行成功。</p>
+<p><strong>输入范围说明</strong>　<code>%d</code> 可以只读开头的整数。例如 <code>12abc</code> 可能被当作 12，<code>12.5</code> 也会读到 12。本例只练习读取与区间判断，不检查整行格式，也不要输入超出 <code>int</code> 表示范围的巨大数字。学到字符串后，可以再用 <code>fgets</code> 读取整行并配合 <code>strtol</code> 检查。</p>
+<h3 id="chapter3-看懂变量和常量">看懂变量和常量</h3>
+<p><code>#define</code> 定义预处理宏（macro），在编译前替换对应名字。例如 <code>FREE_MINUTES</code> 代表 10，<code>DISCOUNT_RATE</code> 代表每分钟 10 分。两个 10 在程序中含义不同。以后想把免费时间改成 8 分钟时，只需要修改前者。宏定义末尾不加分号。</p>
+<p><code>int cents;</code> 暂时没有初值。所有能走到最后一条 <code>printf</code> 的路径，都已经给它赋了值。若删去最后的 <code>else</code>，那么 31 分钟的输入就可能让程序使用未初始化的变量。</p>
+<p>本例按分计算，避免用二进制浮点数表示 0.1 元等金额时带来的舍入问题。最大账单为 <code>400 + (1440 - 30) × 10 = 14500</code> 分，在本题整数范围内。</p>
+<h2 id="chapter3-6-编译和验收">6　编译和验收</h2>
+<p>在终端进入保存 <code>fare.c</code> 的目录，先编译，再运行。</p>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra -Wpedantic fare.c -o fare
+./fare</code></pre>
+<p>光标等待时输入 <code>31</code> 并回车，预期程序输出一行：</p>
+<pre class="text"><code>Fare: 410 cents</code></pre>
+<p>也可以用管道把输入送给程序。每次运行只读一个数。请在要检查的那条命令之后立即执行 <code>echo $?</code>。</p>
+<pre class="bash"><code>printf &#39;10\n&#39; | ./fare
+echo $?
+printf &#39;abc\n&#39; | ./fare
+echo $?
+./fare &lt; /dev/null
+echo $?</code></pre>
+<p>最后一次把空输入直接送给程序，避免在终端里等键盘输入。单独按回车只会送入空白字符，<code>%d</code> 会继续等待。</p>
+<h3 id="chapter3-边界测试boundary-testing">边界测试（boundary testing）</h3>
+<p>先写下自己的期望值，再运行程序。对每个分界点都测 <strong>左侧、正好等于、右侧</strong> 三个值。表中金额 20 代表完整输出 <code>Fare: 20 cents</code>，每项输出末尾都要有换行。</p>
+<table>
+<thead>
+<tr class="header">
+<th>要检查的位置</th>
+<th>输入，逐个运行</th>
+<th>对应结果，单位分或错误文本</th>
+<th>退出状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>最小合法值</td>
+<td>-1、0、1</td>
+<td>Invalid input、0、0</td>
+<td>1、0、0</td>
+</tr>
+<tr class="even">
+<td>免费截止</td>
+<td>9、10、11</td>
+<td>0、0、20</td>
+<td>0、0、0</td>
+</tr>
+<tr class="odd">
+<td>折扣开始前</td>
+<td>29、30、31</td>
+<td>380、400、410</td>
+<td>0、0、0</td>
+</tr>
+<tr class="even">
+<td>最大合法值</td>
+<td>1439、1440、1441</td>
+<td>14490、14500、Invalid input</td>
+<td>0、0、1</td>
+</tr>
+<tr class="odd">
+<td>读取失败</td>
+<td>abc、空文件</td>
+<td>两次均为 Invalid input</td>
+<td>1、1</td>
+</tr>
+</tbody>
+</table>
+<p>有些错误光看结果很难发现。比如把第一个 <code>&lt;=</code> 改成 <code>&lt;</code> 后，10 分钟会进入下一分支，但 <code>(10 - 10) * 20</code> 恰巧也是 0。想知道执行了哪条分支，可以在各分支暂时加入不同的打印语句，观察后再移除。除了核对金额，也试着口述程序经过的判断。</p>
+<h3 id="chapter3-常见症状与第一步排查">常见症状与第一步排查</h3>
+<table>
+<thead>
+<tr class="header">
+<th>症状</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>负数也通过了</td>
+<td>检查是否写成连写比较，或把两种越界情况用 <code>&amp;&amp;</code> 相连</td>
+</tr>
+<tr class="even">
+<td>同一趟行程打印两行费用</td>
+<td>检查是否用了两个独立的 <code>if</code>，或分支内部和末尾都打印</td>
+</tr>
+<tr class="odd">
+<td>输入 31 后只收到 10 分</td>
+<td>在图上圈出尚未计入的标准价部分</td>
+</tr>
+<tr class="even">
+<td>程序输出总是同一个值</td>
+<td>查找条件中误用的 <code>=</code>，重读第一条编译警告</td>
+</tr>
+<tr class="odd">
+<td>输入数字回车后还在等</td>
+<td>看看 <code>scanf</code> 格式串末尾是否多写了空格或 <code>\n</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chapter3-7-周六独立练习">7　周六独立练习</h2>
+<p>每题 20 分，先写测试，再动手。所有数值输入均约定可由 <code>int</code> 表示。涉及输入的题目还应处理读取失败，每次运行只处理一组数据。请保留自己的推理和失败过的样例。</p>
+<ol type="1">
+<li><strong>读程序</strong>　分别用 <code>x = -1, 0, 1, 2</code> 手算 <code>(x &gt; 0 &amp;&amp; x &lt; 2) || x == -1</code> 的结果。标记每次实际执行的比较，解释哪些比较被短路跳过。</li>
+<li><strong>开放时间</strong>　自习室从 08:00 开放，22:00 准时关闭。输入整点小时 0–23，按题意输出 <code>Open</code>、<code>Closed</code> 或 <code>Invalid input</code>。列出两个切换时刻左右两边的测试。</li>
+<li><strong>三角形</strong>　读入三个 1–1000 的整数边长。任意两边之和须严格大于第三边，才能组成三角形。区分非法输入、合法但不成三角形、等边、恰有两边相等和三边互异。说明改变判定顺序会带来什么风险。</li>
+<li><strong>短路调试</strong>　已知 <code>items</code> 是 0–100 的物品数量，<code>boxes</code> 是 0–10 的盒子数量。找出 <code>items % boxes == 0 &amp;&amp; boxes &gt; 0</code> 的风险，先在纸上改写，再编写程序判断物品能否平均分装。零个盒子时要单独报告。</li>
+<li><strong>迁移项目</strong>　打印店前 5 页免费，第 6–20 页每页 12 分，超过 20 页的部分每页 8 分。一次最多 200 页。写出分段函数和 C 程序，用整数分收费。页数超出 0–200 或读取失败时输出 <code>Invalid input</code>。为每个边界设计三组输入，并解释为什么总价不会随页数增加而下降。</li>
+</ol>
+<h3 id="chapter3-自评与英文复述">自评与英文复述</h3>
+<p>每题检查四项。规则与结果 8 分，边界或短路分析 6 分，代码或推理表达 4 分，能用一句英语解释决定性条件 2 分。建议周日不看笔记，用下面的句型描述自己设计的一个分界点。</p>
+<blockquote>
+<p>The first ___ minutes are free. Only the minutes above ___ are charged at the lower rate.</p>
+</blockquote>
+<p>能独立画出收费区间、解释为什么在读入失败时可以跳过其余判断，并通过边界测试后，就可以学习怎么让程序连续处理多次输入。</p>
+<p><a href="#chapter2">← 第二章</a>　·　<a href="#chapter4">第四章　循环 →</a>　·　<a href="#start">学习首页</a></p>
+</section><section id="chapter4"><p><a href="#chapter3">← 第三章 · 条件判断</a>　·　<a href="#start">学习首页</a>　·　<a href="#plan">第 4 周计划</a>　·　<a href="#file4">项目源码</a></p>
+<h1 id="chapter4-第四章-循环计数与平均分">第四章　循环、计数与平均分</h1>
+<p>一位助教把作业分数逐个念给你。你不知道班上有多少人，手上只留得下两个数。怎样在最后一位同学的分数报完时算出平均分？</p>
+<p>拿两张便签。一张记「到目前为止一共多少分」，一张记「已经听了几个人」。每听到一个分数，先更新总分，再把人数加一。报完以后，如果人数大于零，就能做除法了。</p>
+<p>这两张便签就是本章的两个变量。电脑还需要你写清第三件事——<strong>什么时候继续，什么时候停</strong>。</p>
+<p><strong>学完后的目标</strong>　能逐轮写出变量的值，知道某个循环为什么会结束，能写出从键盘或文件读入成绩的 C 程序，并对空输入、无效输入和越界情况做出解释。本章练习对应 COMP1511 的基础能力，所有分数限制与输出格式均为自学项目设计。</p>
+<h2 id="chapter4-1-先把重复的动作认出来">1　先把重复的动作认出来</h2>
+<p>假设每天自习结束后，你想让屏幕提醒你复盘三天的内容。先想想这三行里，哪些部分保持不变，哪一处在变化。</p>
+<pre class="text"><code>Day 1
+Day 2
+Day 3</code></pre>
+<p>把变化的数字命名为 <code>day</code>。只要它还没超过 3，就打印这一天，并准备下一天。这是 <strong>while 循环（while loop）</strong>。将下面完整程序保存在新文件 <code>days.c</code> 里。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int day = 1;
+    while (day &lt;= 3) {
+        printf(&quot;Day %d\n&quot;, day);
+        day = day + 1;
+    }
+    return 0;
+}</code></pre>
+<p>在保存文件的目录中运行下面的命令。</p>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra days.c -o days &amp;&amp; ./days</code></pre>
+<p>先用手指沿着代码走一遍。走到右花括号后，手指要回到 <code>while</code> 那一行，再检查一次条件。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">即将检查的 day</th>
+<th style="text-align: center;">day ≤ 3 成立吗</th>
+<th style="text-align: left;">本轮打印</th>
+<th style="text-align: right;">更新后的 day</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">Day 1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">Day 2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">Day 3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>检查了四次，执行了三次。</strong> 一次循环体的执行叫一次迭代（iteration）。最后一次检查只是决定退出。若把第一行改成 <code>int day = 4;</code>，第一次检查就失败，循环体会执行零次。</p>
+<p>用自己的话读这四个部件。</p>
+<table>
+<thead>
+<tr class="header">
+<th>代码</th>
+<th>名称</th>
+<th>你需要回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int day = 1;</code></td>
+<td>初始化（initialisation）</td>
+<td>从哪里开始？</td>
+</tr>
+<tr class="even">
+<td><code>day &lt;= 3</code></td>
+<td>循环条件（loop condition）</td>
+<td>现在还有事要做吗？</td>
+</tr>
+<tr class="odd">
+<td>花括号内的语句</td>
+<td>循环体（loop body）</td>
+<td>这一次做什么？</td>
+</tr>
+<tr class="even">
+<td><code>day = day + 1;</code></td>
+<td>更新（update）</td>
+<td>什么变化让程序逐渐靠近终点？</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chapter4-为什么有时停不下来">为什么有时停不下来？</h3>
+<p>如果删掉更新语句，<code>day</code> 永远是 1。每次回去看 <code>day &lt;= 3</code> 都成立，程序会不停打印。这样的循环叫死循环（infinite loop）。遇到意外刷屏，先按 <strong>Ctrl+C</strong> 停止，再检查每条可能的执行路径上，控制条件的变量是否有机会变化。</p>
+<p>还有一种现象是终端没有输出，光标在等待。程序可能停在 <code>scanf</code> 上等你输入。看第 5 节的标准输入实验，可以分辨这两种情况。</p>
+<h2 id="chapter4-2-把起点条件和更新放在一行">2　把起点、条件和更新放在一行</h2>
+<p>重复次数容易确定时，<strong>for 循环（for loop）</strong> 能让你一眼看见三件事。把 <code>days.c</code> 中从 <code>int day = 1;</code> 到 <code>while</code> 结束花括号的那一段，换成下面这段，再编译运行。</p>
+<pre class="c"><code>for (int day = 1; day &lt;= 3; day++) {
+    printf(&quot;Day %d\n&quot;, day);
+}</code></pre>
+<p>这一行的两个分号把三个部件隔开。实际执行顺序如下。</p>
+<pre class="text"><code>建立 day = 1
+    ↓
+检查 day &lt;= 3  ── 否 ──→ 离开循环
+    ↓ 是
+执行 printf
+    ↓
+执行 day++  ───────────→ 回到条件检查</code></pre>
+<p><code>day++</code> 单独作为更新操作时，效果和 <code>day = day + 1;</code> 相同。等到这一轮打印完，它才生效。只在 <code>for</code> 开头声明的变量 <code>day</code> 在循环外不再可用，这就是变量的作用域（scope）。</p>
+<h3 id="chapter4-哪种写法会多做一次">哪种写法会多做一次？</h3>
+<table>
+<thead>
+<tr class="header">
+<th>从哪里开始</th>
+<th>继续条件</th>
+<th>实际取到的值</th>
+<th style="text-align: right;">次数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int i = 1</code></td>
+<td><code>i &lt;= 3</code></td>
+<td>1、2、3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td><code>int i = 0</code></td>
+<td><code>i &lt; 3</code></td>
+<td>0、1、2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td><code>int i = 0</code></td>
+<td><code>i &lt;= 3</code></td>
+<td>0、1、2、3</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>这里假设每轮都加一。多一次或少一次叫差一错误（off-by-one error）。做题时请先在纸上写出<strong>第一个要处理的值、最后一个要处理的值、第一次不该处理的值</strong>。下章数组会从下标 0 开始，这个习惯尤其重要。</p>
+<p>小实验：用第二行的办法循环三次，屏幕上仍要显示 Day 1 到 Day 3。尝试只改 <code>printf</code> 里传给 <code>%d</code> 的表达式。</p>
+<h2 id="chapter4-3-两张便签怎样写成程序">3　两张便签怎样写成程序</h2>
+<p>回到平均分问题。先用三个已知分数 70、90、85 手算。</p>
+<table>
+<thead>
+<tr class="header">
+<th>刚收到的成绩</th>
+<th style="text-align: right;">到目前为止的总分 sum</th>
+<th style="text-align: right;">已收成绩数 count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>还没收到</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>90</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>85</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>这里的 <code>sum</code> 是累加器（accumulator），<code>count</code> 是计数器（counter）。用一个变量保存每次新来的成绩，再重复下面两句就够了。</p>
+<pre class="c"><code>sum += score;
+count++;</code></pre>
+<p>第一句把 <code>score</code> 加到旧的 <code>sum</code> 上，效果等同于 <code>sum = sum + score;</code>。第二句表示多处理了一份成绩。把初始化放在循环开始之前，否则每一轮都擦掉了上一轮记下的结果。</p>
+<h3 id="chapter4-怎样知道每一轮都做对了">怎样知道每一轮都做对了？</h3>
+<p>我们约定在每次完整处理一份有效成绩后，<code>count</code> 是已经收下的成绩个数，<code>sum</code> 是这批成绩的总和。这样一条每轮都保持成立的规则叫<strong>循环不变式（loop invariant）</strong>。</p>
+<ul>
+<li>开始前，零份成绩，总分为零。规则成立。</li>
+<li>假设已经收下两份，总分为 160。再收下 85 分，人数从 2 变成 3，总分从 160 变成 245。规则仍然成立。</li>
+<li>当没有下一份成绩时，规则恰好说明这两个变量记录的是整批数据。</li>
+</ul>
+<p>每轮算「上一次平均分和新分数的平均」会有什么问题？前两人的平均是 80。若把它和 85 再平分会得到 82.5，第三个人占了一半权重。三个人应当各占三分之一，所以正确值是 245 ÷ 3，约为 81.67。</p>
+<h3 id="chapter4-什么时候才能做除法">什么时候才能做除法？</h3>
+<p>先确认 <code>count</code> 大于零，再用下面的写法保留小数。</p>
+<pre class="c"><code>double average = (double) sum / count;</code></pre>
+<p><code>(double)</code> 是显式类型转换（cast）。它让除法从一开始就使用浮点运算。若写成 <code>(double) (sum / count)</code>，整数除法已经先算出了 81，转成小数后也只能得到 81.0。</p>
+<h2 id="chapter4-4-数学插页--用公式检验循环">4　数学插页 · 用公式检验循环</h2>
+<p>求第 1 到第 5 天累计做的题数。假设第 1 天做 1 题，此后每天多做 1 题。把下面的小段放在 <code>main</code> 里原来打印 Day 的位置。</p>
+<pre class="c"><code>int n = 5;
+int total = 0;
+for (int i = 1; i &lt;= n; i++) {
+    total += i;
+    printf(&quot;i=%d total=%d\n&quot;, i, total);
+}</code></pre>
+<p>累计值依次是 1、3、6、10、15。现在把同一个和写两遍，第二遍倒过来写，按列相加。</p>
+<pre class="text"><code> S = 1 + 2 + 3 + 4 + 5
+ S = 5 + 4 + 3 + 2 + 1
+2S = 6 + 6 + 6 + 6 + 6</code></pre>
+<p>一般地，正整数 <code>n</code> 对应 <code>n</code> 列，每列之和是 <code>n + 1</code>。所以 <code>2S = n × (n + 1)</code>，即 <code>S = n × (n + 1) / 2</code>。这也是一个等差数列（arithmetic sequence）的求和公式。</p>
+<p>将 <code>n</code> 换成 0、1、10，分别用纸笔算出预期，再检查循环结果。程序中的整数有范围限制，<code>n * (n + 1)</code> 可能在除以 2 之前就溢出（overflow）。这一小节先只试 0 到 100 之间的整数。</p>
+<h2 id="chapter4-5-不知道有多少个输入怎么停">5　不知道有多少个输入，怎么停？</h2>
+<p>键盘和文件都能给程序提供标准输入（standard input，<code>stdin</code>）。当你写下 <code>scanf("%d", &amp;score)</code>，它尝试读取一个十进制整数，把读到的值写入 <code>score</code>。<strong>函数的返回值告诉你读得怎么样</strong>。这和成绩本身是两件不同的事。</p>
+<table>
+<thead>
+<tr class="header">
+<th>本次输入情况</th>
+<th>本次返回值</th>
+<th>能用 score 计算吗？</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>遇到 <code>0</code></td>
+<td>1</td>
+<td>能。成功读到 1 个整数，分数为 0</td>
+</tr>
+<tr class="even">
+<td>遇到 <code>ninety</code></td>
+<td>0</td>
+<td>不能。没有匹配整数</td>
+</tr>
+<tr class="odd">
+<td>没有下一个字符可读，已到文件末尾</td>
+<td><code>EOF</code></td>
+<td>不能。正常结束</td>
+</tr>
+<tr class="even">
+<td>在转换之前发生读取错误</td>
+<td><code>EOF</code></td>
+<td>不能。用 <code>ferror(stdin)</code> 区分读取错误</td>
+</tr>
+</tbody>
+</table>
+<p><code>EOF</code> 是文件结束标记（end of file），由 <code>&lt;stdio.h&gt;</code> 提供。不要把这三个字母手动输入终端。键盘上如何结束输入，稍后会演示。</p>
+<h3 id="chapter4-先读再判断处理完再读">先读，再判断，处理完再读</h3>
+<p>下面是完整项目的骨架，暂时省略错误处理和输出。</p>
+<pre class="c"><code>int score;
+int result = scanf(&quot;%d&quot;, &amp;score);
+while (result == 1) {
+    sum += score;
+    count++;
+    result = scanf(&quot;%d&quot;, &amp;score);
+}</code></pre>
+<p>纸上跟踪 <code>70 90 85</code>，最后到达文件末尾。留意每次读取发生在什么时候。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">第几次读</th>
+<th>result</th>
+<th>这次的有效分数</th>
+<th style="text-align: right;">处理后的 sum</th>
+<th style="text-align: right;">处理后的 count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>1</td>
+<td>70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>1</td>
+<td>90</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>1</td>
+<td>85</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>EOF</td>
+<td>无</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>最后一次读取失败，<code>score</code> 中可能仍留着旧值。只在返回值等于 1 时使用它，就不会多算一次 85。</p>
+<h3 id="chapter4-正常结束和错误输入必须分开">正常结束和错误输入必须分开</h3>
+<p>输入 <code>70 x 85</code> 时，第二次读取会返回 0。<code>x</code> 还留在输入里。如果你用「只要还没读到 EOF 就继续」作为条件，遇到 <code>x</code> 就可能反复读取、反复失败。我们的办法是停止并报告无效输入，不输出片面的平均值。</p>
+<p>输入 <code>90.5</code> 时，第一次 <code>%d</code> 可先读走 90，下一次则在小数点处失败。项目最终也会报错。<code>%d</code> 按能转换的整数前缀读取，不能严格验证整行格式。例如 <code>80+90</code> 可能被接连读成两个整数。本章练习约定用空白分隔，整数必须能用 <code>int</code> 表示。请不要用超长数字测试 <code>%d</code>。严格的整行验证留到字符串部分再学。</p>
+<h2 id="chapter4-6-周五项目--连续录入的平均分工具">6　周五项目 · 连续录入的平均分工具</h2>
+<p><strong>输入约定</strong>　分数是 0–100 的整数，用空格、换行或制表符隔开，最后以输入结束收尾。最多接收 300 个。总分最多 30,000，处于 C 标准保证的 <code>int</code> 可表示范围内。</p>
+<p><strong>输出约定</strong>　成功时打印一行平均分，保留两位小数，退出状态为 0。空输入、分数不合法、读取错误或数量超限时，打印一行错误信息，退出状态为 1。所有文本写到标准输出。没有额外的输入提示，便于使用 <code>diff</code> 比对。</p>
+<p>先试着按约定写一个版本，再打开 <a href="#file4">average.c</a> 核对。以下就是同一份代码。</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    const int max_scores = 300;
+    int count = 0;
+    int sum = 0;
+    int score;
+    int result = scanf(&quot;%d&quot;, &amp;score);
+
+    while (result == 1) {
+        if (score &lt; 0 || score &gt; 100) {
+            printf(&quot;Invalid score\n&quot;);
+            return 1;
+        }
+        if (count &gt;= max_scores) {
+            printf(&quot;Too many scores\n&quot;);
+            return 1;
+        }
+
+        sum += score;
+        count++;
+        result = scanf(&quot;%d&quot;, &amp;score);
+    }
+
+    if (result != EOF || ferror(stdin)) {
+        printf(&quot;Invalid score\n&quot;);
+        return 1;
+    }
+    if (count == 0) {
+        printf(&quot;No scores\n&quot;);
+        return 1;
+    }
+
+    double average = (double) sum / count;
+    printf(&quot;Average: %.2f\n&quot;, average);
+    return 0;
+}</code></pre>
+<h3 id="chapter4-对照代码检查四个位置">对照代码检查四个位置</h3>
+<ol type="1">
+<li><code>const int max_scores = 300;</code> 给上限起名。<code>const</code> 表示程序不应再修改这个变量。</li>
+<li>每次成功读取后，先检查分数和已收数量，再累加。因此第 300 个有效成绩会被接收，第 301 个会被拒绝。</li>
+<li>循环结束后，<code>result != EOF</code> 能发现匹配失败，<code>ferror(stdin)</code> 检查输入流上的错误标志。正常读到末尾且没有读取错误时，才继续往下。</li>
+<li><code>count == 0</code> 时提前退出。最后的除法只会在至少有一个有效成绩时执行。</li>
+</ol>
+<h3 id="chapter4-先从键盘试一次">先从键盘试一次</h3>
+<p>在 <code>average.c</code> 所在目录执行下列命令。</p>
+<pre class="bash"><code>cc -std=c11 -Wall -Wextra average.c -o average &amp;&amp; ./average</code></pre>
+<p>输入 <code>70 90 85</code> 后按回车。在 Linux、WSL Ubuntu 或 macOS 的常规终端中，等到新行还没有输入任何字符时按 <strong>Ctrl+D</strong>。程序会显示下面这一行。</p>
+<pre class="text"><code>Average: 81.67</code></pre>
+<p>只按回车时，<code>%d</code> 会略过空白，继续等下一个整数。这就解释了为什么按了回车还没有输出。若在一行已有内容时按 Ctrl+D，终端可能先交出这段内容，需要在空行再按一次。</p>
+<h3 id="chapter4-再从文件试一次">再从文件试一次</h3>
+<p>在自己的空白练习目录使用以下文件名，避免覆盖已有文件。将编译好的 <code>average</code> 放在同一目录。</p>
+<pre class="bash"><code>printf &#39;80 81\n&#39; &gt; scores.txt
+printf &#39;Average: 80.50\n&#39; &gt; expected.txt
+./average &lt; scores.txt &gt; actual.txt
+echo $?
+diff -u expected.txt actual.txt
+echo $?</code></pre>
+<p><code>&lt;</code> 将文件接到标准输入，<code>&gt;</code> 把标准输出写到文件。第一次 <code>echo $?</code> 显示程序的退出状态，第二次显示文件比较的状态。两次都应为 0。文件读完后自然结束，无需按 Ctrl+D。</p>
+<h3 id="chapter4-周六验收表">周六验收表</h3>
+<p>每行都独立启动一次程序。输入栏的「空」表示直接结束输入。所有预期文本末尾都应有换行。</p>
+<table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>预期输出</th>
+<th style="text-align: right;">退出状态</th>
+<th>在检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>空</td>
+<td><code>No scores</code></td>
+<td style="text-align: right;">1</td>
+<td>避免除以零</td>
+</tr>
+<tr class="even">
+<td><code>0</code></td>
+<td><code>Average: 0.00</code></td>
+<td style="text-align: right;">0</td>
+<td>零分也算一人</td>
+</tr>
+<tr class="odd">
+<td><code>0 100</code></td>
+<td><code>Average: 50.00</code></td>
+<td style="text-align: right;">0</td>
+<td>上下界都有效</td>
+</tr>
+<tr class="even">
+<td><code>80 81</code></td>
+<td><code>Average: 80.50</code></td>
+<td style="text-align: right;">0</td>
+<td>除法保留小数</td>
+</tr>
+<tr class="odd">
+<td><code>70 90 85</code></td>
+<td><code>Average: 81.67</code></td>
+<td style="text-align: right;">0</td>
+<td>多次更新并格式化</td>
+</tr>
+<tr class="even">
+<td><code>75 x</code></td>
+<td><code>Invalid score</code></td>
+<td style="text-align: right;">1</td>
+<td>不使用残留旧值</td>
+</tr>
+<tr class="odd">
+<td><code>-1</code> 或 <code>101</code></td>
+<td><code>Invalid score</code></td>
+<td style="text-align: right;">1</td>
+<td>拒绝范围外的分数</td>
+</tr>
+<tr class="even">
+<td><code>90.5</code></td>
+<td><code>Invalid score</code></td>
+<td style="text-align: right;">1</td>
+<td>整数输入遇到小数点</td>
+</tr>
+<tr class="odd">
+<td>300 个 100</td>
+<td><code>Average: 100.00</code></td>
+<td style="text-align: right;">0</td>
+<td>恰好满员</td>
+</tr>
+<tr class="even">
+<td>301 个 100</td>
+<td><code>Too many scores</code></td>
+<td style="text-align: right;">1</td>
+<td>超过人数限制</td>
+</tr>
+</tbody>
+</table>
+<p>下面是两种不必手动输入大量数据的测试方式。这里的 <code>printf</code> 是终端命令，竖线会把它的输出送给平均分程序。<code>awk</code> 可以按指定次数产生一行行输入，现阶段直接用来生成测试数据即可。</p>
+<pre class="bash"><code>printf &#39;75 x\n&#39; | ./average
+echo $?
+awk &#39;BEGIN { for (i = 0; i &lt; 300; i++) print 100 }&#39; | ./average
+echo $?
+awk &#39;BEGIN { for (i = 0; i &lt; 301; i++) print 100 }&#39; | ./average
+echo $?</code></pre>
+<h2 id="chapter4-7-排错时先缩短输入">7　排错时先缩短输入</h2>
+<table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>第一次应做的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>只有最后一个分数影响结果</td>
+<td><code>sum</code> 或 <code>count</code> 是否在循环体内反复初始化？</td>
+</tr>
+<tr class="even">
+<td>第一个分数被反复加入</td>
+<td>循环底部有没有更新 <code>result</code> 和 <code>score</code>？</td>
+</tr>
+<tr class="odd">
+<td>遇到字母就一直不动</td>
+<td>是否反复对同一个不匹配字符执行 <code>scanf</code>？</td>
+</tr>
+<tr class="even">
+<td>输入两个相邻整数，平均值却总以 .00 结尾</td>
+<td>是否先做了整数除法？</td>
+</tr>
+<tr class="odd">
+<td>输入零分却显示没有人</td>
+<td>是否用 <code>sum == 0</code> 判断人数？</td>
+</tr>
+<tr class="even">
+<td>结果打印了许多次</td>
+<td>最终的 <code>printf</code> 是否还在循环体里面？</td>
+</tr>
+</tbody>
+</table>
+<p>先只输入两个数。临时把 <code>printf("sum=%d count=%d\n", sum, count);</code> 放在 <code>count++;</code> 后，观察每一轮，与自己的纸笔记录对照。找到差异后，删掉调试输出，重新编译，再跑整张验收表。</p>
+<h2 id="chapter4-8-五道独立练习">8　五道独立练习</h2>
+<p>以下练习不附答案。每题 20 分，其中程序行为或手推过程 10 分，边界测试 6 分，英文或中文解释 4 分。把自己预测的结果先写在纸上，再运行验证。</p>
+<ol type="1">
+<li><strong>手推变量变化</strong>　从 <code>i = 2</code>、<code>total = 1</code> 开始，只要 <code>i &lt;= 10</code> 就先把 <code>i</code> 加入 <code>total</code>，然后把 <code>i</code> 增加 2。列出每轮开始和结束时的两个值，包括最后一次失败的条件检查。解释循环为什么会停止。</li>
+<li><strong>倒数日历</strong>　输入一个 0 到 30 的整数 <code>n</code>，从 <code>n</code> 倒数到 1，每个数字单独占一行。最后只打印一次 <code>Go!</code>。分别写 <code>for</code> 和 <code>while</code> 两版，比较它们对 0、1 和 30 的输出。</li>
+<li><strong>奇数和</strong>　输入一个 0 到 100 的整数 <code>n</code>，累加前 <code>n</code> 个正奇数。先写程序，再用纸笔画出从一个小方块开始、每轮向外补一圈折角的图案。说明图案能否帮助你检验计算结果。</li>
+<li><strong>统计达标人数</strong>　输入约定沿用平均分项目，输出总人数和分数至少为 50 的人数。空输入时两项都为 0。用 49、50、51 以及全为零分的数据检查结果。画出你需要的计数器。</li>
+<li><strong>寻找最低与最高分</strong>　沿用项目的输入范围、数量限制和错误处理。成功时只打印最低分与最高分。不能使用数组。检查只有一人、所有分数相等、最高分出现在开头和最低分出现在末尾的情况。解释你选的初始值。</li>
+</ol>
+<h3 id="chapter4-周日复盘">周日复盘</h3>
+<p>关掉讲义，给自己一张纸和五个分数。画出每轮的读入结果、计数器和累加器。最后用一句话解释为什么只求平均值时不用把每个分数都存下来。如果之后还要按原来顺序打印每个人的成绩，又需要保存什么？</p>
+<p>下一章将从这个问题引出数组（array）。可以先看<a href="#plan">第 5 周安排</a>和<a href="#syllabus">学习大纲</a>。</p>
+<p><a href="#chapter3">← 第三章</a>　·　<a href="#start">学习首页</a>　·　<a href="#syllabus">章节目录</a></p>
 </section><section id="courses"><p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
-<h1 id="学位结构与课程地图">学位结构与课程地图</h1>
-<p><a href="#三年路线">三年路线</a> · <a href="#预习难点">预习难点</a> · <a href="#固定核心">固定核心</a> · <a href="#三组核心选择">三组核心选择</a> · <a href="#ai-指定选修">AI 指定选修</a> · <a href="#补充参考">补充参考</a></p>
-<h2 id="开学前优先学什么">开学前优先学什么</h2>
+<h1 id="courses-学位结构与课程地图">学位结构与课程地图</h1>
+<p><a href="#courses-三年路线">三年路线</a> · <a href="#courses-预习难点">预习难点</a> · <a href="#courses-固定核心">固定核心</a> · <a href="#courses-三组核心选择">三组核心选择</a> · <a href="#courses-ai-指定选修">AI 指定选修</a> · <a href="#courses-补充参考">补充参考</a></p>
+<h2 id="courses-开学前优先学什么">开学前优先学什么</h2>
 <p>零基础同学可以把前期时间的 50% 分给 COMP1511，30% 分给 MATH1131，20% 分给 MATH1081。这是起步建议，若数组已能独立完成而证明还没入门，可以把一部分编程时间挪给数学。</p>
 <p>先练 COMP1511 的 C 语言，特别是数组和链表。并行练 MATH1131 的函数、微积分与向量，以及 MATH1081 的逻辑和证明。数学 1A 也可选高阶版。若只剩八周，先做第 1–8 周，每天抽 45 分钟交替做第 9–12 周的基础数学题。</p>
 <p><a href="https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3778">3778 单学位</a> 全日制三年，共 144 学分。<a href="https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1">COMPI1</a> 占 96，包括 72 核心、至少 18 AI 指定选修、6 计算机选修。另有自由选修 36 和通识 12。MATH、DATA 不能抵本项目通识。2027 年 AI 选修较 <a href="https://www.handbook.unsw.edu.au/undergraduate/specialisations/2026/COMPI1">2026 年</a> 多 COMP3110、6713。COMP2020 不在上述核心或 AI 指定选修中。</p>
 <p>2027 仍有三个主要学期，悉尼 2028 年起采用两个 12 周教学学期和可选的夏、冬短学期。以<a href="https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar">校历</a>及当年开课安排复核。不要照搬往年学期编号。</p>
-<h3 id="2027-入学时间表">2027 入学时间表</h3>
+<h3 id="courses-2027-入学时间表">2027 入学时间表</h3>
 <p>下表摘录<a href="https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar">悉尼校历</a>的常规教学时间，考试和特殊教学期另查。</p>
 <table>
 <thead>
@@ -507,7 +1829,7 @@ git status --short</code></pre>
 </tbody>
 </table>
 <p><a href="https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar/flex-semester">2028 年学期制度转换说明</a>还列明两个可选短学期各为 6 周。2027 年入学的学生规划后续年份时，建议先排好先修顺序，再查当年的课表。</p>
-<h2 id="三年路线">三年路线</h2>
+<h2 id="courses-三年路线">三年路线</h2>
 <table>
 <thead>
 <tr class="header">
@@ -535,14 +1857,14 @@ git status --short</code></pre>
 </tbody>
 </table>
 <p>以上按 3778 常规路线举例，箭头表示常见先修关系。COMP2521 可放在大一末或大二初。选修时留意 COMP3411 是 COMP6713 和 COMP4418 的先修，COMP9417 是进入 COMP9418 的常用路径。2027 年 COMP6713 仅列 T1，COMP3821 仅列 T3。</p>
-<h2 id="选课前先看">选课前先看</h2>
+<h2 id="courses-选课前先看">选课前先看</h2>
 <ul>
 <li>默认方向为 COMPA1，选 AI 后请确认登记的是 COMPI1。学位详情见 <a href="https://www.handbook.unsw.edu.au/undergraduate/programs/2027/3778">3778</a>。</li>
 <li>12 门核心包含 9 门固定课和 3 组二选一。正常路线是先修 COMP1511，之后可修 COMP1521、1531 和 2521。COMP2521 接 COMP3411，后者是 AI 核心。</li>
 <li>COMP1511 期末数组题、链表题两类各需至少一道达到该题 50%。COMP2521 从 2026 T3 的期末 45% 调整为 2027 Handbook 所列的期末 40% 和期中 20%。具体看<a href="https://www.unsw.edu.au/course-outlines">当期大纲</a>。</li>
 <li><a href="https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPIH">3779 / COMPIH</a> 是四年制高级计算机科学荣誉路径。3778 之后另有 <a href="https://www.handbook.unsw.edu.au/undergraduate/programs/2027/4515">4515</a> 申请路径。</li>
 </ul>
-<h2 id="预习难点">预习难点</h2>
+<h2 id="courses-预习难点">预习难点</h2>
 <p>下列难度判断来自先修知识、作业形式和考试门槛，仅供预习安排使用。未找到能直接比较各课的官方挂科率。</p>
 <table>
 <thead>
@@ -597,7 +1919,7 @@ git status --short</code></pre>
 </table>
 <p>数学 1A 的常规版也假设有较好的高中微积分基础。若还不熟悉函数图像、弧度制或对数，先从这些内容补起。高阶版更重视证明。参见<a href="https://www.unsw.edu.au/science/our-schools/maths/student-life-resources/undergraduate/undergraduate-courses">数学学院课程说明</a>。</p>
 <p><a href="https://www.unsw.edu.au/student/managing-your-studies/academic-life/grades-results-academic-standing/guide">UNSW 成绩说明</a>列出 HD（High Distinction）为 85–100 分。遇到 Hurdle（单项门槛）时，要分别检查总分和单项要求。</p>
-<h2 id="为什么先练-c再过渡到-python">为什么先练 C，再过渡到 Python</h2>
+<h2 id="courses-为什么先练-c再过渡到-python">为什么先练 C，再过渡到 Python</h2>
 <p><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">COMP1511 实验</a>用 Linux 与 dcc 编译 C，<a href="https://cgi.cse.unsw.edu.au/~cs2521/26T3/lab/01/questions">COMP2521 实验</a>继续练 C、构建工具和内存调试。先掌握变量、函数和数组，后面用 Python 处理数据时，可以专注于算法和实验。</p>
 <p>用两种语言计算同一个和，观察类型声明与输出方式。</p>
 <pre class="c"><code>#include &lt;stdio.h&gt;
@@ -613,7 +1935,7 @@ b = 20
 print(a + b)</code></pre>
 <p>两段程序都会输出 <code>30</code>。C 在编译时检查变量类型，使用动态内存时要管理其生命周期。Python 的名字可以绑定到不同类型的对象，运行环境负责大部分内存回收。过渡时尤其要注意除法，C 的整数表达式 <code>5 / 2</code> 得到 <code>2</code>，Python 3 的同一表达式得到 <code>2.5</code>。可以把第一个 C 成绩统计程序用 Python 重写，用同一组输入测试两份结果。</p>
 <p>延伸阅读：<a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2026/COMP3411">COMP3411 的 Python 教学示例背景</a> · <a href="https://webcms3.cse.unsw.edu.au/COMP9444/26T3/notices/">COMP9444 公告</a> · <a href="https://webcms3.cse.unsw.edu.au/COMP9517/26T3/notices/">COMP9517 公告</a></p>
-<h2 id="ai-选修搭配示例">AI 选修搭配示例</h2>
+<h2 id="courses-ai-选修搭配示例">AI 选修搭配示例</h2>
 <table>
 <thead>
 <tr class="header">
@@ -641,186 +1963,186 @@ print(a + b)</code></pre>
 </tbody>
 </table>
 <p>每门 6 UOC。WAM 是加权平均分，CR 指 Credit。点击课程代码阅读 2027 本科 Handbook，点击学期查看 2027 课表。工具参考 2026 教学资料及课程说明，考核比例取自 2027 Handbook。进入 2028 年后需重查学期安排。</p>
-<h2 id="固定核心">固定核心</h2>
-<h3 id="comp1511-编程基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1511">COMP1511</a>　编程基础</h3>
+<h2 id="courses-固定核心">固定核心</h2>
+<h3 id="courses-comp1511-编程基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1511">COMP1511</a>　编程基础</h3>
 <p>核心 · Programming Fundamentals</p>
 <ul>
 <li>先修　未列正式先修</li>
 <li>工具或形式　C、Linux、dcc　·　<a href="https://timetable.unsw.edu.au/2027/COMP1511.html">T1 / T2 / T3</a></li>
 <li>考核　期末 40%、作业二 25%、作业一 20%、习题集 15%</li>
 </ul>
-<h3 id="comp1521-计算机系统基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1521">COMP1521</a>　计算机系统基础</h3>
+<h3 id="courses-comp1521-计算机系统基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1521">COMP1521</a>　计算机系统基础</h3>
 <p>核心 · Computer Systems Fundamentals</p>
 <ul>
 <li>先修　COMP1511 或 DPST1091 或 COMP1911 或 COMP1917</li>
 <li>工具或形式　C、MIPS 汇编　·　<a href="https://timetable.unsw.edu.au/2027/COMP1521.html">T1 / T2 / T3</a></li>
 <li>考核　实验 15%、两次作业合计 30%、测试 10%、期末 45%</li>
 </ul>
-<h3 id="comp1531-软件工程基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1531">COMP1531</a>　软件工程基础</h3>
+<h3 id="courses-comp1531-软件工程基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP1531">COMP1531</a>　软件工程基础</h3>
 <p>核心 · Software Engineering Fundamentals</p>
 <ul>
 <li>先修　COMP1511 或 DPST1091 或 COMP1917 或 COMP1921</li>
 <li>工具或形式　JavaScript、TypeScript、GitLab　·　<a href="https://timetable.unsw.edu.au/2027/COMP1531.html">T1 / T2 / T3</a></li>
 <li>考核　小组项目 45%、实验 10%、期末 45%</li>
 </ul>
-<h3 id="math1081-离散数学"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1081">MATH1081</a>　离散数学</h3>
+<h3 id="courses-math1081-离散数学"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1081">MATH1081</a>　离散数学</h3>
 <p>核心 · Discrete Mathematics</p>
 <ul>
 <li>先修　未列正式先修</li>
 <li>工具或形式　Numbas、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1081.html">T1 / T2 / T3</a></li>
 <li>考核　上机测试 20%、作业 15%、每周练习 15%、期末 50%</li>
 </ul>
-<h3 id="comp2521-数据结构与算法"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2521">COMP2521</a>　数据结构与算法</h3>
+<h3 id="courses-comp2521-数据结构与算法"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2521">COMP2521</a>　数据结构与算法</h3>
 <p>核心 · Data Structures and Algorithms</p>
 <ul>
 <li>先修　COMP1511 或 DPST1091 或 COMP1917 或 COMP1921</li>
 <li>工具或形式　C、make、内存检测　·　<a href="https://timetable.unsw.edu.au/2027/COMP2521.html">U1 / T1 / T2 / T3</a></li>
 <li>考核　小测 10%、期中 20%、期末 40%、实验 30%</li>
 </ul>
-<h3 id="comp2511-软件设计与架构"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2511">COMP2511</a>　软件设计与架构</h3>
+<h3 id="courses-comp2511-软件设计与架构"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2511">COMP2511</a>　软件设计与架构</h3>
 <p>核心 · Software Design and Architecture</p>
 <ul>
 <li>先修　COMP1531 且 (COMP2521 或 COMP1927)</li>
 <li>工具或形式　Java、Gradle　·　<a href="https://timetable.unsw.edu.au/2027/COMP2511.html">T1 / T2 / T3</a></li>
 <li>考核　面向对象设计 15%、重构与设计模式 20%、平时任务 15%、期末 50%</li>
 </ul>
-<h3 id="comp3411-人工智能"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3411">COMP3411</a>　人工智能</h3>
+<h3 id="courses-comp3411-人工智能"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3411">COMP3411</a>　人工智能</h3>
 <p>核心 · Artificial Intelligence</p>
 <ul>
 <li>先修　COMP2521 或 COMP1927</li>
 <li>工具或形式　Python　·　<a href="https://timetable.unsw.edu.au/2027/COMP3411.html">T1 / T3</a></li>
 <li>考核　期末 50%、辅导课练习 10%、作业一 20%、作业二 20%</li>
 </ul>
-<h3 id="comp3900-计算机科学项目"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3900">COMP3900</a>　计算机科学项目</h3>
+<h3 id="courses-comp3900-计算机科学项目"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3900">COMP3900</a>　计算机科学项目</h3>
 <p>核心 · Computer Science Project</p>
 <ul>
 <li>先修　COMP1531 且（COMP2521 或 COMP1927），修读 BSc 计算机科学或高级计算机科学荣誉专业，已完成 102 UOC</li>
 <li>工具或形式　按项目选工具　·　<a href="https://timetable.unsw.edu.au/2027/COMP3900.html">T1 / T2 / T3</a></li>
 <li>考核　提案 10%、项目交付 55%、阶段检查 15%、个人贡献与互评 20%</li>
 </ul>
-<h3 id="comp4920-信息技术职业议题与伦理"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP4920">COMP4920</a>　信息技术职业议题与伦理</h3>
+<h3 id="courses-comp4920-信息技术职业议题与伦理"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP4920">COMP4920</a>　信息技术职业议题与伦理</h3>
 <p>核心 · Professional Issues and Ethics in Information Technology</p>
 <ul>
 <li>先修　已完成 18 UOC 的 COMP 课程</li>
 <li>工具或形式　案例写作与论证　·　<a href="https://timetable.unsw.edu.au/2027/COMP4920.html">T1 / T3</a></li>
 <li>考核　小组展示、辅导课练习、小组报告、期末（有门槛）</li>
 </ul>
-<h2 id="三组核心选择">三组核心选择</h2>
-<h3 id="math1131-数学-1a"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1131">MATH1131</a>　数学 1A</h3>
+<h2 id="courses-三组核心选择">三组核心选择</h2>
+<h3 id="courses-math1131-数学-1a"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1131">MATH1131</a>　数学 1A</h3>
 <p>1A 二选一 · Mathematics 1A</p>
 <ul>
 <li>先修　未列正式先修</li>
 <li>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1131.html">T1 / T2 / T3</a></li>
 <li>考核　作业 10%、期末 50%、上机测试 25%、每周练习 15%</li>
 </ul>
-<h3 id="math1141-高阶数学-1a"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1141">MATH1141</a>　高阶数学 1A</h3>
+<h3 id="courses-math1141-高阶数学-1a"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1141">MATH1141</a>　高阶数学 1A</h3>
 <p>1A 二选一 · Higher Mathematics 1A</p>
 <ul>
 <li>先修　未列正式先修</li>
 <li>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1141.html">T1 / T3</a></li>
 <li>考核　每周练习 15%、作业 10%、期末 50%、上机测试 25%</li>
 </ul>
-<h3 id="math1231-数学-1b"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1231">MATH1231</a>　数学 1B</h3>
+<h3 id="courses-math1231-数学-1b"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1231">MATH1231</a>　数学 1B</h3>
 <p>1B 二选一 · Mathematics 1B</p>
 <ul>
 <li>先修　MATH1131 或 MATH1141 或 DPST1013</li>
 <li>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1231.html">T1 / T2 / T3</a></li>
 <li>考核　期末 50%、每周练习 15%、上机测试 25%、作业 10%</li>
 </ul>
-<h3 id="math1241-高阶数学-1b"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1241">MATH1241</a>　高阶数学 1B</h3>
+<h3 id="courses-math1241-高阶数学-1b"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1241">MATH1241</a>　高阶数学 1B</h3>
 <p>1B 二选一 · Higher Mathematics 1B</p>
 <ul>
 <li>先修　MATH1131 (CR) 或 MATH1141 (CR) 或 DPST1013 (CR)</li>
 <li>工具或形式　Maple、Möbius　·　<a href="https://timetable.unsw.edu.au/2027/MATH1241.html">T1 / T2</a></li>
 <li>考核　上机测试 25%、作业 10%、每周练习 15%、期末 50%</li>
 </ul>
-<h3 id="comp3121-算法设计与分析"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3121">COMP3121</a>　算法设计与分析</h3>
+<h3 id="courses-comp3121-算法设计与分析"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3121">COMP3121</a>　算法设计与分析</h3>
 <p>算法二选一 · Algorithm Design and Analysis</p>
 <ul>
 <li>先修　(MATH1081 或 就读 3785) 且 (COMP1927 或 COMP2521)</li>
 <li>工具或形式　伪代码与证明　·　<a href="https://timetable.unsw.edu.au/2027/COMP3121.html">T1 / T2 / T3</a></li>
 <li>考核　学习档案 60%、期末 40%</li>
 </ul>
-<h3 id="comp3821-拓展算法设计与分析"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3821">COMP3821</a>　拓展算法设计与分析</h3>
+<h3 id="courses-comp3821-拓展算法设计与分析"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3821">COMP3821</a>　拓展算法设计与分析</h3>
 <p>算法二选一 · Extended Algorithm Design and Analysis</p>
 <ul>
 <li>先修　COMP1927 或 COMP2521 至少 70 分，且 MATH1081 至少 70 分或就读 3785</li>
 <li>工具或形式　算法论证与项目　·　<a href="https://timetable.unsw.edu.au/2027/COMP3821.html">T3</a></li>
 <li>考核　学习档案 20%、项目 20%、期中 20%、期末 40%</li>
 </ul>
-<h2 id="ai-指定选修">AI 指定选修</h2>
-<h3 id="comp3110-机器学习工程"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3110">COMP3110</a>　机器学习工程</h3>
+<h2 id="courses-ai-指定选修">AI 指定选修</h2>
+<h3 id="courses-comp3110-机器学习工程"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3110">COMP3110</a>　机器学习工程</h3>
 <p>AI 指定选修 · Machine Learning Engineering</p>
 <ul>
 <li>先修　COMP1531</li>
 <li>工具或形式　按项目选工具　·　<a href="https://timetable.unsw.edu.au/2027/COMP3110.html">T3</a></li>
 <li>考核　任务档案 60%、期末项目 40%</li>
 </ul>
-<h3 id="comp3431-机器人软件架构"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3431">COMP3431</a>　机器人软件架构</h3>
+<h3 id="courses-comp3431-机器人软件架构"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP3431">COMP3431</a>　机器人软件架构</h3>
 <p>AI 指定选修 · Robotic Software Architecture</p>
 <ul>
 <li>先修　（COMP2521 或 COMP1927）且 WAM ≥ 70</li>
 <li>工具或形式　ROS 机器人软件框架　·　<a href="https://timetable.unsw.edu.au/2027/COMP3431.html">T3</a></li>
 <li>考核　作业 40%、作业 20%、最终报告 40%</li>
 </ul>
-<h3 id="comp4418-知识表示与推理"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP4418">COMP4418</a>　知识表示与推理</h3>
+<h3 id="courses-comp4418-知识表示与推理"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP4418">COMP4418</a>　知识表示与推理</h3>
 <p>AI 指定选修 · Knowledge Representation and Reasoning</p>
 <ul>
 <li>先修　COMP3411</li>
 <li>工具或形式　声明式编程与逻辑　·　<a href="https://timetable.unsw.edu.au/2027/COMP4418.html">T2</a></li>
 <li>考核　作业一 15%、期末 55%、作业三 15%、作业二 15%</li>
 </ul>
-<h3 id="comp6713-自然语言处理"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP6713">COMP6713</a>　自然语言处理</h3>
+<h3 id="courses-comp6713-自然语言处理"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP6713">COMP6713</a>　自然语言处理</h3>
 <p>AI 指定选修 · Natural Language Processing</p>
 <ul>
 <li>先修　COMP3411</li>
 <li>工具或形式　Jupyter Notebook　·　<a href="https://timetable.unsw.edu.au/2027/COMP6713.html">T1</a></li>
 <li>考核　期末 45%、小测 20%、小组项目 25%、编程作业 10%</li>
 </ul>
-<h3 id="comp9417-机器学习"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9417">COMP9417</a>　机器学习</h3>
+<h3 id="courses-comp9417-机器学习"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9417">COMP9417</a>　机器学习</h3>
 <p>AI 指定选修 · Machine Learning</p>
 <ul>
 <li>先修　(MATH1081 且 (COMP1531 或 COMP2041)) 或 (COMP1927 或 COMP2521)</li>
 <li>工具或形式　Python　·　<a href="https://timetable.unsw.edu.au/2027/COMP9417.html">T1 / T2 / T3</a></li>
 <li>考核　项目 20%、作业二 15%、期末 50%、作业一 15%</li>
 </ul>
-<h3 id="comp9418-高级机器学习"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9418">COMP9418</a>　高级机器学习</h3>
+<h3 id="courses-comp9418-高级机器学习"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9418">COMP9418</a>　高级机器学习</h3>
 <p>AI 指定选修 · Advanced Machine Learning</p>
 <ul>
 <li>先修　MATH5836 或 COMP9417</li>
 <li>工具或形式　NumPy　·　<a href="https://timetable.unsw.edu.au/2027/COMP9418.html">T2</a></li>
 <li>考核　小测 10%、作业二 15%、作业一 15%、期末 60%</li>
 </ul>
-<h3 id="comp9444-神经网络与深度学习"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9444">COMP9444</a>　神经网络与深度学习</h3>
+<h3 id="courses-comp9444-神经网络与深度学习"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9444">COMP9444</a>　神经网络与深度学习</h3>
 <p>AI 指定选修 · Neural Networks and Deep Learning</p>
 <ul>
 <li>先修　COMP1927 或 COMP2521 或 MTRN3500</li>
 <li>工具或形式　Python、Jupyter　·　<a href="https://timetable.unsw.edu.au/2027/COMP9444.html">T2 / T3</a></li>
 <li>考核　期末 50%、辅导课练习 10%、作业 15%、小组项目 25%</li>
 </ul>
-<h3 id="comp9491-应用人工智能"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9491">COMP9491</a>　应用人工智能</h3>
+<h3 id="courses-comp9491-应用人工智能"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9491">COMP9491</a>　应用人工智能</h3>
 <p>AI 指定选修 · Applied Artificial Intelligence</p>
 <ul>
 <li>先修　COMP3411 加上 COMP9444、9417、9517、4418 中的 12 UOC，且 WAM ≥ 70</li>
 <li>工具或形式　按项目选工具　·　<a href="https://timetable.unsw.edu.au/2027/COMP9491.html">暂未查到</a></li>
 <li>考核　项目提案 10%、文献综述展示 20%、项目报告 40%、项目演示 30%</li>
 </ul>
-<h3 id="comp9517-计算机视觉"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9517">COMP9517</a>　计算机视觉</h3>
+<h3 id="courses-comp9517-计算机视觉"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9517">COMP9517</a>　计算机视觉</h3>
 <p>AI 指定选修 · Computer Vision</p>
 <ul>
 <li>先修　COMP2521 或 COMP1927</li>
 <li>工具或形式　Python、OpenCV　·　<a href="https://timetable.unsw.edu.au/2027/COMP9517.html">T1 / T2 / T3</a></li>
 <li>考核　实验 10%、小组项目 30%、期末 60%</li>
 </ul>
-<h3 id="comp9727-推荐系统"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9727">COMP9727</a>　推荐系统</h3>
+<h3 id="courses-comp9727-推荐系统"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP9727">COMP9727</a>　推荐系统</h3>
 <p>AI 指定选修 · Recommender Systems</p>
 <ul>
 <li>先修　COMP1927 或 COMP2020 或 COMP2521</li>
 <li>工具或形式　Python、NLTK、scikit-learn　·　<a href="https://timetable.unsw.edu.au/2027/COMP9727.html">T2</a></li>
 <li>考核　作业 30%、项目设计 20%、系统与评估 50%</li>
 </ul>
-<h2 id="补充参考">补充参考</h2>
-<h3 id="comp2020-人工智能基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2020">COMP2020</a>　人工智能基础</h3>
+<h2 id="courses-补充参考">补充参考</h2>
+<h3 id="courses-comp2020-人工智能基础"><a href="https://www.handbook.unsw.edu.au/undergraduate/courses/2027/COMP2020">COMP2020</a>　人工智能基础</h3>
 <p>补充参考 · Foundations of Artificial Intelligence</p>
 <ul>
 <li>先修　COMP1010 或 COMP1511 或 COMP1911 或 ENGG1811</li>
@@ -829,10 +2151,10 @@ print(a + b)</code></pre>
 </ul>
 <p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
 </section><section id="plan"><p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
-<h1 id="20-周预习与-8-周压缩路线">20 周预习与 8 周压缩路线</h1>
+<h1 id="plan-20-周预习与-8-周压缩路线">20 周预习与 8 周压缩路线</h1>
 <p>每周 31 小时，总计 620 小时。周一到周六每天用 90 分钟学概念、210 分钟写程序和做题。周日用 60 分钟复盘。</p>
 <p><a href="https://github.com/liyuxuan719/liyuxuan719/blob/main/UNSW-CS-AI/downloads/UNSW-AI.xlsx">下载每日打卡表</a> · 在「周计划」的 B3 输入起始周一日期。</p>
-<h2 id="一天怎么安排">一天怎么安排</h2>
+<h2 id="plan-一天怎么安排">一天怎么安排</h2>
 <table>
 <thead>
 <tr class="header">
@@ -875,7 +2197,7 @@ print(a + b)</code></pre>
 </tbody>
 </table>
 <p>每天留下一段能跑的程序或一份完整的数学解答，写下一条错误原因，再用自己的话解释当天的一个概念。20 周合计理论 180 小时，练习和复盘 440 小时。时间较少可以把一天拆成两天，保留周末的独立测试。</p>
-<h2 id="只剩-8-周时">只剩 8 周时</h2>
+<h2 id="plan-只剩-8-周时">只剩 8 周时</h2>
 <table>
 <thead>
 <tr class="header">
@@ -928,8 +2250,9 @@ print(a + b)</code></pre>
 </tbody>
 </table>
 <p>若准备在 2027 T1 入学，可从 2026 年 12 月 14 日排到 2027 年 2 月 7 日，次日开始迎新周。其他入学时间从自己的迎新周向前倒推。第 8 周先验证能否独立完成数组和链表题，遇到困难可多练一周再进入下一阶段。</p>
-<h2 id="20-周每日任务">20 周每日任务</h2>
-<h3 id="w01--终端与工具">W01 · 终端与工具</h3>
+<h2 id="plan-20-周每日任务">20 周每日任务</h2>
+<h3 id="plan-w01--终端与工具">W01 · 终端与工具</h3>
+<p><a href="#chapter1">打开第 1 章讲义与练习 →</a></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　安装环境并检查 cc、git</label></li>
 <li><label><input type="checkbox" />周二　画目录树并切换路径</label></li>
@@ -939,7 +2262,8 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　完成第 1 章五题，能解释错误原因</label></li>
 <li><label><input type="checkbox" />周日复盘　重建目录并复述编译流程</label></li>
 </ul>
-<h3 id="w02--c-输入与类型">W02 · C 输入与类型</h3>
+<h3 id="plan-w02--c-输入与类型">W02 · C 输入与类型</h3>
+<p><a href="#chapter2">打开第 2 章讲义与练习 →</a></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　整数与小数</label></li>
 <li><label><input type="checkbox" />周二　字符和格式符</label></li>
@@ -949,7 +2273,8 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　通过 5 组测试含小数、负数和非法输入</label></li>
 <li><label><input type="checkbox" />周日复盘　重写一次输入校验</label></li>
 </ul>
-<h3 id="w03--条件与逻辑">W03 · 条件与逻辑</h3>
+<h3 id="plan-w03--条件与逻辑">W03 · 条件与逻辑</h3>
+<p><a href="#chapter3">打开第 3 章讲义与练习 →</a></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　比较和布尔值</label></li>
 <li><label><input type="checkbox" />周二　分段函数</label></li>
@@ -959,7 +2284,8 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　每个分界点测左、中、右，真值表全对</label></li>
 <li><label><input type="checkbox" />周日复盘　用英文解释一个条件</label></li>
 </ul>
-<h3 id="w04--循环与求和">W04 · 循环与求和</h3>
+<h3 id="plan-w04--循环与求和">W04 · 循环与求和</h3>
+<p><a href="#chapter4">打开第 4 章讲义与练习 →</a></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　while 循环</label></li>
 <li><label><input type="checkbox" />周二　for 循环</label></li>
@@ -969,7 +2295,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　空输入不除零，5 组测试通过</label></li>
 <li><label><input type="checkbox" />周日复盘　手推 5 轮变量变化</label></li>
 </ul>
-<h3 id="w05--数组与向量">W05 · 数组与向量</h3>
+<h3 id="plan-w05--数组与向量">W05 · 数组与向量</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　下标和遍历</label></li>
 <li><label><input type="checkbox" />周二　查找与极值</label></li>
@@ -979,7 +2305,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　30 分钟独写频数统计，通过空、单、重复、边界测试</label></li>
 <li><label><input type="checkbox" />周日复盘　重做一次越界错题</label></li>
 </ul>
-<h3 id="w06--函数与字符串">W06 · 函数与字符串</h3>
+<h3 id="plan-w06--函数与字符串">W06 · 函数与字符串</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　参数和返回值</label></li>
 <li><label><input type="checkbox" />周二　作用域与拆函数</label></li>
@@ -989,7 +2315,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　连续空格、空行、末尾无换行均正确</label></li>
 <li><label><input type="checkbox" />周日复盘　用一张图解释字符串结尾</label></li>
 </ul>
-<h3 id="w07--结构体与指针">W07 · 结构体与指针</h3>
+<h3 id="plan-w07--结构体与指针">W07 · 结构体与指针</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　记录与结构体</label></li>
 <li><label><input type="checkbox" />周二　地址和解引用</label></li>
@@ -999,7 +2325,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　画图解释交换变量，独立写出交换函数</label></li>
 <li><label><input type="checkbox" />周日复盘　重做指针追踪 3 题</label></li>
 </ul>
-<h3 id="w08--动态内存与链表">W08 · 动态内存与链表</h3>
+<h3 id="plan-w08--动态内存与链表">W08 · 动态内存与链表</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　分配与释放</label></li>
 <li><label><input type="checkbox" />周二　节点和空指针</label></li>
@@ -1009,7 +2335,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　不看答案完成数组、链表各一题，覆盖空表、单节点和删头</label></li>
 <li><label><input type="checkbox" />周日复盘　重画删除前后箭头</label></li>
 </ul>
-<h3 id="w09--微积分-1a">W09 · 微积分 1A</h3>
+<h3 id="plan-w09--微积分-1a">W09 · 微积分 1A</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　函数、弧度与图像</label></li>
 <li><label><input type="checkbox" />周二　极限和连续</label></li>
@@ -1019,7 +2345,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　10 题对 8，解释一次步长过小的误差</label></li>
 <li><label><input type="checkbox" />周日复盘　重做极值题</label></li>
 </ul>
-<h3 id="w10--积分与矩阵">W10 · 积分与矩阵</h3>
+<h3 id="plan-w10--积分与矩阵">W10 · 积分与矩阵</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　原函数和定积分</label></li>
 <li><label><input type="checkbox" />周二　黎曼和与面积</label></li>
@@ -1029,7 +2355,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　解两组方程并回代，能辨认无解</label></li>
 <li><label><input type="checkbox" />周日复盘　重做一次消元</label></li>
 </ul>
-<h3 id="w11--离散证明">W11 · 离散证明</h3>
+<h3 id="plan-w11--离散证明">W11 · 离散证明</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　集合、关系和函数</label></li>
 <li><label><input type="checkbox" />周二　量词与否定</label></li>
@@ -1039,7 +2365,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　两份证明都写清假设、推理与结论</label></li>
 <li><label><input type="checkbox" />周日复盘　修订一份英文短证明</label></li>
 </ul>
-<h3 id="w12--计数与图论">W12 · 计数与图论</h3>
+<h3 id="plan-w12--计数与图论">W12 · 计数与图论</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　整除和模运算</label></li>
 <li><label><input type="checkbox" />周二　排列与组合</label></li>
@@ -1049,7 +2375,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　计数 5 题对 4，验证度数和</label></li>
 <li><label><input type="checkbox" />周日复盘　枚举小例验证计数</label></li>
 </ul>
-<h3 id="w13--计算机系统">W13 · 计算机系统</h3>
+<h3 id="plan-w13--计算机系统">W13 · 计算机系统</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　二进制与补码</label></li>
 <li><label><input type="checkbox" />周二　位运算和掩码</label></li>
@@ -1059,7 +2385,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　正确转换 8 个字节并追踪 3 轮寄存器</label></li>
 <li><label><input type="checkbox" />周日复盘　重做符号位题</label></li>
 </ul>
-<h3 id="w14--数据结构和复杂度">W14 · 数据结构和复杂度</h3>
+<h3 id="plan-w14--数据结构和复杂度">W14 · 数据结构和复杂度</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　递归和调用栈</label></li>
 <li><label><input type="checkbox" />周二　大 O 与二分查找</label></li>
@@ -1069,7 +2395,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　用 6 个边界样例验证，能解释最坏复杂度</label></li>
 <li><label><input type="checkbox" />周日复盘　画一棵退化树</label></li>
 </ul>
-<h3 id="w15--算法与搜索">W15 · 算法与搜索</h3>
+<h3 id="plan-w15--算法与搜索">W15 · 算法与搜索</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　广度优先搜索</label></li>
 <li><label><input type="checkbox" />周二　深度优先搜索</label></li>
@@ -1079,7 +2405,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　给出最短路径及理由，正确处理无解</label></li>
 <li><label><input type="checkbox" />周日复盘　重画访问顺序</label></li>
 </ul>
-<h3 id="w16--软件工程">W16 · 软件工程</h3>
+<h3 id="plan-w16--软件工程">W16 · 软件工程</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　Git 分支和合并</label></li>
 <li><label><input type="checkbox" />周二　JavaScript 与 TypeScript 类型</label></li>
@@ -1089,7 +2415,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　另一个目录按说明复现，至少 6 个测试</label></li>
 <li><label><input type="checkbox" />周日复盘　复盘一次接口变更</label></li>
 </ul>
-<h3 id="w17--python-与数据">W17 · Python 与数据</h3>
+<h3 id="plan-w17--python-与数据">W17 · Python 与数据</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　列表和字典</label></li>
 <li><label><input type="checkbox" />周二　函数、文件和异常</label></li>
@@ -1099,7 +2425,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　同样 5 组输入结果一致，解释整数除法差别</label></li>
 <li><label><input type="checkbox" />周日复盘　重做维度题</label></li>
 </ul>
-<h3 id="w18--数学-1b-与概率">W18 · 数学 1B 与概率</h3>
+<h3 id="plan-w18--数学-1b-与概率">W18 · 数学 1B 与概率</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　偏导与多元链式法则</label></li>
 <li><label><input type="checkbox" />周二　线性变换和特征向量</label></li>
@@ -1109,7 +2435,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　算对一个后验，解释模拟波动及一个梯度</label></li>
 <li><label><input type="checkbox" />周日复盘　复盘分母选择</label></li>
 </ul>
-<h3 id="w19--机器学习入门">W19 · 机器学习入门</h3>
+<h3 id="plan-w19--机器学习入门">W19 · 机器学习入门</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　特征、标签及数据划分</label></li>
 <li><label><input type="checkbox" />周二　基准模型与均方误差</label></li>
@@ -1119,7 +2445,7 @@ print(a + b)</code></pre>
 <li><label><input type="checkbox" />周六验收　手算一步更新，在验证集和基准比较并解释</label></li>
 <li><label><input type="checkbox" />周日复盘　重做一次梯度推导</label></li>
 </ul>
-<h3 id="w20--综合验收">W20 · 综合验收</h3>
+<h3 id="plan-w20--综合验收">W20 · 综合验收</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />周一　闭卷数组题</label></li>
 <li><label><input type="checkbox" />周二　闭卷链表题</label></li>
@@ -1131,35 +2457,42 @@ print(a + b)</code></pre>
 </ul>
 <p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
 </section><section id="resources"><p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
-<h1 id="免费学习资源与阅读顺序">免费学习资源与阅读顺序</h1>
-<h2 id="编程基础">编程基础</h2>
+<h1 id="resources-免费学习资源与阅读顺序">免费学习资源与阅读顺序</h1>
+<h2 id="resources-编程基础">编程基础</h2>
 <ul>
 <li><p><strong><a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a></strong>（编程 · 1511）　先学 1–4，之后补 7。</p></li>
 <li><p><strong><a href="https://cs50.harvard.edu/x/2026/">CS50x</a></strong>（编程 · 1511、2521）　第 1–5 周依次学习 C、数组、算法、内存与数据结构。完全零基础可先看第 0 周 Scratch。第 6 周 Python 留到会用 C 后再看。遇到专用库的 get_int 等函数时，另练一次标准 C 输入。网页和 SQL 暂缓。</p></li>
 <li><p><strong><a href="https://docs.python.org/3/tutorial/">Python Tutorial</a></strong>（编程 · 3411）　已有 C 基础后学第 3–5、7、8、12 章。</p></li>
 </ul>
-<h2 id="数学基础">数学基础</h2>
+<h2 id="resources-数学基础">数学基础</h2>
 <ul>
 <li><p><strong><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/">MIT 18.01SC</a></strong>（数学 · 1A、1B）　先学单元 1A 求导、2B 优化、3A 定积分，再补第 4 单元积分技巧与 5B 泰勒级数。每小节独立做 3 道题。</p></li>
 <li><p><strong><a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">MIT 18.06SC</a></strong>（数学 · 1A、1B）　Unit I 消元、矩阵乘法，Unit II 投影和特征值。</p></li>
 <li><p><strong><a href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf">MIT Mathematics for Computer Science</a></strong>（数学 · 1081、3121）　1、3、4、5、9、12、15 章，概率补 17–19。</p></li>
 </ul>
-<h2 id="ai-启蒙">AI 启蒙</h2>
+<h2 id="resources-ai-启蒙">AI 启蒙</h2>
 <ul>
 <li><p><strong><a href="https://cs50.harvard.edu/ai/">CS50 AI</a></strong>（AI · 3411）　先 Search、Knowledge、Uncertainty，再依次学习 Optimization、Learning、Neural Networks、Language。</p></li>
 <li><p><strong><a href="https://developers.google.com/machine-learning/crash-course">Google ML Crash Course</a></strong>（AI · 9417、9444）　线性回归、分类、数据与过拟合，最后神经网络。</p></li>
 <li><p><strong><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy</a></strong>（AI · 9417、9517）　数组、形状、切片、广播和轴，先手算再执行。</p></li>
 </ul>
-<h2 id="刷题与实战">刷题与实战</h2>
+<h2 id="resources-刷题与实战">刷题与实战</h2>
 <ul>
 <li><p><strong><a href="https://www.hackerrank.com/domains/c">HackerRank C</a></strong>（实战 · 1511）　依次找 Hello World、Playing With Characters、Sum and Difference of Two Numbers、Functions、Conditional Statements 与 For Loop。稍后再练 Pointers 和 Bitwise Operators。</p></li>
 <li><p><strong><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">UNSW 第一周实验</a></strong>（实战 · 1511、2521）　先做本地编译，再看 2521 的 C 内存调试。</p></li>
 <li><p><strong><a href="https://www.unswmathsoc.org/resources">UNSW MathSoc</a></strong>（实战 · 1081、1A、1B）　先看对应课号的 Revision Seminars Slides，再练 Exam Bank。学生社团材料。</p></li>
 </ul>
-<h2 id="使用-mathsoc">使用 MathSoc</h2>
+<h2 id="resources-怎样对照-comp1511-的公开实验">怎样对照 COMP1511 的公开实验</h2>
+<p>本手册的四个预习周可以根据基础放慢或加快。UNSW 2026 T3 实际课程推进得更快，下方按知识点对应，练习时不用强求同一周全部做完。</p>
+<ul>
+<li><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/02/questions">第 2 周实验</a> 涵盖 C 输入输出、算术表达式、比较和 if。学完手册第 2、3 章后，读英文题面，分别列出输入、输出与边界。</li>
+<li><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/03/questions">第 3 周实验</a> 开始组合条件与 while 循环，也涉及枚举和结构体。先练习追踪循环变量。</li>
+<li><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/04/questions">第 4 周实验</a> 已涉及数组、结构体数组和函数。刚完成平均分项目的同学可以先思考，要按输入顺序重新查看所有成绩，需要保存什么数据？</li>
+</ul>
+<h2 id="resources-使用-mathsoc">使用 MathSoc</h2>
 <p>在 <a href="https://www.unswmathsoc.org/resources">UNSW MathSoc</a> 选择 Revision Seminars Slides，再找 MATH1081、MATH1131/1141 或 MATH1231/1241。复习后进入 First Year Exam Bank 2026，限时完成对应的 Lab Test 练习。社团材料用于练习，范围以当期大纲为准。</p>
 <p>可以按文件名找 <code>MATH1081_Seminar_Term_1_2026.pdf</code> 和 <code>MATH1131_1141__Seminar_Term_1_2026.pdf</code>。学习 1B 时，找 MATH1231/1241 的 2026 T2 Algebra 和 Calculus 两份资料。先计时，再核对解法。校内提交和部分历史材料可能需要学校账号。</p>
-<h2 id="真实课程工具">真实课程工具</h2>
+<h2 id="resources-真实课程工具">真实课程工具</h2>
 <ul>
 <li><a href="https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions">COMP1511 · Linux 与 dcc</a></li>
 <li><a href="https://cgi.cse.unsw.edu.au/~cs1521/26T3/assignments/ass1/index.html">COMP1521 · MIPS</a></li>
@@ -1169,9 +2502,9 @@ print(a + b)</code></pre>
 </ul>
 <p><a href="#start">← 回到学习首页</a>　·　<a href="#chapter1">第一章</a>　·　<a href="#plan">学习计划</a></p>
 </section><section id="syllabus"><p><a href="#start">学习首页</a> · <a href="#chapter1">第 1 章</a> · <a href="#glossary">中英术语表</a></p>
-<h1 id="从编程入门到人工智能--36-章学习目录">从编程入门到人工智能 · 36 章学习目录</h1>
-<p>从<a href="#chapter1">第 1 章「计算机与开发工具」</a>开始动手。第 2–36 章列出学习目标和顺序，后续可逐章展开。数学部分可与编程并行学习。章节顺序是预习建议，正式选课须核对入学年份的 Handbook。</p>
-<h2 id="一计算机与-c-语言">一、计算机与 C 语言</h2>
+<h1 id="syllabus-从编程入门到人工智能--36-章学习目录">从编程入门到人工智能 · 36 章学习目录</h1>
+<p>从<a href="#chapter1">第 1 章「计算机与开发工具」</a>开始动手。前四章均附完整讲义、代码和练习。第 5–36 章列出学习目标和顺序。数学部分可与编程并行学习。章节顺序是预习建议，正式选课须核对入学年份的 Handbook。</p>
+<h2 id="syllabus-一计算机与-c-语言">一、计算机与 C 语言</h2>
 <p>对应 COMP1511。先把程序跑起来，再学习如何组织代码和管理内存。</p>
 <table>
 <thead>
@@ -1189,17 +2522,17 @@ print(a + b)</code></pre>
 </tr>
 <tr class="even">
 <td>02</td>
-<td>第一堂 C 语言课</td>
+<td><a href="#chapter2">第一堂 C 语言课</a></td>
 <td>变量、数据类型、输入输出，写一个温度转换器</td>
 </tr>
 <tr class="odd">
 <td>03</td>
-<td>表达式与条件判断</td>
+<td><a href="#chapter3">表达式与条件判断</a></td>
 <td>运算符、布尔逻辑、if、else，测试分段计费边界</td>
 </tr>
 <tr class="even">
 <td>04</td>
-<td>循环</td>
+<td><a href="#chapter4">循环</a></td>
 <td>while、for、循环控制、死循环，计算平均分</td>
 </tr>
 <tr class="odd">
@@ -1244,7 +2577,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="二大学数学">二、大学数学</h2>
+<h2 id="syllabus-二大学数学">二、大学数学</h2>
 <p>对应 MATH1131 / MATH1141、MATH1231 / MATH1241。</p>
 <table>
 <thead>
@@ -1297,7 +2630,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="三离散数学与计算思维">三、离散数学与计算思维</h2>
+<h2 id="syllabus-三离散数学与计算思维">三、离散数学与计算思维</h2>
 <p>对应 MATH1081，衔接 COMP3121。</p>
 <table>
 <thead>
@@ -1335,7 +2668,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="四计算机系统算法与软件工程">四、计算机系统、算法与软件工程</h2>
+<h2 id="syllabus-四计算机系统算法与软件工程">四、计算机系统、算法与软件工程</h2>
 <table>
 <thead>
 <tr class="header">
@@ -1372,7 +2705,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="五ai-编程与数学">五、AI 编程与数学</h2>
+<h2 id="syllabus-五ai-编程与数学">五、AI 编程与数学</h2>
 <p>衔接 COMP3411、COMP9417、COMP9444 和 COMP9517。</p>
 <table>
 <thead>
@@ -1410,7 +2743,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="六开学前验收">六、开学前验收</h2>
+<h2 id="syllabus-六开学前验收">六、开学前验收</h2>
 <p><strong>第 36 章 · 综合项目与模拟考</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />90 分钟内独立完成数组题和链表题各一道，并验证边界情况。</label></li>
@@ -1421,9 +2754,9 @@ print(a + b)</code></pre>
 <p>这些是自学验收目标。正式课程的评分与单项门槛以当期大纲为准。</p>
 <p><a href="#chapter1">开始第 1 章 →</a> · <a href="#start">返回学习首页</a></p>
 </section><section id="glossary"><p><a href="#start">学习首页</a> · <a href="#syllabus">36 章目录</a> · <a href="#chapter1">第 1 章</a></p>
-<h1 id="数学与计算机中英术语表">数学与计算机中英术语表</h1>
+<h1 id="glossary-数学与计算机中英术语表">数学与计算机中英术语表</h1>
 <p>每天选 5 个词，遮住中文栏试着解释含义。再挑一个词，用当天的代码或算式举例。遇到英文题干先找动词，判断题目要求你计算、实现还是给出证明。</p>
-<h2 id="常见课堂和题目指令">常见课堂和题目指令</h2>
+<h2 id="glossary-常见课堂和题目指令">常见课堂和题目指令</h2>
 <table>
 <thead>
 <tr class="header">
@@ -1482,7 +2815,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="计算机与开发工具">计算机与开发工具</h2>
+<h2 id="glossary-计算机与开发工具">计算机与开发工具</h2>
 <table>
 <thead>
 <tr class="header">
@@ -1591,7 +2924,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="编程与算法">编程与算法</h2>
+<h2 id="glossary-编程与算法">编程与算法</h2>
 <table>
 <thead>
 <tr class="header">
@@ -1694,7 +3027,58 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="微积分与线性代数">微积分与线性代数</h2>
+<h3 id="glossary-读懂第-24-章的英文题面">读懂第 2–4 章的英文题面</h3>
+<table>
+<thead>
+<tr class="header">
+<th>题目里出现的词</th>
+<th>需要留意的细节</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>to two decimal places</td>
+<td>保留小数点后两位，末尾的 0 也要显示</td>
+</tr>
+<tr class="even">
+<td>integer division / remainder</td>
+<td>整数除法 / 余数。留意操作数类型</td>
+</tr>
+<tr class="odd">
+<td>inclusive / exclusive</td>
+<td>包含 / 不包含边界，用边界值验证</td>
+</tr>
+<tr class="even">
+<td>at least / at most</td>
+<td>至少 / 至多，都允许恰好等于</td>
+</tr>
+<tr class="odd">
+<td>strictly greater than</td>
+<td>严格大于，等于时条件不成立</td>
+</tr>
+<tr class="even">
+<td>short-circuit evaluation</td>
+<td>短路求值。先判断右边有没有机会被执行</td>
+</tr>
+<tr class="odd">
+<td>until EOF</td>
+<td>一直读取到输入流结束，注意区分读取失败和正常结束</td>
+</tr>
+<tr class="even">
+<td>running total / counter</td>
+<td>累加值 / 计数器。手推循环时各画一栏</td>
+</tr>
+<tr class="odd">
+<td>off-by-one error</td>
+<td>差一错误。先试 0 次、1 次、刚好到上限</td>
+</tr>
+<tr class="even">
+<td>exit status</td>
+<td>退出状态。与打印在终端上的数值分别检查</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glossary-微积分与线性代数">微积分与线性代数</h2>
 <table>
 <thead>
 <tr class="header">
@@ -1785,7 +3169,7 @@ print(a + b)</code></pre>
 </tr>
 </tbody>
 </table>
-<h2 id="离散数学概率与-ai">离散数学、概率与 AI</h2>
+<h2 id="glossary-离散数学概率与-ai">离散数学、概率与 AI</h2>
 <table>
 <thead>
 <tr class="header">
@@ -1883,13 +3267,206 @@ print(a + b)</code></pre>
 </tbody>
 </table>
 <p><a href="#start">返回学习首页</a> · <a href="#chapter1">开始第 1 章 →</a></p>
-</section><section id="source"><h1>hello.c</h1><pre>#include &lt;stdio.h&gt;
+</section><article id="file0"><h1>chapter-01/hello.c</h1><pre>#include &lt;stdio.h&gt;
 
 int main(void) {
     printf(&quot;Hello, UNSW!\n&quot;);
     printf(&quot;2 + 3 = %d\n&quot;, 2 + 3);
     return 0;
 }
-</pre><h2>expected.txt</h2><pre>Hello, UNSW!
+</pre><a href="#start">返回首页</a></article><article id="file1"><h1>chapter-01/expected.txt</h1><pre>Hello, UNSW!
 2 + 3 = 5
-</pre></section></body></html>
+</pre><a href="#start">返回首页</a></article><article id="file2"><h1>chapter-02/temperature.c</h1><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double celsius;
+    if (scanf(&quot;%lf&quot;, &amp;celsius) != 1) {
+        printf(&quot;Invalid input\n&quot;);
+        return 1;
+    }
+
+    double fahrenheit = celsius * (9.0 / 5.0) + 32.0;
+    printf(&quot;Fahrenheit: %.2f\n&quot;, fahrenheit);
+    return 0;
+}
+</pre><a href="#start">返回首页</a></article><article id="file3"><h1>chapter-03/fare.c</h1><pre>#include &lt;stdio.h&gt;
+
+#define FREE_MINUTES 10
+#define DISCOUNT_AFTER 30
+#define MAX_MINUTES 1440
+#define STANDARD_RATE 20
+#define DISCOUNT_RATE 10
+
+int main(void) {
+    int minutes;
+    if (scanf(&quot;%d&quot;, &amp;minutes) != 1 || minutes &lt; 0 || minutes &gt; MAX_MINUTES) {
+        printf(&quot;Invalid input\n&quot;);
+        return 1;
+    }
+
+    int cents;
+    if (minutes &lt;= FREE_MINUTES) {
+        cents = 0;
+    } else if (minutes &lt;= DISCOUNT_AFTER) {
+        cents = (minutes - FREE_MINUTES) * STANDARD_RATE;
+    } else {
+        int standard_minutes = DISCOUNT_AFTER - FREE_MINUTES;
+        int extra_minutes = minutes - DISCOUNT_AFTER;
+        cents = standard_minutes * STANDARD_RATE + extra_minutes * DISCOUNT_RATE;
+    }
+
+    printf(&quot;Fare: %d cents\n&quot;, cents);
+    return 0;
+}
+</pre><a href="#start">返回首页</a></article><article id="file4"><h1>chapter-04/average.c</h1><pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    const int max_scores = 300;
+    int count = 0;
+    int sum = 0;
+    int score;
+    int result = scanf(&quot;%d&quot;, &amp;score);
+
+    while (result == 1) {
+        if (score &lt; 0 || score &gt; 100) {
+            printf(&quot;Invalid score\n&quot;);
+            return 1;
+        }
+        if (count &gt;= max_scores) {
+            printf(&quot;Too many scores\n&quot;);
+            return 1;
+        }
+
+        sum += score;
+        count++;
+        result = scanf(&quot;%d&quot;, &amp;score);
+    }
+
+    if (result != EOF || ferror(stdin)) {
+        printf(&quot;Invalid score\n&quot;);
+        return 1;
+    }
+    if (count == 0) {
+        printf(&quot;No scores\n&quot;);
+        return 1;
+    }
+
+    double average = (double) sum / count;
+    printf(&quot;Average: %.2f\n&quot;, average);
+    return 0;
+}
+</pre><a href="#start">返回首页</a></article><article id="file5"><h1>check.py</h1><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;在 WSL、macOS 或 Linux 上运行 python3 check.py，离线检查四章示例。&quot;&quot;&quot;
+
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def examples():
+    &quot;&quot;&quot;每组数据依次给出标准输入、预期标准输出和退出码。&quot;&quot;&quot;
+    greeting = (ROOT / &quot;chapter-01/expected.txt&quot;).read_text(encoding=&quot;utf-8&quot;)
+    yield &quot;chapter-01/hello.c&quot;, [(&quot;&quot;, greeting, 0)]
+
+    temperatures = [(&quot;-40&quot;, &quot;-40.00&quot;), (&quot;0&quot;, &quot;32.00&quot;), (&quot;37&quot;, &quot;98.60&quot;),
+                    (&quot;100&quot;, &quot;212.00&quot;), (&quot;12.5&quot;, &quot;54.50&quot;)]
+    yield &quot;chapter-02/temperature.c&quot;, [
+        (c + &quot;\n&quot;, f&quot;Fahrenheit: {f}\n&quot;, 0) for c, f in temperatures
+    ] + [(&quot;abc\n&quot;, &quot;Invalid input\n&quot;, 1), (&quot;&quot;, &quot;Invalid input\n&quot;, 1)]
+
+    fares = [(0, 0), (1, 0), (10, 0), (11, 20), (29, 380), (30, 400),
+             (31, 410), (1440, 14500)]
+    yield &quot;chapter-03/fare.c&quot;, [
+        (f&quot;{minutes}\n&quot;, f&quot;Fare: {cents} cents\n&quot;, 0) for minutes, cents in fares
+    ] + [(s, &quot;Invalid input\n&quot;, 1) for s in (&quot;-1\n&quot;, &quot;1441\n&quot;, &quot;&quot;, &quot;abc\n&quot;)]
+
+    yield &quot;chapter-04/average.c&quot;, [
+        (&quot;80 81&quot;, &quot;Average: 80.50\n&quot;, 0),
+        (&quot;0 100&quot;, &quot;Average: 50.00\n&quot;, 0),
+        (&quot;0&quot;, &quot;Average: 0.00\n&quot;, 0),
+        (&quot;100\n&quot; * 300, &quot;Average: 100.00\n&quot;, 0),
+        (&quot;&quot;, &quot;No scores\n&quot;, 1),
+        (&quot; \t\n&quot;, &quot;No scores\n&quot;, 1),
+        (&quot;75 x&quot;, &quot;Invalid score\n&quot;, 1),
+        (&quot;-1&quot;, &quot;Invalid score\n&quot;, 1),
+        (&quot;101&quot;, &quot;Invalid score\n&quot;, 1),
+        (&quot;90.5&quot;, &quot;Invalid score\n&quot;, 1),
+        (&quot;100\n&quot; * 301, &quot;Too many scores\n&quot;, 1),
+    ]
+
+
+def preview(data):
+    text = data[:120].decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)
+    return repr(text) if len(data) &lt;= 120 else f&quot;{text!r}…（共 {len(data)} 字节）&quot;
+
+
+def check(compiler, directory, source, cases):
+    path = ROOT / source
+    if not path.is_file():
+        print(f&quot;缺少 {source}，请下载完整仓库并保留原目录结构。&quot;)
+        return False
+    binary = directory / path.stem
+    command = [compiler, &quot;-std=c11&quot;, &quot;-Wall&quot;, &quot;-Wextra&quot;, &quot;-Werror&quot;,
+               str(path), &quot;-o&quot;, str(binary)]
+    try:
+        build = subprocess.run(command, cwd=directory, capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        print(f&quot;{source} 编译超过 30 秒，请检查 cc 是否可用。&quot;)
+        return False
+    if build.returncode != 0:
+        print(f&quot;{source} 编译失败，请先修复第一条报错。&quot;)
+        print((build.stderr or build.stdout).decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)[:1200])
+        return False
+
+    for number, (raw, expected, status) in enumerate(cases, 1):
+        data = raw.encode(&quot;utf-8&quot;)
+        label = f&quot;{source} 第 {number} 例，输入 {preview(data)}&quot;
+        try:
+            run = subprocess.run([str(binary)], cwd=directory, input=data,
+                                 capture_output=True, timeout=3)
+        except subprocess.TimeoutExpired:
+            print(f&quot;{label} 运行超过 3 秒，请检查循环和输入结束条件。&quot;)
+            return False
+        if (run.returncode, run.stdout, run.stderr) != (status, expected.encode(&quot;utf-8&quot;), b&quot;&quot;):
+            print(f&quot;{label} 未通过，请检查分支、空格和换行。&quot;)
+            print(f&quot;  预期退出码 {status}，标准输出 {expected!r}，标准错误为空。&quot;)
+            print(f&quot;  实际退出码 {run.returncode}，标准输出 {preview(run.stdout)}，&quot;
+                  f&quot;标准错误 {preview(run.stderr)}。&quot;)
+            return False
+    print(f&quot;通过  {source}  {len(cases)} 例&quot;)
+    return True
+
+
+def main():
+    compiler = shutil.which(&quot;cc&quot;)
+    if not compiler:
+        print(&quot;找不到 cc。Ubuntu / WSL 请安装 build-essential，&quot;
+              &quot;macOS 请运行 xcode-select --install。&quot;)
+        return 1
+    total = 0
+    failed = 0
+    try:
+        with tempfile.TemporaryDirectory() as temp:
+            for source, cases in examples():
+                if check(compiler, Path(temp), source, cases):
+                    total += len(cases)
+                else:
+                    failed += 1
+    except (OSError, UnicodeError) as error:
+        print(f&quot;无法读取或运行示例，请检查文件、编码与执行权限。{error}&quot;)
+        return 1
+    if failed:
+        print(f&quot;有 {failed} 个示例未通过。修复后重新运行 python3 check.py。&quot;)
+        return 1
+    print(f&quot;全部通过，共 4 个示例、{total} 个测试。&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre><a href="#start">返回首页</a></article></body></html>
