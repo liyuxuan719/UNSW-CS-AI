@@ -6,13 +6,13 @@
 
 - **[The Unix Shell](https://swcarpentry.github.io/shell-novice/)**（编程 · 1511）　先学 1–4，之后补 7。
 
-- **[CS50x](https://cs50.harvard.edu/x/2026/)**（编程 · 1511、2521）　学第 1–5 周，先略过专用库、网页和 SQL。
+- **[CS50x](https://cs50.harvard.edu/x/2026/)**（编程 · 1511、2521）　第 1–5 周依次学习 C、数组、算法、内存与数据结构。完全零基础可先看第 0 周 Scratch。第 6 周 Python 留到会用 C 后再看。遇到专用库的 get_int 等函数时，另练一次标准 C 输入。网页和 SQL 暂缓。
 
 - **[Python Tutorial](https://docs.python.org/3/tutorial/)**（编程 · 3411）　已有 C 基础后学第 3–5、7、8、12 章。
 
 ## 数学基础
 
-- **[MIT 18.01SC](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/)**（数学 · 1A、1B）　1A、2B、3A，之后学 5B。
+- **[MIT 18.01SC](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/)**（数学 · 1A、1B）　先学单元 1A 求导、2B 优化、3A 定积分，再补第 4 单元积分技巧与 5B 泰勒级数。每小节独立做 3 道题。
 
 - **[MIT 18.06SC](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)**（数学 · 1A、1B）　Unit I 消元、矩阵乘法，Unit II 投影和特征值。
 
@@ -20,7 +20,7 @@
 
 ## AI 启蒙
 
-- **[CS50 AI](https://cs50.harvard.edu/ai/)**（AI · 3411）　先 Search、Knowledge、Uncertainty，再 Learning。
+- **[CS50 AI](https://cs50.harvard.edu/ai/)**（AI · 3411）　先 Search、Knowledge、Uncertainty，再依次学习 Optimization、Learning、Neural Networks、Language。
 
 - **[Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)**（AI · 9417、9444）　线性回归、分类、数据与过拟合，最后神经网络。
 
@@ -28,7 +28,7 @@
 
 ## 刷题与实战
 
-- **[HackerRank C](https://www.hackerrank.com/domains/c)**（实战 · 1511）　从输入输出到条件、循环、函数，稍后练指针。
+- **[HackerRank C](https://www.hackerrank.com/domains/c)**（实战 · 1511）　依次找 Hello World、Playing With Characters、Sum and Difference of Two Numbers、Functions、Conditional Statements 与 For Loop。稍后再练 Pointers 和 Bitwise Operators。
 
 - **[UNSW 第一周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/01/questions)**（实战 · 1511、2521）　先做本地编译，再看 2521 的 C 内存调试。
 
@@ -37,6 +37,8 @@
 ## 使用 MathSoc
 
 在 [UNSW MathSoc](https://www.unswmathsoc.org/resources) 选择 Revision Seminars Slides，再找 MATH1081、MATH1131/1141 或 MATH1231/1241。复习后进入 First Year Exam Bank 2026，限时完成对应的 Lab Test 练习。社团材料用于练习，范围以当期大纲为准。
+
+可以按文件名找 `MATH1081_Seminar_Term_1_2026.pdf` 和 `MATH1131_1141__Seminar_Term_1_2026.pdf`。学习 1B 时，找 MATH1231/1241 的 2026 T2 Algebra 和 Calculus 两份资料。先计时，再核对解法。校内提交和部分历史材料可能需要学校账号。
 
 ## 真实课程工具
 
