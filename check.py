@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""在 WSL、macOS 或 Linux 上运行 python3 check.py，离线检查四章示例。"""
+"""在 WSL、macOS 或 Linux 上运行 python3 check.py，离线检查 C 示例，可在命令末尾加章节号。"""
 
+import argparse
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,6 +41,135 @@ def examples():
         ("101", "Invalid score\n", 1),
         ("90.5", "Invalid score\n", 1),
         ("100\n" * 301, "Too many scores\n", 1),
+    ]
+
+    def bars(counts):
+        labels = ("0-19", "20-39", "40-59", "60-79", "80-100")
+        return "".join(f"{label}: {n}" + (" " + "*" * n if n else "") + "\n"
+                       for label, n in zip(labels, counts))
+
+    yield "chapter-05/histogram.c", [
+        ("", "No scores\n", 1),
+        ("0", bars([1, 0, 0, 0, 0]), 0),
+        ("100 100", bars([0, 0, 0, 0, 2]), 0),
+        ("19 20 39 40 59 60 79 80 99 100", bars([1, 2, 2, 2, 3]), 0),
+        ("0 19 20 79 80 80 100", bars([2, 1, 0, 1, 3]), 0),
+        (" ".join(map(str, range(101))), bars([20, 20, 20, 20, 21]), 0),
+        ("40 " * 300, bars([0, 0, 300, 0, 0]), 0),
+        ("0 " * 301, "Too many scores\n", 1),
+        ("-1", "Invalid score\n", 1),
+        ("101", "Invalid score\n", 1),
+        ("30 a", "Invalid score\n", 1),
+        ("85.5", "Invalid score\n", 1),
+    ]
+
+    yield "chapter-06/functions.c", [
+        ("49 50 51\n", "Passed: 2\nMin: 49\nMax: 51\n", 0),
+        ("80\n0 50 50 100", "Passed: 4\nMin: 0\nMax: 100\n", 0),
+        ("0", "Passed: 0\nMin: 0\nMax: 0\n", 0),
+        ("100 80 3", "Passed: 2\nMin: 3\nMax: 100\n", 0),
+        ("42 42", "Passed: 0\nMin: 42\nMax: 42\n", 0),
+        ("50\n" * 300, "Passed: 300\nMin: 50\nMax: 50\n", 0),
+        ("50\n" * 301, "Too many scores\n", 1),
+        ("", "No scores\n", 1),
+        ("-1", "Invalid score\n", 1),
+        ("101", "Invalid score\n", 1),
+        ("50 abc", "Invalid score\n", 1),
+        ("90.5", "Invalid score\n", 1),
+    ]
+
+    yield "chapter-07/words.c", [
+        ("", "Words: 0\n", 0),
+        ("  \t\r\n\v\f  ", "Words: 0\n", 0),
+        ("C", "Words: 1\n", 0),
+        ("  C   and\t\tAI   \n", "Words: 3\n", 0),
+        ("a\nb\n\nc d", "Words: 4\n", 0),
+        ("a\rb\vc\fd\r\n", "Words: 4\n", 0),
+        ("C,AI! don't re-read.", "Words: 3\n", 0),
+        ("reading\nnow", "Words: 2\n", 0),
+        ("computer science\n", "Words: 2\n", 0),
+        ("a" * 10000 + " end", "Words: 2\n", 0),
+        ("中英文 AI 学习", "Words: 3\n", 0),
+        ("123456 中　文", "Words: 2\n", 0),
+    ]
+
+    yield "chapter-08/records.c", [
+        ("", "No records\n", 1),
+        (" \t\n", "No records\n", 1),
+        ("7 0", "ID 7: 0\n", 0),
+        ("82 90\n4 100\n6 90", "ID 82: 90\nID 4: 100\nID 6: 90\n", 0),
+        ("0 60", "Invalid record\n", 1),
+        ("2 -1", "Invalid record\n", 1),
+        ("2 101", "Invalid record\n", 1),
+        ("7 80\n8", "Invalid record\n", 1),
+        ("5 60\nx 30", "Invalid record\n", 1),
+        ("14 20\n9 60\n14 77", "Duplicate ID\n", 1),
+        ("1 9 2 8 3 7 4 6 5 5", "ID 1: 9\nID 2: 8\nID 3: 7\nID 4: 6\nID 5: 5\n", 0),
+        ("1 9 2 8 3 7 4 6 5 5 6 4", "Too many records\n", 1),
+    ]
+
+    yield "chapter-09/update.c", [
+        ("205 94\n", "101 70\n205 94\n309 91\n", 0),
+        ("101 0", "101 0\n205 82\n309 91\n", 0),
+        ("309 100\n", "101 70\n205 82\n309 100\n", 0),
+        (" 205\t82  \n", "101 70\n205 82\n309 91\n", 0),
+        ("307 88", "Not found\n", 1),
+        ("0 13", "Invalid input\n", 1),
+        ("309 -1", "Invalid input\n", 1),
+        ("101 101", "Invalid input\n", 1),
+        ("205", "Invalid input\n", 1),
+        ("", "Invalid input\n", 1),
+        ("101 91.5", "Invalid input\n", 1),
+        ("205 70 80", "Invalid input\n", 1),
+    ]
+
+    yield "chapter-10/dynamic.c", [
+        ("", "Invalid count\n", 1),
+        ("-1\n", "Invalid count\n", 1),
+        ("1001\n", "Invalid count\n", 1),
+        ("999999999999999999999999", "Invalid count\n", 1),
+        ("0\n", "Empty\n", 0),
+        ("1 0", "0\n", 0),
+        ("3\n72\t0 100\n", "100 0 72\n", 0),
+        ("4 60 60 3 08 25", "8 3 60 60\n", 0),
+        ("1000\n" + "42\n" * 1000, "42 " * 999 + "42\n", 0),
+        ("3 41 20", "Invalid score\n", 1),
+        ("1 101", "Invalid score\n", 1),
+        ("2 11 40.5\n", "Invalid score\n", 1),
+    ]
+
+    yield "chapter-11/todo.c", [
+        ("", "", 0),
+        ("?\n-9\n?\nq\n", "Empty\nEmpty\n", 0),
+        ("+7\n?\n-7\n?", "Tasks: 7\nEmpty\n", 0),
+        ("+1\n+9999\n?\n-9999\n?\n", "Tasks: 9999 1\nTasks: 1\n", 0),
+        ("+1\n+2\n+3\n-2\n?\n-1\n?\n", "Tasks: 3 1\nTasks: 3\n", 0),
+        ("+2\n+1\n+2\n-2\n?\n-8\n?\n", "Tasks: 1 2\nTasks: 1 2\n", 0),
+        ("+8\nq\n?\n", "", 0),
+        ("+4\n?\n+0\n?\n", "Tasks: 4\nInvalid input\n", 1),
+        ("+03\n", "Invalid input\n", 1),
+        ("+7\n-\n", "Invalid input\n", 1),
+        ("+1\n+" + "9" * 200 + "\n", "Invalid input\n", 1),
+        ("+10000\n", "Invalid input\n", 1),
+        ("?x\n", "Invalid input\n", 1),
+        ("+4\n-4 \n", "Invalid input\n", 1),
+    ]
+
+    yield "chapter-12/review.c", [
+        ("", "Review: none\n", 0),
+        ("P5", "5: 1/1\nReview: none\n", 0),
+        ("F2 F1 F2 P1 P3 F5", "1: 1/2\n2: 0/2\n3: 1/1\n5: 0/1\nReview: 5 2\n", 0),
+        ("F1F2F3P2", "1: 0/1\n2: 1/2\n3: 0/1\nReview: 3 1\n", 0),
+        ("F1 P1 F1", "1: 1/3\nReview: 1\n", 0),
+        ("F2 F3 P2 P2\n", "2: 2/3\n3: 0/1\nReview: 3\n", 0),
+        ("F1\tF2\nF1", "1: 0/2\n2: 0/1\nReview: 2 1\n", 0),
+        ("F1P1" * 150, "1: 150/300\nReview: none\n", 0),
+        ("F1" * 301, "Too many events\n", 2),
+        ("F2 F", "Invalid input\n", 1),
+        ("F0", "Invalid input\n", 1),
+        ("P6", "Invalid input\n", 1),
+        ("F 2", "Invalid input\n", 1),
+        ("F1X1", "Invalid input\n", 1),
     ]
 
 
@@ -86,6 +216,13 @@ def check(compiler, directory, source, cases):
 
 
 def main():
+    projects = list(examples())
+    parser = argparse.ArgumentParser(description="编译并运行 UNSW-CS-AI 自测")
+    parser.add_argument("chapters", nargs="*", type=int, metavar="章节号",
+                        help="只检查指定章节，例如 5 9 11。留空则检查全部")
+    selected = set(parser.parse_args().chapters) or set(range(1, len(projects) + 1))
+    if not selected.issubset(range(1, len(projects) + 1)):
+        parser.error(f"章节号应在 1 到 {len(projects)} 之间。")
     compiler = shutil.which("cc")
     if not compiler:
         print("找不到 cc。Ubuntu / WSL 请安装 build-essential，"
@@ -95,7 +232,9 @@ def main():
     failed = 0
     try:
         with tempfile.TemporaryDirectory() as temp:
-            for source, cases in examples():
+            for i, (source, cases) in enumerate(projects, start=1):
+                if i not in selected:
+                    continue
                 if check(compiler, Path(temp), source, cases):
                     total += len(cases)
                 else:
@@ -106,7 +245,7 @@ def main():
     if failed:
         print(f"有 {failed} 个示例未通过。修复后重新运行 python3 check.py。")
         return 1
-    print(f"全部通过，共 4 个示例、{total} 个测试。")
+    print(f"全部通过，共 {len(selected)} 个示例、{total} 个测试。")
     return 0
 
 

@@ -36,11 +36,15 @@
 
 ## 怎样对照 COMP1511 的公开实验
 
-本手册的四个预习周可以根据基础放慢或加快。UNSW 2026 T3 实际课程推进得更快，下方按知识点对应，练习时不用强求同一周全部做完。
+本手册把 C 语言预习分成 8 周。下方周次指 UNSW 2026 T3 的教学周，进度与[预习计划](plan.md)不同。请按知识点找练习，先读题，再关掉讲义尝试。
 
 - [第 2 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/02/questions) 涵盖 C 输入输出、算术表达式、比较和 if。学完手册第 2、3 章后，读英文题面，分别列出输入、输出与边界。
 - [第 3 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/03/questions) 开始组合条件与 while 循环，也涉及枚举和结构体。先练习追踪循环变量。
 - [第 4 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/04/questions) 已涉及数组、结构体数组和函数。刚完成平均分项目的同学可以先思考，要按输入顺序重新查看所有成绩，需要保存什么数据？
+- [第 5 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/05/questions) 练二维数组、函数、文件结束和字符串。结合[第 5 章](../chapter-05/README.md)到[第 7 章](../chapter-07/README.md)，先在纸上标出行列，再追踪每一次读入。
+- [第 7 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/07/questions) 包含指针、字符和读到输入结束。学完[第 9 章](../chapter-09/README.md)，标出哪个函数拿到了地址，哪个位置的值会变。
+- [第 8 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/08/questions) 把结构体、指针、内存分配和链表连起来。结合[第 10 章](../chapter-10/README.md)和[第 11 章](../chapter-11/README.md)，逐个标出谁申请、谁释放。
+- [第 9 周实验](https://cgi.cse.unsw.edu.au/~cs1511/26T3/lab/09/questions) 有更复杂的链表操作，包括链表套链表。完成[第 12 章](../chapter-12/README.md)后，先画出只有两个外层节点、其中一个内层链表为空的情形。
 
 ## 使用 MathSoc
 

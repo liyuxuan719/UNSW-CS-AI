@@ -25,9 +25,13 @@
 | 英文题里的 justify、implement 分别要我做什么？ | [中英术语与课堂指令](guide/glossary.md) |
 | 到哪里找免费课程和数学练习？ | [12 组资源、推荐章节与 MathSoc 使用方法](guide/resources.md) |
 
-## 第一个月 · 每周写一个 C 程序
+## 前 8 周 · 从第一次编译到独立写链表
 
-每章有讲义、可编译的示例和 5 道不附答案的独立练习。建议先手算，自己写，再对照示例。第 5–36 章目前提供大纲和配套资源。
+第 1–12 章已提供完整讲义、可编译示例和每章 5 道不附答案的独立练习。建议先手算，自己写，再对照示例。第 13–36 章目前提供[学习大纲](guide/syllabus.md)、[周计划](guide/plan.md)和[配套资源](guide/resources.md)。
+
+刚学完循环？从[第 5 章数组](chapter-05/README.md)继续。已经能自己写链表？可以直接做[90 分钟自测卷（两页 A4，PDF）](downloads/C-week08-quiz.pdf)，再回到[第 12 章](chapter-12/README.md)复盘。
+
+### 第 1–4 周 · 每周写一个 C 程序
 
 | 阅读顺序 | 动手项目 | 读完试着解释 |
 | --- | --- | --- |
@@ -35,6 +39,19 @@
 | [第 2 章 · 变量、类型、输入输出](chapter-02/README.md) | [温度转换器](chapter-02/temperature.c) | 为什么只测 0 °C 会漏掉整数除法错误？ |
 | [第 3 章 · 条件判断](chapter-03/README.md) | [单车分段计费](chapter-03/fare.c) | 第 31 分钟的折扣适用于哪几分钟？ |
 | [第 4 章 · 循环与求和](chapter-04/README.md) | [平均分统计](chapter-04/average.c) | 输入零分和没有输入有什么区别？ |
+
+### 第 5–8 周 · 从一组成绩到一份会更新的错题清单
+
+| 周次 | 阅读顺序 | 动手项目 | 读完试着解释 |
+| --- | --- | --- | --- |
+| 05 | [第 5 章 · 数组](chapter-05/README.md) | [成绩直方图](chapter-05/histogram.c) | 满分 100 应该放进哪一格？ |
+| 06 | [第 6 章 · 函数](chapter-06/README.md) | [统计达标人数与极值](chapter-06/functions.c) | 数组传进函数时，为什么还要传长度？ |
+| 06 | [第 7 章 · 字符与字符串](chapter-07/README.md) | [单词统计器](chapter-07/words.c) | 一个词分两次读入，会数两遍吗？ |
+| 07 | [第 8 章 · 结构体](chapter-08/README.md) | [学生成绩册](chapter-08/records.c) | 怎样让学号和分数始终对应？ |
+| 07 | [第 9 章 · 指针](chapter-09/README.md) | [按学号原地改分](chapter-09/update.c) | 函数改完分数，调用者能看到吗？ |
+| 08 | [第 10 章 · 动态内存](chapter-10/README.md) | [倒序输出成绩](chapter-10/dynamic.c) | 读到一半出错，谁来释放内存？ |
+| 08 | [第 11 章 · 单向链表](chapter-11/README.md) | [待办清单](chapter-11/todo.c) | 删掉第一个节点后，谁接替它？ |
+| 08 | [第 12 章 · C 综合项目](chapter-12/README.md) | [错题清单](chapter-12/review.c) | 同一题连错两次，记录和清单分别怎么变？ |
 
 ## 在自己的电脑上检查示例
 
@@ -44,13 +61,19 @@
 python3 check.py
 ~~~
 
-脚本在临时目录编译 4 个示例，逐项比对输出、错误信息和退出状态，不需要联网。正常结束会显示 **全部通过，共 4 个示例、31 个测试**。它只检查示例，不会给 20 道独立练习评分。没有 Python 也可以直接按各章的输入输出表手动验证。
+脚本在临时目录编译 12 个示例，逐项比对输出、错误信息和退出状态，不需要联网。正常结束会显示 **全部通过，共 12 个示例、131 个测试**。它只检查示例，不会给 60 道独立练习评分。没有 Python 也可以按各章的输入输出表手动验证。
+
+想集中练数组和链表，可以在命令后列出章节号。下面这条命令只检查第 5 章和第 11 章。
+
+~~~bash
+python3 check.py 5 11
+~~~
 
 想看看测试能抓住什么错误？先复制一份解压目录，在副本的 `chapter-02/temperature.c` 把 `9.0 / 5.0` 换成 `9 / 5`，重新运行测试。根据第一条失败提示修复，再跑一次。
 
 ## 下载保存
 
-[离线资料包 ZIP](downloads/UNSW-AI-pack.zip)　·　[140 天打卡表 Excel](downloads/UNSW-AI.xlsx)　·　[单页离线手册 HTML](downloads/UNSW-guide.html)
+[离线资料包 ZIP](downloads/UNSW-AI-pack.zip)　·　[140 天打卡表 Excel](downloads/UNSW-AI.xlsx)　·　[单页离线手册 HTML](downloads/UNSW-guide.html)　·　[第 8 周自测卷 PDF](downloads/C-week08-quiz.pdf)
 
 点击文件后选择 **Download raw file**。解压后用浏览器打开 `UNSW-guide.html` 即可离线阅读。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。网页复选框仅供对照，个人进度请保存在自己的副本里。
 

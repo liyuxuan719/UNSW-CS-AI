@@ -44,7 +44,7 @@ cc -std=c11 -Wall -Wextra seats.c -o seats && ./seats
 | `seats = seats - 3;` | 取旧值 12，减去 3 | 9 |
 | `seats = seats + 1;` | 取旧值 9，加上 1 | 10 |
 
-**变量（variable）**有名字、有类型，可以在程序执行过程中保存不同的值。这里的 `int` 指整数类型，`seats` 是自己取的名字。创建变量时给它起始值叫初始化（initialisation）。之后用 `=` 更新它叫赋值（assignment）。
+**变量（variable）** 有名字、有类型，可以在程序执行过程中保存不同的值。这里的 `int` 指整数类型，`seats` 是自己取的名字。创建变量时给它起始值叫初始化（initialisation）。之后用 `=` 更新它叫赋值（assignment）。
 
 数学里看到 `x = x + 1` 会觉得矛盾。在 C 中，先取右边旧值加 1，再把结果写回左边。要比较两个数是否相等，写 `==`，第三章再练。
 
