@@ -40,7 +40,7 @@ function outputBuffer(emit) {
   return { stdout: write('stdout'), stderr: write('stderr'), flush };
 }
 
-async function runProgram({ code, stdin = '', files = {}, args = [], assets }, emit) {
+async function runProgram({ code, stdin = '', files = {}, args = [], cases, assets }, emit) {
   // The memory wrapper checks instanceof SharedArrayBuffer unconditionally.
   // No shared memory or threads are used in this driver.
   if (typeof globalThis.SharedArrayBuffer === 'undefined') {
@@ -68,15 +68,7 @@ async function runProgram({ code, stdin = '', files = {}, args = [], assets }, e
     code,
     language: 'C',
     fileName: 'main.c',
-    compileArgs: [
-      ...CLANG_DRIVER_DEFAULT_ARGS,
-      '-std=c11',
-      '-O0',
-      '-Wall',
-      '-Wextra',
-      '-ferror-limit',
-      '8',
-    ],
+    compileArgs: [...CLANG_DRIVER_DEFAULT_ARGS, '-std=c11', '-O0', '-Wall', '-Wextra', '-ferror-limit', '8'],
     maxWasmMemoryBytes,
     log: true,
   });
@@ -86,36 +78,53 @@ async function runProgram({ code, stdin = '', files = {}, args = [], assets }, e
     if (!diagnostics.length)
       emit(
         'stderr',
-        build.logRecords?.find((r) => r.level === 'error')?.message ||
-          'C 编译失败，请检查程序入口和语法。',
+        build.logRecords?.find((r) => r.level === 'error')?.message || 'C 编译失败，请检查程序入口和语法。',
       );
     return null;
   }
 
   emit('phase', '正在运行');
-  const output = outputBuffer(emit);
-  try {
-    const result = await executeBrowserClangArtifact(build.artifact, {
-      programName: 'main',
-      args,
-      files: Object.entries(files).map(([path, contents]) => ({ path, contents })),
-      stdin: () => {
-        const chunk = stdin;
-        stdin = null;
-        return chunk || null;
-      },
-      stdout: output.stdout,
-      stderr: output.stderr,
-      maxWasmMemoryBytes,
-    });
-    return result.exitCode;
-  } catch (err) {
-    output.flush();
-    emit('stderr', '运行时错误：' + err.message + '\n');
-    return 1;
-  } finally {
-    output.flush();
+  async function executeOnce(input, write) {
+    const output = outputBuffer(write);
+    try {
+      const result = await executeBrowserClangArtifact(build.artifact, {
+        programName: 'main',
+        args,
+        files: Object.entries(files).map(([path, contents]) => ({ path, contents })),
+        stdin: () => {
+          const chunk = input;
+          input = null;
+          return chunk || null;
+        },
+        stdout: output.stdout,
+        stderr: output.stderr,
+        maxWasmMemoryBytes,
+      });
+      return result.exitCode;
+    } catch (err) {
+      output.flush();
+      write('stderr', '运行时错误：' + err.message + '\n');
+      return 1;
+    } finally {
+      output.flush();
+    }
   }
+  if (!cases) return executeOnce(stdin, emit);
+
+  // Compile once. Create fresh WebAssembly state, stdin and files per test.
+  // Only the first counterexample leaves this worker.
+  for (let i = 0; i < cases.length; i++) {
+    emit('phase', '测试 ' + (i + 1) + ' / ' + cases.length);
+    const test = cases[i];
+    const output = { stdout: '', stderr: '' };
+    const status = await executeOnce(test.data, (stream, text) => {
+      output[stream] += text;
+    });
+    if (status !== test.status || output.stdout !== test.expected || output.stderr) {
+      return { passed: i, status, ...output };
+    }
+  }
+  return { passed: cases.length };
 }
 
 globalThis.runProgram = runProgram;

@@ -6,11 +6,24 @@
 
 [从零开始](https://liyuxuan719.github.io/UNSW-CS-AI/#chapter1)　·　[在线编程](https://liyuxuan719.github.io/UNSW-CS-AI/#play)　·　[测测自己的基础](https://liyuxuan719.github.io/UNSW-CS-AI/#placement)　·　[做随堂自测](https://liyuxuan719.github.io/UNSW-CS-AI/#practice)　·　[查 C 报错](https://liyuxuan719.github.io/UNSW-CS-AI/#errors)　·　[检查我的 C 练习](practice/README.md)
 
+### V2.0 · 今天怎么学
+
+| 想做什么 | 直接打开 | 使用方法 |
+| --- | --- | --- |
+| 每天按自己的节奏预习 | [今日任务](https://liyuxuan719.github.io/UNSW-CS-AI/#today) | 选 15–300 分钟和学习方向。先复习到期题，再根据入门测试、阅读位置和完成情况安排新内容。 |
+| 检查概念是否掌握 | [300 道分级题](https://liyuxuan719.github.io/UNSW-CS-AI/#bank) · [错题复习](https://liyuxuan719.github.io/UNSW-CS-AI/#review) | 每章都有基础、进阶、挑战三档原创单选题。作答后看解析，答错后按第 1、3、7、14、30 天复习。 |
+| 亲手写 C 程序 | [在线自动判题](https://liyuxuan719.github.io/UNSW-CS-AI/#judge) | 第 2–12 章的 41 道编程题共用 263 组测试。失败时对照输入、预期和实际输出。 |
+| 跟着代码看每一步 | [指针](https://liyuxuan719.github.io/UNSW-CS-AI/#motion-pointers) · [链表](https://liyuxuan719.github.io/UNSW-CS-AI/#motion-list) · [排序](https://liyuxuan719.github.io/UNSW-CS-AI/#motion-sort) · [图搜索](https://liyuxuan719.github.io/UNSW-CS-AI/#motion-search) | 先猜下一步，再单步播放。对照图里的变化和当前代码行。 |
+| 回顾一周学习 | [日历与雷达图](https://liyuxuan719.github.io/UNSW-CS-AI/#progress) · [笔记与收藏](https://liyuxuan719.github.io/UNSW-CS-AI/#notes) | 点击日期看当天的活动。雷达图按六个方向展示首次答对率和题量。可以在讲义或单选题页面写笔记。 |
+| 通勤时离线学习 | [安装与离线](https://liyuxuan719.github.io/UNSW-CS-AI/#install) | 首次联网打开，确认显示「可离线阅读」。要离线判题或编程，请提前保存编辑器及对应语言包。 |
+
+**第一次用可以从这里试起。** 打开[第 9 章指针动画](https://liyuxuan719.github.io/UNSW-CS-AI/#motion-pointers)，看清地址与值的区别，再做[本章分级题](https://liyuxuan719.github.io/UNSW-CS-AI/#bank-9)。学有余力时试试[第 9.2 题](https://liyuxuan719.github.io/UNSW-CS-AI/#judge-9.2)。以上练习均用于个人预习，和学校正式考核分开。
+
 **想直接写代码？** 打开 [C 热身](https://liyuxuan719.github.io/UNSW-CS-AI/#play-c) 或 [Python 热身](https://liyuxuan719.github.io/UNSW-CS-AI/#play-py)，点「运行代码」，再把标准输入里的 5 改成 2 试试。网站提供 22 个 C 示例和 6 个 Python 示例，包括[第 36 章的 NumPy 项目](https://liyuxuan719.github.io/UNSW-CS-AI/#play-36)。[查看使用指南](https://github.com/liyuxuan719/UNSW-CS-AI/tree/main/playground)
 
 代码在浏览器里运行，不上传。第一次运行需要联网加载环境，C 约 30 MB，Python 约 9 MB。每个示例的草稿分别保存在当前浏览器，重要代码请下载保存。正式作业仍须使用课程指定的测试和提交环境。
 
-手机和电脑都可以直接打开，无需注册。站内可以搜索讲义、切换深色模式、勾选 140 天的学习计划。学习进度和错题保存在当前浏览器。换设备或清除浏览器数据前，请在[我的进度](https://liyuxuan719.github.io/UNSW-CS-AI/#progress)导出记录，在新设备上导入。分享链接不会携带个人进度。
+手机和电脑都可以直接打开，无需注册。站内可以搜索讲义、切换深色模式、勾选 140 天的学习计划。进度、错题、笔记和收藏保存在当前浏览器，不会自动跨设备同步。换设备或清除浏览器数据前，请在[我的进度](https://liyuxuan719.github.io/UNSW-CS-AI/#progress)导出记录，在新设备上导入。进度文件包含笔记，请妥善保管。代码草稿需单独下载。分享链接不会携带个人进度。
 
 选了 AI 方向，开学前该先学 Python 还是 C？第一周的实验里，`dcc`、`autotest` 和提交作业又有什么区别？
 

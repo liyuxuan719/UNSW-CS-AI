@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 from subprocess import run
 import zipfile
+from judge import judge_data
+from pwa import finish_pwa
 
 WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
@@ -213,6 +215,28 @@ def playground():
     return dict(engines=engines, demos=demos, queue=read("chapter-36/queue.csv"))
 
 
+def bank():
+    questions = []
+    for part, lo in (("c", 1), ("math", 13), ("advanced", 25)):
+        items = json.loads(read(WEB / "bank" / (part + ".json")))
+        assert len(items) == 100, part
+        for q in items:
+            assert lo <= q["ch"] < lo + 12 and q["level"] in (1, 2, 3)
+            assert len(q["options"]) == len(set(q["options"])) == 3 and q["answer"] in range(3)
+            assert all(
+                isinstance(x, str) and x.strip()
+                for x in [q["q"], q["why"], q["hint"], *q["options"]]
+            )
+        questions.extend(items)
+    assert len(set(q["q"].strip() for q in questions)) == 300
+    for n in range(1, 37):
+        group = [q for q in questions if q["ch"] == n]
+        assert len(group) >= 8 and all(
+            sum(q["level"] == level for q in group) >= 2 for level in range(1, 4)
+        ), n
+    return sorted(questions, key=lambda q: q["ch"])
+
+
 def build():
     book = {slug: render(path, slug) for path, slug in pages.items()}
     for path, slug in files.items():
@@ -232,6 +256,7 @@ def build():
     labs = {k: read(p) for p, k in links.items() if k.endswith("Lab")}
     downloads = [[Path(p).name, base64.b64encode(Path(p).read_bytes()).decode()] for p in attach]
     data = {key: data_file(key) for key in ("errors", "placement", "quiz")}
+    data.update(bank=bank(), judge=judge_data())
     data.update(book=book, chapters=chapters, labs=labs, downloads=downloads, **playground())
     if not preview:
         ids = set(links.values()) | {f"dl{n}" for n in range(len(attach))}
@@ -249,14 +274,33 @@ def build():
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     out = (
         read(WEB / "template.html")
-        .replace("/*STYLE*/", read(WEB / "style.css") + "\n" + read(WEB / "play.css"))
+        .replace(
+            "/*STYLE*/",
+            "\n".join(
+                read(WEB / (part + ".css"))
+                for part in ["style", "play", "study", "animations", "judge", "pwa"]
+            ),
+        )
         .replace("<!--ART-->", illustration)
         .replace(
-            "/*APP*/", "\n".join(read(WEB / part) for part in ["runner.js", "play.js", "app.js"])
+            "/*APP*/",
+            "\n".join(
+                read(WEB / part)
+                for part in [
+                    "runner.js",
+                    "play.js",
+                    "study.js",
+                    "animations.js",
+                    "judge.js",
+                    "pwa.js",
+                    "app.js",
+                ]
+            ),
         )
         .replace("<!--DATA-->", payload)
     )
     Path("index.html").write_text(out, encoding="utf-8")
+    finish_pwa()
     if not preview:
         pack()
 

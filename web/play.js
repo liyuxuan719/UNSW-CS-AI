@@ -123,7 +123,7 @@ function playView(hash) {
  <details class="reference" ${reference === null ? 'hidden' : ''}><summary>原示例的参考输出 ${icon('down', 14)}</summary>
  <pre>${esc(reference ?? '')}</pre></details></section>
  </div></div>
- <div class="tipRow"><span class="tipLabel">${icon('ai', 17)}试一试</span><span>${esc(tip)}</span>${chapter ? `<a href="#chapter${chapter}">第 ${chapter} 章讲义 ${icon('next', 15)}</a>` : ''}</div>
+ <div class="tipRow"><span class="tipLabel">${icon('ai', 17)}试一试</span><span>${esc(tip)}</span>${isC ? '<a href="#judge">C 练习在线判题 →</a>' : ''}${chapter ? `<a href="#chapter${chapter}">第 ${chapter} 章讲义 ${icon('next', 15)}</a>` : ''}</div>
  <details class="tips"><summary>运行说明与常见问题 ${icon('down', 15)}</summary>
  <ul><li>适合单文件程序。先在「标准输入」里填好所有数据，再点运行。程序读到末尾会遇到 EOF（输入结束），运行中不能继续键入。命令行参数按空白分隔。</li>
  <li>${isC ? 'C 代码在 Clang 中编译成 WebAssembly，提供 WASI 环境，指针宽度为 32 位。部分系统调用、编译诊断与学校 Linux 上的 dcc 不同。' : '内置 CPython 和 NumPy，使用 Pyodide 提供的标准库子集。第 36 章示例会自动加载 queue.csv。无法联网安装其他库。'} 每次运行都从新的环境开始，临时文件不会保留。</li>
@@ -136,6 +136,8 @@ function playView(hash) {
 
 function diagnosticFor(lang, output, exit) {
   if (lang === 'c') {
+    if (/function signature mismatch: (read|write)\b/.test(output))
+      return '函数名与运行环境的系统函数冲突。请把自定义的 read 或 write 改为 read_student 或 write_student，并同步修改调用处。';
     if (/expected ';'/.test(output)) return '检查这一行和上一行末尾，是否缺少英文分号 ; 。';
     if (/undeclared identifier/.test(output)) return '检查变量是否已经声明，注意变量名的大小写和作用域。';
     if (/expected '}'/.test(output)) return '从报错位置向前看，每个左花括号都需要对应的右花括号。';

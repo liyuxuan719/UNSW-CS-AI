@@ -56,10 +56,16 @@ const groups = [
 ];
 const nav = {
   start: ['学习首页', 'home'],
+  today: ['今日任务', 'clock'],
   catalog: ['全部章节', 'book'],
+  progress: ['我的进度', 'graph'],
+  notes: ['笔记与收藏', 'heart'],
+  bank: ['分级题库', 'list'],
+  review: ['错题复习', 'flag'],
+  judge: ['C 自动判题', 'test'],
   play: ['在线编程', 'terminal'],
   practice: ['练习中心', 'edit'],
-  progress: ['我的进度', 'graph'],
+  motion: ['算法动画', 'nodes'],
   plan: ['学习计划', 'calendar'],
   placement: ['入门测试', 'test'],
   errors: ['C 报错速查', 'bug'],
@@ -67,6 +73,7 @@ const nav = {
   courses: ['选课地图', 'map'],
   glossary: ['中英术语', 'list'],
   downloads: ['资料下载', 'download'],
+  install: ['安装与离线', 'download'],
 };
 const extraTitles = {
   mathLab: '数学实验',
@@ -77,6 +84,7 @@ const extraTitles = {
   exam: '综合模拟考',
   check: 'C 练习自动检查',
   report: '测试报告',
+  drill: '答题练习',
 };
 function title(id) {
   if (/^chapter\d+$/.test(id))
@@ -86,15 +94,31 @@ function title(id) {
   return nav[id]?.[0] || extraTitles[id] || '学习首页';
 }
 let state = { done: [], answers: {}, ticks: {}, places: [], seconds: 0, last: 0, anchor: '', theme: '' };
-let canStore = true;
+let canStore = true,
+  protectedCopy = '';
 try {
-  Object.assign(state, JSON.parse(localStorage.getItem(key) || '{}'));
+  const raw = localStorage.getItem(key);
+  if (raw) {
+    try {
+      const loaded = JSON.parse(raw);
+      const records = study.load(loaded.study, loaded.answers || {});
+      if (!Array.isArray(loaded.done) || !Array.isArray(loaded.places)) throw Error('format');
+      Object.assign(state, loaded, { study: records });
+    } catch {
+      // Do not let a timer or automatic plan generation overwrite unreadable data.
+      protectedCopy = raw;
+      canStore = false;
+    }
+  }
 } catch {
   canStore = false;
 }
+state.study ??= study.zero();
 function save() {
+  if (protectedCopy) return;
   try {
     localStorage.setItem(key, JSON.stringify(state));
+    canStore = true;
   } catch {
     canStore = false;
   }
@@ -122,22 +146,30 @@ function applyTheme() {
 }
 function sidebar(id) {
   const current =
-    id.startsWith('chapter') || id === 'syllabus'
-      ? 'catalog'
-      : id.startsWith('task') || ['quiz', 'exam', 'check'].includes(id)
-        ? 'practice'
-        : id.endsWith('Lab')
-          ? 'labs'
-          : id === 'report'
-            ? 'placement'
-            : id;
+    id === 'drill'
+      ? 'bank'
+      : id.startsWith('chapter') || id === 'syllabus'
+        ? 'catalog'
+        : id.startsWith('task') || ['quiz', 'exam', 'check'].includes(id)
+          ? 'practice'
+          : id.endsWith('Lab')
+            ? 'labs'
+            : id === 'report'
+              ? 'placement'
+              : id;
   $('side').innerHTML =
-    `<a href="#start" class="brand"><svg viewBox="0 0 44 44" width="41" height="41" aria-hidden="true"><rect x="1" y="1" rx="12" width="42" height="42" fill="#126853"/><path d="M7 13q7-1 14 3v19q-7-5-14-4zM37 13q-7-1-14 3v19q7-5 14-4z" fill="#fff"/><path d="m28 6 1.5 4L34 11l-4.5 1.4-1.5 4L26.5 12l-4-1 4-1Z" fill="#ffd76c"/><path d="m15 18-4 3 4 4m14-7 4 3-4 4" fill="none" stroke="#126853" stroke-width="2"/></svg><span>UNSW CS <b>·</b> AI<small>中文预习手册</small></span></a>
+    `<a href="#start" class="brand"><svg viewBox="0 0 44 44" width="41" height="41" aria-hidden="true"><rect x="1" y="1" rx="12" width="42" height="42" fill="#126853"/><path d="M7 13q7-1 14 3v19q-7-5-14-4zM37 13q-7-1-14 3v19q7-5 14-4z" fill="#fff"/><path d="m28 6 1.5 4L34 11l-4.5 1.4-1.5 4L26.5 12l-4-1 4-1Z" fill="#ffd76c"/><path d="m15 18-4 3 4 4m14-7 4 3-4 4" fill="none" stroke="#126853" stroke-width="2"/></svg><span>UNSW CS <b>·</b> AI<small>中文预习手册 · V2.0</small></span></a>
  <nav>${Object.entries(nav)
    .map(
-     ([slug, [name, sym]], i) =>
-       (i === 5 ? '<small>学习工具</small>' : i === 9 ? '<small>参考资料</small>' : '') +
-       `<a href="#${slug}" ${current === slug ? 'aria-current="page"' : ''}>${icon(sym)}${name}${slug === 'catalog' ? '<em>36</em>' : ''}</a>`,
+     ([slug, [name, sym]]) =>
+       (slug === 'bank'
+         ? '<small>练习与实战</small>'
+         : slug === 'plan'
+           ? '<small>学习工具</small>'
+           : slug === 'courses'
+             ? '<small>参考资料</small>'
+             : '') +
+       `<a href="#${slug}" ${current === slug ? 'aria-current="page"' : ''}>${icon(sym)}${name}${slug === 'catalog' ? '<em>36</em>' : slug === 'bank' ? '<em>300</em>' : slug === 'review' && study.due().length ? '<em>' + study.due().length + '</em>' : ''}</a>`,
    )
    .join('')}</nav>
  <a class="repo" target="_blank" rel="noopener" href="${repo}">${icon('git')}GitHub 仓库${icon('external', 16)}</a>`;
@@ -185,11 +217,13 @@ function home() {
  <div class="actions"><a class="btn primary" href="#${esc(link)}">${n ? (state.last ? '继续学习' : '开始学习') : '查看学习进度'}${icon('arrow', 18)}</a>
  <a class="subtle" href="#placement">${icon('test', 17)}入门测试</a></div></div>
  <div class="art" aria-hidden="true">${$('illustration').innerHTML}</div></section>
- <div class="columns"><section>${section('学习路线', 'catalog', '全部章节')}
+ <div class="columns"><section>${section('今日任务', 'today', '调整安排')}${study.taskList(true)}
+ ${section('学习路线', 'catalog', '全部章节')}
  <div class="box">${groups.map((g, i) => groupRows(g, i)).join('')}</div></section>
  <section>${section('我的进度', 'progress', '查看详情')}<div class="box stat">${ring()}
  <div class="divide"><span>答对自测 <b>${solved()} / 36</b></span><span>完成计划 <b>${ticks()} / 140</b></span></div></div>
- ${section('常用入口')}<div class="box quick">${row('play', '在线编程 · C 和 Python', 'terminal') + row('plan', '20 周学习计划', 'calendar') + row('courses', 'UNSW 选课地图', 'map') + row('labs', '数学与 AI 实验', 'lab')}</div></section></div>`;
+ ${section('练习与实战')}<div class="box quick">${row('bank', '分级题库', 'test', '已练 ' + study.countDone() + ' / 300 道') + row('judge', 'C 自动判题', 'terminal', '已通过 ' + study.passed() + ' / 41 道') + row('review', '错题复习', 'clock', '今天到期 ' + study.due().length + ' 道') + row('motion', '编程与算法动画', 'nodes')}</div>
+ ${section('常用入口')}<div class="box quick">${row('play', '在线编程 · C 和 Python', 'terminal') + row('notes', '笔记与收藏', 'heart') + row('install', '安装到手机与离线学习', 'download') + row('plan', '20 周学习计划', 'calendar')}</div></section></div>`;
 }
 function pageView(id) {
   const n = id.startsWith('chapter') ? Number(id.slice(7)) : 0;
@@ -201,10 +235,13 @@ function pageView(id) {
   const checkLink = n >= 2 && n <= 12 ? '<a class="btn" href="#check">检查我的 C 程序</a>' : '';
   const demo = data.demos.find((e) => e.chapter === n || e.source === id);
   const launch = demo ? `<a class="openCode" href="#play-${demo.chapter}">${playIcon()} 运行示例</a>` : '';
+  const motion = { 9: 'pointers', 11: 'list', 27: 'sort', 29: 'search' }[n];
+  const exercise = Object.keys(data.judge).find((k) => k.startsWith(n + '.'));
   const tools = n
     ? `<div class="chapterActions"><a href="#catalog">${icon('book', 16)}章节目录</a>
  <a href="#task${n}">${icon('edit', 16)}随堂自测</a>
- ${launch}<button data-complete="${n}" aria-pressed="${done(n)}">${icon('check', 17)}${done(n) ? '已学完' : '标记学完'}</button></div>`
+ ${launch}<button data-complete="${n}" aria-pressed="${done(n)}">${icon('check', 17)}${done(n) ? '已学完' : '标记学完'}</button></div>
+  <div class="v2-links"><a href="#bank-${n}">本章分级题</a>${exercise ? `<a href="#judge-${exercise}">在线判题</a>` : ''}${motion ? `<a href="#motion-${motion}">分步动画</a>` : ''}</div>${study.notepad(id)}`
     : '';
   const download = id.startsWith('file')
     ? `<div class="sourceButtons">${launch}<button class="btn" data-source="${id}">${icon('download', 16)}下载源文件</button></div>`
@@ -239,8 +276,10 @@ function initBook(id) {
     cb.checked = !!state.ticks[item];
     cb.disabled = false;
     cb.onchange = () => {
-      if (cb.checked) state.ticks[item] = 1;
-      else delete state.ticks[item];
+      if (cb.checked) {
+        state.ticks[item] = 1;
+        study.bump('checks');
+      } else delete state.ticks[item];
       save();
       if ($('planStatus'))
         $('planStatus').textContent =
@@ -282,9 +321,9 @@ function initBook(id) {
 }
 function practice() {
   return (
-    heading('练习中心', '学完一章先做一道随堂自测。做错的题会进入错题本，重做答对后自动移出。') +
-    `<div class="box quick">${row('play', '在线编程', 'terminal', '直接运行和修改 C、Python 教材程序') + row('check', '检查我的 C 程序', 'terminal', '41 道章末题 · 263 个用例 · 在电脑上运行')}
- ${row('progress', '错题本', 'edit', wrong().length + ' 道待复习') + row('quiz', '数学自测卷', 'math', '第 9–12 周') + row('exam', '综合模拟考', 'test', '第 20 周 · 编程、数学和英文报告')}</div>
+    heading('练习中心', '学完一章先做一道随堂自测。答错的题会保留记录，按间隔安排复习。') +
+    `<div class="box quick">${row('bank', '300 道分级题', 'list', '基础、进阶和挑战') + row('judge', 'C 自动判题', 'terminal', '在线提交 41 道章末题') + row('play', '在线编程', 'terminal', '直接运行和修改 C、Python 教材程序') + row('check', '检查我的 C 程序', 'terminal', '41 道章末题 · 263 个用例 · 在电脑上运行')}
+ ${row('review', '错题复习', 'edit', study.due().length + ' 道到期') + row('quiz', '数学自测卷', 'math', '第 9–12 周') + row('exam', '综合模拟考', 'test', '第 20 周 · 编程、数学和英文报告')}</div>
  ${section('随堂自测', 'placement', '入门测试')}<div class="box">${quiz.map(({ ch: n }) => `<a class="line" href="#task${n}"><span class="num">${pad(n)}</span><span class="rowLabel">${chapters[n - 1][1]}</span><small class="${correct(n) ? 'passed' : ''}">${correct(n) ? '已答对' : n in state.answers ? '待复习' : '未作答'}</small>${icon('next', 16)}</a>`).join('')}</div>`
   );
 }
@@ -317,7 +356,7 @@ function question(n, diagnose = false) {
  <div class="eyebrow">${diagnose ? '入门测试 · 单选' : '第 ' + n + ' 章 · ' + esc(chapters[n - 1][1])}</div><h1>${esc(q.q)}</h1>
  ${q.options.map((v, i) => `<button class="option ${answered ? (q.answer === i ? 'yes' : selected === i ? 'no' : '') : ''}" data-answer="${i}" ${answered ? 'disabled' : ''}><b>${String.fromCharCode(65 + i)}</b><span>${esc(v)}</span>${selected === i ? icon(ok ? 'check' : 'close') : ''}</button>`).join('')}
  ${answered ? why : diagnose ? '' : q.hints.map((hint, i) => `<details class="hint"><summary>提示 ${i + 1} · ${i ? '检查易错点' : '先想一想'}</summary><p>${esc(hint)}</p></details>`).join('')}
- <div class="actions">${bottom}</div></section></div>`;
+ <div class="actions">${bottom}</div></section>${diagnose ? '' : study.notepad('q' + n)}</div>`;
 }
 function report() {
   return (
@@ -342,7 +381,7 @@ function report() {
  <p>${esc(q.why)}</p><a href="#chapter${q.ch}">回看第 ${q.ch} 章 →</a></details>`,
       )
       .join('')}</div>
- <div class="actions"><button class="btn" data-restart>重新测试</button><a class="btn primary" href="#plan">安排学习计划</a></div>`
+ <div class="actions"><button class="btn" data-restart>重新测试</button><a class="btn primary" href="#today">查看今日任务</a><a class="btn" href="#plan">20 周计划</a></div>`
   );
 }
 function progress() {
@@ -354,14 +393,14 @@ function progress() {
     ) +
     `<div class="box metrics">${ring()}<div><b>${solved()} / 36</b><small>答对自测</small></div><div><b>${ticks()} / 140</b><small>已勾选计划</small></div>
  <div><b>${Math.floor(totalMinutes / 60)} 时 ${totalMinutes % 60} 分</b><small>在学习页的活跃时间</small></div></div>
- ${section('错题本', 'practice', '去练习')}<div class="box quick">${
+ ${study.insights()}${section('上次答错的随堂题', 'review', '全部错题')}<div class="box quick">${
    wrong()
      .map((n) => row('task' + n, esc(title('chapter' + n)), 'edit'))
      .join('') || '<p class="empty">目前没有待复习的随堂自测题。</p>'
  }</div>
  ${section('章节记录', 'catalog', '全部章节')}<div class="box quick">${groups.map(([a, b, name, , symbol]) => row('chapter' + (chapters.slice(a - 1, b).find(([num]) => !done(+num))?.[0] * 1 || a), name, symbol, state.done.filter((n) => a <= n && n <= b).length + ' / ' + (b - a + 1) + ' 章')).join('')}</div>
  <div class="actions"><button class="btn" data-export>导出进度</button><button data-import class="btn">导入进度</button><input id="importer" type="file" hidden accept=".json">
- <button class="btn" data-reset>清空进度</button></div><p class="muted">仅统计讲义、练习与实验页面在前台活跃的时间。导出的文件包含题目选择与进度，请自行保管。</p>`
+ <button class="btn" data-reset>清空进度</button></div><p class="muted">仅统计讲义、练习与实验页面在前台活跃的时间。导出的文件包含笔记、收藏、作答记录、任务与进度，请自行保管。编辑器草稿需另行下载。</p>`
   );
 }
 function restore(input) {
@@ -385,8 +424,11 @@ function restore(input) {
     !inRange(input.seconds, 0, 1e9)
   )
     throw Error('format');
-  if (!confirm('用所选文件覆盖本机的学习进度？')) return;
+  const extra = study.load(input.study, input.answers);
+  if (!confirm('用所选文件覆盖本机的学习进度、笔记与收藏？')) return;
+  protectedCopy = '';
   state = {
+    study: extra,
     answers: input.answers,
     done: [...new Set(input.done)],
     places: input.places,
@@ -405,7 +447,7 @@ function restore(input) {
   step = Math.min(11, state.places.length);
   save();
   render();
-  notify('已导入进度');
+  notify(canStore ? '已导入进度' : '仅本次导入成功，浏览器无法保存，请保留备份。');
 }
 function errorPage() {
   return (
@@ -428,8 +470,8 @@ function errorPage() {
   );
 }
 const labs = () =>
-  heading('交互实验', '先写下预测，再改变条件。两个实验均可离线运行。') +
-  `<div class="box quick">${row('mathLab', '微积分的几何意义', 'math', '第 14、16、17 章 · 旋转、切线与面积') + row('queueLab', '打印机前还要等多久？', 'ai', '第 36 章 · 用模拟数据比较三个模型，再查看测试结果')}</div>`;
+  heading('交互实验', '先写下预测，再改变条件。动画和实验均可离线运行。') +
+  `<div class="box quick">${row('motion', '编程与算法动画', 'nodes', '指针、链表、排序与图搜索') + row('mathLab', '微积分的几何意义', 'math', '第 14、16、17 章 · 旋转、切线与面积') + row('queueLab', '打印机前还要等多久？', 'ai', '第 36 章 · 用模拟数据比较三个模型，再查看测试结果')}</div>`;
 function downloads() {
   const htmlDownload =
     location.protocol === 'file:'
@@ -443,6 +485,7 @@ function downloads() {
       '保存学习站后，讲义、公式、实验和自测可离线使用。个人答题记录不会包含在下载文件中。',
     ) +
     `<div class="box quick">
+ ${row('install', '安装与离线', 'download', '添加到手机主屏幕，按需下载编程环境')}
  <a class="line" href="${location.protocol === 'file:' ? repo + '/raw/refs/heads/main/' : ''}downloads/UNSW-AI-pack.zip" download>${icon('download')}完整资料包 ZIP · 含代码和测试</a>
  ${htmlDownload}${['140 天打卡表 · Excel', '第 8 周 C 自测卷 · PDF', '第 9–12 周数学自测卷 · PDF', '第 20 周综合模拟卷 · PDF'].map((s, i) => row('dl' + i, s, 'file')).join('')}
  <button class="line" data-source="${checker}">${icon('download')}C 练习检查器 · check_c.py</button>
@@ -489,6 +532,16 @@ function makeIndex() {
       text: demo.path + ' ' + demo.tip,
     });
   }
+  for (const [target, [name]] of Object.entries(nav))
+    index.push({ target, title: name, extra: '站内工具', text: name });
+  data.bank.forEach((q, i) =>
+    index.push({
+      target: 'drill-b' + (i + 1),
+      title: '分级题 ' + (i + 1),
+      extra: '第 ' + q.ch + ' 章',
+      text: q.q,
+    }),
+  );
   return index;
 }
 function search() {
@@ -559,6 +612,8 @@ function route() {
 let active = '';
 function render() {
   releasePlayground();
+  unmountJudge();
+  unmountMotion();
   const hash = route();
   let id = hash.split('-')[0],
     content = '';
@@ -574,6 +629,14 @@ function render() {
       '<div class="box">' +
       groups.map((g, i) => groupRows(g, i, true)).join('') +
       '</div>';
+  else if (id === 'judge') content = judgeView(hash);
+  else if (id === 'motion') content = motionView(hash);
+  else if (id === 'install') content = installView();
+  else if (id === 'today') content = study.todayView();
+  else if (id === 'bank') content = study.bankView(hash);
+  else if (id === 'drill') content = study.drill(hash);
+  else if (id === 'review') content = study.review();
+  else if (id === 'notes') content = study.notes();
   else if (id === 'play') content = playView(hash);
   else if (id === 'practice') content = practice();
   else if (/^task([1-9]|[12]\d|3[0-6])$/.test(id)) content = question(+id.slice(4));
@@ -598,10 +661,17 @@ function render() {
   sidebar(id);
   document.title = title(id) + ' · UNSW CS & AI 中文预习手册';
   $('main').innerHTML =
-    (!canStore ? '<p class="note">浏览器禁用了本地存储，刷新后进度会丢失。可在「我的进度」导出。</p>' : '') +
-    content;
+    (protectedCopy
+      ? '<p class="note">原记录格式异常，已暂停写入。请先<button class="btn" data-recover>下载原记录</button>，再去「我的进度」导入备份或重置。</p>'
+      : !canStore
+        ? '<p class="note">本地存储不可用或空间不足，刷新后进度可能丢失。请在「我的进度」导出。</p>'
+        : '') + content;
   if (Object.hasOwn(book, id)) initBook(id);
   if (id === 'play') attachPlayground(hash);
+  if (id === 'judge') mountJudge(hash);
+  if (id === 'motion') mountMotion(hash);
+  if (id === 'install') mountInstall();
+  study.mount(id, hash);
 
   if ($('filter'))
     $('filter').oninput = () => {
@@ -629,7 +699,7 @@ function render() {
       const f = e.target.files[0];
       if (!f) return;
       try {
-        if (f.size > 1000000) throw Error('size');
+        if (f.size > 8000000) throw Error('size');
         restore(JSON.parse(await f.text()));
       } catch {
         notify('无法导入，请选择本站导出的 JSON 进度文件。');
@@ -690,6 +760,10 @@ function listen(e) {
   }
   if (d.complete) {
     const n = +d.complete;
+    if (!done(n)) {
+      study.bump('reads');
+      study.mark('read', '', n);
+    }
     state.done = done(n) ? state.done.filter((i) => i !== n) : [...state.done, n];
     save();
     document.querySelectorAll('[data-complete]').forEach((btn) => {
@@ -699,10 +773,13 @@ function listen(e) {
     notify(done(n) ? '已记录完成第 ' + n + ' 章' : '已取消学完标记');
   }
   if ('answer' in d) {
-    if (active === 'placement') state.places[step] = +d.answer;
-    else {
+    if (active === 'placement') {
+      state.places[step] = +d.answer;
+      study.bump('checks');
+      if (state.places.length === 12 && !state.study.plan?.items.some((t) => t.done)) state.study.plan = null;
+    } else {
       retry = 0;
-      state.answers[+active.slice(4)] = +d.answer;
+      study.record('q' + active.slice(4), +d.answer);
     }
     save();
     const y = scrollY;
@@ -730,10 +807,13 @@ function listen(e) {
     save();
     navigate('placement');
   }
+  if ('recover' in d && protectedCopy) downloadBlob(protectedCopy, 'unsw-recovery.json');
   if ('export' in d) downloadBlob(JSON.stringify({ ...state, format: key }), 'unsw-progress.json');
   if ('import' in d) $('importer').click();
-  if ('reset' in d && confirm('清空这台设备上的全部进度、错题和测试记录？如需保留，请先导出。')) {
+  if ('reset' in d && confirm('清空这台设备上的全部进度、错题、笔记、收藏和测试记录？如需保留，请先导出。')) {
+    protectedCopy = '';
     state = {
+      study: study.zero(),
       done: [],
       answers: {},
       places: [],
@@ -805,9 +885,12 @@ function accountTime() {
     !document.hidden &&
     now - recent < 90000 &&
     now - lastSample < 20000 &&
-    (Object.hasOwn(book, active) || /^(task\d+|play|placement|errors|mathLab|queueLab)$/.test(active))
+    (Object.hasOwn(book, active) ||
+      /^(task\d+|play|judge|bank|drill|motion|notes|review|placement|errors|mathLab|queueLab)$/.test(active))
   ) {
-    state.seconds += Math.floor((now - lastSample) / 1000);
+    const sec = Math.floor((now - lastSample) / 1000);
+    state.seconds += sec;
+    if (sec) study.bump('seconds', sec);
     save();
   }
   lastSample = now;
@@ -818,7 +901,10 @@ window.addEventListener('storage', (event) => {
   try {
     const incoming = JSON.parse(event.newValue);
     if (incoming && Array.isArray(incoming.done) && Array.isArray(incoming.places)) {
+      incoming.study = study.load(incoming.study, incoming.answers);
       state = incoming;
+      protectedCopy = '';
+      canStore = true;
       applyTheme();
       if (active === 'progress' || active === 'start') {
         const y = window.scrollY;
@@ -831,7 +917,8 @@ window.addEventListener('storage', (event) => {
       }
     }
   } catch {
-    /* Keep the current progress if another tab wrote unreadable data. */
+    protectedCopy = event.newValue;
+    canStore = false;
   }
 });
 window.addEventListener('pagehide', accountTime);
@@ -839,3 +926,5 @@ setInterval(accountTime, 10000);
 step = Math.min(11, state.places.length);
 toggleMenu(false);
 render();
+
+initPwa();

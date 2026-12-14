@@ -13,9 +13,10 @@ python3 web/build.py
 python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 web/smoke.py
+python3 web/test_study.py
 ~~~
 
-- [构建脚本](build.py)从讲义生成 MathML，检查章节链接和题库结构，将源码、两个实验、PDF 和打卡表打包进根目录的 [index.html](../index.html)。生成的 [ZIP](../downloads/UNSW-AI-pack.zip) 还包含独立运行的学习材料。更新网页后请一并提交这两个生成文件。
+- [构建脚本](build.py)从讲义生成 MathML，检查章节链接和题库结构，将源码、两个实验、PDF 和打卡表打包进根目录的 [index.html](../index.html)。生成的 [ZIP](../downloads/UNSW-AI-pack.zip) 还包含独立运行的学习材料。构建还会在 [sw.js](../sw.js) 写入新资源版本和完整性校验值。请一并提交这三个生成文件。
 - [网页模板](template.html)、[样式](style.css)、[交互逻辑](app.js)和[首页插图](desk.svg)可以分开修改。单文件网页可在浏览器中直接打开。浏览器可能限制本地文件存储，定期导出进度即可保留副本。
 - [随堂自测](quiz.json)按章节排列，[入门测试](placement.json)每四题为一组。每道题的 answer 从 0 开始。请在修改题目时手工复核解释与正确选项。未附解答的章末练习与随堂自测相互独立。
 - [报错速查](errors.json)包含命令、编译、链接、运行和逻辑错误。每条记录的 ch 指回对应章节。
@@ -34,11 +35,21 @@ python3 web/test_play.py --all-examples
 
 更新编辑器或编译器后，先按[各组件的构建说明](../playground/README.md)生成资产，再运行构建脚本，把新的校验值写入站点。整个站点可以从仓库根目录通过本地 HTTP 服务测试。直接打开离线 HTML 时，执行代码仍须从公开学习站下载运行环境。
 
+## 学习记录、题库与离线缓存
+
+- [学习工具](study.js)沿用本机存储键 `unsw-cs-ai.study.v1`。旧版自测只保留最后一次选择，迁移时不会补写日历。每道题保留首答、最近选择、累计错误和最近 12 次记录。错题在第 1、3、7、14、30 天安排复习，答错重排，提前答对不跳过到期复习。日历按浏览器本地日期统计。
+- [C 与工具](bank/c.json)、[数学](bank/math.json)、[算法与 AI](bank/advanced.json)各 100 道，按章排序后从 `b1` 到 `b300` 编号。修改文案请保留原顺序及选项顺序，调整编号前需要迁移旧记录。随堂题使用 `q1` 至 `q36`。题目、日期和笔记会在导入时校验。
+- [判题资料](judge.py)使用各章节题干和 [C 检查器](../practice/check_c.py)的用例。浏览器在独立的 WebAssembly 环境里编译，遇到首个失败的用例就停止。测试通过只说明符合这些用例，仍需自行检查边界输入和内存使用。
+- [算法动画](animations.js)用 SVG 表示各步状态，支持暂停、单步、调速与重置。
+- [安装页](pwa.js)提供可选的编辑器和语言包下载。[构建脚本](pwa.py)对网页、应用清单和图片计算校验值。服务工作线程只管理当前站点路径下的缓存。发布时保持这些文件同步。
+- [学习功能测试](test_study.py)通过临时本地服务器验证学习计划、复习间隔、备份迁移、笔记转义、动画，以及断网后的判题和 Python 运行。
+
 ## 发布范围
 
 GitHub Pages 从 `gh-pages` 分支的根目录发布。主分支更新后要单独同步发布分支，包含以下内容。
 
 - `.nojekyll`、`index.html`、`downloads/UNSW-AI-pack.zip`。
+- `sw.js`、`manifest.webmanifest` 和 `icons/` 下的全部图标。
 - `playground/editor/editor.js`，其内部包含依赖许可。
 - `playground/c/` 和 `playground/py/` 下各自的 `worker.js`、`assets.json` 以及清单列出的文件。
 - `playground/c/licenses/` 和 `playground/py/THIRD_PARTY.txt`。

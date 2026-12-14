@@ -1,0 +1,87 @@
+#pwaPanel {
+  display: grid;
+  gap: 18px;
+}
+#pwaPanel section,
+#pwaUpdate {
+  padding: clamp(16px, 3vw, 26px);
+}
+.pwaLine,
+.pwaTitle {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pwaLine {
+  justify-content: space-between;
+}
+.pwaTitle svg {
+  color: var(--accent);
+}
+.pwaTitle h2 {
+  font-size: 19px;
+  margin: 0;
+}
+#pwaStatus {
+  color: var(--dim);
+  font-size: 13px;
+  background: var(--soft);
+  padding: 4px 12px;
+  border-radius: 18px;
+}
+#pwaStatus.ready {
+  color: var(--deep);
+  background: var(--mint);
+}
+#pwaPanel p,
+#pwaUpdate p,
+#pwaPanel dd {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--dim);
+}
+#pwaPanel p:empty,
+#pwaPanel [hidden] {
+  display: none;
+}
+#pwaPanel small {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 9px;
+}
+#pwaFiles small {
+  margin-top: 2px;
+}
+#pwaFiles .pwaLine {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+#pwaPanel .btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+  background: var(--soft);
+  color: var(--dim);
+  border-color: var(--line);
+}
+#pwaPanel dt {
+  font-weight: 650;
+  margin-top: 16px;
+}
+#pwaUpdate {
+  position: fixed;
+  inset: auto 16px calc(16px + env(safe-area-inset-bottom)) auto;
+  width: min(340px, calc(100vw - 32px));
+  box-shadow: 0 12px 60px #162c2d33;
+  z-index: 100;
+}
+#pwaPanel .actions,
+#pwaUpdate .actions {
+  margin-top: 16px;
+  gap: 9px;
+}
+#pwaPanel .btn,
+#pwaUpdate .btn {
+  padding: 10px 14px;
+}
