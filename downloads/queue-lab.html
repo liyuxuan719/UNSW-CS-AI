@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 36 章 · 打印队列预测实验</title>
+<style>
+body{margin:0;background:#faf9f5}
+#queueLab{--ink:#173651;--leaf:#00675e;--warm:#a24115;--rim:#ccdcd9;max-width:1000px;margin:auto;padding:30px 18px 56px;box-sizing:border-box;color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;scroll-margin-top:65px}
+#queueLab *{box-sizing:border-box}
+#queueLab h1,#queueLab h2,#queueLab p{margin:0;padding:0;border:0}
+#queueLab h1{font-size:clamp(24px,3.5vw,34px);line-height:1.35;margin:5px 0}
+#queueLab h2{font-size:19px;line-height:1.4}
+#queueLab .q-tag{font-weight:700;letter-spacing:.08em;font-size:13px;color:var(--leaf)}
+#queueLab .q-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+#queueLab button{font-family:inherit;cursor:pointer;border:1px solid var(--rim);color:var(--ink);background:#fff;padding:11px 16px;border-radius:12px;font-size:15px;text-align:left}
+#queueLab button:focus-visible,#queueLab input:focus-visible{outline:3px solid #d99420;outline-offset:3px}
+#queueLab .q-tabs button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#queueLab button:disabled{cursor:default}
+#queueLab button b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+#queueLab .q-frame{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr);border:1px solid var(--rim);border-radius:15px;overflow:hidden;background:white}
+#queueLab .q-plot,#queueLab .q-info{min-width:0;padding:20px}
+#queueLab .q-info{background:#eef6f3}
+#queueLab .q-plot svg{display:block;width:100%;margin:10px 0}
+#queueLab #qAxis,#queueLab .q-note{font-size:14px;color:#486171}
+#queueLab #qAxis{display:flex;justify-content:space-between;gap:5px}
+#queueLab input{width:100%;display:block;margin:8px 0;height:30px;accent-color:var(--leaf)}
+#queueLab label{font-weight:bold}
+#queueLab #qLine{margin:13px 0;color:var(--leaf);font-variant-numeric:tabular-nums;font-size:15px}
+#queueLab #qNumbers{margin:10px 0;border-top:1px solid var(--rim);border-bottom:1px solid var(--rim);padding:9px 0}
+#queueLab #qNumbers div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#queueLab #qNumbers strong{font-size:20px;font-variant-numeric:tabular-nums}
+#queueLab #qAction{background:var(--leaf);color:#fff;font-weight:650;text-align:center;min-height:46px;border:none}
+#queueLab .q-foot{display:flex;gap:15px;margin:18px 0;align-items:center}
+#queueLab .q-foot button{flex-shrink:0}
+#queueLab #qReview{padding:12px 16px;background:#fff4d8;border-left:4px solid #e9b246;margin:12px 0}
+@media(max-width:740px){#queueLab{padding:15px 9px 40px;font-size:15px}#queueLab .q-frame{display:block}#queueLab .q-tabs{gap:5px;margin:12px 0}#queueLab .q-tabs button{padding:8px 5px;font-size:13px;text-align:center}#queueLab button b{font-size:16px}#queueLab .q-info,#queueLab .q-plot{padding:15px}#queueLab .q-foot{display:grid;gap:9px}#queueLab #qAction{width:100%}}
+@media print{#queueLab{break-before:page}#queueLab input,#queueLab #qAction{display:none}}
+</style></head>
+<body>
+<div id="queueLab">
+<p class="q-tag">第 36 章　/　模型评估实验</p>
+<h1>等待时间，猜得准吗？</h1>
+<p>先按验证集的平均绝对误差（MAE）选模型。数字越小，平均错得越少。三个方案都只用前 24 条模拟记录拟合。</p>
+<noscript>请在启用 JavaScript 的浏览器中打开，或直接阅读第 36 章手算示例。</noscript>
+<div class="q-tabs" role="group" aria-label="选择模型，数字为验证集平均绝对误差">
+<button type="button" aria-pressed="true">训练均值<b></b></button>
+<button type="button" aria-pressed="false">只用页数<b></b></button>
+<button type="button" aria-pressed="false">页数和任务数<b></b></button>
+</div>
+<div class="q-frame">
+<div class="q-plot">
+<h2 id="qTitle">验证集 · 每一单的误差</h2>
+<p class="q-note">误差 = 预测秒数 − 实际秒数</p>
+<svg id="qChart" viewBox="0 0 550 294" role="img" aria-label="按记录编号展示各条误差"></svg>
+<div id="qAxis"><span style="color:#a24115">↓ 低估，报得太短</span><span style="color:#00675e">↑ 高估，报得太长</span></div>
+<label for="qSlider">查看记录 <output id="qID" for="qSlider"></output></label>
+<input type="range" id="qSlider" min="0" max="11" step="1" value="0">
+</div>
+<div class="q-info">
+<h2 id="qRow"></h2>
+<p id="qLine"></p>
+<div id="qNumbers" aria-live="polite"></div>
+<p id="qStory"></p>
+</div></div>
+<div class="q-foot">
+<button type="button" id="qAction">锁定模型并查看测试集</button>
+<p class="q-note" id="qPrompt">先比较三个方案。测试集用于最后评估，请先写下你选择的模型和理由。</p>
+</div>
+<p id="qReview" aria-live="polite"></p>
+<p class="q-note">数据来自第 36 章的 queue.csv。系数由 queue_time.py 在固定训练集上拟合，页面直接用这些系数计算预测。可离线运行，无需输入个人资料。</p>
+</div>
+<script>
+(()=>{
+"use strict";
+const rows=[[1, 6, 2, 24], [2, 13, 1, 32], [3, 5, 4, 31], [4, 19, 3, 54], [5, 2, 1, 9], [6, 21, 6, 72], [7, 7, 1, 23], [8, 14, 5, 50], [9, 25, 5, 74], [10, 10, 2, 31], [11, 16, 1, 36], [12, 4, 3, 22], [13, 8, 4, 36], [14, 12, 1, 31], [15, 22, 3, 61], [16, 24, 2, 57], [17, 3, 1, 14], [18, 20, 4, 59], [19, 17, 6, 62], [20, 9, 2, 28], [21, 15, 3, 44], [22, 11, 5, 45], [23, 23, 6, 75], [24, 18, 4, 52], [25, 4, 1, 17], [26, 11, 3, 36], [27, 22, 5, 67], [28, 17, 2, 47], [29, 13, 5, 50], [30, 7, 2, 23], [31, 24, 4, 68], [32, 3, 3, 21], [33, 15, 1, 35], [34, 9, 4, 37], [35, 19, 2, 50], [36, 21, 5, 64], [37, 5, 2, 21], [38, 17, 3, 51], [39, 8, 4, 34], [40, 15, 2, 42], [41, 10, 1, 25], [42, 6, 3, 27], [43, 16, 5, 62], [44, 20, 3, 61], [45, 22, 4, 71], [46, 9, 5, 48], [47, 23, 2, 64], [48, 14, 4, 52]];
+const models=[[42.58333333333334], [8.856811594202892, 2.498260869565217], [2.208285982177159, 1.9641420776478373, 4.434921376931322]];
+const info=["固定报出训练记录的平均等待时间。","在常数上加上前面每一页的耗时。","分别估计打印每页的用时和切换任务的额外用时。"];
+const get=id=>document.getElementById('q'+id);
+const choices=[...document.querySelectorAll('#queueLab .q-tabs button')];
+const slider=get('Slider');
+let active=0, test=false;
+const calc=(w,r)=>w[0]+(w[1]||0)*r[1]+(w[2]||0)*r[2];
+const errors=(w,part)=>part.map(r=>calc(w,r)-r[3]);
+const mae=e=>e.reduce((s,t)=>s+Math.abs(t),0)/e.length;
+const sign=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const val=rows.slice(24,36);
+const scores=models.map(m=>mae(errors(m,val)));
+const winner=scores.indexOf(Math.min(...scores));
+function draw(){
+ const data=test?rows.slice(36):val, w=models[active], k=Number(slider.value);
+ const err=errors(w,data), row=data[k], pred=calc(w,row);
+ choices.forEach((b,i)=>{
+   b.disabled=test;b.setAttribute('aria-pressed',String(i===active));
+   b.querySelector('b').textContent=scores[i].toFixed(3)+' 秒';
+ });
+ get('Title').textContent=(test?'测试集':'验证集')+' · MAE '+mae(err).toFixed(3)+' 秒';
+ const labels=['固定秒数','每页','每个任务'];
+ get('Line').textContent=w.map((a,i)=>labels[i]+' '+a.toFixed(4)).join(' · ');
+ get('ID').textContent='第 '+row[0]+' 条';
+ get('Row').textContent='前面有 '+row[1]+' 页，'+row[2]+' 个任务';
+ get('Numbers').innerHTML=[['预测',pred.toFixed(2)],['实际',row[3]],['误差',sign(err[k])]].map(a=>'<div><span>'+a[0]+'</span><strong>'+a[1]+' 秒</strong></div>').join('');
+ get('Story').textContent=test&&row[0]===43?'还剩 60 秒去上课。按这个预测你会留下吗？实际等待已经超过 60 秒，自己的文件还没开始打印。':info[active]+' 本次'+(err[k]<0?'少报':'多报')+'约 '+Math.abs(err[k]).toFixed(2)+' 秒。';
+ const tick=test?4:[15,5,1.5][active],Y=n=>141-n*54/tick,X=j=>66+j*41.5;
+ let chart='';
+ const text=(x,y,s,c,a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="17" text-anchor="'+a+'" fill="'+c+'">'+s+'</text>';
+ chart+='<rect x="'+(X(k)-18)+'" width="36" y="12" height="278" fill="#ffefb6" rx="5"/>';
+ for(const n of [-2,-1,0,1,2]){
+  const v=n*tick;chart+='<path d="M42 '+Y(v)+'H546" stroke="'+(n===0?'#4a6271':'#d6e1e5')+'"/>'+text(36,Y(v)+6,v,'#4a6271','end');
+ }
+ err.forEach((v,j)=>{
+  const color=v<0?'#af4918':'#00675e',y=Y(v),x=X(j);
+  chart+='<line x1="'+x+'" x2="'+x+'" y1="141" y2="'+y+'" stroke="'+color+'" stroke-width="12" stroke-linecap="butt"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/>'+text(x,282,data[j][0],'#173651');
+ });
+ get('Chart').innerHTML=chart;
+ get('Chart').setAttribute('aria-label','纵轴误差单位秒，横轴为记录编号。'+data.map((r,j)=>r[0]+' 号 '+sign(err[j])).join('，'));
+ get('Action').textContent=test?'回到验证集复盘':'锁定模型并查看测试集';
+ get('Prompt').textContent=test?'上方三个按钮显示的是验证分数。这里已锁定选择，不能再根据测试集修改模型。':'先比较三个方案。测试集用于最后评估，请先写下你选择的模型和理由。';
+ get('Review').textContent=test?'测试集前 6 条平均错 '+mae(err.slice(0,6)).toFixed(3)+' 秒，后 6 条平均错 '+mae(err.slice(6)).toFixed(3)+' 秒。后半段的误差符号有什么规律？': '试着选出验证 MAE 最小的方案。图的纵轴随候选方案变化，比较时请读刻度。';
+}
+choices.forEach((b,j)=>b.onclick=()=>{active=j;draw()});
+slider.oninput=draw;
+get('Action').onclick=()=>{
+ if(!test&&active!==winner){
+  get('Review').textContent='本次预先约定按验证 MAE 最小者选择。请再比较上方三个数字，选中误差最小的一项。';return;
+ }
+ test=!test;slider.value=test?6:0;draw();
+ if(!test)get('Prompt').textContent='复盘仍使用相同数据。已经看过的测试集无法再充当全新的证据。';
+};
+draw();
+})();
+</script></body></html>

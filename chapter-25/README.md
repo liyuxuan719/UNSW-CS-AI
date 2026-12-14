@@ -1,4 +1,4 @@
-[← 第二十四章 · 数论与组合数学](../chapter-24/README.md)　·　[学习首页](../README.md)　·　[第 12 周计划](../guide/plan.md)　·　[项目源码](campus.c)　·　[后续学习大纲 →](../guide/syllabus.md)
+[← 第二十四章 · 数论与组合数学](../chapter-24/README.md)　·　[学习首页](../README.md)　·　[第 12 周计划](../guide/plan.md)　·　[项目源码](campus.c)　·　[第二十六章 · 计算机系统 →](../chapter-26/README.md)
 
 # 第二十五章　图论，哪条路一封就到不了球场？
 
@@ -334,4 +334,4 @@ C → B → D → E
 
 周日拿出题 4 的分层表。第一次靠列举数路线，第二次只把上一层来源的走法数相加。两次结果不一致时，从第一次不一致的层开始，找一条漏掉或重复计算的边。保留这张表，后面写搜索程序时可以拿它当测试数据。
 
-[← 第二十四章 · 数论与组合数学](../chapter-24/README.md)　·　[学习首页](../README.md)　·　[第 12 周计划](../guide/plan.md)　·　[项目源码](campus.c)　·　[接下来 · 计算机系统与算法大纲 →](../guide/syllabus.md)
+[← 第二十四章 · 数论与组合数学](../chapter-24/README.md)　·　[学习首页](../README.md)　·　[第 12 周计划](../guide/plan.md)　·　[项目源码](campus.c)　·　[第二十六章 · 计算机系统 →](../chapter-26/README.md)

@@ -8,7 +8,9 @@
 
 **[从第一章开始 →](chapter-01/README.md)**　·　[数学从哪里补](chapter-13/README.md)　·　[离散数学入门](chapter-21/README.md)　·　[选课地图](guide/courses.md)　·　[预习计划](guide/plan.md)
 
-**已完成第 1–25 章。** 现在有 125 道章末练习，另有[第 9–12 周数学自测卷](guide/math-quiz.md)。配套的 18 个 C 程序可以下载后运行。第 26–36 章目前提供[大纲](guide/syllabus.md)、[周计划](guide/plan.md)和[配套资源](guide/resources.md)。
+[36 章讲义与目录](guide/syllabus.md)　·　[系统和算法](chapter-26/README.md)　·　[从 C 到 Python](chapter-31/README.md)　·　[AI 综合项目](chapter-36/README.md)　·　[开学前模拟考](guide/final-exam.md)
+
+全书有 180 道章末独立练习，另有第 8 周、第 9–12 周和第 20 周三套自测材料。每道独立练习都留给你先做，讲义中的示范题则有完整推演。没有大学账号也能从第一章开始。
 
 ## 第一次来，今天做什么？
 
@@ -22,7 +24,7 @@
 | --- | --- |
 | 大一到大三学什么，哪些课要先修？ | [26 门课的先修、考核与 AI 选修建议](guide/courses.md) |
 | 离开学还有两个月或一个学期，该怎么排？ | [8 周重点路线与 20 周每日任务](guide/plan.md) |
-| C、数学、算法和 AI 怎么衔接？ | [36 章学习大纲](guide/syllabus.md) |
+| C、数学、算法和 AI 怎么衔接？ | [36 章学习目录](guide/syllabus.md) |
 | 怎么用终端、VS Code、Git，怎么读报错？ | [第一章讲义与 5 道自测题](chapter-01/README.md) |
 | 英文题里的 justify、implement 分别要我做什么？ | [中英术语与课堂指令](guide/glossary.md) |
 | 到哪里找免费课程和数学练习？ | [12 组资源、推荐章节与 MathSoc 使用方法](guide/resources.md) |
@@ -79,7 +81,34 @@
 
 **周六自测**　[直接读题](guide/math-quiz.md)　·　[打印四页 A4 自测卷](downloads/Math-week09-12.pdf)。题卷为原创练习，不附答案，与学校正式考核无关。
 
+## 第 13–16 周 · 从一个字节到一段团队代码
+
+| 时间 | 讲义 | 本周动手项目 |
+| --- | --- | --- |
+| 第 13 周 | [26 · 二进制、补码与 MIPS](chapter-26/README.md) | [字节查看器](chapter-26/bytes.c)，看同样的位怎样表示不同的数 |
+| 第 14 周 | [27 · 递归、复杂度与排序](chapter-27/README.md) | [有序查找](chapter-27/search.c)，处理重复值和空输入 |
+| 第 14 周 | [28 · 栈、队列、树与哈希表](chapter-28/README.md) | [先来先走还是后来先走](chapter-28/structures.c)，手推每次操作的状态 |
+| 第 15 周 | [29 · 图搜索、贪心与动态规划](chapter-29/README.md) | [迷宫寻路](chapter-29/maze.c)，给出一条最短路径或说明无解 |
+| 第 16 周 | [30 · Git 协作与软件设计](chapter-30/README.md) | 用 [JavaScript](chapter-30/scores.js) 做测试，用 [TypeScript](chapter-30/report.ts) 描述接口，读懂 [Java 类](chapter-30/Score.java) |
+
+## 第 17–20 周 · 从 Python 到独立评估一个模型
+
+| 时间 | 讲义 | 一道贯穿本章的问题 |
+| --- | --- | --- |
+| 第 17 周 | [31 · 从 C 到 Python](chapter-31/README.md) | [同一份成绩](chapter-31/scores.py)交给两种语言，结果总是一样吗？ |
+| 第 17 周 | [32 · NumPy 与数据处理](chapter-32/README.md) | [一张有空格的数据表](chapter-32/arrays.py)应该用谁的平均值填补？ |
+| 第 18 周 | [33 · 概率与统计](chapter-33/README.md) | [检测器发出报警](chapter-33/bayes.py)后，灯珠有多大概率真的不合格？ |
+| 第 19 周 | [34 · 人工智能与机器学习](chapter-34/README.md) | [步行时间预测](chapter-34/regression.py)能否胜过总猜训练均值的做法？ |
+| 第 19 周选读 | [35 · 神经网络与反向传播](chapter-35/README.md) | [两个开关](chapter-35/network.py)如何帮助理解隐藏层和梯度检查？ |
+| 第 20 周 | [36 · 打印队列预测项目](chapter-36/README.md) | [48 条模拟数据](chapter-36/queue.csv)里，平均误差掩盖了哪些失败？[运行参考程序](chapter-36/queue_time.py) |
+
+**可以先体验最后一课。** 下载[模型评估实验 HTML](downloads/queue-lab.html)，用浏览器打开。先在三个预测方案里选一个，再查看测试集，拖到第 43 条记录判断你是否会留下来等打印。实验使用虚构数据，不需要安装 Python。
+
+**准备开学前**　做[第 20 周综合自测](guide/final-exam.md)，也可以[打印四页 A4 试卷](downloads/Final-week20.pdf)。试卷包含两道限时 C 题、十道数学题和项目汇报要求。
+
 ## 在自己的电脑上检查示例
+
+### C 语言程序
 
 解压下方 ZIP，在含有 [check.py](check.py) 的目录打开终端，运行以下命令。适用于装有 Python 3.8 及以上版本和 C 编译器 `cc` 的 Linux、WSL Ubuntu 或 macOS。
 
@@ -87,7 +116,7 @@
 python3 check.py
 ~~~
 
-脚本在临时目录编译 18 个示例，逐项核对输出、错误信息和退出状态，不需要联网。正常结束会显示 **全部通过，共 18 个示例、157 个测试**。它只检查示例程序。章末练习按各章的评分提示自行复盘。没有 Python 也可以按各章的输入输出表手动验证。
+脚本在临时目录编译 22 个示例，逐项核对输出、错误信息和退出状态，不需要联网。正常结束会显示 **全部通过，共 22 个示例、210 个测试**。它只检查示例程序。章末练习按各章的评分提示自行复盘。没有 Python 也可以按各章的输入输出表手动验证。
 
 只想检查数学部分，运行 `python3 check.py 14 16 17 18 22 25`。依次对应[摩天轮](chapter-14/wheel.c)、[差商](chapter-16/difference.c)、[黎曼和](chapter-17/sum.c)、[解方程组](chapter-18/solve.c)、[量词](chapter-22/logic.c)和[校园路线](chapter-25/campus.c)。
 
@@ -99,14 +128,27 @@ python3 check.py 5 11
 
 想看看测试能抓住什么错误？先复制一份解压目录，在副本的 `chapter-02/temperature.c` 把 `9.0 / 5.0` 换成 `9 / 5`，重新运行测试。根据第一条失败提示修复，再跑一次。
 
+### Python、NumPy 和 AI
+
+在同一目录运行 [check_ai.py](check_ai.py)，检查第 31–36 章的 6 个程序，共 54 项。推荐用 Python 3.11 或 3.12。第一次安装 NumPy 需要网络，已配好环境可从最后一行开始。下面的激活命令适用于 macOS、Linux 或 WSL，Windows 说明见[第 31 章](chapter-31/README.md)。
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install "numpy>=1.24"
+python check_ai.py
+~~~
+
+只用标准库也能运行 `python3 check_ai.py 31 33`。第 30 章有单独的 [JavaScript、TypeScript 与 Java 运行步骤](chapter-30/README.md)。这些程序检查独立于课程考试，不能给章末练习打分。
+
 ## 下载保存
 
-[离线资料包 ZIP](downloads/UNSW-AI-pack.zip)　·　[140 天打卡表 Excel](downloads/UNSW-AI.xlsx)　·　[单页离线手册 HTML](downloads/UNSW-guide.html)　·　[第 8 周自测卷 PDF](downloads/C-week08-quiz.pdf)　·　[数学自测卷 PDF](downloads/Math-week09-12.pdf)
+[离线资料包 ZIP](downloads/UNSW-AI-pack.zip)　·　[140 天打卡表 Excel](downloads/UNSW-AI.xlsx)　·　[单页离线手册 HTML](downloads/UNSW-guide.html)　·　[第 8 周自测卷 PDF](downloads/C-week08-quiz.pdf)　·　[数学自测卷 PDF](downloads/Math-week09-12.pdf)　·　[综合模拟考 PDF](downloads/Final-week20.pdf)
 
 点击文件后选择 **Download raw file**。如下载 ZIP，先解压，再用新版浏览器打开 `UNSW-guide.html`，数学公式和交互实验均可离线使用。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。网页复选框仅供对照，个人进度请保存在自己的副本里。
 
 ## 关于这份资料
 
-这是借助 AI 整理的非官方中文学习笔记。学位与考核参考 [2027 本科 Handbook](https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1)，工具示例参考 2026 年实际教学资料，整理于 2026 年 12 月。请按自己的入学年份核对学位要求，按[当期 Course Outline](https://www.unsw.edu.au/course-outlines)核对考核与工具。
+这是借助 AI 整理的非官方中文学习笔记。学位与考核参考 [2027 本科 Handbook](https://www.handbook.unsw.edu.au/undergraduate/specialisations/2027/COMPI1)，工具示例参考 2026 年实际教学资料，整理于 2026 年 12 月。讲义按预习需要选取知识点，未覆盖各门大学课程的所有教学内容。请按自己的入学年份核对学位要求，按[当期 Course Outline](https://www.unsw.edu.au/course-outlines)核对考核与工具。
 
 欢迎把这份手册分享给刚开始学编程的同学。发现错误或失效链接时，欢迎在 [Issues](https://github.com/liyuxuan719/UNSW-CS-AI/issues) 留下页面、课程代码和更正依据。请勿公开学号、个人成绩、在评分的作业或受限课件。

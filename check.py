@@ -210,6 +210,75 @@ def examples():
          "Degree sum: 16\nA-B: yes\nA-F: no\nChecks: passed\n", 0),
     ]
 
+    def describe_bytes(raw):
+        return "".join(
+            f"{b:02X} {b:08b} {b} {int.from_bytes(bytes([b]), 'big', signed=True)}\n"
+            for b in raw
+        )
+
+    yield "chapter-26/bytes.c", [
+        (raw, describe_bytes(raw), 0) for raw in (
+            b"", b"A", b"AB\n", b"\x00A\x00", b"\x7f\x80\xff",
+            b"9", b"\t\r\n", b"\xffX", "中".encode("utf-8"), bytes(range(256))
+        )
+    ]
+
+    yield "chapter-27/search.c", [
+        ("", "Invalid input\n", 1),
+        ("42\n", "-1\n", 0),
+        ("7 7", "0\n", 0),
+        ("5 7 8", "-1\n", 0),
+        ("9 0 3 8", "-1\n", 0),
+        ("6 1 3 7 8", "-1\n", 0),
+        ("4 1 4 4 4 8 13", "1\n", 0),
+        ("9999\t0000 0011\n9999", "2\n", 0),
+        ("0 " * 65, "0\n", 0),
+        ("0 " * 66, "Too many values\n", 1),
+        ("7 1 7 3", "Not sorted\n", 1),
+        ("0 0000 10000", "Invalid input\n", 1),
+    ]
+
+    yield "chapter-28/structures.c", [
+        ("", "", 0),
+        ("-?", "Empty\nQueue:\nStack:\n", 0),
+        ("A-?", "FIFO: A LIFO: A\nQueue:\nStack:\n", 0),
+        ("AB?", "Queue: A B\nStack: B A\n", 0),
+        ("AA-?", "FIFO: A LIFO: A\nQueue: A\nStack: A\n", 0),
+        (" \nA\tB - ?\n", "FIFO: A LIFO: B\nQueue: B\nStack: A\n", 0),
+        ("ABCDE?", "Full\nQueue: A B C D\nStack: D C B A\n", 0),
+        ("ABCD?E-E?--?", "Queue: A B C D\nStack: D C B A\nFull\n"
+         "FIFO: A LIFO: D\nQueue: B C D E\nStack: E C B A\n"
+         "FIFO: B LIFO: E\nFIFO: C LIFO: C\nQueue: D E\nStack: B A\n", 0),
+        ("ABCD----EF?", "FIFO: A LIFO: D\nFIFO: B LIFO: C\n"
+         "FIFO: C LIFO: B\nFIFO: D LIFO: A\nQueue: E F\nStack: F E\n", 0),
+        ("Z-" * 27, "FIFO: Z LIFO: Z\n" * 27, 0),
+        ("A?b-", "Queue: A\nStack: A\nInvalid input\n", 1),
+        ("1", "Invalid input\n", 1),
+    ]
+
+    yield "chapter-29/maze.c", [
+        ("SG", "Steps: 1\nPath: R\n", 0),
+        ("GS\n", "Steps: 1\nPath: L\n", 0),
+        ("G\r\n.\r\nS\r\n", "Steps: 2\nPath: UU\n", 0),
+        ("S.\n.G", "Steps: 2\nPath: RD\n", 0),
+        ("S...\n.##.\n..G.\n", "Steps: 4\nPath: DDRR\n", 0),
+        ("S.#.\n..#.\n#..G\n", "Steps: 5\nPath: RDDRR\n", 0),
+        ("S.#G\n", "No path\n", 0),
+        ("#S\nG#\n", "No path\n", 0),
+        ("S" + "." * 19 + "\n" + ("." * 20 + "\n") * 18 + "." * 19 + "G",
+         "Steps: 38\nPath: " + "R" * 19 + "D" * 19 + "\n", 0),
+        ("", "Invalid maze\n", 1),
+        ("S.\nG\n", "Invalid maze\n", 1),
+        ("SG\n\n", "Invalid maze\n", 1),
+        ("SSG", "Invalid maze\n", 1),
+        ("SGG", "Invalid maze\n", 1),
+        ("S..", "Invalid maze\n", 1),
+        (" .G", "Invalid maze\n", 1),
+        ("S" + "." * 19 + "G", "Invalid maze\n", 1),
+        ("S\n" + ".\n" * 19 + "G", "Invalid maze\n", 1),
+        ("S\rG", "Invalid maze\n", 1),
+    ]
+
 
 def difference_table(output):
     """第 16 章。检查整张差商表，包括舍入误差显著的末几行。"""
@@ -262,7 +331,7 @@ def check(compiler, directory, source, cases):
         return False
 
     for number, (raw, expected, status) in enumerate(cases, 1):
-        data = raw.encode("utf-8")
+        data = raw if isinstance(raw, bytes) else raw.encode("utf-8")
         label = f"{source} 第 {number} 例，输入 {preview(data)}"
         try:
             run = subprocess.run([str(binary)], cwd=directory, input=data,

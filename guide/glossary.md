@@ -147,4 +147,23 @@
 | Overfitting | 过拟合 | Generalisation | 泛化 |
 | Neural network | 神经网络 | Backpropagation | 反向传播 |
 
-[返回学习首页](../README.md) · [开始第 1 章 →](../chapter-01/README.md)
+## 第 26–36 章 · 讲实验时用得上的英文
+
+| English | 中文 | 用在什么地方 |
+| --- | --- | --- |
+| Two’s complement | 补码 | 解释为什么同一个字节既可以读作 255，也可以读作 −1。 |
+| Loop invariant | 循环不变式 | 每轮开始时，说清二分查找的候选范围。 |
+| First in, first out | 先进先出 | 解释队列怎样保证按层搜索。 |
+| Collision | 哈希冲突 | 说明两个键落到同一个位置时怎样处理。 |
+| Counterexample | 反例 | 用一个具体输入检验一个贪心策略是否总能找到最优解。 |
+| Interface / contract | 接口 / 约定 | 让另一个人知道给函数什么、能拿回什么、失败时会怎样。 |
+| Shape / broadcasting | 形状 / 广播 | 先在纸上写出两个数组的形状，再判断相减会得到几维。 |
+| False alarm / posterior | 误报 / 后验概率 | 区分“合格品被标记”和“被标记的产品真的不合格”。 |
+| Baseline | 基准模型 | 比较一个新方案与只猜训练均值的方案。 |
+| Validation set | 验证集 | 用来挑选方案。 |
+| Held-out test set | 留出的测试集 | 选择结束后用于最后评估。 |
+| Data leakage | 数据泄漏 | 查一查预测时刻是否能知道这项数据。 |
+| Backpropagation | 反向传播 | 用链式法则从损失逐层算回参数的梯度。 |
+| Mean absolute error | 平均绝对误差 | 表达预测通常错几秒，另外检查有无持续低估。 |
+
+[返回学习首页](../README.md) · [36 章目录](syllabus.md) · [开学前自测](final-exam.md)

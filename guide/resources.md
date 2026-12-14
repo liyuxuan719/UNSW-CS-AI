@@ -23,7 +23,7 @@
 | 课程与 2027 Handbook | 先学什么 | 自己动手验证 |
 | --- | --- | --- |
 | [MATH1131](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1131) / [MATH1141](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1141) | [第 13 章](../chapter-13/README.md)补代数，再看第 14–18 章的连续性、定理条件、积分、矩阵与消元 | 先画图，再用[三个交互实验](../downloads/math-lab.html)对照。最后给一组方程做回代 |
-| [MATH1231](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1231) / [MATH1241](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1241) | [第 19 章](../chapter-19/README.md)的向量空间与特征值、[第 20 章](../chapter-20/README.md)的偏导、级数和常微分方程 | 选一个向量验证矩阵乘法，手算一次梯度更新，再检查损失变化。课程还含概率分布，详见相应大纲 |
+| [MATH1231](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1231) / [MATH1241](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1241) | [第 19 章](../chapter-19/README.md)的向量空间与特征值、[第 20 章](../chapter-20/README.md)的偏导、级数和常微分方程 | 选一个向量验证矩阵乘法，手算一次梯度更新，再检查损失变化。课程还含概率分布，可以从[第 33 章](../chapter-33/README.md)的伯努利分布和二项分布入手 |
 | [MATH1081](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1081) | [第 21–25 章](../chapter-21/README.md)依次学集合、逻辑、证明、数论、计数和图论 | 在纸上否定一个量词命题，再用[量词示例](../chapter-22/logic.c)找出循环顺序的区别 |
 
 数学 1A、1B 的 Handbook 均提到 Maple 计算机代数系统和数学排版作业。手册的 C 程序用于预习和核对数值，课程软件、提交格式请看当期说明。准备高阶版 MATH1141、MATH1241 时，多练习写全定理条件和证明。各章挑选入门知识，正式课程的范围更广。
@@ -35,6 +35,12 @@
 - **[Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)**（AI · 9417、9444）　线性回归、分类、数据与过拟合，最后神经网络。
 
 - **[NumPy](https://numpy.org/doc/stable/user/absolute_beginners.html)**（AI · 9417、9517）　数组、形状、切片、广播和轴，先手算再执行。
+
+### 用上面三份资料做三个实验
+
+1. 先看 CS50 AI 的 Search，回到[第 29 章](../chapter-29/README.md)，手动比较队列与栈的访问顺序。做完迷宫后再看[第 34 章](../chapter-34/README.md)的启发式搜索。
+2. 读 NumPy 入门文档的索引、切片和广播，用[第 32 章](../chapter-32/README.md)的同一张表分别按列和按行求均值。解释哪一次会得到两个数。
+3. 学完 Google ML Crash Course 的线性回归、数据划分和过拟合，用[第 36 章](../chapter-36/README.md)比较基准与两个回归模型。看神经网络单元前，先在[第 35 章](../chapter-35/README.md)手算一次前向传播。
 
 ## 刷题与实战
 
