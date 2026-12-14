@@ -1,0 +1,7 @@
+[
+  "runtime-manifest.v1.json",
+  "memfs.wasm.bin",
+  "clang.wasm.bin",
+  "lld.wasm.bin",
+  "sysroot.tar.bin"
+]

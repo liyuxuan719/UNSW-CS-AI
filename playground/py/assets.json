@@ -1,0 +1,8 @@
+[
+  "pyodide.js.bin",
+  "pyodide.asm.js.bin",
+  "pyodide.asm.wasm.bin",
+  "python_stdlib.zip",
+  "numpy-lock.json",
+  "numpy.whl"
+]
