@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动手学微积分 · UNSW CS 中文预习手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#183447;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+#mathLab{--ink:#16384c;--a:#00695f;--b:#af4d1b;--line:#d5e1df;color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;max-width:1020px;margin:0 auto;padding:28px 22px 36px;scroll-margin-top:60px}
+#mathLab *{box-sizing:border-box}#mathLab h1,#mathLab h2,#mathLab p{padding:0;border:0;margin:0;letter-spacing:normal}
+#mathLab h1{font-size:clamp(24px,4vw,34px);line-height:1.35;margin:8px 0 18px}
+#mathLab h2{font-size:20px;line-height:1.45;color:var(--ink)}
+#mathLab .edition{font-weight:700;font-size:12px;color:var(--a);letter-spacing:.09em}
+#mathLab .switcher{display:flex;gap:6px;margin-bottom:16px;padding:5px;background:#e3ebe8;border-radius:13px}
+#mathLab button{color:var(--ink);font:inherit;font-size:15px;font-weight:650;cursor:pointer;min-height:43px;padding:6px 10px;background:none;border:none;border-radius:10px}
+#mathLab button:focus-visible,#mathLab input:focus-visible{outline:3px solid #dc811e;outline-offset:2px}
+#mathLab .switcher button{flex:1}#mathLab button[aria-pressed=true]{background:var(--ink);color:white}
+#mathLab .lab-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(285px,1fr);background:white;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+#mathLab .picture{padding:18px 20px;min-width:0}#mathLab .panel{background:#f5faf8;border-left:1px solid var(--line);padding:21px}
+#mathLab svg{display:block;width:100%;margin:12px auto;overflow:visible}
+#mathLab .lab-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#mathLab #labReset{min-height:32px;color:var(--a);font-size:14px;background:#eaf4f0;white-space:nowrap}
+#mathLab .lab-caption{min-height:48px;color:#526772;font-size:14px}
+#mathLab .lab-ask{font-weight:600;min-height:56px}
+#mathLab label{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+#mathLab output{font-size:19px;font-weight:700;color:var(--a);font-variant-numeric:tabular-nums}
+#mathLab input{display:block;accent-color:var(--a);width:100%;margin:0;min-height:38px;cursor:ew-resize}
+#mathLab .ends{display:flex;justify-content:space-between;font-size:12px;color:#536877}
+#mathLab .metrics{padding:12px 0;margin:15px 0;border-block:1px solid var(--line)}
+#mathLab .metrics div{display:flex;justify-content:space-between;align-items:baseline;gap:7px;padding:3px 0}
+#mathLab .metrics b{font-size:18px;color:var(--a);font-variant-numeric:tabular-nums}
+#mathLab .metrics div:nth-child(2) b{color:var(--b)}#mathLab .metrics div:nth-child(3) b{color:var(--ink)}
+#mathLab #labNote{font-size:15px;min-height:82px}
+#mathLab .lab-next{margin:18px 0 8px;padding:12px 16px;border-left:4px solid #eab64b;background:#fffae9;font-size:15px}
+#mathLab .lab-source{font-size:13px;color:#516778;margin:13px 0}
+@media(max-width:760px){#mathLab{padding:18px 9px}#mathLab .lab-layout{display:block}#mathLab .panel{padding:14px;border-left:none;border-top:1px solid var(--line)}#mathLab .picture{padding:14px}#mathLab .switcher button{font-size:14px;padding:4px}#mathLab h2{font-size:18px}#mathLab .lab-ask,#mathLab #labNote,#mathLab .lab-caption{min-height:0}#mathLab .metrics{margin:10px 0}#mathLab .lab-caption{font-size:13px}}
+@media print{#mathLab{break-before:page}#mathLab input,#mathLab button,#mathLab .ends{display:none}}
+</style></head><body>
+<div id="mathLab">
+<p class="edition">UNSW CS · 中文预习手册　/　数学实验</p>
+<h1>拖动一个数，看看图怎么变</h1>
+<div class="switcher" role="group" aria-label="选择数学实验">
+<button type="button" aria-pressed="true">14　摩天轮</button>
+<button type="button" aria-pressed="false">16　差商</button>
+<button type="button" aria-pressed="false">17　黎曼和</button>
+</div>
+<noscript>请使用启用 JavaScript 的浏览器打开下载的 HTML，也可以直接看讲义里的手算例题。</noscript>
+<div class="lab-layout">
+<div class="picture">
+<div class="lab-row"><h2 id="labTitle">同一高度，两个时刻</h2><button type="button" id="labReset">重置</button></div>
+<svg id="labChart" viewBox="0 0 550 322" role="img" aria-label="函数与取样点"></svg>
+<p class="lab-caption" id="labChartText"></p>
+</div>
+<div class="panel">
+<p id="labAsk" class="lab-ask"></p>
+<label for="labRange"><span id="labLabel">时间</span><output for="labRange" id="labValue"></output></label>
+<input id="labRange" type="range" min="0" max="120" step="1" value="10">
+<div class="ends"><span id="labStart"></span><span id="labEnd"></span></div>
+<div class="metrics" id="labReadout" aria-live="polite"></div>
+<p id="labNote"></p>
+</div></div>
+<p id="labChallenge" class="lab-next"></p>
+<p class="lab-source">非官方自学实验 · 本页可离线使用。先预测，再拖动滑块，也可以选中滑块后按左右方向键。</p>
+</div>
+<script>
+(()=>{
+"use strict";
+const root=document.getElementById('mathLab'), by=s=>root.querySelector('#lab'+s);
+const chart=by('Chart'), range=by('Range'), buttons=[...root.querySelectorAll('.switcher button')];
+const A='#00695f', B='#af4d1b', ink='#17394c', soft='#59717e', grid='#dce8e6';
+let mode=0;
+const STEPS=[1,0.1,0.01,1e-3,1e-4,1e-5,1e-6,1e-8,1e-10,1e-14,1e-18];
+const labs=[
+ ['同一高度，两个时刻','时间 t','0 分钟','12 分钟',0,120,10,'座舱从右侧向上转。第 1 分钟离地 14 米，下一次到达同样高度是在何时？','先找出接近地面的时刻，再用第 14 章的式子核对。为什么在最高点，座舱高度的瞬时变化率为零？'],
+ ['割线靠近切线时','步长 h','1','10⁻¹⁸',0,10,0,'位置 s(t) = t³。用 t = 2 附近两点算速度。步长越小，结果一定越接近 12 吗？','记录前向差商和中心差商各自误差最小的步长。运行第 16 章 difference.c，对比同一行的数字。'],
+ ['用小矩形估计总水量','分段数 n','1 段','60 段',1,60,3,'流量为 1 + t² 升/分钟，连续注水 3 分钟。每一段只看起点和只看终点，哪种会多算？','依次试 3、6、30 段，检查两种估计的差是否等于 27/n。用第 17 章的定积分计算真实水量。']
+];
+const set=(s,v)=>{by(s).textContent=v};
+function line(x,y,u,v,c,w=1,d=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(d||'none')+'"/>'}
+function label(x,y,t,c=soft,a='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="17">'+t+'</text>'}
+function dot(x,y,col){return '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+col+'" stroke="white" stroke-width="2"/>'}
+function frame(xmax,ymax,xs,ys,xmin=0){
+ const X=x=>52+473*(x-xmin)/(xmax-xmin),Y=y=>280-235*y/ymax;
+ let draw='';
+ for(const y of ys)draw+=line(52,Y(y),525,Y(y),grid)+label(42,Y(y)+6,y,soft,'end');
+ for(const x of xs)draw+=line(X(x),45,X(x),280,grid)+label(X(x),305,x);
+ draw+=line(52,280,525,280,soft,1.5)+line(52,45,52,280,soft,1.5);
+ function curve(fn,c){let pts=[];for(let i=0;i<=200;i++){const x=xmin+(xmax-xmin)*i/200;pts.push(X(x)+','+Y(fn(x)))}
+ return '<polyline points="'+pts.join(' ')+'" stroke="'+c+'" stroke-width="3.7" fill="none"/>'}
+ return {X,Y,draw,curve};
+}
+function render(){
+ const i=+range.value;let img,caption,note,metrics,val;
+ if(mode===0){
+  const t=i/10, ang=Math.PI*t/6, f=x=>10+8*Math.sin(Math.PI*x/6),h=f(t);
+  const {X,Y,draw,curve}=frame(12,20,[0,1,3,5,6,9,12],[0,2,6,10,14,18,20]);
+  const direction= i===30?'最高点':i===90?'最低点':Math.cos(ang)>0?'上升':'下降';
+  img=draw+label(52,25,'高度（米）',ink,'start')+label(530,25,'时间（分钟）',ink,'end')
+   +line(52,Y(14),525,Y(14),B,2,'7 5')+curve(f,A)+line(X(t),Y(h),X(t),280,ink,2,'4 4')
+   +dot(X(1),Y(14),B)+dot(X(5),Y(14),B)+dot(X(t),Y(h),ink);
+  val=t.toFixed(1)+' 分钟';metrics=[['离地高度',h.toFixed(2)+' 米'],['角度',(t*30).toFixed(0)+'°'],['运动状态',direction]];
+  caption='绿线为高度 10 + 8 sin(πt/6)，橙色虚线为 14 米。深色圆点是你选择的时刻。';
+  note=i===10||i===50?'第 1 和第 5 分钟的高度相同，运动方向相反。只知道高度还不足以确定拍摄时间。':i===120?'转满一圈后，座舱回到了起点。若只看一圈的不同位置，取 0 ≤ t < 12 即可。':'角度随时间均匀增加，高度却时快时慢。用相同时间间隔比较最高点附近和圆心高度附近的变化。';
+ }else if(mode===1){
+  const h=STEPS[i],f=t=>t*t*t,right=f(2+h),left=f(2-h),forward=(right-8)/h,central=(right-left)/(2*h);
+  const {X,Y,draw,curve}=frame(3,30,[1,1.5,2,2.5,3],[0,5,10,15,20,25,30],1);
+  img=draw+label(52,25,'位置 s(t)',ink,'start')+label(530,25,'时间 t',ink,'end')+curve(f,A)
+   +line(X(2-8/12),Y(0),X(3),Y(20),ink,2.5,'7 5');
+  const start=forward>0?Math.max(1,2-8/forward):1;
+  if(2+h!==2) img+=line(X(start),Y(8+(start-2)*forward),X(3),Y(8+forward),B,2.8);
+  img+=dot(X(2+h),Y(right),B)+dot(X(2),Y(8),ink);
+  val=h===1?'1':h.toExponential(0);metrics=[['前向差商',forward.toFixed(8)],['中心差商',central.toFixed(8)],['解析导数','12']];
+  caption='绿线为 t³，深色虚线为切线。橙线用 2 和 2+h 两点相连并延长。中心差商另取 2−h 作左端点。';
+  note=2+h===2?'机器中 2 + h 已舍入成 2，两个采样点重合，橙色割线不再有定义。计算式的分子变成零，不能把输出 0 当成真实导数。':'前向绝对误差 '+Math.abs(forward-12).toExponential(3)+'，中心绝对误差 '+Math.abs(central-12).toExponential(3)+'。误差很小时，先看数字再看图，两条线可能已经重叠。';
+ }else{
+  const n=i,dt=3/n,f=t=>1+t*t;let lo=0,hi=0;
+  const {X,Y,draw,curve}=frame(3,10,[0,.5,1,1.5,2,2.5,3],[0,2,4,6,8,10]);
+  img=draw+label(52,25,'流量（升/分钟）',ink,'start')+label(530,25,'时间（分钟）',ink,'end');
+  for(let j=0;j<n;j++){
+   const low=f(j*dt),high=f((j+1)*dt),x=X(j*dt),width=473/n;
+   lo+=low*dt;hi+=high*dt;
+   img+='<rect x="'+x+'" y="'+Y(low)+'" width="'+width+'" height="'+(Y(0)-Y(low))+'" fill="#c3e6dd" stroke="'+A+'" stroke-width=".85"/>';
+   img+='<rect x="'+x+'" y="'+Y(high)+'" width="'+width+'" height="'+(Y(low)-Y(high))+'" fill="#ffe2c3" stroke="'+B+'" stroke-width=".85"/>';
+  }
+  img+=curve(f,ink);val=n+' 段';metrics=[['左端点和',lo.toFixed(3)+' 升'],['右端点和',hi.toFixed(3)+' 升'],['精确结果','12 升']];
+  caption='绿色面积为左端点和，绿色加橙色的总面积为右端点和。深色曲线下的面积是实际水量。';
+  note='每段宽 '+dt.toFixed(4)+' 分钟。两种估计相差 '+(hi-lo).toFixed(3)+' 升。这里流量持续增加，所以左端点低估、右端点高估。';
+ }
+ chart.innerHTML=img;
+ chart.setAttribute('aria-label',caption+' '+val);
+ set('ChartText',caption);set('Value',val);set('Note',note);range.setAttribute('aria-valuetext',val);
+ by('Readout').innerHTML=metrics.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+}
+function choose(k){
+ mode=k;buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===k)));
+ const [title,label,a,b,min,max,init,ask,challenge]=labs[k];
+ set('Title',title);set('Label',label);set('Start',a);set('End',b);set('Ask',ask);set('Challenge',challenge);
+ range.min=min;range.max=max;range.value=init;render();
+}
+buttons.forEach((b,k)=>b.addEventListener('click',()=>choose(k)));
+range.addEventListener('input',render);
+by('Reset').addEventListener('click',()=>choose(mode));choose(0);
+})();
+</script></body></html>

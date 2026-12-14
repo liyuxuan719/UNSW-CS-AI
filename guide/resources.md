@@ -18,6 +18,16 @@
 
 - **[MIT Mathematics for Computer Science](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf)**（数学 · 1081、3121）　1、3、4、5、9、12、15 章，概率补 17–19。
 
+## 怎样把讲义和正式课程对上
+
+| 课程与 2027 Handbook | 先学什么 | 自己动手验证 |
+| --- | --- | --- |
+| [MATH1131](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1131) / [MATH1141](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1141) | [第 13 章](../chapter-13/README.md)补代数，再看第 14–18 章的连续性、定理条件、积分、矩阵与消元 | 先画图，再用[三个交互实验](../downloads/math-lab.html)对照。最后给一组方程做回代 |
+| [MATH1231](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1231) / [MATH1241](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1241) | [第 19 章](../chapter-19/README.md)的向量空间与特征值、[第 20 章](../chapter-20/README.md)的偏导、级数和常微分方程 | 选一个向量验证矩阵乘法，手算一次梯度更新，再检查损失变化。课程还含概率分布，详见相应大纲 |
+| [MATH1081](https://www.handbook.unsw.edu.au/undergraduate/courses/2027/MATH1081) | [第 21–25 章](../chapter-21/README.md)依次学集合、逻辑、证明、数论、计数和图论 | 在纸上否定一个量词命题，再用[量词示例](../chapter-22/logic.c)找出循环顺序的区别 |
+
+数学 1A、1B 的 Handbook 均提到 Maple 计算机代数系统和数学排版作业。手册的 C 程序用于预习和核对数值，课程软件、提交格式请看当期说明。准备高阶版 MATH1141、MATH1241 时，多练习写全定理条件和证明。各章挑选入门知识，正式课程的范围更广。
+
 ## AI 启蒙
 
 - **[CS50 AI](https://cs50.harvard.edu/ai/)**（AI · 3411）　先 Search、Knowledge、Uncertainty，再依次学习 Optimization、Learning、Neural Networks、Language。

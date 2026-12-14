@@ -112,6 +112,22 @@
 | Eigenvalue | 特征值 | Eigenvector | 特征向量 |
 | Linear independence | 线性无关 | Linear transformation | 线性变换 |
 
+## 读数学题时先找动作
+
+| 英文提示 | 写在草稿上的第一步 | 对应讲义 |
+| --- | --- | --- |
+| State all restrictions. | 先列分母、根号和对数对输入的限制。 | [13](../chapter-13/README.md) |
+| Give the answer in radians. | 检查角度单位，半圈等于 π 弧度。 | [14](../chapter-14/README.md) |
+| Does the limit exist? | 如果求双侧极限，先分别找左右极限。 | [15](../chapter-15/README.md) |
+| Find all absolute extrema. | 列出区间内导数为零和不可导的点，别漏掉包含的端点。 | [16](../chapter-16/README.md) |
+| Find the area between the curves. | 标出交点，分段判断哪条曲线更高。 | [17](../chapter-17/README.md) |
+| Row-reduce the augmented matrix. | 把常数列写在右边，每次行变换连同该列一起算。 | [18](../chapter-18/README.md) |
+| Find a basis for the kernel. | 先解齐次方程，再从参数式中提取线性无关的方向。 | [19](../chapter-19/README.md) |
+| Evaluate the gradient at a point. | 逐个变量求偏导，按指定次序组成向量，最后代入点。 | [20](../chapter-20/README.md) |
+| Disprove the claim. | 先看命题的量词。要推翻全称命题，可以找一个满足前提的反例。 | [22](../chapter-22/README.md)、[23](../chapter-23/README.md) |
+| Count distinct arrangements. | 列清顺序是否重要，哪些物件能区分。 | [24](../chapter-24/README.md) |
+| Is the graph connected? | 从一个顶点逐步标记能到达的顶点，检查是否有遗漏。 | [25](../chapter-25/README.md) |
+
 ## 离散数学、概率与 AI
 
 | English | 中文 | English | 中文 |

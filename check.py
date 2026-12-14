@@ -2,6 +2,7 @@
 """在 WSL、macOS 或 Linux 上运行 python3 check.py，离线检查 C 示例，可在命令末尾加章节号。"""
 
 import argparse
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -173,6 +174,68 @@ def examples():
     ]
 
 
+    heights = (10, 14, 16.93, 18, 16.93, 14, 10, 6, 3.07, 2, 3.07, 6)
+    table = "".join(f"{t:2d}  {h:5.2f}\n" for t, h in enumerate(heights))
+    yield "chapter-14/wheel.c", [("", table, 0)]
+    yield "chapter-16/difference.c", [("", difference_table, 0)]
+    yield "chapter-17/sum.c", [
+        ("", "3 8.000 17.000\n6 9.875 14.375\n30 11.555 12.455\n", 0),
+    ]
+    yield "chapter-18/solve.c", [
+        ("1 2 5 3 4 11", "Unique: x=1.000000 y=2.000000\n", 0),
+        ("0 2 6 4 1 -1\n", "Unique: x=-1.000000 y=3.000000\n", 0),
+        ("1 0 0 0 -1 0", "Unique: x=0.000000 y=0.000000\n", 0),
+        ("3 0 1 0 7 -1", "Unique: x=0.333333 y=-0.142857\n", 0),
+        ("+01\t0 -5\n0 -2 +9", "Unique: x=-5.000000 y=-4.500000\n", 0),
+        ("1000 1000 1000 1000 -1000 -1000", "Unique: x=0.000000 y=1.000000\n", 0),
+        ("1 2 3 2 4 6", "Infinite solutions\n", 0),
+        ("1 2 3 2 4 7", "No solution\n", 0),
+        ("0 1 2 0 2 4", "Infinite solutions\n", 0),
+        ("0 1 2 0 2 5", "No solution\n", 0),
+        ("0 0 0 0 0 0", "Infinite solutions\n", 0),
+        ("0 0 0 0 0 1", "No solution\n", 0),
+        ("0 0 1 1 2 3", "No solution\n", 0),
+        ("0 0 0 1 2 3", "Infinite solutions\n", 0),
+        ("", "Invalid input\n", 1),
+        ("1 2 3 4 5", "Invalid input\n", 1),
+        ("1 2 3 4 5 6 7", "Invalid input\n", 1),
+        ("1 2 3 4 5 6a", "Invalid input\n", 1),
+        ("1 -1001 3 4 5 6", "Invalid input\n", 1),
+        ("9" * 300 + " 1 2 3 4 5", "Invalid input\n", 1),
+        ("1 2 3 4 5 +", "Invalid input\n", 1),
+    ]
+    yield "chapter-22/logic.c", [("", "Each: 1\nShared: 0\n", 0)]
+    yield "chapter-25/campus.c", [
+        ("", "Degrees: A=2 B=3 C=2 D=2 E=3 F=3 G=1\nEdges: 8\n"
+         "Degree sum: 16\nA-B: yes\nA-F: no\nChecks: passed\n", 0),
+    ]
+
+
+def difference_table(output):
+    """第 16 章。检查整张差商表，包括舍入误差显著的末几行。"""
+    lines = output.decode("ascii", errors="replace").splitlines()
+    steps = [1., .1, .01, .001, 1e-4, 1e-5, 1e-6, 1e-8, 1e-10, 1e-14, 1e-18]
+    header = "h forward central exact err_forward err_central"
+    if len(lines) != len(steps) + 1 or lines[0] != header:
+        return "检查表头和 11 个步长。"
+    for h, line in zip(steps, lines[1:]):
+        try:
+            row = [float(x) for x in line.split()]
+        except ValueError:
+            return f"h={h:g} 应输出六个数。"
+        # 与 C 示例采用同样的双精度运算顺序，微小步长处不能用代数化简代替。
+        a, b = 2.0 + h, 2.0 - h
+        forward = (a * a * a - 8.0) / h
+        central = (a * a * a - b * b * b) / (2 * h)
+        expected = (h, forward, central, 12., abs(forward - 12.), abs(central - 12.))
+        if len(row) != 6 or row[0] != h:
+            return f"检查 h={h:g} 的步长与列数。"
+        for name, x, y in zip(header.split(), row, expected):
+            if not math.isclose(x, y, abs_tol=1e-13, rel_tol=1e-12):
+                return f"h={h:g} 的 {name} 列应约为 {y:.15g}，读到 {x:.15g}。"
+    return None
+
+
 def preview(data):
     text = data[:120].decode("utf-8", errors="replace")
     return repr(text) if len(data) <= 120 else f"{text!r}…（共 {len(data)} 字节）"
@@ -186,6 +249,8 @@ def check(compiler, directory, source, cases):
     binary = directory / path.stem
     command = [compiler, "-std=c11", "-Wall", "-Wextra", "-Werror",
                str(path), "-o", str(binary)]
+    if source in {"chapter-14/wheel.c", "chapter-16/difference.c"}:
+        command.append("-lm")
     try:
         build = subprocess.run(command, cwd=directory, capture_output=True, timeout=30)
     except subprocess.TimeoutExpired:
@@ -205,7 +270,13 @@ def check(compiler, directory, source, cases):
         except subprocess.TimeoutExpired:
             print(f"{label} 运行超过 3 秒，请检查循环和输入结束条件。")
             return False
-        if (run.returncode, run.stdout, run.stderr) != (status, expected.encode("utf-8"), b""):
+        if callable(expected):
+            issue = expected(run.stdout)
+            if run.returncode != status or run.stderr or issue:
+                print(f"{label} 未通过。{issue or '检查退出码和标准错误。'}")
+                print(f"  实际退出码 {run.returncode}，标准错误 {preview(run.stderr)}。")
+                return False
+        elif (run.returncode, run.stdout, run.stderr) != (status, expected.encode("utf-8"), b""):
             print(f"{label} 未通过，请检查分支、空格和换行。")
             print(f"  预期退出码 {status}，标准输出 {expected!r}，标准错误为空。")
             print(f"  实际退出码 {run.returncode}，标准输出 {preview(run.stdout)}，"
@@ -216,13 +287,15 @@ def check(compiler, directory, source, cases):
 
 
 def main():
-    projects = list(examples())
+    projects = {int(path.split("/")[0].split("-")[1]): (path, cases)
+                for path, cases in examples()}
     parser = argparse.ArgumentParser(description="编译并运行 UNSW-CS-AI 自测")
     parser.add_argument("chapters", nargs="*", type=int, metavar="章节号",
-                        help="只检查指定章节，例如 5 9 11。留空则检查全部")
-    selected = set(parser.parse_args().chapters) or set(range(1, len(projects) + 1))
-    if not selected.issubset(range(1, len(projects) + 1)):
-        parser.error(f"章节号应在 1 到 {len(projects)} 之间。")
+                        help="只检查指定章节，例如 5 9 11 16 18。留空则检查全部")
+    selected = set(parser.parse_args().chapters) or set(projects)
+    if selected.difference(projects):
+        parser.error("仅以下章节有可自动检查的示例程序 " +
+                     "、".join(str(i) for i in sorted(projects)))
     compiler = shutil.which("cc")
     if not compiler:
         print("找不到 cc。Ubuntu / WSL 请安装 build-essential，"
@@ -232,7 +305,7 @@ def main():
     failed = 0
     try:
         with tempfile.TemporaryDirectory() as temp:
-            for i, (source, cases) in enumerate(projects, start=1):
+            for i, (source, cases) in projects.items():
                 if i not in selected:
                     continue
                 if check(compiler, Path(temp), source, cases):

@@ -1,4 +1,4 @@
-[← 第十一章](../chapter-11/README.md)　·　[学习首页](../README.md)　·　[第 8 周计划](../guide/plan.md)　·　[源码](review.c)　·　[后续大纲](../guide/syllabus.md)
+[← 第十一章](../chapter-11/README.md)　·　[学习首页](../README.md)　·　[第 8 周计划](../guide/plan.md)　·　[源码](review.c)　·　[第十三章 →](../chapter-13/README.md)
 
 # 第十二章　C 综合项目，给自己写一份会更新的错题清单
 
@@ -352,4 +352,4 @@ p = &a[3];
 
 复盘时把问题具体到一行代码或一个输入。比如「删掉第一个节点后，调用者还在用之前的地址」。重新画图，修复，再换一组输入独立重做。完成这一轮后，可以沿第 9 周计划进入数学 1A。
 
-[← 第十一章](../chapter-11/README.md)　·　[第 9 周及后续安排](../guide/plan.md)　·　[下一阶段 · 大学数学大纲](../guide/syllabus.md)　·　[回到首页](../README.md)
+[← 第十一章](../chapter-11/README.md)　·　[第 9 周及后续安排](../guide/plan.md)　·　[下一章 · 高中数学补缺 →](../chapter-13/README.md)　·　[回到首页](../README.md)
