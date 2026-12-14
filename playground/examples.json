@@ -1,0 +1,226 @@
+[
+  {
+    "path": "chapter-01/hello.c",
+    "title": "第一声问候",
+    "stdin": "",
+    "args": [],
+    "tip": "把引号里的 UNSW 改成自己的昵称，重新运行，看看哪一行发生了变化。",
+    "stdout": "Hello, UNSW!\n2 + 3 = 5\n"
+  },
+  {
+    "path": "chapter-02/temperature.c",
+    "title": "摄氏度转华氏度",
+    "stdin": "37\n",
+    "args": [],
+    "tip": "把输入改为 -40，先猜两个温标的读数是否相同，再运行验证。",
+    "stdout": "Fahrenheit: 98.60\n"
+  },
+  {
+    "path": "chapter-03/fare.c",
+    "title": "单车分段计费",
+    "stdin": "31\n",
+    "args": [],
+    "tip": "把骑行时间改为 30 分钟。对照两次费用，第 31 分钟收了多少澳分？",
+    "stdout": "Fare: 410 cents\n"
+  },
+  {
+    "path": "chapter-04/average.c",
+    "title": "循环求平均分",
+    "stdin": "80 81\n",
+    "args": [],
+    "tip": "在输入末尾再加一个 0。它会怎样影响总分和人数？",
+    "stdout": "Average: 80.50\n"
+  },
+  {
+    "path": "chapter-05/histogram.c",
+    "title": "分数直方图",
+    "stdin": "0 19 20 79 80 80 100\n",
+    "args": [],
+    "tip": "把 79 改成 80，先猜哪两行的星号数会变化。",
+    "stdout": "0-19: 2 **\n20-39: 1 *\n40-59: 0\n60-79: 1 *\n80-100: 3 ***\n"
+  },
+  {
+    "path": "chapter-06/functions.c",
+    "title": "用函数统计成绩",
+    "stdin": "49 50 51\n",
+    "args": [],
+    "tip": "把代码里的 PASS_MARK 从 50 改为 51，观察哪项统计会变化。",
+    "stdout": "Passed: 2\nMin: 49\nMax: 51\n"
+  },
+  {
+    "path": "chapter-07/words.c",
+    "title": "给句子数单词",
+    "stdin": "C   and AI\n",
+    "args": [],
+    "tip": "把三个连续空格改成一次换行，检查单词数是否改变。",
+    "stdout": "Words: 3\n"
+  },
+  {
+    "path": "chapter-08/records.c",
+    "title": "学生成绩记录",
+    "stdin": "82 90\n4 100\n6 90\n",
+    "args": [],
+    "tip": "每行依次是编号和成绩。把末行的编号 6 改成 4，观察程序如何处理重复编号。",
+    "stdout": "ID 82: 90\nID 4: 100\nID 6: 90\n"
+  },
+  {
+    "path": "chapter-09/update.c",
+    "title": "通过指针更新成绩",
+    "stdin": "205 94\n",
+    "args": [],
+    "tip": "第一个数是编号，第二个数是新分数。把编号改成 309，确认只有一行被更新。",
+    "stdout": "101 70\n205 94\n309 91\n"
+  },
+  {
+    "path": "chapter-10/dynamic.c",
+    "title": "动态数组倒序输出",
+    "stdin": "3\n72 0 100\n",
+    "args": [],
+    "tip": "首行表示人数。把 3 改为 4，仍只提供三份成绩，看看读到末尾时会发生什么。",
+    "stdout": "100 0 72\n"
+  },
+  {
+    "path": "chapter-11/todo.c",
+    "title": "链表待办清单",
+    "stdin": "+1\n+2\n+3\n?\n-2\n?\nq\n",
+    "args": [],
+    "tip": "加号插入，减号删除，问号查看。把 -2 改成 -3，试着删掉表头。",
+    "stdout": "Tasks: 3 2 1\nTasks: 3 1\n"
+  },
+  {
+    "path": "chapter-12/review.c",
+    "title": "生成错题清单",
+    "stdin": "F2 F1 F2 P1 P3 F5\n",
+    "args": [],
+    "tip": "F 表示答错，P 表示答对。在末尾追加 P2，观察第 2 题的记录和复习清单。",
+    "stdout": "1: 1/2\n2: 0/2\n3: 1/1\n5: 0/1\nReview: 5 2\n"
+  },
+  {
+    "path": "chapter-14/wheel.c",
+    "title": "摩天轮高度表",
+    "stdin": "",
+    "args": [],
+    "tip": "把半径 8.0 改为 5.0。比较第 3 和第 9 分钟的高度差。",
+    "stdout": " 0  10.00\n 1  14.00\n 2  16.93\n 3  18.00\n 4  16.93\n 5  14.00\n 6  10.00\n 7   6.00\n 8   3.07\n 9   2.00\n10   3.07\n11   6.00\n"
+  },
+  {
+    "path": "chapter-16/difference.c",
+    "title": "用差商估算速度",
+    "stdin": "",
+    "args": [],
+    "tip": "把常量 t 从 2.0 改为 1.0。看看步长最小时，中心差商与精确值相差多少。",
+    "stdout": "h forward central exact err_forward err_central\n1e+00 1.900000000000000e+01 1.300000000000000e+01 1.200000000000000e+01 7.000000000000000e+00 1.000000000000000e+00\n1e-01 1.261000000000001e+01 1.201000000000001e+01 1.200000000000000e+01 6.100000000000101e-01 1.000000000000867e-02\n1e-02 1.206009999999971e+01 1.200009999999985e+01 1.200000000000000e+01 6.009999999970717e-02 9.999999984700025e-05\n1e-03 1.200600099999960e+01 1.200000099999921e+01 1.200000000000000e+01 6.000999999599799e-03 9.999992052200923e-07\n1e-04 1.200060001002257e+01 1.200000001001289e+01 1.200000000000000e+01 6.000100225662663e-04 1.001289007263040e-08\n1e-05 1.200006000026121e+01 1.200000000021184e+01 1.200000000000000e+01 6.000026121277813e-05 2.118394348826769e-10\n1e-06 1.200000600221074e+01 1.200000000034507e+01 1.200000000000000e+01 6.002210739097791e-06 3.450679741945351e-10\n1e-08 1.199999992707035e+01 1.199999992707035e+01 1.200000000000000e+01 7.292965165106580e-08 7.292965165106580e-08\n1e-10 1.200000099288445e+01 1.200000099288445e+01 1.200000000000000e+01 9.928844519890845e-07 9.928844519890845e-07\n1e-14 1.225686219186173e+01 1.212363542890671e+01 1.200000000000000e+01 2.568621918617282e-01 1.236354289067094e-01\n1e-18 0.000000000000000e+00 0.000000000000000e+00 1.200000000000000e+01 1.200000000000000e+01 1.200000000000000e+01\n"
+  },
+  {
+    "path": "chapter-17/sum.c",
+    "title": "黎曼和估算面积",
+    "stdin": "",
+    "args": [],
+    "tip": "把 parts 里的 30 改为 300，比较最后一行左右两种估算的差距。",
+    "stdout": "3 8.000 17.000\n6 9.875 14.375\n30 11.555 12.455\n"
+  },
+  {
+    "path": "chapter-18/solve.c",
+    "title": "求解二元一次方程组",
+    "stdin": "1 2 5\n3 4 11\n",
+    "args": [],
+    "tip": "每行三个数代表 ax + by = c。将第二行改成 2 4 10，两条直线有什么关系？",
+    "stdout": "Unique: x=1.000000 y=2.000000\n"
+  },
+  {
+    "path": "chapter-22/logic.c",
+    "title": "寻找共同空闲时间",
+    "stdin": "",
+    "args": [],
+    "tip": "每行代表一位同学。将第三行时间表改为 {1, 1, 1}，检查大家能否同时到场。",
+    "stdout": "Each: 1\nShared: 0\n"
+  },
+  {
+    "path": "chapter-25/campus.c",
+    "title": "校园路线与顶点度数",
+    "stdin": "",
+    "args": [],
+    "tip": "把邻接矩阵中 A 到 C 和 C 到 A 的两个 0 都改成 1，观察边数与度数和分别增加多少。",
+    "stdout": "Degrees: A=2 B=3 C=2 D=2 E=3 F=3 G=1\nEdges: 8\nDegree sum: 16\nA-B: yes\nA-F: no\nChecks: passed\n"
+  },
+  {
+    "path": "chapter-26/bytes.c",
+    "title": "同一字节的四种读法",
+    "stdin": "AB\n",
+    "args": [],
+    "tip": "把 AB 换成一个汉字，保留末尾换行。比较字节数，找出代表换行的 0A。",
+    "stdout": "41 01000001 65 65\n42 01000010 66 66\n0A 00001010 10 10\n"
+  },
+  {
+    "path": "chapter-27/search.c",
+    "title": "二分查找最左位置",
+    "stdin": "4 1 4 4 4 8 13\n",
+    "args": [],
+    "tip": "第一个数是查找目标，后面是有序数组。把目标改为 8，预测从 0 开始的下标。",
+    "stdout": "1\n"
+  },
+  {
+    "path": "chapter-28/structures.c",
+    "title": "队列与栈的先后顺序",
+    "stdin": "ABC?-?\n",
+    "args": [],
+    "tip": "字母代表到达，减号取出一人，问号查看。把一个减号改成两个，比较两种取出顺序。",
+    "stdout": "Queue: A B C\nStack: C B A\nFIFO: A LIFO: C\nQueue: B C\nStack: B A\n"
+  },
+  {
+    "path": "chapter-29/maze.c",
+    "title": "走出迷宫的最短路线",
+    "stdin": "S...\n.##.\n..G.\n",
+    "args": [],
+    "tip": "S 是起点，G 是终点。把第二行改成「###.」（不含引号），检查最短路线需要多走几步。",
+    "stdout": "Steps: 4\nPath: DDRR\n"
+  },
+  {
+    "path": "chapter-31/scores.py",
+    "title": "用 Python 统计成绩",
+    "stdin": "49 50 51\n",
+    "args": [],
+    "tip": "输入与第 6 章相同。把 PASS_MARK 从 50 改为 51，比较两种语言的统计结果。",
+    "stdout": "Passed: 2\nMin: 49\nMax: 51\n"
+  },
+  {
+    "path": "chapter-32/arrays.py",
+    "title": "填补缺失数据",
+    "stdin": "",
+    "args": [],
+    "tip": "把权重从 [0.25, 0.75] 改成 [0.5, 0.5]，检查两行加权分数如何变化。",
+    "stdout": "Means: [30.0, 50.0]\nTrain: [[10.0, 30.0], [30.0, 50.0], [50.0, 70.0]]\nValid: [[90.0, 50.0], [30.0, 20.0]]\nCentered: [[60.0, 0.0], [0.0, -30.0]]\nScores: [60.0, 22.5]\n"
+  },
+  {
+    "path": "chapter-33/bayes.py",
+    "title": "贝叶斯公式与误报",
+    "stdin": "",
+    "args": [],
+    "tip": "把误报率 false_alarm 从 0.03 降到 0.01，再比较理论值与十万次模拟的估计值。",
+    "stdout": "Theory: 0.379747\nn=3 true=0 false=0 estimate=undefined\nn=10 true=1 false=0 estimate=1.000000\nn=1000 true=16 false=28 estimate=0.363636\nn=100000 true=1800 false=2949 estimate=0.379027\n"
+  },
+  {
+    "path": "chapter-34/regression.py",
+    "title": "直线预测步行时间",
+    "stdin": "",
+    "args": [],
+    "tip": "把训练步数 steps 从 40 改成 1，比较训练集和验证集上的直线误差。",
+    "stdout": "center=2.500 w=1.400 b=6.000\ntrain baseline=2.500 line=0.050\nvalid baseline=1.000 line=0.160\nselected=line\ntest selected_mse=0.250\n"
+  },
+  {
+    "path": "chapter-35/network.py",
+    "title": "神经网络学习异或",
+    "stdin": "",
+    "args": [],
+    "tip": "把训练循环的 range(2000) 改为 range(20)，观察损失值和四个预测标签。",
+    "stdout": "gradient check passed\ninitial loss=0.790025\nfinal loss=0.003456\n00 p=0.0044 label=0\n01 p=0.9976 label=1\n10 p=0.9976 label=1\n11 p=0.0046 label=0\n"
+  },
+  {
+    "path": "chapter-36/queue_time.py",
+    "title": "预测打印排队时间",
+    "stdin": "",
+    "args": [],
+    "tip": "程序会读取配套的 queue.csv。先按验证误差选定模型，再用 --final 参数查看测试结果。",
+    "stdout": "valid mean MAE=14.750 s\nvalid pages MAE=4.430 s\nvalid pages+jobs MAE=1.245 s\nselected pages+jobs\nweights 2.2083 1.9641 4.4349\n"
+  }
+]

@@ -57,6 +57,7 @@ const groups = [
 const nav = {
   start: ['学习首页', 'home'],
   catalog: ['全部章节', 'book'],
+  play: ['在线编程', 'terminal'],
   practice: ['练习中心', 'edit'],
   progress: ['我的进度', 'graph'],
   plan: ['学习计划', 'calendar'],
@@ -135,7 +136,7 @@ function sidebar(id) {
  <nav>${Object.entries(nav)
    .map(
      ([slug, [name, sym]], i) =>
-       (i === 4 ? '<small>学习工具</small>' : i === 8 ? '<small>参考资料</small>' : '') +
+       (i === 5 ? '<small>学习工具</small>' : i === 9 ? '<small>参考资料</small>' : '') +
        `<a href="#${slug}" ${current === slug ? 'aria-current="page"' : ''}>${icon(sym)}${name}${slug === 'catalog' ? '<em>36</em>' : ''}</a>`,
    )
    .join('')}</nav>
@@ -188,7 +189,7 @@ function home() {
  <div class="box">${groups.map((g, i) => groupRows(g, i)).join('')}</div></section>
  <section>${section('我的进度', 'progress', '查看详情')}<div class="box stat">${ring()}
  <div class="divide"><span>答对自测 <b>${solved()} / 36</b></span><span>完成计划 <b>${ticks()} / 140</b></span></div></div>
- ${section('常用入口')}<div class="box quick">${row('plan', '20 周学习计划', 'calendar') + row('courses', 'UNSW 选课地图', 'map') + row('practice', '随堂自测与编程练习', 'edit') + row('labs', '数学与 AI 实验', 'lab')}</div></section></div>`;
+ ${section('常用入口')}<div class="box quick">${row('play', '在线编程 · C 和 Python', 'terminal') + row('plan', '20 周学习计划', 'calendar') + row('courses', 'UNSW 选课地图', 'map') + row('labs', '数学与 AI 实验', 'lab')}</div></section></div>`;
 }
 function pageView(id) {
   const n = id.startsWith('chapter') ? Number(id.slice(7)) : 0;
@@ -198,13 +199,15 @@ function pageView(id) {
     save();
   }
   const checkLink = n >= 2 && n <= 12 ? '<a class="btn" href="#check">检查我的 C 程序</a>' : '';
+  const demo = data.demos.find((e) => e.chapter === n || e.source === id);
+  const launch = demo ? `<a class="openCode" href="#play-${demo.chapter}">${playIcon()} 运行示例</a>` : '';
   const tools = n
     ? `<div class="chapterActions"><a href="#catalog">${icon('book', 16)}章节目录</a>
  <a href="#task${n}">${icon('edit', 16)}随堂自测</a>
- <button data-complete="${n}" aria-pressed="${done(n)}">${icon('check', 17)}${done(n) ? '已学完' : '标记学完'}</button></div>`
+ ${launch}<button data-complete="${n}" aria-pressed="${done(n)}">${icon('check', 17)}${done(n) ? '已学完' : '标记学完'}</button></div>`
     : '';
   const download = id.startsWith('file')
-    ? `<button class="btn" data-source="${id}">${icon('download', 16)}下载源文件</button>`
+    ? `<div class="sourceButtons">${launch}<button class="btn" data-source="${id}">${icon('download', 16)}下载源文件</button></div>`
     : id === 'check'
       ? `<button class="btn primary" data-source="${checker}">下载 check_c.py</button>`
       : '';
@@ -251,6 +254,14 @@ function initBook(id) {
     const bar = document.createElement('div');
     bar.className = 'codebar';
     bar.textContent = pre.querySelector('code')?.className.replace('language-', '').toUpperCase() || 'TEXT';
+    const item = data.demos.find((e) => e.chapter === +id.slice(7));
+    if (item && pre.textContent.trim() === demoSource(item).trim()) {
+      const run = document.createElement('a');
+      run.href = '#play-' + item.chapter;
+      run.className = 'inlinePlay';
+      run.innerHTML = playIcon() + ' 运行示例';
+      bar.append(run);
+    }
     bar.append(copy);
     pre.before(bar);
     copy.onclick = async () => {
@@ -272,7 +283,7 @@ function initBook(id) {
 function practice() {
   return (
     heading('练习中心', '学完一章先做一道随堂自测。做错的题会进入错题本，重做答对后自动移出。') +
-    `<div class="box quick">${row('check', '检查我的 C 程序', 'terminal', '41 道章末题 · 263 个用例 · 在电脑上运行')}
+    `<div class="box quick">${row('play', '在线编程', 'terminal', '直接运行和修改 C、Python 教材程序') + row('check', '检查我的 C 程序', 'terminal', '41 道章末题 · 263 个用例 · 在电脑上运行')}
  ${row('progress', '错题本', 'edit', wrong().length + ' 道待复习') + row('quiz', '数学自测卷', 'math', '第 9–12 周') + row('exam', '综合模拟考', 'test', '第 20 周 · 编程、数学和英文报告')}</div>
  ${section('随堂自测', 'placement', '入门测试')}<div class="box">${quiz.map(({ ch: n }) => `<a class="line" href="#task${n}"><span class="num">${pad(n)}</span><span class="rowLabel">${chapters[n - 1][1]}</span><small class="${correct(n) ? 'passed' : ''}">${correct(n) ? '已答对' : n in state.answers ? '待复习' : '未作答'}</small>${icon('next', 16)}</a>`).join('')}</div>`
   );
@@ -464,6 +475,20 @@ function makeIndex() {
       extra: 'C 报错速查',
       text: err.msg + ' ' + err.cause,
     });
+  index.push({
+    target: 'play',
+    title: '在线编程',
+    extra: 'C 和 Python',
+    text: '在线编程 编辑器 编译器 运行代码 Clang Python NumPy',
+  });
+  for (const demo of data.demos) {
+    index.push({
+      target: 'play-' + demo.chapter,
+      title: '运行示例 · ' + demo.title,
+      extra: '第 ' + demo.chapter + ' 章',
+      text: demo.path + ' ' + demo.tip,
+    });
+  }
   return index;
 }
 function search() {
@@ -533,6 +558,7 @@ function route() {
 }
 let active = '';
 function render() {
+  releasePlayground();
   const hash = route();
   let id = hash.split('-')[0],
     content = '';
@@ -548,6 +574,7 @@ function render() {
       '<div class="box">' +
       groups.map((g, i) => groupRows(g, i, true)).join('') +
       '</div>';
+  else if (id === 'play') content = playView(hash);
   else if (id === 'practice') content = practice();
   else if (/^task([1-9]|[12]\d|3[0-6])$/.test(id)) content = question(+id.slice(4));
   else if (id === 'progress') content = progress();
@@ -574,6 +601,7 @@ function render() {
     (!canStore ? '<p class="note">浏览器禁用了本地存储，刷新后进度会丢失。可在「我的进度」导出。</p>' : '') +
     content;
   if (Object.hasOwn(book, id)) initBook(id);
+  if (id === 'play') attachPlayground(hash);
 
   if ($('filter'))
     $('filter').oninput = () => {
@@ -777,7 +805,7 @@ function accountTime() {
     !document.hidden &&
     now - recent < 90000 &&
     now - lastSample < 20000 &&
-    (Object.hasOwn(book, active) || /^(task\d+|placement|errors|mathLab|queueLab)$/.test(active))
+    (Object.hasOwn(book, active) || /^(task\d+|play|placement|errors|mathLab|queueLab)$/.test(active))
   ) {
     state.seconds += Math.floor((now - lastSample) / 1000);
     save();

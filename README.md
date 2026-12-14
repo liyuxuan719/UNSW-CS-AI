@@ -4,7 +4,11 @@
 
 ## [打开中文学习站 →](https://liyuxuan719.github.io/UNSW-CS-AI/)
 
-[从零开始](https://liyuxuan719.github.io/UNSW-CS-AI/#chapter1)　·　[测测自己的基础](https://liyuxuan719.github.io/UNSW-CS-AI/#placement)　·　[做随堂自测](https://liyuxuan719.github.io/UNSW-CS-AI/#practice)　·　[查 C 报错](https://liyuxuan719.github.io/UNSW-CS-AI/#errors)　·　[检查我的 C 练习](practice/README.md)
+[从零开始](https://liyuxuan719.github.io/UNSW-CS-AI/#chapter1)　·　[在线编程](https://liyuxuan719.github.io/UNSW-CS-AI/#play)　·　[测测自己的基础](https://liyuxuan719.github.io/UNSW-CS-AI/#placement)　·　[做随堂自测](https://liyuxuan719.github.io/UNSW-CS-AI/#practice)　·　[查 C 报错](https://liyuxuan719.github.io/UNSW-CS-AI/#errors)　·　[检查我的 C 练习](practice/README.md)
+
+**想直接写代码？** 打开 [C 热身](https://liyuxuan719.github.io/UNSW-CS-AI/#play-c) 或 [Python 热身](https://liyuxuan719.github.io/UNSW-CS-AI/#play-py)，点「运行代码」，再把标准输入里的 5 改成 2 试试。网站提供 22 个 C 示例和 6 个 Python 示例，包括[第 36 章的 NumPy 项目](https://liyuxuan719.github.io/UNSW-CS-AI/#play-36)。[查看使用指南](https://github.com/liyuxuan719/UNSW-CS-AI/tree/main/playground)
+
+代码在浏览器里运行，不上传。第一次运行需要联网加载环境，C 约 30 MB，Python 约 9 MB。每个示例的草稿分别保存在当前浏览器，重要代码请下载保存。正式作业仍须使用课程指定的测试和提交环境。
 
 手机和电脑都可以直接打开，无需注册。站内可以搜索讲义、切换深色模式、勾选 140 天的学习计划。学习进度和错题保存在当前浏览器。换设备或清除浏览器数据前，请在[我的进度](https://liyuxuan719.github.io/UNSW-CS-AI/#progress)导出记录，在新设备上导入。分享链接不会携带个人进度。
 
@@ -164,7 +168,7 @@ python check_ai.py
 
 [离线资料包 ZIP](downloads/UNSW-AI-pack.zip)　·　[140 天打卡表 Excel](downloads/UNSW-AI.xlsx)　·　[单页离线手册 HTML](downloads/UNSW-guide.html)　·　[第 8 周自测卷 PDF](downloads/C-week08-quiz.pdf)　·　[数学自测卷 PDF](downloads/Math-week09-12.pdf)　·　[综合模拟考 PDF](downloads/Final-week20.pdf)
 
-在 GitHub 打开文件后选择 **Download raw file**。下载 ZIP 后先解压，用新版浏览器打开 [index.html](index.html) 即可使用离线学习站。也可打开 <code>UNSW-guide.html</code> 阅读连续长文版。站内的数学公式、交互实验和测验都能离线使用。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。各版本不会自动同步，学习站可手动导入和导出进度。
+在 GitHub 打开文件后选择 **Download raw file**。下载 ZIP 后先解压，用新版浏览器打开 [index.html](index.html) 即可使用离线学习站。也可打开 <code>UNSW-guide.html</code> 阅读连续长文版。站内的数学公式、交互实验和测验都能离线使用。在线编程的编辑器和运行文件按需联网加载，未打包进 ZIP。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。各版本不会自动同步，学习站可手动导入和导出进度。
 
 ## 关于这份资料
 

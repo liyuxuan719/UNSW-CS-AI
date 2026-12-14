@@ -21,6 +21,26 @@ python3 web/smoke.py
 - [报错速查](errors.json)包含命令、编译、链接、运行和逻辑错误。每条记录的 ch 指回对应章节。
 - [浏览器回归测试](smoke.py)从磁盘读取生成文件，在本地模拟网站响应，检查手机和电脑布局、进度、搜索、资源下载、诊断、错题与实验。可指定不同的宽度，例如 `python3 web/smoke.py index.html 360 390 1280`。
 
+## 在线编程
+
+[编程页](play.js)按示例保存本机草稿。网页只在读者进入该页后加载编辑器，点击运行后才获取语言所需的文件。[运行器](runner.js)校验文件哈希，再将程序交给一个全新的、与网站不同源的沙箱页面中的 Web Worker。下载、编译和执行分别计时。停止或离开后销毁本次运行环境。
+
+[编程页测试](test_play.py)在回环地址启动临时静态服务器。第一条命令覆盖编辑、输入输出、草稿、下载、报错定位、停止、超时和配套数据。第二条命令逐个运行 [28 个示例](../playground/examples.json)。
+
+~~~sh
+python3 web/test_play.py
+python3 web/test_play.py --all-examples
+~~~
+
+更新编辑器或编译器后，先按[各组件的构建说明](../playground/README.md)生成资产，再运行构建脚本，把新的校验值写入站点。整个站点可以从仓库根目录通过本地 HTTP 服务测试。直接打开离线 HTML 时，执行代码仍须从公开学习站下载运行环境。
+
 ## 发布范围
 
-GitHub Pages 从 `gh-pages` 分支的根目录发布。该分支只需要与主分支版本一致的 `.nojekyll`、`index.html` 和 `downloads/UNSW-AI-pack.zip`。修改主分支不会自动更新已发布的网站。发布后请核对在线首页、下载包和本地构建文件，确认版本一致。
+GitHub Pages 从 `gh-pages` 分支的根目录发布。主分支更新后要单独同步发布分支，包含以下内容。
+
+- `.nojekyll`、`index.html`、`downloads/UNSW-AI-pack.zip`。
+- `playground/editor/editor.js`，其内部包含依赖许可。
+- `playground/c/` 和 `playground/py/` 下各自的 `worker.js`、`assets.json` 以及清单列出的文件。
+- `playground/c/licenses/` 和 `playground/py/THIRD_PARTY.txt`。
+
+发布后核对在线首页、下载包及运行文件和本地构建的哈希，并实际运行 C 和 Python 示例。

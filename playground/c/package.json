@@ -1,0 +1,16 @@
+{
+  "name": "unsw-study-browser-c",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@live-codes/clang-wasm": "0.3.0",
+    "@noble/hashes": "1.8.0",
+    "@wasm-idle/llvm-core": "1.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

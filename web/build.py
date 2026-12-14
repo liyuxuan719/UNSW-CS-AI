@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import hashlib
 import html
 import json
 import os
@@ -180,6 +181,38 @@ def pack():
             add(path, Path(path).name)
 
 
+def playground():
+    """Pin every browser executable and binary asset without inlining the toolchains."""
+    root = Path("playground")
+    engines = {}
+    for lang in ("c", "py", "editor"):
+        directory = root / lang
+        paths = (
+            ["editor.js"]
+            if lang == "editor"
+            else ["worker.js"] + json.loads(read(directory / "assets.json"))
+        )
+        engines[lang] = []
+        for name in paths:
+            assert Path(name).name == name
+            raw = (directory / name).read_bytes()
+            engines[lang].append(
+                dict(
+                    name=name,
+                    size=len(raw),
+                    hash=base64.b64encode(hashlib.sha256(raw).digest()).decode("ascii"),
+                )
+            )
+    demos = json.loads(read(root / "examples.json"))
+    assert [e["path"] for e in demos] == [
+        path for path in files if path.startswith("chapter-") and path.endswith((".c", ".py"))
+    ]
+    for example in demos:
+        example["source"] = files[example["path"]]
+        example["chapter"] = int(example["path"][8:10])
+    return dict(engines=engines, demos=demos, queue=read("chapter-36/queue.csv"))
+
+
 def build():
     book = {slug: render(path, slug) for path, slug in pages.items()}
     for path, slug in files.items():
@@ -199,7 +232,7 @@ def build():
     labs = {k: read(p) for p, k in links.items() if k.endswith("Lab")}
     downloads = [[Path(p).name, base64.b64encode(Path(p).read_bytes()).decode()] for p in attach]
     data = {key: data_file(key) for key in ("errors", "placement", "quiz")}
-    data.update(book=book, chapters=chapters, labs=labs, downloads=downloads)
+    data.update(book=book, chapters=chapters, labs=labs, downloads=downloads, **playground())
     if not preview:
         ids = set(links.values()) | {f"dl{n}" for n in range(len(attach))}
         content = "".join(book.values())
@@ -216,9 +249,11 @@ def build():
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     out = (
         read(WEB / "template.html")
-        .replace("/*STYLE*/", read(WEB / "style.css"))
+        .replace("/*STYLE*/", read(WEB / "style.css") + "\n" + read(WEB / "play.css"))
         .replace("<!--ART-->", illustration)
-        .replace("/*APP*/", read(WEB / "app.js"))
+        .replace(
+            "/*APP*/", "\n".join(read(WEB / part) for part in ["runner.js", "play.js", "app.js"])
+        )
         .replace("<!--DATA-->", payload)
     )
     Path("index.html").write_text(out, encoding="utf-8")
