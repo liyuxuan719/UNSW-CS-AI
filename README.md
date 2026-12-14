@@ -2,6 +2,12 @@
 
 **UNSW Sydney · Bachelor of Science (Computer Science) · 3778 / COMPI1**
 
+## [打开中文学习站 →](https://liyuxuan719.github.io/UNSW-CS-AI/)
+
+[从零开始](https://liyuxuan719.github.io/UNSW-CS-AI/#chapter1)　·　[测测自己的基础](https://liyuxuan719.github.io/UNSW-CS-AI/#placement)　·　[做随堂自测](https://liyuxuan719.github.io/UNSW-CS-AI/#practice)　·　[查 C 报错](https://liyuxuan719.github.io/UNSW-CS-AI/#errors)　·　[检查我的 C 练习](practice/README.md)
+
+手机和电脑都可以直接打开，无需注册。站内可以搜索讲义、切换深色模式、勾选 140 天的学习计划。学习进度和错题保存在当前浏览器。换设备或清除浏览器数据前，请在[我的进度](https://liyuxuan719.github.io/UNSW-CS-AI/#progress)导出记录，在新设备上导入。分享链接不会携带个人进度。
+
 选了 AI 方向，开学前该先学 Python 还是 C？第一周的实验里，`dcc`、`autotest` 和提交作业又有什么区别？
 
 这份手册写给准备入读 UNSW 计算机科学、第一次用英文上编程课的同学。哪怕从没打开过终端，也可以从写出第一个 C 程序开始。已经学过 Python 的同学，可以用课后五道练习找出自己在编译、调试和 Git 上的薄弱点。
@@ -106,6 +112,19 @@
 
 **准备开学前**　做[第 20 周综合自测](guide/final-exam.md)，也可以[打印四页 A4 试卷](downloads/Final-week20.pdf)。试卷包含两道限时 C 题、十道数学题和项目汇报要求。
 
+## 做完题后，如何获得反馈？
+
+- **想检查自己是否理解了概念**　[练习中心](https://liyuxuan719.github.io/UNSW-CS-AI/#practice)有 36 道新编随堂题，每题提供两级提示。答完后读解析，错题会自动进入错题本。它们独立于讲义中的 180 道章末练习。
+- **想测试自己写的程序**　[本地 C 练习检查器](practice/README.md)覆盖第 2–12 章的 41 道题，共 263 个测试用例。它会显示第一个失败用例、期望输出、实际输出和排查提示。代码在自己的电脑上运行，只检查自己信任的文件。手算、证明和设计题请按讲义的评分提示复盘。
+
+例如，解压完整资料包，在根目录打开终端，依次列出可测题号、查看第 5 章第 1 题的格式、检查保存在当前目录的 5.1 题解。请把 <code>my.c</code> 换成自己的文件名。
+
+~~~bash
+python3 practice/check_c.py --list
+python3 practice/check_c.py 5.1
+python3 practice/check_c.py 5.1 my.c
+~~~
+
 ## 在自己的电脑上检查示例
 
 ### C 语言程序
@@ -116,7 +135,7 @@
 python3 check.py
 ~~~
 
-脚本在临时目录编译 22 个示例，逐项核对输出、错误信息和退出状态，不需要联网。正常结束会显示 **全部通过，共 22 个示例、210 个测试**。它只检查示例程序。章末练习按各章的评分提示自行复盘。没有 Python 也可以按各章的输入输出表手动验证。
+脚本在临时目录编译 22 个示例，逐项核对输出、错误信息和退出状态，不需要联网。正常结束会显示 **全部通过，共 22 个示例、210 个测试**。它只检查示例程序。自己写的章末程序请使用上方的练习检查器。没有 Python 也可以按各章的输入输出表手动验证。
 
 只想检查数学部分，运行 `python3 check.py 14 16 17 18 22 25`。依次对应[摩天轮](chapter-14/wheel.c)、[差商](chapter-16/difference.c)、[黎曼和](chapter-17/sum.c)、[解方程组](chapter-18/solve.c)、[量词](chapter-22/logic.c)和[校园路线](chapter-25/campus.c)。
 
@@ -145,7 +164,7 @@ python check_ai.py
 
 [离线资料包 ZIP](downloads/UNSW-AI-pack.zip)　·　[140 天打卡表 Excel](downloads/UNSW-AI.xlsx)　·　[单页离线手册 HTML](downloads/UNSW-guide.html)　·　[第 8 周自测卷 PDF](downloads/C-week08-quiz.pdf)　·　[数学自测卷 PDF](downloads/Math-week09-12.pdf)　·　[综合模拟考 PDF](downloads/Final-week20.pdf)
 
-点击文件后选择 **Download raw file**。如下载 ZIP，先解压，再用新版浏览器打开 `UNSW-guide.html`，数学公式和交互实验均可离线使用。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。网页复选框仅供对照，个人进度请保存在自己的副本里。
+在 GitHub 打开文件后选择 **Download raw file**。下载 ZIP 后先解压，用新版浏览器打开 [index.html](index.html) 即可使用离线学习站。也可打开 <code>UNSW-guide.html</code> 阅读连续长文版。站内的数学公式、交互实验和测验都能离线使用。Excel 的「周计划」B3 填首周周一日期，之后在「每日打卡」记录进度。各版本不会自动同步，学习站可手动导入和导出进度。
 
 ## 关于这份资料
 

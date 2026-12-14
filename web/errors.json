@@ -1,0 +1,167 @@
+[
+  {
+    "title": "终端找不到命令",
+    "msg": "command not found",
+    "ch": 1,
+    "cause": "终端没有在命令搜索路径里找到你输入的名字。常见原因是拼错了、在本机用了学校环境里的 dcc，或运行当前目录的程序时漏写了 ./。",
+    "steps": [
+      "读报错前面的命令名。若是自己刚编译的 hello，用 ls 确认文件存在，再试 ./hello。",
+      "若是编译器，运行 command -v cc 查看本机能否找到 cc。没有输出时，按第一章安装和检查工具。"
+    ],
+    "example": "command -v cc\ncc -std=c11 -Wall -Wextra hello.c -o hello && ./hello"
+  },
+  {
+    "title": "编译时找不到源文件",
+    "msg": "No such file or directory",
+    "ch": 1,
+    "cause": "执行 cc hello.c 时，编译器会从终端当前目录查找 hello.c。编辑器中正在打开的文件可能在另一个目录。",
+    "steps": [
+      "先看提示中缺少的文件名。若是 hello.c，用 pwd 和 ls 核对路径、大小写及是否多出 .txt 后缀。",
+      "在当前项目目录下搜索这个文件。进入找到的目录再编译。若缺少的是 .h 文件，则应查头文件名及其安装位置。"
+    ],
+    "example": "pwd\nls -l\nfind . -name 'hello.c'"
+  },
+  {
+    "title": "缺少分号，错误却指向下一行",
+    "msg": "expected ‘;’ before ‘return’",
+    "ch": 1,
+    "cause": "编译器读到 return 才确定上一条语句还没结束。上一行的函数调用末尾可能漏了英文分号。",
+    "steps": [
+      "先看第一条 error 给出的文件名和行号，向上检查紧挨着它的上一条语句。",
+      "核对英文分号、引号和左右括号。保存后重新编译，再看还有哪些报错。"
+    ],
+    "example": "puts(\"Ready\");\nreturn 0;"
+  },
+  {
+    "title": "scanf 的格式与变量类型不匹配",
+    "msg": "format ‘%d’ expects argument of type ‘int *’",
+    "ch": 2,
+    "cause": "scanf 需要知道往哪里写、写哪种类型。%d 要求 int 的地址。传入一个整数值，或传入 double 的地址，都会与它不匹配。",
+    "steps": [
+      "找出报错的第几个参数，对照变量声明。int n 用 %d 配 &n，double x 用 %lf 配 &x。",
+      "只读一项时检查返回值是否为 1。分别输入数字和字母，确认失败后不会继续使用未写入的变量。"
+    ],
+    "example": "double x;\nif (scanf(\"%lf\", &x) != 1) {\n    return 1;\n}"
+  },
+  {
+    "title": "5 除以 2，结果的小数部分丢了",
+    "msg": "2.00",
+    "ch": 2,
+    "cause": "double x = 5 / 2; 先做整数除法得到 2，写进 x 才变成浮点数。即使要求打印两位小数，也只能得到 2.00。",
+    "steps": [
+      "先看除号两边的类型。需要保留小数时，在除法发生前把至少一边转为浮点数。",
+      "用 5 和 2 测试，预期为 2.50。再试 4 和 2，检查原本能整除的情况。若分母来自输入，先检查它是否为零。"
+    ],
+    "example": "int a = 5, b = 2;\ndouble x = (double) a / b;\nprintf(\"%.2f\\n\", x);"
+  },
+  {
+    "title": "条件判断写成了赋值",
+    "msg": "suggest parentheses around assignment used as truth value",
+    "ch": 3,
+    "cause": "if (mode = 1) 会把 1 写入 mode。这个表达式的结果也是 1，所以即使原值为 0 也会进入分支。",
+    "steps": [
+      "确认你是想比较还是改值。想比较相等就使用两个等号 ==。",
+      "分别令 mode 为 0 和 1，检查是否只有第二次打印 On。单纯给赋值加括号仍然会改值。"
+    ],
+    "example": "if (mode == 1) {\n    puts(\"On\");\n}"
+  },
+  {
+    "title": "读到字母后循环卡住",
+    "msg": "scanf = 0",
+    "ch": 4,
+    "cause": "若循环只在 scanf 返回 EOF 时停止，%d 遇到字母会返回 0，那个字母还留在输入流里。下一轮又会遇到它。这里的提示来自自己添加的调试输出。",
+    "steps": [
+      "按 Ctrl+C 停止卡住的程序。将 scanf 的返回值存入 r，临时打印 printf(\"scanf = %d\\n\", r);。用 8 x 重试。",
+      "读一个整数时，只在返回值等于 1 时处理。返回 0 就报告格式错误并退出，返回 EOF 则检查是否读到末尾或发生读取错误。"
+    ],
+    "example": "int n, r;\nwhile ((r = scanf(\"%d\", &n)) == 1) {\n    printf(\"%d\\n\", n);\n}\nif (r == 0 || ferror(stdin)) return 1;"
+  },
+  {
+    "title": "数组下标越界",
+    "msg": "runtime error: index 3 out of bounds for type 'int [3]'",
+    "ch": 5,
+    "cause": "长度为 3 的数组只有下标 0、1、2。访问 a[3] 已越过数组末尾。开启运行时检查后还可能看到 stack-buffer-overflow。",
+    "steps": [
+      "对照报告中自己源文件的第一处行号，写下数组容量、已写入的数量和访问的下标。",
+      "遍历时让下标严格小于已写入的数量，追加时确认仍有容量。用空数组、刚好装满、再多一项三组输入复测。"
+    ],
+    "example": "int a[3] = {4, 8, 9};\nfor (int i = 0; i < 3; i++) {\n    printf(\"%d\\n\", a[i]);\n}"
+  },
+  {
+    "title": "先调用了还没声明的函数",
+    "msg": "implicit declaration of function",
+    "ch": 6,
+    "cause": "编译器在调用处还不知道这个函数的名字、参数和返回类型。可能是拼写有误、遗漏头文件，或者自定义函数的定义写在调用之后。",
+    "steps": [
+      "核对函数名和大小写。标准库函数应包含对应头文件，例如 printf 需要 stdio.h。",
+      "若自定义函数写在 main 后，可在 main 前写函数原型。核对原型与定义的返回类型、参数类型和顺序。"
+    ],
+    "example": "int square(int n);\n\nint main(void) {\n    return square(3) == 9 ? 0 : 1;\n}\n\nint square(int n) { return n * n; }"
+  },
+  {
+    "title": "链接时找不到函数的实现",
+    "msg": "undefined reference to",
+    "ch": 6,
+    "cause": "编译器可以从声明得知该怎样调用函数，链接器还要找到真正的函数体。只写了原型或漏掉定义所在的文件，都会让这一步失败。",
+    "steps": [
+      "读提示中缺少的名字。若是 main，确认编译的文件已经保存，且包含正确拼写的入口函数。",
+      "若缺的是自定义函数，找到它的定义。例如 main.c 调用了定义在 square.c 中的 square，就把这两个文件一起交给编译器。"
+    ],
+    "example": "cc -std=c11 -Wall -Wextra main.c square.c -o demo"
+  },
+  {
+    "title": "输入 Hi，字符串长度却是 3",
+    "msg": "length=3",
+    "ch": 7,
+    "cause": "若缓冲区足够大，fgets 会保留读到的换行符。输入 Hi 再按回车，strlen 会数 H、i 和换行符，不计最后的零字节。",
+    "steps": [
+      "先确认 fgets 成功。用 printf(\"length=%zu\\n\", strlen(line)); 检查长度，strlen 需要 string.h。",
+      "若只想保留正文，确认末字符确实是换行符再删。用有换行和没有换行的输入各试一次，避免误删末字母。"
+    ],
+    "example": "char line[32];\nif (fgets(line, sizeof line, stdin)) {\n    size_t n = strlen(line);\n    if (n > 0 && line[n - 1] == '\\n') {\n        line[n - 1] = '\\0';\n    }\n}"
+  },
+  {
+    "title": "把结构体指针当成了结构体",
+    "msg": "did you mean to use ‘->’?",
+    "ch": 9,
+    "cause": "结构体对象用点号取成员。若 p 保存的是结构体地址，p.score 就用错了运算符。",
+    "steps": [
+      "找到点号左边变量的声明。struct student s 是对象，struct student *p 是指针。",
+      "先确认指针指向仍然有效的对象，再用 p->score。它与 (*p).score 的含义相同。"
+    ],
+    "example": "struct student { int score; };\nstruct student s = {80};\nstruct student *p = &s;\np->score = 90;\nprintf(\"%d\\n\", s.score);"
+  },
+  {
+    "title": "段错误，查找失败后读了空指针",
+    "msg": "Segmentation fault",
+    "ch": 9,
+    "cause": "段错误有多种原因。若只有在找不到记录时才崩溃，先排查查找函数是否返回了 NULL，而调用者仍尝试读取 *p。开启检查器时可能看到 load of null pointer。",
+    "steps": [
+      "保留能触发错误的最短输入，沿着查找函数返回的位置，检查第一次使用 *p 或 p->成员 的那一行。",
+      "在读取之前处理 NULL。分别试空表、查找不存在的项和查找已有项。若仍出错，继续排查越界或已经释放的地址。"
+    ],
+    "example": "if (p == NULL) {\n    puts(\"Not found\");\n    return 1;\n}\nprintf(\"%d\\n\", *p);"
+  },
+  {
+    "title": "提前退出造成内存泄漏",
+    "msg": "LeakSanitizer: detected memory leaks",
+    "ch": 10,
+    "cause": "malloc 成功后，程序可能在读入失败时直接返回，丢掉了最后一个指向这块内存的指针。支持泄漏检测的平台会报告申请位置。",
+    "steps": [
+      "从报告里的分配行开始，画出成功、输入失败和提前返回三条路径，标明哪段代码负责释放。",
+      "保证每次成功申请的内存都在最后一次使用后释放一次。用完整输入和中途截断的输入分别重跑检查版。"
+    ],
+    "example": "int *p = malloc(sizeof *p);\nif (p == NULL) return 1;\nif (scanf(\"%d\", p) != 1) {\n    free(p);\n    return 1;\n}\nprintf(\"%d\\n\", *p);\nfree(p);"
+  },
+  {
+    "title": "释放链表节点后仍读取它",
+    "msg": "AddressSanitizer: heap-use-after-free",
+    "ch": 11,
+    "cause": "执行 free(head) 之后，再读 head->next 就是在访问已经归还的内存。偶尔能打印正确结果也无法证明这样做安全。",
+    "steps": [
+      "把报告中出错的访问行与 freed by 下的释放行并排看。检查有没有其他指针还指向同一个旧节点。",
+      "清空链表时，先记住下一个节点的地址，再释放当前节点。若函数收到了表头的副本，清空后也要让调用者清除旧表头。用空表、单节点和多节点复测。"
+    ],
+    "example": "while (head != NULL) {\n    struct node *next = head->next;\n    free(head);\n    head = next;\n}"
+  }
+]
