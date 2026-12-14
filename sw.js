@@ -1,10 +1,12 @@
 // Offline edition for the study site. web/pwa.py replaces only this inventory.
 // build:start
 const BUILD = {
-  "id": "490b359a70f4b8cd9444",
+  "id": "5b2c90568d1f99141d05",
   "core": {
-    "index.html": "sha256-qkB17gewf18mp9cp/krYGjS72fPkF9+tiusrDa01H4Y=",
+    "index.html": "sha256-pv107pHwpmYqatpyPYmk50CZQwawM/2tY+sZQbsdVAM=",
     "manifest.webmanifest": "sha256-YZchfeWrPFLayQ159vo8N534sFM56qX67OcZEDMe3qs=",
+    "manifest.zh-Hant.webmanifest": "sha256-zHrL0CLwQO4JKX+hSj18ppOikLqtX9sxJ2tNYAso3DY=",
+    "manifest.en.webmanifest": "sha256-vQw0vurI6zhBSZdtHe0jZzgVkyeVXC+iHuDM8S4SMl8=",
     "icons/apple-touch-icon.png": "sha256-PImhbMr9fSYB/9Sq0wgPB+wctVpq/lED4cMGvjVkYcc=",
     "icons/icon-192.png": "sha256-0u3ycgu2DwT4Pko/ViItzt2G8glCOq1ktilwsAwwZug=",
     "icons/icon-512.png": "sha256-LqPMcs0pe9wugFYqQHZxI0OByheQC7zlVmYU23sx54E=",
