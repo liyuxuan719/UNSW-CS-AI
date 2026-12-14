@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "UNSW CS · AI 中文学习站",
+  "short_name": "CS 自习室",
+  "description": "非官方中文预习手册，包含 36 章讲义、练习、互动实验与在线编程。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./#start",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#126853",
+  "background_color": "#f6f8f7",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "练习中心", "url": "./#practice" },
+    { "name": "在线编程", "url": "./#play" },
+    { "name": "我的进度", "url": "./#progress" }
+  ]
+}
