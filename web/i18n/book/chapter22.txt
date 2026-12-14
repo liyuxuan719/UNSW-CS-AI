@@ -1,0 +1,176 @@
+@← Chapter 21 · Sets, relations and functions@ · @Study home@ · @Week 11 plan@ · @Chapter 23 · Mathematical proofs →@
+Chapter 22 · Propositional logic — How can you tell when a statement is backwards?
+Three students want to meet in person for a discussion. After reading the sentence above, the group leader thinks there must be a session everyone can attend. Can the leader send out a meeting invitation straight away?
+Write down your first instinct. In Section 6 we’ll turn the sentence into a table. Then come back and see who gets to choose what when the English sentence uses ‘every’ and ‘at least one’.
+@When to study this chapter@　Tuesday of Week 11 covers logic and proof from MATH1081. Have pen and paper ready and review sets, Cartesian products and relations from Chapter 21. Section 7 includes a standalone C experiment that maths students can also do on paper.
+1　Turn a sentence into something you can test
+A proposition is a statement with a definite truth value. We use T for true and F for false. Even if we don’t know the answer yet, a sentence can be a proposition as long as its truth or falsity is well defined in the given context.
+Sentence
+How to decide
+‘7 is odd.’
+A true proposition.
+‘4 is a multiple of 12.’
+A false proposition. A statement can be wrong and still be a proposition.
+‘Please open the terminal.’
+A command. It has no truth value.
+‘Did you submit it yesterday?’
+A question. Change it to ‘Lin submitted the assignment yesterday’ and specify the person, date and assignment to make it testable.
+‘The integer @ is even.’
+If @ is unspecified, the truth value depends on @.
+We can write the last row as a predicate @. Think of it as a function that takes an integer and returns a truth value. @ is true and @ is false. An @ with no assigned value and no quantifier binding it is a free variable.
+There are two common ways to supply the missing information. First, give a specific input, as in @. Second, state which inputs satisfy the predicate, as in ‘There exists an integer @ such that @ is true’. Section 5 explores the second method.
+From sets back to propositions
+Let @ be the set of all enrolled students, @ those available on Monday and @ those available on Tuesday. Fix a student @. Let @ stand for @ and @ for @. We can now write ‘This student is free on both Monday and Tuesday’ as @. Breaking a long sentence into small statements lets us work out its truth value one layer at a time.
+2　List all possibilities with a truth table
+Logical connectives tell us how to combine propositions.
+Notation
+English term
+How to read it
+Negation reverses the truth value
+Conjunction requires both statements to be true
+Disjunction requires at least one statement to be true
+Implication means if @, then @
+Biconditional means @ if and only if @
+A truth table works like a test checklist. Each of two statements has two possible truth values, giving four input combinations. Write T, T, F, F in the first column and T, F, T, F in the second. Then work through the remaining columns from left to right.
+Check the first three results using the sets in Section 1. @ corresponds to @, @ to @, and @ to @.
+@Can ‘or’ include both?@ In mathematics, ordinary ‘or’ includes the case where both statements are true. If the question says ‘either Monday or Tuesday, but not both’, the student must be free on exactly one day. This is exclusive or (XOR). Start with ‘at least one day’ and rule out ‘both days’.
+Trace the rows with your finger. The second condition rules out the first row and the first condition rules out the fourth row, leaving the two middle rows.
+@What if we add another proposition?@ Three independent truth values give @ combinations. Switch the first column every four rows, the second every two rows and the third every row. For complex expressions, start with the innermost brackets and give each step its own column. If the inputs have extra constraints, filter the rows at the end.
+3　Read ‘if’ as a rule you can break
+3.1　Why is an implication true when its antecedent is false?
+Suppose a booking system makes the following promise.
+Check a single booking. Let @ mean the booking is confirmed and @ mean the system has sent an email. We call @ the antecedent and @ the consequent. Turn the four truth table rows into four real-world records.
+Confirmed
+Email sent
+Does the record break the promise?
+Yes
+Yes
+No. The system kept its promise.
+Yes
+No
+Yes. The system confirmed the booking but sent no email.
+No
+Yes
+No. The email could be a waiting list notification.
+No
+No
+No. The rule doesn’t require an email for an unconfirmed booking.
+In the last two rows the antecedent is false, so neither case breaks the promise. In logic this is called vacuous truth. One unconfirmed booking satisfies the rule, but that tells us little about the whole system. To decide whether every booking complies, check every record.
+@To disprove an implication, find a case where the antecedent is true and the consequent is false.@
+The symbol @ denotes logical equivalence. The expressions on either side have the same truth value for every input combination. Return to the truth table, reverse the truth values in the implication column and try evaluating the right-hand side.
+3.2　Converse, inverse and contrapositive
+Name
+Notation
+Meaning for the booking system
+Original statement
+If the booking is confirmed, an email is sent
+Converse
+If an email is sent, the booking is confirmed
+Inverse
+If the booking is unconfirmed, no email is sent
+Contrapositive
+If no email is sent, the booking is unconfirmed
+Try ‘unconfirmed booking with a waiting list email sent’. The original statement is true, while the converse and inverse are false. Even if the system follows the original rule, receiving an email alone doesn’t prove your booking succeeded.
+When is the contrapositive false? Only when @ is true and @ is false, meaning a confirmed booking with no email sent. It fails on exactly the same row as the original implication, so
+@It’s easy to confuse the inverse with the negation of a statement.@ If a question says ‘Negate the statement’, describe when the original statement is false. If it says ‘State the inverse’, negate the antecedent and consequent separately and keep the arrow pointing the same way.
+3.3　Sufficient, necessary and the words ‘only if’
+Suppose an integer is divisible by 4. Can we conclude it’s even? Yes, because @ for some integer @. The converse fails because 6 is even but isn’t divisible by 4.
+Let @ mean ‘divisible by 4’ and @ mean ‘even’. Knowing @ is enough to conclude @, so @ is a sufficient condition for @. Without @ we can’t have @, so @ is a necessary condition for @.
+English wording
+Corresponding expression
+Read ‘@ only if @’ as ‘Without @ we can’t have @’. Write @, then use the equivalence of a statement and its contrapositive to recover @. When you see ‘if and only if’ or ‘iff’, leave space in your working to prove both directions.
+4　De Morgan’s laws and equivalent expressions
+Suppose a study group requires you to bring both a laptop and a charger. To refute the claim that someone brought both, it’s enough to show that one item is missing. Someone who forgot only the charger still falls short.
+Now suppose you need to bring at least one of a laptop or a tablet. To show that someone failed to meet the requirement, you must establish that they brought neither.
+These two rules are De Morgan’s laws. To move an outer negation inside brackets, negate each part and swap ‘and’ with ‘or’. Check the first law with the truth table below.
+The fourth and final columns agree in every row. Now simplify the implication from Section 3. First identify when the promise is broken, then negate that to express ‘no breach’.
+The last step uses double negation. Negating twice restores the original truth value. Rewriting implication with ‘not’ and ‘or’ lets us evaluate it with C’s logical operators.
+When can you stop filling in a truth table?
+To prove two formulas equivalent, check that their output columns agree in every row. To disprove equivalence, just one differing row is enough.
+A formula that’s true in every row is a tautology, such as @.
+A formula that’s false in every row is a contradiction, such as @.
+A formula that’s true in some rows and false in others is a contingency, such as @.
+5　Quantifiers tell you how many objects to check
+First choose a domain of discourse, the set of values the variable can take. Let @ and continue using @ to mean ‘@ is even’.
+Notation
+Meaning and name
+Result for this set
+‘For all’, the universal quantifier
+False. The number 5 is a counterexample.
+‘There exists’, the existential quantifier
+True. The number 2 works.
+On this finite set the universal statement is equivalent to @@@. The existential statement is equivalent to @@@. Apply De Morgan’s laws from Section 4 to see why negation swaps the quantifiers.
+Both rules also hold for infinite domains. Pay particular attention to these two English sentences.
+‘Not every student passed.’ At least one student failed. Finding one student who failed is enough to disprove ‘Everyone passed’.
+‘No student passed.’ Nobody passed. If you check the students one by one, every student must have failed.
+To express ‘All students enrolled in the course passed’, take all students at the university as the domain. Let @ mean the student enrolled in this course and @ mean they passed it. We only require enrolled students to pass, so write @@@. To refute this, find a student who enrolled and failed, written @@@.
+@What if the set is empty?@ If nobody enrolled, we can’t find anyone who enrolled and failed. So ‘All enrolled students passed’ is logically true, while ‘At least one enrolled student passed’ is false. Calculating a pass rate still requires separate handling for a zero denominator.
+6　Choose the student first or the session first?
+Return to the opening example. Let @@@ represent the three students and @ the three sessions. In the language of Chapter 21, the availability relation @ is a subset of @. If @, we say @ is true and enter 1 in the table. Otherwise enter 0.
+Student
+Session 1
+Session 2
+Session 3
+6.1　Find a 1 in each row
+Choose any student first, then pick a session for that student. An can choose 1, Bo can choose 2 and Ci can choose 3. The proposition is true. The later choice of @ can depend on the given @, and different students may choose the same session.
+6.2　Find a whole column of 1s
+Fix the session first. Everyone then has to be available. Session 1 is missing Bo, session 2 is missing Ci and session 3 is missing An. Every column contains a 0, so the proposition is false. The leader can’t yet send an invitation for a time everyone can attend.
+If the second statement is true, the first must also be true. We can assign the same feasible session to every student. The table disproves the reverse implication. @When two different quantifiers swap places, check which information the later choice can depend on.@
+6.3　Move negation inwards one step at a time
+To say ‘There is no session everyone can attend’, start with the second statement and negate the entire formula.
+In words, ‘For every session, at least one student can’t attend’. Look at the table again. A different student is missing from each column. Throughout the derivation we keep @ before @. Negation changes the type of each quantifier.
+6.4　Revisit the definition of a limit
+In the limit proofs of Chapter 15, someone first gives you an error tolerance @. You choose a suitable @, then they choose the input @. For a fixed function, target point and limit value, the three quantifiers occur in this order, @@@. Your second choice can depend on @, but you can’t see the final @ in advance. The same logical principle governs who chooses the session first.
+7　Write quantifiers as C loops
+Make a prediction first. If you change the first session column to all 1s, what happens to the truth values of the two propositions? What if you set An’s whole row to 0? Start from the original table for each change.
+The program below checks only the original table. Save the code locally as @logic.c@. In C, 0 means false and any non-zero value means true. The logical operators !, && and || perform ‘not’, ‘and’ and ‘or’ respectively, returning 0 or 1.
+Expected output for the original table
+@Read the outer loop first, then the inner loop.@ The first block loops over students. Reset found to zero for each new student, or An’s available session could make Bo look available too. The second block loops over columns. Start each column by assuming everyone is free. Once you find an unavailable student, you can stop checking that column. Each break exits only the innermost loop containing it.
+Goal
+Initial assumption
+When to stop early
+True for every input
+Assume true
+Switch to false at the first counterexample
+True for some input
+Assume false
+Switch to true at the first matching input
+Now consider a separate C condition. Suppose count is the number of valid entries in an array, a non-negative number no greater than the capacity. We want to check whether the first valid mark is at least 50.
+This uses short-circuit evaluation. If the left side is false, C skips the right side. Logically, @ and @ are equivalent when both tests are defined, but C checks them in the order written. If count is 0, reading the first entry first could access uninitialised data. When rewriting a condition, check that every access is valid at the point it occurs.
+8　Prepare to write a proof
+When you see a proof question in English, circle the domain and quantifiers first. Separate the given information from what you must establish. Choose your first step to suit the goal.
+What the question asks
+First step in your working
+Take an arbitrary object satisfying the assumptions. Choosing only a convenient number won’t do.
+Look for a specific example, called a witness, and verify every requirement.
+Give a counterexample and explain how it satisfies the premises but violates the conclusion.
+Write one line for each direction and check that you’ve proved both.
+Write @ and start from the negation of the original conclusion.
+Suppose someone claims ‘If the sum of two integers is even, both integers are even’. To refute it, you need an even sum and at least one odd addend. Choose 3 and 5. Their sum is 8, satisfying the premise, but both addends are odd. Writing only ‘3 is odd’ misses the check of the premise.
+9　Five exercises to try on your own
+No answers are provided. Do Questions 1–4 on paper. For Question 5, work by hand first and verify in C. Each question is worth 4 marks, for a total of 20.
+Question 1 · Truth value combinations
+Build one eight-row truth table for @ and @@@. Keep the intermediate columns, decide whether the formulas are logically equivalent and identify the evidence in the table supporting your conclusion.
+Question 2 · Understand ‘only if’
+Let @ mean entry is permitted and @ mean registration is complete. Write the original statement, its converse, its contrapositive and its negation. In one English sentence, say what kind of condition registration is for permission to enter. Then give a specific record that violates the original rule.
+Question 3 · Negate the entire sentence
+The domain is the integers. Write ‘For every positive integer @, there exists an integer @ such that @’ as a formula with two nested quantifiers and an implication. Negate it step by step. In the final formula, no negation may enclose a quantifier or implication. Decide whether the original statement is true and justify your answer.
+Question 4 · Who chooses a number first?
+Let @ and let @ mean @, where @. Draw the relation table. Determine the truth values of @@@ and @@@. Translate the negation of the second statement into English and indicate which parts of the table to check.
+Question 5 · Design tests for loops
+There are four students and three sessions. Design two different tables of 0s and 1s. The first must allow a meeting everyone can attend. In the second, exactly one student must be unavailable at every time. Change the constants and data in the Section 7 program and record your predictions and actual results for both runs. Then move the declaration and initialisation of found to just before the first outer loop, removing the original declaration. Construct an input that exposes the bug this introduces and trace how the variables change when it occurs.
+Self-assessment and further practice
+Question
+How to award the 4 marks
+Review
+1 for eight inputs, 2 for intermediate columns and results, 1 for justification
+Sections 2 and 4
+2 for four formulas, 1 for the condition in English, 1 for the record
+Section 3
+1 for the original formula, 2 for negation and rearrangement, 1 for justifying the truth value
+Sections 3, 5 and 6
+1 for the relation table, 2 for both decisions with reasons, 1 for the negation in English
+Section 6
+1 for both tables, 1 for predictions and runs, 2 for a revealing input and variable trace
+Section 7
+@← Chapter 21 · Sets, relations and functions@ · @Study home@ · @Week 11 plan@ · @Chapter 23 · Mathematical proofs →@

@@ -1,0 +1,171 @@
+@← Chapter 13 · Algebra revision@ · @Study home@ · @Week 9 plan@ · @Chapter 15 · Limits and continuity →@
+Chapter 14　Functions and trigonometry — can a photo tell you the time?
+Imagine a Ferris wheel turning at a constant speed. It has a radius of 8 metres, its centre is 10 metres above the ground and it takes 12 minutes to make one revolution. When you start the clock, your cabin is directly to the right of the centre and heading upwards. A friend takes a photo during the first revolution and measures your height above the ground as 14 metres.
+@Can you tell when the photo was taken from that one picture?@ Draw a circle and mark the ground, the centre and your starting point. Add a horizontal line 14 metres above the ground. Leave your calculator aside for now.
+By the end of this chapter, you'll be able to calculate your height at a given time and work backwards to find every possible time the photo could have been taken. One calculation is much harder than the other. The key is to see which inputs a function allows, which outputs it produces and whether each output uniquely identifies an input.
+@Monday, Week 9@ Start with the tables and graphs in Sections 1–4, then use Sections 5–8 to solve the photo problem. Check your work in Section 9 using C or a calculator. Finally, close your notes and try the five exercises. This chapter prepares you for continuity and differentiation in Mathematics 1A.
+@Open the interactive lab (HTML)@ Select this chapter, make a prediction and then move the slider.
+1　One output for each input
+Suppose you record a bike ride on your phone. You cycle at a constant speed of 200 metres per minute for 15 minutes. You're at the starting point when the clock starts. Leave the return trip aside for now. After @ minutes, your distance travelled in metres is
+The name of the rule is @ and the input goes in brackets. Read @ as “d of three”. Replace @ in the rule with 3 to get @@@. You can also use @ because you can measure time to the nearest half minute.
+Question
+Mathematical term
+Cycling example
+Which inputs are allowed?
+Domain
+@ minutes
+Which set do we specify for the outputs in advance?
+Codomain
+We could choose all non-negative real numbers
+Which outputs can we actually get?
+Range, also called the image
+@ metres
+Square brackets include an endpoint and round brackets exclude it. For example, @ excludes the instant you set off. The symbol @ denotes all real numbers. Always use round brackets next to an infinity symbol.
+Although you can calculate @, the recording covers only the first 15 minutes. This model gives no value for @. Likewise, 5,000 metres belongs to our chosen codomain but is out of reach during the recording. To establish the range, explain why every value in the interval is attainable. For any distance @ metres satisfying @, choose @. This time is guaranteed to fall within the allowed interval.
+Is this the graph of a function?
+A @function@ assigns exactly one output to each input in its domain. Imagine placing a ruler vertically on a graph. Fix a horizontal coordinate and count how many times the ruler meets the graph.
+For each input in the domain, the vertical line must meet the graph exactly once. This is the vertical line test.
+Different inputs can produce the same output. For example, for @ we have @@@. Each individual @ still gives just one result.
+On the full circle @, taking @ gives both @ and @. To express @ as a function of @, we can keep just the upper semicircle, giving @.
+Back on the Ferris wheel, a cabin has only one height at any given time. Yet the same height can occur at two different times. Notice how the last sentence reverses the question.
+2　How do you find all allowed inputs?
+“Find the maximal real domain” means find every real input for which the @original expression@ is defined. List the requirements of each operation, then take their intersection, the set of inputs satisfying them all.
+Operation
+Requirement
+What to check
+Fraction @
+The denominator before cancellation
+Square root @
+Zero has a square root too
+@ in the denominator, as in @
+Division must still be possible after taking the root
+Natural logarithm @
+The sign of the whole expression inside the logarithm
+Example 1　Combining restrictions
+Find the domain of @@@.
+The expression under the square root must be non-negative, so @, giving @.
+The denominator must be non-zero, so @.
+On the number line, shade everything to the left of 5, include 5 itself, then remove the point at 2.
+The answer is @@@. The symbol @ denotes the union, which joins the two intervals left after removing the point. Check the endpoints by substitution. We have @, whereas @ would require division by zero.
+Example 2　A hole left after cancellation
+Draw the line @ and mark @ with an open circle. The input 3 is excluded. Could any other input give the output 6? Solving @ gives only @, precisely the excluded value. So 3 is missing from the domain and 6 from the range.
+In the next chapter we'll ask what happens to the function values as @ gets closer and closer to 3. Keep the open circle on your graph. We'll use it again.
+Example 3　Endpoints alone can miss part of the range
+On the interval @, consider @@@.
+Subtracting one from the input gives @. This interval contains 0, so squaring gives a minimum of 0 and a maximum of 4. Adding 2 gives @. The function has value 6 at both endpoints and reaches its lowest point in the middle.
+To confirm there are no gaps between 2 and 6, pick any value @ in that interval and set @. Since @@@, this @ must lie in @. Substituting gives @, so the range is exactly @.
+3　Which step comes first? Composition and graph transformations
+Using the output of one function as the input to another is called composition. Read @ as “g composed with f”. Start with the brackets closest to the input.
+Let @ and @. Draw three boxes across a sheet of paper labelled “original input → intermediate value → final output”.
+Composition
+Steps for @
+Final expression
+Domain
+In the first row, we calculate @ before taking the square root, so @ must be non-negative. In the second row, subtracting after taking the square root can quite legitimately give a negative result. When checking a composite function, ask whether the initial input is valid for the first step and whether the intermediate value is valid for the second.
+Why does subtracting 3 inside the brackets shift the graph right?
+On the original graph @, the point @ comes from giving @ the input 4. To get the same output on @, set @, giving @. So the point moves to @. For any original input @, the new horizontal coordinate must be @.
+Suppose the original graph contains the point @, so @. Check each row of the table by substitution.
+New graph
+The point @ moves to
+Effect on the graph
+Shift 3 units right
+Shift 2 units up
+Reflect in the horizontal axis
+Halve the width
+Double the distance from the horizontal axis
+@Try it on paper@ Take @ and pick three points on the original graph, @, @ and @. To draw @@@, add 3 to each horizontal coordinate, then multiply each vertical coordinate by @ and add 1. This gives @, @ and @. Join them with a downward-opening parabola with vertex @. Try substituting @ to check where the curve goes next.
+4　Can an inverse function recover the input?
+A friend tells you that you've travelled 600 metres. The cycling rule in Section 1 gives just one possible time, 3 minutes. A rule that takes an output back to its original input is an inverse function. For this rule to be a function too, each actual output must come from exactly one input. We call this property being one-to-one.
+Lay your ruler horizontally across the graph. If a horizontal line meets the graph at two different points, two inputs give the same output and working backwards is ambiguous. This is the horizontal line test.
+Removing ambiguity to make a function invertible
+For @@@, Section 2 used the interval @. Both @ and @ give the output 3. Now keep only the right half and write
+Let @. The range is @.
+Subtract 2 from both sides to get @.
+Taking square roots gives @@@. Since @, the absolute value equals @, so @.
+Use the usual letter @ for the new input to the inverse function. We get @@@, where @. The range of the inverse function is @.
+If we kept only the left half @, we'd need the negative sign in step 3. When a question asks you to “restrict the domain”, keep a section where you can recover the input uniquely.
+@Two ways to check@ The original point @ becomes the point @ on the inverse graph. These points are reflections of each other in the line @. Algebraically, check that composing the two functions in either order takes you back to the starting value.
+@Superscripts that are easy to confuse@ The equation @ tells you which input to @ produces 3. For the reciprocal @, first evaluate @ and then divide 1 by it. Here the two operations even give different results.
+5　Understanding radians through distance around a circle
+Return to the Ferris wheel. Imagine wrapping a flexible measuring tape around the rim. Let @ be the arc length travelled from the starting point and @ the radius of the circle. Measuring arc length in units of the radius gives the angle in radians.
+For now, consider anticlockwise motion and take arc length to be non-negative. If anticlockwise is positive, we can use negative angles for clockwise motion. The actual distance travelled is then @, provided the motion never changes direction.
+When the arc length equals the radius, you've turned through 1 radian.
+A full turn covers @, which gives @ radians when divided by the radius. A half turn is @ radians, equal to @.
+To convert degrees to radians, multiply by @. For example, @ corresponds to @@@ radians. Going the other way, @ radians corresponds to @.
+Our Ferris wheel has a radius of 8 metres, so a quarter turn covers @@@ metres. Putting 90 straight into the arc length formula would give 720 metres, far more than the @ metres in a full turn. @Check the units first, then the size of the answer.@
+Reading sine and cosine from the unit circle
+Move the centre to the origin and shrink the radius to 1 to get the unit circle. Start on the positive horizontal axis and turn anticlockwise through an angle @. The horizontal coordinate of the endpoint is the cosine and the vertical coordinate is the sine.
+In the diagram, @ lies in the first quadrant (top right) and @ is the foot of the perpendicular to the horizontal axis. The hypotenuse has length 1, the horizontal side has length @ and the vertical side has length @. By Pythagoras' theorem,
+The notation @ means take the sine, then square it. In other quadrants the coordinates can be negative, but the equation still holds after squaring. An equation that holds for every allowed input is called an identity.
+The tangent is the slope of the line from the centre to the point, @@@. When the line is vertical, the horizontal coordinate is 0 and the tangent is undefined.
+Deriving special angles without memorising a table
+Draw an equilateral triangle of side length 2. Draw its altitude to bisect the base. Each resulting right-angled triangle has hypotenuse 2, shorter leg 1 and longer leg @@@. Divide all three lengths by 2 to make the hypotenuse 1. For @, the opposite side has length @ and the adjacent side has length @. For @, the two legs swap roles.
+Now draw an isosceles right-angled triangle with hypotenuse 1. Let @ be the length of each leg. From @ we get @. This gives both coordinates for @.
+Degrees
+Radians
+Horizontal coordinate @
+Vertical coordinate @
+6　Symmetry and periodicity on the circle
+Mark the point at @ on the unit circle. Reflect it in the vertical axis to the left to get @@@. The horizontal coordinate changes sign and the vertical coordinate stays the same. So @@@ and @@@.
+The same reasoning works for any angle. If you're unsure of the signs, draw the point on the circle again.
+Action on the point
+New angle
+Effect on the coordinates
+Reflect in the horizontal axis
+Cosine stays the same, sine changes sign
+Reflect in the vertical axis
+Cosine changes sign, sine stays the same
+Turn another half revolution
+Both coordinates change sign
+Turn another full revolution
+Both coordinates stay the same
+The last row illustrates the period. Sine and cosine repeat their entire pattern every @. Plot the angle along the horizontal axis. On the vertical axis, plot first the height of the point on the circle and then its horizontal coordinate to get two waveforms.
+Input @
+On graph paper, join the points in each row with a smooth curve. Sine starts at 0 and rises. Cosine starts at 1 and falls. Shift the sine curve left by a quarter turn and it coincides with the cosine curve. Using the shift rule from Section 3 gives @@@.
+Tangent repeats every @ because the numerator and denominator both change sign after a half turn. It's undefined at @@@, where @ is any integer. Draw dashed vertical lines at those angles first. Draw each branch separately and never join them across the lines.
+7　Ferris wheel project — building a periodic function
+First, calculate the angle from the elapsed time. A revolution takes 12 minutes, so the wheel turns through @ radians per minute. After @ minutes, the angle is @.
+Next, take the vertical coordinate @ on the unit circle. The actual radius is 8 metres, so multiply by 8 to get the cabin's vertical displacement from the centre. The centre is 10 metres above the ground, so add 10 to get the height.
+Here 10 is the height of the midline and 8 is the amplitude, the maximum distance from the midline. Extend the model over several revolutions to see its period, then restrict it to the first revolution as the question requires.
+Time (min)
+Angle
+Height (m)
+Cabin position
+Far right, starting to rise
+Highest point
+Far left, descending
+Lowest point
+Back at the starting point
+If the question specifies “the first revolution, excluding the start of the next”, use @. The final row only checks the period. The cabin still reaches its highest and lowest points within the interval, so the range is @.
+@General rule@ For @@@, if @ and @ are both non-zero, the amplitude is @ and the midline is @. For one full cycle, the absolute change in angle must be @. The smallest positive period @ therefore satisfies @@@, giving @@@. When @ is positive, the graph of @ shifts right by @.
+8　Working backwards — when was the photo taken?
+Circle the words @all@ (find every solution), @exact values@ (keep answers exact) and @justify@ (give reasons). The last instruction means you need to do more than write down two numbers.
+Set the height to 14, subtract 10 from both sides and divide by 8 to get
+Let @. Multiplying both ends of the time interval by the positive number @ gives @@@. The horizontal line @ meets the unit circle at two points. The first lies in the first quadrant at angle @. The second is its reflection in the vertical axis at angle @. A line can meet a circle at most twice, and no direction occurs twice in this interval. We've found every solution.
+Convert the angles back to time using @. The two possible times are @1 minute and 5 minutes after the start@. The cabin is rising at the first time and descending at the second. If your friend can tell you which way it was moving, you can identify the time.
+Why does the calculator give only one angle?
+Use the arcsine key in radian mode to get @@@. Sine repeats indefinitely, so it has no unique inverse over the whole real line. To make arcsine return just one number, first restrict the input of sine to @@@. Over this interval, the height runs from @ to 1 and each value occurs exactly once.
+So @ has domain @ and range @@@. For example, @@@. To find all solutions of the original equation, you still need symmetry and periodicity. In our example, with no limit on revolutions, the angle solutions are
+The symbol @ denotes all integers. Checking against the given interval leaves only @. If the target is exactly at the highest or lowest point, the reflected points coincide. Count that solution just once.
+@Sample explanation@ “The horizontal line meets the unit circle at exactly two points. These give the only two times in the first revolution.” A diagram and two sentences explaining why you've found every solution are more useful than extra decimal places.
+9　Checking angle units in C
+Set your calculator to RAD. Evaluate @ and then @. The first input expresses 30 degrees in radians. The second treats 30 as radians. If the second result is exactly 0.5, check whether you've accidentally selected degree mode (DEG).
+If you've worked through the earlier C chapters, save the following standalone experiment as @wheel.c@. The standard library function @ takes radians and @ returns a floating-point approximation to @.
+On Linux, @ links the maths library. Check the outputs at minutes 1, 3, 5 and 9. They should be 14.00, 18.00, 14.00 and 2.00 respectively. In a copy of the program, replace @ with @. Predict the first six lines, then run it. Integer division discards the fractional part during the angle calculation. Storing the final result in a @ comes too late.
+The program takes a sample exactly once a minute. If the cabin only reaches the target height between samples, the program will miss it. To prove you've found all solutions, return to the circle and angle interval in Section 8.
+10　Five exercises to do on your own
+Get a sheet of paper. Write down the allowed inputs and units before solving each problem. Each question is worth 4 marks, for a total of 20. No answers are provided. Keep your sketches and mark the step you think is easiest to get wrong.
+@Domain and holes@ Find the maximal real domain of @@@. Give it in interval notation, draw a number line and explain each endpoint that needs checking.
+@Composition and graphing@ Let @ and @. Find the expressions and domains of @ and @. On the same set of axes, mark the endpoint and two other points on each curve.
+@Inverse functions and branches@ Let @@@, where @. Find the range, prove that each output uniquely determines the input and give the inverse function and its domain. Check your choice of sign using one composition.
+@Angles and all solutions@ A wheel of radius 15 cm turns anticlockwise through @. Find the angle in radians and the arc length travelled by a point on the rim. Also find all angles in @@@ with the same cosine as this angle. Explain using the unit circle.
+@A different starting point@ An observation wheel has its centre 17 metres above the ground and a radius of 12 metres. It turns at a constant speed, completing a revolution every 20 minutes. The cabin starts at the lowest point. Model its height as a function of time in minutes, graph one revolution and find all times in @ when the height is 23 metres. Explain in one English sentence why you've found them all.
+Question
+Allocation of 4 marks
+Restrictions on operations 2, interval and endpoint explanations 2
+Both expressions 1, domains 1, plotted points 2
+Range and one-to-one property 1, inverse and its domain 2, composition check 1
+Radians and arc length 1 each, complete solution set and geometric reasoning 1 each
+Model and graph 1 each, all times 1, English explanation 1
+@Before the next chapter@ Try explaining to a classmate the difference between “the input 3 is excluded” and “the input approaches 3”. Take out the open circle from Section 2 and plot several points getting closer to it. Chapter 15 uses limits to make “approaches” precise.
+@← Chapter 13 · Algebra revision@ · @Study home@ · @Week 9 plan@ · @Chapter 15 · Limits and continuity →@

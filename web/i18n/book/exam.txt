@@ -1,0 +1,39 @@
+@Study home@ · @Week 20 plan@ · @Chapter 36 project@ · @Download the four-page A4 exam (Simplified Chinese)@
+Week 20 · Mock exam before classes start
+This original mock exam is separate from the five exercises in Chapter 36. Answers are not provided. The timing and marking guidelines are for self-study only and have no bearing on formal UNSW exams. Try Paper B on Wednesday, prepare Paper C on Friday, then complete Paper A and give your oral presentation on Saturday. On Sunday, pick two mistakes and redo those parts with different data.
+Paper A · Two C questions on a print queue
+@Closed book · 90 minutes@ Start in an empty directory and work independently. Write both functions and test each one with its own main function. Use C11 with @ enabled. Write down your expected results before running each test. Mark the two questions separately.
+A1　Longest run of jobs over the time limit · 40 minutes
+The array records the waiting times in seconds for @ jobs in arrival order, where @@@. All waiting times and @ are integers from 0 to 3600 inclusive. A job is overdue only if its waiting time is strictly greater than @. A run consists of overdue jobs at consecutive indices.
+Return the starting index of the longest run, counting from 0. If there is a tie, choose the earliest run. Write the run length to @. If no job is overdue, return −1 and write 0. For empty input, @ may be NULL. Otherwise, the array is guaranteed to be valid. The pointer @ always points to a separate, writable integer.
+Leave the input unchanged. Use @ time and @ extra space. At a minimum, test empty input, a single overdue job, all waits equal to the limit, all jobs overdue, the longest run at the end and a tie between two runs. For one test, record the input, limit, expected starting index and expected run length.
+A2　Urgent jobs first, with order preserved within each group · 50 minutes
+The input is a possibly empty singly linked list with no cycles. Each node has a unique @ and its @ flag is 0 or 1. Move all urgent jobs (1) ahead of all regular jobs (0), preserving the original relative order within each group. Return the new head. Each original node must appear exactly once. If the result is non-empty, the last node must point to NULL.
+Change only the links. Leave the data intact and do not create, copy or free any nodes. Use @ time and @ extra space. Test an empty list, a single node, all regular jobs, all urgent jobs, alternating priorities and a list where only the last job is urgent. Choose an input where the head changes and draw the links before and after. After testing, the caller must free every node it allocated dynamically.
+@Marking@ For each question, award 8 marks for correct results and order, 4 for boundary cases, 4 for meeting the time and memory constraints and 4 for your own tests. To pass, score at least 16 marks on each question, with no out-of-bounds access, lost nodes or cycles in either solution. Save any inputs that caused failures and record your fixes.
+Paper B · Calculus and modelling
+@First five questions · Allow 25 minutes@ This maths paper has 10 questions and a 60-minute time limit. Give exact values and show your key reasoning. Award 1 mark per question only if you complete every part correctly.
+@Limits and algebra@ Evaluate @@@. State the restrictions on @ when simplifying, then interpret the limit as the derivative of a function at a particular point.
+@Piecewise functions@ For @, let @. For @, let @. If @ is differentiable at 1, find @. Check the function values and the slopes on both sides separately.
+@Optimal batch size@ For a batch of @ printed pages, a simple model gives an average printing time of @@@ seconds per page. The batch size @ is an integer from 4 to 20 inclusive. First treat it as a real variable and find where the average time increases or decreases. Then give the optimal integer batch size and the minimum average time.
+@Variable upper limit@ Let @@@. Use the fundamental theorem of calculus to find @. Check your answer by integrating first and then differentiating.
+@Averages and units@ A continuous model gives a device’s instantaneous output rate during its first 4 minutes as @ pages per minute, where @ is time in minutes. Find the total output and the average rate over this interval. Would averaging the rates at the two endpoints give exactly the same average rate? Justify your answer.
+@Marking@ For Questions 1–5 respectively, check the restrictions used in simplification, the two one-sided derivatives, integer values and endpoints, both differentiation methods, and the units and time interval. Mark one step you’d like to work through again.
+Paper B · Linear algebra, proofs and probability
+@Last five questions · Allow 35 minutes@ Continue the maths paper. In each proof, state the domain and show your reasoning. A few examples cannot establish a general result. You may draw a frequency table for Question 10.
+@Eigenvectors@ Matrix @ has rows @ and @, in that order. Find all eigenvalues of @. Give one non-zero eigenvector for each eigenvalue and verify it by matrix multiplication.
+@One step of gradient descent@ Let @@@. Start at @ and use a learning rate of @ to update both parameters simultaneously in a single step. Write down the gradient and compare the loss before and after the update.
+@Set proof@ Let @ be subsets of the same universal set. By considering which sets an arbitrary element belongs to, prove that if @, then @@@. Does the converse hold? Prove it or give a counterexample.
+@Mathematical induction@ Prove that for every positive integer @, the number @ is a multiple of 4. State the base case and the induction hypothesis. Show the algebra that takes you from @ to @.
+@Conditional probability@ The long-run probability that a job is overdue is @. Of the overdue jobs, @ trigger an alert. Of the jobs within the time limit, @ also trigger an alert. Given that a randomly selected job triggered an alert, find the probability that it was overdue. In one sentence, explain which jobs the denominator counts.
+@Marking@ Aim for at least 8 out of 10 across both pages. For each missed question, identify where you went wrong in the setup, calculation, reasoning or explanation. Redo those questions the next day with your notes closed.
+Paper C · Explain your prediction experiment
+@English abstract and three-minute presentation@ Reproduce the Chapter 36 project on simulated print waiting times in a fresh directory. Use your actual results to prepare the following material. Use only fictional data. Leave out real names, student numbers and the names of files sent to the printer.
+Reproduce the experiment and record evidence others can check
+Record the versions of Python and its dependencies, the commands needed to reproduce the experiment, how you split the samples and when each prediction was made. Identify one field that was unavailable at prediction time and explain the problem with using it as a feature.
+Compare the baseline and the model on the same held-out data using the same metric. Record both values, their units and whether a higher or lower value is better. Identify a group of jobs with large errors and suggest one specific follow-up check.
+English abstract · 80–120 words
+Oral presentation · 180 seconds in total
+Spend the first 30 seconds on the aim and setting. Allow 45 seconds for the information available and the data split, 45 seconds for the validation results and baseline, and 45 seconds for one failed prediction and the limitations of simulated data. Use the last 15 seconds to explain what you would check next and how.
+@Marking@ Check each requirement. You can reproduce the experiment in a fresh directory. The comparison is fair and the units are clear. The abstract includes numerical results and a limitation. The presentation takes no more than three minutes. For each missing item, write down one specific change you can make.
+@Back to Chapter 36@ · @Study plan@ · @Study home@

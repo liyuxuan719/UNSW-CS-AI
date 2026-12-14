@@ -1,0 +1,137 @@
+@← Chapter 30 · Software engineering@ · @Study home@ · @Week 17 plan@ · @Project source code@ · @Chapter 32 · NumPy →@
+Chapter 31　From C to Python — will the same marks give the same results?
+You give @ to two classmates. One uses the @C program from Chapter 6@ to tally the results. The other rewrites it in Python. Both say that two students met the threshold. Now give them a blank slip of paper, then a slip with just @ on it. Will their results still agree?
+In this chapter, keep the problem and the criteria for success the same. Change only the programming language. If the results differ, you can then trace the difference to a particular step. This habit will also help when you turn calculations you do by hand into NumPy operations.
+Week 17
+Task
+How to tell when you’re done
+Monday
+Sections 1–3
+Run a script and draw the relationships between names, lists and dictionaries
+Tuesday
+Sections 4–6
+Break a program into functions, read a text file and distinguish empty input from invalid formatting and a missing file
+Wednesday and Thursday
+Section 7 and the @next chapter@
+Identify the interpreter you’re using and run NumPy in the same environment
+Friday
+Section 8
+Rewrite the statistics program in a blank file, then compare it with the reference implementation
+Saturday and Sunday
+Sections 9 and 10
+Compare five sets of inputs and explain division, input limits and the shape of the data in the next chapter
+1　Run the program and find out what executes it
+In earlier chapters, you used @ to build a C executable, then ran it. To run a Python script, you usually pass the path to the source file straight to the Python interpreter. CPython, a widely used implementation, compiles the source code to bytecode internally before executing it. You don’t have to create @ yourself.
+In a Linux, macOS or WSL terminal, go to the root directory of the extracted course files. You should see the @ and @ directories. We recommend Python 3.11 or later. This chapter’s project uses only the standard library.
+The short program after @ should print 50. The vertical bar in the last line is a pipe. It sends the text printed on the left to the standard input of the program on the right. You should see the following output.
+In Windows PowerShell, try @ followed by @. The terminal examples below use Linux, macOS or WSL.
+@Why is the cursor just blinking?@ If you run @ directly, the program waits for the end of the input. Pressing Enter ends one line, so you can keep typing. To finish, press Ctrl+D on an empty line in Linux or macOS. In a Windows console, you usually press Ctrl+Z and then Enter. When the program on the left of a pipe exits, the input stream ends too. That’s why the command above needs no further keystrokes.
+To try the snippets below, create @ in the root directory, save one snippet and run @. The first example in each section runs on its own. Keep terminal commands out of your Python file.
+2　How do the two languages evaluate the same expression?
+The first line prints @. The next three print @, @ and @ respectively. The same @ joins strings and adds integers. The @ you get from an input field or file is still text. Convert it before doing integer arithmetic. Trying @ directly raises a TypeError.
+Think of Python names as labels attached to objects. Writing @ binds the name @ to an integer object. If the next line says @, the name now refers to a string object. Each object has a type, and you can rebind a name. Before calculating, check which object the label points to.
+Why test division with negative numbers?
+Expression
+Result
+Rule
+C11 @
+Integer division truncates towards zero
+Python @
+About 2.3333
+The result here is a floating-point number
+Python @
+Floor division rounds down
+C11 @
+Truncates towards zero
+Python @
+Takes the largest integer less than or equal to the exact quotient
+C11 @
+Remainder for a quotient truncated towards zero
+Python @
+Remainder for a quotient rounded down
+Plot the negative numbers on a number line. The exact quotient lies between −3 and −2. Moving towards zero gives −2, while rounding down gives −3. Now write out the identity that the dividend equals the divisor times the quotient plus the remainder.
+Run @ to check Python’s quotient and remainder. If you need to match C when working with whole seconds, days or offsets, specify the rounding direction first. To avoid losing precision by converting large integers to floating point, divide the absolute values using integer division, then use the signs to decide whether to negate the result. Handle a zero divisor separately. In C tests, also make sure the mathematical result fits the integer type you’re using.
+From braces in C to indentation in Python
+End the @ and @ lines with a colon and indent the next level by four spaces throughout. The last line returns to the original indentation and runs after either branch. Deliberately indent it by four spaces and try 49 and 50 separately. The code may still be valid, but its behaviour has changed.
+3　Use a list for the marks and a dictionary for the report
+A list is like a row of clips. Each position holds a reference to an object. You can append items, duplicates are allowed and indexing still starts at 0.
+The first line prints @. The last item is @, which raises an error on an empty list. You can’t use negative indices this way on a C array. The slice @ takes indices 1 and 2 and prints @. It excludes the upper bound, 3. In the loop, the second @ lines up with the @ so you can see the current state on every iteration.
+Current score
+Value of passed at the start of the iteration
+Add 1?
+Two numbers printed
+No
+Yes
+Yes
+If you only need the values, write @. If you also need their positions, use @. In @, the variable takes the values 0, 1 and 2 in turn. Again, the upper bound of 3 is excluded.
+Why did the original list change when I gave it another name?
+After the change, the program prints @ and @. The name @ refers to the same list. The slice @ creates a new outer list. This is called a shallow copy. If the items are themselves lists, the inner lists may still be shared. In the next chapter, you’ll see that basic NumPy slices can even share the underlying data. Check the copying rules whenever you switch containers.
+Give each result a name with a dictionary
+A dictionary (@) pairs each key with a value. Looking up @ gives 49. Assigning a value to a new key such as @ adds an entry. Assigning to an existing key replaces its value. With @, the loop gets one key and its value on each iteration.
+If the key is missing, @ returns the default value 0 without adding the key. For required fields, square brackets make spelling mistakes easier to spot. If you misspell @ as @, indexing directly raises a @. Silently inserting a zero in a marks report could mislead the reader.
+4　Write a reusable function to count marks
+Use @ to define a function. The @ in brackets is a parameter. Omit it when calling the function and it defaults to 50. The second call passes 51 explicitly, changing the result from 2 to 1. The local variable @ starts at 0 on every call.
+Indent @ one level further and the function returns 0 after the first iteration. Pass an empty list and the loop never runs, so the function reaches the end and returns @. Now replace @ with @. A number appears on screen, but the caller still gets @. Displaying a result and returning a value for the next calculation are separate tasks.
+Inside the function, @ changes the list that the caller passed in. By contrast, @ rebinds the local name to a new object. Put these statements in two separate test functions, then print @ outside each function after calling it. Before writing the statistics function, agree that it should leave the marks in their original order.
+5　From reading one line of a file to reading any number of lines
+Create @ in your practice directory and enter just two lines of made-up marks.
+The following program opens the file in the current working directory. The @ statement closes it when execution leaves the block, even if an exception occurs.
+If the file ends with a newline, the second iteration produces the following output.
+Use @ to reveal the usually invisible newline. Without a separator, @ splits the line into strings at runs of whitespace. A blank line gives an empty list. In contrast, @ splits only on individual spaces, so two consecutive spaces can leave an empty string between them. The project uses the first approach.
+Now replace the file with @, another stream you can read line by line. The function can now handle both keyboard input and input redirected from a file. Try it in the root directory containing @ and @.
+The shell handles @, so the program still reads standard input. Run @ immediately afterwards to see the previous command’s exit status. With this input, 4 students should meet the threshold, the minimum should be 0, the maximum 100 and the exit status 0.
+6　Where should you report an error?
+Trace each item in order. The string @ converts successfully and passes the range check. The string @ raises a ValueError inside @. The string @ converts to an integer but falls outside the allowed range, so we use @ to trigger the same type of exception ourselves. The @ block catches both exceptions, and the last iteration still prints 0.
+This small experiment aims to find every error, so the @ block sits inside the loop. The full program follows a different rule. It stops at the first invalid input to avoid presenting partial data as results for the whole class. That’s why Section 8 wraps the entire input process in an exception handler.
+Last line of the error
+Where to look first
+Quick check
+The line flagged and the one before it
+Check colons and indentation levels. Use spaces throughout
+The types on either side of the operator
+Print @ and check for a missing conversion
+List length and index
+Try an empty list, then a list with one item
+Keys in the dictionary
+Compare @ with the interface specification
+What the function received
+Print @ to preserve the original whitespace
+Starting point for relative paths
+Use @ and @ in the terminal to check the current directory
+When you see a traceback, read the last line first to find the exception type and message. Then work upwards to find the line number in your own file. Avoid catching and ignoring every exception. A misspelt key in the program and a mistyped mark from the user need very different fixes.
+7　Set up a separate environment for later AI experiments
+Projects can depend on different versions of third-party packages. A virtual environment gives this project its own interpreter path and package directory. Create it in the root directory of the course files so you can reuse it in later chapters.
+Run the first line just once to create the environment. Each time you open a new terminal, return to this directory and run the second line again. The path should point inside @. Using @ runs the pip package manager with the selected Python interpreter, reducing the risk of installing dependencies in another environment. In VS Code, choose @Python: Select Interpreter@ in the Command Palette and check the path. Run @ when you finish practising to leave the active environment.
+In Windows PowerShell, run @ and then @ directly. In later commands you can replace @ with the path to this executable and skip the activation script.
+Python already includes @ and @ for this chapter. Chapter 32 also needs NumPy. Follow @Section 1 of that chapter@ to install it. When submitting your own project, add @ to @ so others can use your dependency instructions to create an environment that suits their computer.
+8　Friday project · Write a Python program using the rules from Chapter 6
+Circle three phrases. The limit @ includes the 300th item, @ includes 50 and @ requires whitespace between adjacent marks. The project sets its own threshold of 50.
+Start by writing four functions yourself. Use @ to handle one item and @ to manage the entire input process. Pass only a validated, non-empty list of marks to @. Use @ to print results and return the exit status. On success, print three lines. For empty input print @, for an invalid item print @ and for a 301st valid mark print @. Return 1 for all three errors.
+Reference implementation
+Compare your copy with @scores.py@. If the first check is hard to follow, start at @ and read upwards. Return to the check once you can explain what each function does.
+Trace @ through each step
+The function @ checks the entire string against a regular expression. The pattern @ allows an optional plus or minus sign, and @ requires at least one ASCII digit. Neither @ nor @ fits the required format. Python’s @ on its own gives 50, which is why we check the format separately.
+Use @ to remove the leading sign, then @ to strip leading zeros. This leaves @ as @. For a string of zeros, the second step produces an empty string, so @ supplies a zero that can be converted. The original @ still tells us the sign.
+After stripping leading zeros, any number with more than three digits falls outside 0–100. Reject it before converting to an integer. Limiting the number of significant digits also avoids calling @ directly on very long digit strings. Restoring the minus sign for @ still gives the integer 0.
+The function @ validates the token first, checks there’s room and then appends the mark. The list @ has one item, so it evaluates to true in a condition. Only the empty list @ triggers @ here. A genuine zero mark is preserved.
+The function @ counts how many students met the threshold, then @ and @ each scan the list once. The total work grows linearly with the number of students. The three results form a dictionary, and @ prints them in the required order. The call @ automatically puts a space between the two arguments.
+When you run the file as a script, @ equals @. The call @ then passes the exit status to the system. Import this module from another Python file and the functions become available without the program pausing to wait for input.
+Notice the order of the exception handlers. Since @ is a subclass of @, handling it separately first ensures that a text decoding failure also produces the agreed message @. Reverse the order and the earlier @ will catch it, possibly showing the user the interpreter’s original error message.
+9　Saturday checks · Run both programs on the same inputs
+The first two lines below set up a temporary directory and compile the C version. The remaining commands run both programs on the same input. Run them from the root directory of the course files in a Linux, macOS or WSL terminal. If the final @ prints nothing, the output files match byte for byte. Remember to compare the two exit statuses too.
+Replace the @ command on the third line and rerun from there. The table gives successful results in the order of number meeting the threshold, minimum mark and maximum mark. The program still uses the three-line format shown at the start.
+Input command, followed by the original redirection
+Expected results for both programs
+Status
+@If all five cases match, will every input give the same result?@ Try @ in both programs. In Chapter 6, @ reads 50 first, then reads the signed @ as 60 on the next call. Python splits on whitespace first, so it sees a single token and rejects it when checking the full format. This example shows why you should specify which inputs both programs agree to accept. To make them behave identically even on malformed input, use the same rules for splitting and validating tokens. Keep numbers outside the range of a C @ out of comparisons using @.
+@Review in English.@ “Both programs agree on the five test cases. They handle adjacent signed numbers differently because they split the input differently.” State what you tested first, then explain the cause of the difference.
+10　Five independent exercises
+Each exercise is worth 4 marks. No answers are provided. Use made-up data, keep the original files and write your own versions in your practice directory.
+@Quotients and remainders.@ Choose three pairs of integers that include negative numbers, with a negative divisor in at least one pair. Predict the integer quotient and remainder in C11 and Python, then run both to check. Write a Python function that reproduces truncation towards zero when the mathematical result fits a C @. Explain how you handle a zero divisor.
+@References and copies.@ Store two sets of marks in a nested list with two rows of three integers each. Try direct assignment, copying just the outer list and copying each row. Each time, change the first item of the second row, draw a reference diagram and explain which copies change.
+@Statistics by class.@ Read several lines in the form “class mark”. Class names contain no whitespace and may appear repeatedly. Use a dictionary to count the students in each class and how many met the threshold. Print the results sorted by class name. Explain how you handle blank lines, missing columns and duplicate marks.
+@Error reports.@ Write a function that reads a text file and reports the line number and the token’s position on that line for the first invalid mark. Design a test each for a missing file, an empty file and a two-line file with one error. Explain where you handle exceptions.
+@Limits of the two versions.@ Generate three inputs, one with exactly 300 items, one with a valid 301st item and one with an invalid 301st item. Predict the result for each under the project rules, then compare the outputs and exit statuses of the Chapter 6 program and this chapter’s program. Finally, design a new input that exposes a difference in tokenisation. Explain why in two English sentences.
+@Self-assessment@　For each exercise, give yourself 1 mark each for clearly stating the expected behaviour, making your implementation or reasoning easy to check, testing boundary cases and explaining the results. If you get numbers but can’t identify the line that changed the data, return to the reference diagram in Section 3. Draw it before running the code again.
+In the next chapter, arrange several students’ data in a table. Who does each row represent? What does each column record? These choices determine the shape of the array and whose data goes into each average.
+@← Chapter 30@ · @Study home@ · @Week 17 plan@ · @Project source code@ · @Next chapter · NumPy →@

@@ -2,7 +2,15 @@
 
 **UNSW Sydney · Bachelor of Science (Computer Science) · 3778 / COMPI1**
 
-## [打开中文学习站 →](https://liyuxuan719.github.io/UNSW-CS-AI/)
+## [打开学习站 →](https://liyuxuan719.github.io/UNSW-CS-AI/)
+
+**[简体中文](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=zh-Hans)　·　[繁體中文](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=zh-Hant)　·　[English](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=en)**
+
+在页面右上角选择语言。36 章讲义、题库、判题和互动实验都可以切换，学习记录在同一浏览器里共用。下载单文件 HTML 后也能离线切换。原版 PDF、Excel 和仓库中的 Markdown 以简体中文为主。
+
+用右上角的地球圖示切換語言。三種語言共用同一份進度、筆記和收藏。[從第一章開始](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=zh-Hant#chapter1) · [開啟題庫](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=zh-Hant#bank)
+
+An independent study guide for UNSW Computer Science and AI. Choose a language in the top bar. All three editions share progress, notes and bookmarks in this browser. The original PDF and Excel downloads are in Simplified Chinese. [Start Chapter 1](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=en#chapter1) · [Practise C](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=en#judge) · [Browse 300 questions](https://liyuxuan719.github.io/UNSW-CS-AI/?lang=en#bank)
 
 [从零开始](https://liyuxuan719.github.io/UNSW-CS-AI/#chapter1)　·　[在线编程](https://liyuxuan719.github.io/UNSW-CS-AI/#play)　·　[测测自己的基础](https://liyuxuan719.github.io/UNSW-CS-AI/#placement)　·　[做随堂自测](https://liyuxuan719.github.io/UNSW-CS-AI/#practice)　·　[查 C 报错](https://liyuxuan719.github.io/UNSW-CS-AI/#errors)　·　[检查我的 C 练习](practice/README.md)
 

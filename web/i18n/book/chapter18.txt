@@ -1,0 +1,145 @@
+@← Chapter 17 · Integration@ · @Study home@ · @Week 10 plan@ · @Project source code@ · @Chapter 19 →@
+Chapter 18　Vectors and matrices — finding unit prices from two receipts
+A campus fundraiser sells two products. Lin buys 2 notebooks and 1 pen for A$11. Xia buys 1 notebook and 3 pens for A$13. Each product has a fixed unit price, and neither receipt includes a discount. Can you find the price of each item?
+Sketch the two receipts on paper and cover the prices. If another receipt showed exactly double every quantity on the first, what else would you need to find the prices of notebooks and pens separately? Write down your prediction and check it in Section 5.
+@This week's plan@ On Wednesday of Week 10, work through Sections 1–3 to practise vectors and matrix multiplication. On Thursday, cover Sections 4–6 and write out each elimination step yourself. On Friday, read Sections 7–8 and write a C program to check your hand calculations. Complete the five exercises on Saturday. On Sunday, find an equation you got wrong and redo the calculation from that step.
+The @2027 MATH1131 course description@ includes vectors, matrices and solving linear systems by Gaussian elimination in the algebra component. This chapter introduces those topics using real numbers. The C project gives you practice with the programming skills you've learnt. Check the current course outline for software and assignment requirements.
+1　Give each number a fixed position
+Why does the order of two numbers matter?
+Think of a vector as a list of numbers @whose order matters@. Put the price of a notebook first and the price of a pen second. If they cost A$4 and A$3 respectively, we write the column vector
+A horizontal list is a row vector. Lin's purchase quantities can be written as @@@. Each entry is a component. Two products give two components, so the prices form a two-dimensional vector. Changing @ to @@@ swaps the two prices and changes Lin's total from 11 to 10.
+In @@@, read @ as “belongs to”. The symbol @ denotes the set of real numbers, and @ denotes all ordered pairs of real numbers. In this chapter we'll usually write these vectors as columns.
+What can we add? What happens when we multiply by a number?
+Let the two students' purchase quantities be @@@ and @@@. The superscript @ denotes the transpose, which turns a row into a column or a column into a row.
+Combine the orders by adding quantities for the same product. We get @@@.
+Lin places the same order twice, giving @@@. Here 2 is a scalar. It multiplies every component.
+Compare the two orders using @@@. The minus sign means Lin bought two fewer pens than Xia.
+@Match the meanings before matching the positions.@ You can add two vectors with the same number of components and still get the wrong answer. If the second receipt lists pens first, put the products in the same order before adding. Likewise, if the first feature in an AI model is height during training, you can't quietly switch it to weight when making predictions.
+Draw the same operations on graph paper
+Switch to a map. Each square represents 1 metre, with east as positive @ and north as positive @. Walk along @, then along @. Your displacement from start to finish is @. The diagram shows just three key positions.
+The Euclidean norm of the displacement vector @@@ is the straight-line length of the arrow. By Pythagoras' theorem,
+The two legs of the journey have a combined length of @ metres, about 5.40 metres. The straight-line distance is just 5 metres. Divide a non-zero vector by its norm to get a unit vector in the same direction, here @. Its length is exactly 1. The zero vector has no definite direction and you can't divide by its length.
+2　A dot product turns two columns of numbers into one number
+From receipt totals to angles
+To find the dot product of two real vectors of the same dimension, multiply corresponding components and add the products. For @ components,
+The summation symbol @ runs the index @ from 1 to @. At the fundraiser, @@@ gives an amount of money. Recall the arrays in @Chapter 5@. The first mathematical entry corresponds to index 0 in C.
+The dot product also has a geometric interpretation. For non-zero vectors @, let @ be the angle between them, ranging from 0 to @ radians. Draw the arrows from the same point. The distance between their tips is @@@. By the cosine rule,
+We can also expand the squared difference of each pair of components and add the results to get
+Comparing the two expressions gives @@@. For two non-zero vectors, a positive dot product means the angle is less than a right angle, a negative one means it's greater and zero means the vectors are perpendicular, or orthogonal. The zero vector has dot product 0 with every vector, but this formula can't give an angle for the zero vector.
+Why divide by the squared length in an orthogonal projection?
+On the map, a straight road passes through the origin in direction @@@. You're at @@@ and want to find the closest point on the road. Every point on the road has the form @, where @ is a real number. The line from the closest point to you should be perpendicular to the road, so
+Here @ is the multiplier. The orthogonal projection itself is the vector @@@. The remaining displacement from that point to you is @@@. Checking @@@ confirms perpendicularity.
+Why must this be the closest point? Write any other point on the road as @. The displacement from that point to you is @@@, with its two parts perpendicular. By Pythagoras' theorem, the squared distance is @@@, strictly larger whenever @. You'll meet the idea of making the error vector perpendicular to the available directions again in least squares.
+3　Matrix multiplication as a series of dot products
+Check the dimensions before multiplying
+A matrix is a table of numbers arranged in rows and columns. Write its dimensions as “rows × columns”. A third student buys 4 notebooks and no pens. Stack the three orders to get @. Suppose prices vary by day. On Monday a notebook costs $4 and a pen $3. On Tuesday they cost $5 and $2. Put the prices for each day side by side in @.
+Matrix
+Each row represents
+Each column represents
+Dimensions
+An order
+A product
+A product
+A day
+An order
+A day
+The number of columns of @ must equal the number of rows of @ so every order can be paired with each day's prices. The inner dimensions match at 2. The outer dimensions, 3 and 2, give the dimensions of the result.
+Cover the result and calculate just the entry in row 2, column 1. Trace row 2 of @ with your finger to read 1 and 3, then column 1 of @ to read 4 and 3. You get 13, exactly what Xia pays on Monday. Knowing where each number comes from helps you catch the mistake of multiplying a row by another row.
+In general, let @ have dimensions @ and @ have dimensions @. The entry in row @, column @ is
+The index @ selects the order and @ selects the day. Only @ runs through the products as we add. Assuming the array dimensions match and the elements have type @, we can write the C loops as follows.
+Reset the accumulator to zero for each new output position. If you reset it inside the innermost loop, only the contribution from the last product survives.
+Can you reverse the order?
+In this example, @ has inner dimensions 2 and 3, so the product is undefined. Even when both orders work, the results can differ. Consider two operations. One doubles the first coordinate and the other swaps the coordinates.
+Apply them to @. The product @ swaps first and then doubles, giving @. The product @ doubles first and then swaps, giving @. For a column vector, the matrix closest to the vector acts first.
+4　Working backwards from multiplication to recover unit prices
+Return to the original two receipts. Cover the unit prices. We know the quantities and totals. Let @ be the price of a notebook and @ the price of a pen.
+Using row-by-column multiplication, expand the matrix equation on the right to obtain the two equations on the left. The unknowns appear only to the first power and never multiply each other. This is a system of linear equations. In @@@, we call @ the coefficient matrix, @ the vector of unknowns and @ the right-hand side vector.
+One row represents a whole equation
+Fix the column order as @ and append each equation's right-hand side to its row. This gives an augmented matrix. The vertical line simply separates the coefficients from the right-hand side.
+Gaussian elimination uses equivalent operations to turn the lower-left entries into zeros step by step. After each operation, exactly the same pairs satisfy all the equations. Start with the three elementary row operations.
+Operation
+Algebraic meaning
+How to reverse it
+Swap two rows
+Change the order of two equations
+Swap them again
+Multiply a row by a non-zero constant
+Multiply both sides by the same non-zero number
+Divide by that number
+Add a multiple of one row to another
+Multiply another valid equation by a number and add it
+Subtract the same multiple
+@Always operate on the entire row, including the part to the right of the bar.@ Multiplying a row by 0 would erase its original constraint. We exclude that operation because we couldn't reverse it.
+The leading non-zero entry used to eliminate entries below it is called a pivot. We could use 2 here, but there's a 1 below it. Swapping rows first avoids fractions. The notation @@@ means subtract twice row 1 from the original row 2 and write the result back into row 2 only.
+The entries of the final row are @, @ and @@@. As an equation this reads @, giving @. Substitute into the row above to get @@@. Solving for the unknowns from the bottom up is called back substitution.
+Check the two original equations too. We have @ and @. If you check only the final two rows, you might accept a number you copied incorrectly along the way.
+What if the first entry is 0?
+For the equations @ and @, the first row is @. A program that divides by this first entry will fail. Swap the second row to the top to get
+This is already in row echelon form. The first non-zero entry of each non-zero row lies further right than the one above it, with any zero rows at the bottom. Back substitution gives @ and @. If the entire first column is 0, no row swap can produce a pivot there. Look in the next column instead. In that case, these equations impose no constraint on @.
+5　What determines the number of solutions?
+First decide whether the system is consistent, meaning it has at least one solution. If it is, the question asks you to describe all solutions. Giving one pair that happens to work may leave the question incomplete.
+The same information twice
+Suppose the second receipt doubles both the quantities and the total on the first.
+The second row says @ and adds no constraint. The first still requires @. Set the free variable @ and solve the first row for @. We can write all real solutions as
+Each time @ increases by 1, the pen price increases by 1 and the notebook price decreases by 0.5. The total on the first receipt stays the same. Real products have extra restrictions, such as non-negative prices in whole cents. In this chapter we classify solutions over the real numbers.
+Two similar pieces of information conflict
+If the second receipt totals 23 with the quantities still doubled, the same elimination step gives @. This demands @, so there is no solution. When each row has at least one non-zero coefficient, the two lines can meet at a point, coincide or be distinct and parallel. If a row has only zero coefficients, read its equation directly.
+Follow the same steps for three unknowns
+This echelon matrix has no contradictory row. Columns 1 and 3 have pivots and column 2 doesn't. Set @. The second row gives @ and the first gives @. There are infinitely many solutions.
+The order of checks matters. @Check for contradictions first, then count pivots in the coefficient columns.@ A contradictory row means no solution. Otherwise, a pivot for every unknown means a unique solution. If any variable is free, there are infinitely many real solutions. Count only columns corresponding to unknowns, excluding the right-hand side. Even a system with a zero row can have a unique solution if the remaining rows determine every unknown.
+6　Turning elimination steps into conditions for Friday's program
+The program solves the two equations @ and @. If the first column has at least one non-zero entry, swap rows if needed to ensure @. Multiply row 2 by @, then subtract @ times row 1. Both steps are reversible and avoid division along the way.
+Call the two key integers in the second row @ and @.
+Condition
+Meaning of the second row
+Conclusion
+Divide by the pivot to find @
+Unique solution
+@ and @
+Always true
+The first row still applies and @ can be chosen freely
+@ and @
+Contradiction
+No solution
+For a unique solution, we can use back substitution as in Section 4. Alternatively, take @ times the first row and subtract @ times the second row to eliminate @ directly. This gives @@@. We need floating-point arithmetic only for the two final divisions.
+@Why use a separate branch when the first column is all zeros?@ If @, both @ and @ above are always 0. Yet @ and @ may still conflict. If at least one of @ is non-zero, checking @ determines consistency. For example, @ and @ share the solution @, while @ is arbitrary. If @, just check whether @ are both 0. Skip this step and even @ might be classified as always true.
+7　Project · Classify a system of two linear equations in C
+@Input format@ Enter six decimal integers @ in augmented matrix row order. Separate them with one or more whitespace characters. Leading zeros and a single plus or minus sign are allowed. Each number must lie in @@@. The program waits for the end of input before producing output. This project accepts only these six bounded integers.
+@Implementation choices@ Store integers as @. The absolute value of any product of two inputs is at most one million. The difference of two products has absolute value at most two million, within the range C11 guarantees for @. Check the upper bound each time you read a digit. The previous step retained at most 1,000, so the next temporary value is at most 10,009. Even a very long invalid number won't overflow the accumulator.
+Read @ first and match each branch to Section 6. Then read @ to see how it rejects @, @ and an input consisting only of a sign. The function @ converts the numerator to @ before division and handles zero numerators separately to avoid printing negative zero.
+The following code matches @solve.c@.
+Open a terminal in the @ directory. Input piped from @ ends automatically. If you run @ directly on Linux, WSL or macOS, type the six numbers, press Enter, then press Ctrl+D on a blank line to send EOF.
+Expect to see @. Each row below is a separate run. Any valid system gives exit status 0, regardless of the number of solutions. For incorrectly formatted input, the program prints @ and exits with status 1.
+Input
+Expected output
+Branch to check
+Swap entire rows
+Keep decimals and negative signs
+Proportional rows
+Only the right-hand sides fail to match the ratio
+All zeros in the first column
+All coefficients zero with a contradiction
+One number missing
+One extra number
+Out of range
+8　How large a residual should prompt a second look?
+Substitute a candidate solution @ and define the residual as @@@. Each component measures how much the left side of an equation exceeds the right side. An exact solution should have the zero vector as its residual.
+For example, swapping the two prices in the fundraiser problem gives the candidate @. The receipts then total 10 and 15, giving the residual @. Check the order of @ first.
+Now try the input @. By hand we get @, but the program prints only six decimal places. Substitute the printed values back in. The first row gives @@@ and the second gives @@@. Rounding for display accounts for this small error.
+Rounding a variable to six decimal places introduces an error of at most @@@. The resulting contribution to the first row's residual therefore has absolute value at most @@@. Consider the size of the coefficients when judging errors. The program counts solutions by comparing integers directly, independently of this display error estimate. Measured or noisy inputs and larger matrices call for further study of numerical linear algebra.
+One more detail is easy to miss. Finding values with zero residual proves they form a solution. To show it's the @unique@ solution, you also need a pivot for every unknown.
+9　Weekend self-assessment · Five exercises
+Work through Questions 4 and 5 on paper first, showing every row operation. Use the program to check afterwards. Each question is worth 4 marks, for a total of 20. No answers are provided.
+Question 1 · The nearest point on a map
+A straight road passes through the origin in direction @. You're at @. Find the closest point on the road and the straight-line distance to it. Use a dot product to verify that the displacement from that point to you is orthogonal to the road. Describe the same road using @, repeat the calculation and explain which quantities change.
+Question 2 · Quotes from two shops
+Three stationery items are listed in the order notebooks, pens, erasers. The first order is @ and the second is @. Shop A's prices are @ and Shop B's are @. Write down the order and price matrices, label their dimensions and calculate all quotes. Explain whether the dimensions allow multiplication in reverse order and whether the resulting matrix can still represent these four quotes directly.
+Question 3 · Read an echelon matrix
+The unknowns are @ in that order. Identify the pivot columns of the coefficient matrix and give the general solution. Explain in one English sentence why the last row adds no constraint.
+Question 4 · Elimination with a required row swap
+Given @ and @, choose a pivot in the first column. Show each row operation and the back substitution. Substitute your exact hand-calculated solution into both original equations. Run the program once using the project's input format and compare the printed values with your results.
+Question 5 · Change just one number
+Consider @ and @. Use elimination to determine the number of solutions and explain why. Then change only the constant on the right of the second equation to make the system consistent. Write down all solutions to the revised system and check two different pairs by substitution. Write a line of program input for each system and record how the program classifies it.
+@Self-assessment@ For each question, award 1 mark for the equations or model, 2 for the derivation and 1 for the independent check or explanation requested. If you have only program output for the two systems questions, return to Section 4 and write out the calculations by hand. On Sunday, close the book and explain why a first column of zeros still leaves two columns to check.
+If you're following the 20-week plan, take the @Week 10 self-test@ and continue to @Chapter 21 · Sets and relations@. To keep preparing for Mathematics 1B, go to Chapter 19 next.
+@← Chapter 17 · Integration@ · @Study home@ · @Week 10 plan@ · @Project source code@ · @Chapter 19 · Advanced linear algebra →@

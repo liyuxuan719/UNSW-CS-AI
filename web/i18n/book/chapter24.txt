@@ -1,0 +1,140 @@
+@← Chapter 23 · Mathematical proofs@ · @Study home@ · @Week 12 plan@ · @Chapter 25 · Graph theory →@
+Chapter 24 · Number theory and counting — How can you spot double counting and omissions?
+At an orientation event, 12 activity tables stand in a circle, numbered 0 to 11 in order. You start at table 0. Every time a bell rings, you move 5 places in the same direction. One step past table 11 takes you back to table 0.
+Will you visit all 12 tables? Would moving one extra place each time let you finish sooner? Draw the numbers in a circle on paper, try a few moves along each route and keep your conjectures.
+@When to study this chapter@　This chapter covers number theory and combinatorics from MATH1081. On Monday, study Sections 1–4 to explain movement around a circle. On Tuesday, use Sections 5–6 to assign roles to volunteers. On Wednesday, use Sections 7–9 to count participants and prove that some repetitions are unavoidable. Test yourself with Section 10 at the weekend.
+1　Divisibility — Which number divides which?
+Share 18 badges equally among 6 bags and each bag gets 3. With 19 badges, each bag still gets 3, but 1 is left over. The question of whether they divide evenly is called divisibility.
+For integers @, this section requires the divisor to satisfy @. Write @ and read it as ‘@ divides @’. This means there exists an integer @ such that
+Here @ is a divisor of @, and @ is a multiple of @. Watch the order of the words. ‘6 divides 18’ and ‘18 is divisible by 6’ both mean @. To say 6 does not divide 19, write @.
+@ holds. Take @.
+@ also holds. Take @.
+@ is false. The equation @ requires @, which lies outside the set of integers @.
+Often the clearest way to establish divisibility is to write down the integer that makes the equation work.
+Practise a direct proof with an English statement
+Suppose @ are integers. The question gives two known divisibility relations and asks you to prove a new one. Use the direct proof method from Chapter 23. By definition, write @ and @ for integers @. Use separate letters because the question doesn’t say the quotients are equal.
+Since @ is still an integer, by definition @. The same reasoning works for any integer coefficients. Such an expression is called an integer linear combination. We’ll use it in Section 3 to explain why an algorithm always works.
+2　Remainders — Map any position back onto the circle
+Given an integer @ and a positive integer @, the division algorithm says there is exactly one pair of integers, a quotient @ and a remainder @, satisfying
+Imagine marking the number line every @ steps. Among the marks no greater than @, find the rightmost one, @. The distance from that mark to @ on its right is @. If you land exactly on a mark, the remainder is 0. If the distance reaches @, you should already have chosen the next mark.
+Take @. First look at position 29, then position @.
+That’s why, starting from table 0, moving 29 places forwards takes you to table 5 and moving 3 places backwards takes you to table 9.
+@Why is the remainder unique?@ Suppose the same number has another representation @@@. Subtracting gives @@@. The right-hand side lies strictly between @ and @, while the left-hand side is a multiple of @. The only such multiple in this range is 0, so @. Substitution gives @ as well.
+Why can a negative number take you outside an array in C?
+In C11, the version used in this book, integer division truncates the quotient towards zero and the remainder satisfies @. When @ is negative and the division isn’t exact, the C remainder can also be negative.
+Input position
+C expression @
+C expression @
+Non-negative mathematical remainder
+Recall Chapter 5. An array of capacity 12 has valid indices 0 to 11. Using @ directly goes out of bounds when @ equals @. Given that @ and @ both have type @ and @, take the remainder first and correct only negative results.
+Why is one addition enough? A negative remainder is strictly greater than @, so adding @ puts it between 1 and @. A zero remainder must stay zero. Mistakenly testing @ gives the invalid index @ to someone who has just completed a full lap.
+@Debug on paper@　Substitute the last three rows of the table in turn. For the @ statement, record @ before and after it runs. When @ is large, why is checking the sign first safer than always adding a positive remainder to @? The sum of two positive values of type @ can exceed the representable range.
+3　Greatest common divisor — Why can we keep just the remainder?
+You have 84 blue badges and 30 yellow ones. Make as many bags as possible, with the same number of blue badges in every bag, the same number of yellow badges in every bag and none left over. The number of bags must divide both 84 and 30. The largest positive integer that does this is the greatest common divisor (GCD), written @.
+Trying divisors one by one works for this small example. For large numbers the Euclidean algorithm is more convenient.
+Each line uses the previous divisor and remainder as the two numbers for the next round. The last non-zero remainder is 6. Check by packing the bags. Each contains @ blue badges and @ yellow badges.
+How do we know we haven’t missed a larger number of bags?
+Look at the first line. If @ divides both 84 and 30, it must divide their combination @@@. Conversely, if @ divides 30 and 24, it also divides @@@. The two pairs have exactly the same positive common divisors, so they have the same greatest one.
+In general, if @ and @, then
+Each non-zero remainder is smaller than the previous positive divisor. A strictly decreasing sequence of positive integers must end. At @, all positive factors of 6 divide 0, and the greatest is 6. If the first division is exact, as in @, just take that round’s divisor.
+Read backwards to learn something more
+Start from the second-last line above and replace 24 using the first line.
+We’ve written the greatest common divisor as an integer linear combination of the two original numbers. This is Bézout’s identity. Each division can be rearranged as ‘remainder equals dividend minus quotient times divisor’, so we can substitute all the way back. This will help us find modular inverses in the next section.
+4　Congruence, modular inverses and the circular route
+Fix a modulus @. If the difference of two integers is a multiple of @, the integers are congruent modulo @, also written ‘congruent mod @’.
+They leave the same non-negative remainder when divided by @. For example, @@@ because the difference of 24 is exactly two laps. The expression @ gives the remainder 5, while a congruence states a relation between two numbers.
+Can we replace large numbers with smaller ones first?
+For a fixed modulus, you can add the same integer to both sides or multiply both sides by the same integer. If @, then @@@ and @. Both differences are still multiples of @. This lets us replace a number with a smaller congruent number when adding or multiplying.
+Return to the orientation event. After bell number @, your position is @. For the 101st bell, first use @@@ to obtain @@@.
+When can we divide out a coefficient?
+Given @@@, you might want to cancel both 2s and get @. Try @. The left side of the original congruence is 8, which differs from 2 by 6, so it holds. But 4 and 1 differ by 3 and are incongruent modulo 6. Cancelling 2 directly loses a whole class of solutions.
+To cancel a coefficient while @keeping the modulus unchanged@, take the coefficient @ and look for an integer @ satisfying @@@. This @ is a modular inverse of @. For @, an inverse exists if and only if @, meaning @ and @ are coprime.
+@Necessity.@ If @@@, then @. Any positive integer dividing both @ and @ must divide 1, so the greatest common divisor must be 1.
+@Sufficiency.@ If the greatest common divisor is 1, Bézout’s identity gives @. Reducing both sides modulo the modulus, @ contributes a remainder of 0, so @@@.
+Find the inverse of 5 modulo 12. Do two divisions, then substitute backwards.
+So 5 is its own inverse modulo 12. To find when you first reach table 7, solve @@@. Multiplying both sides by 5 gives @@@. Check that @@@.
+Back to the opening question — Is a longer step faster?
+Starting at @, compare the first few positions on the two routes.
+For step size 5, suppose times @ among the first 12 positions bring you to the same table. Then @@@. Using the inverse gives @@@. Both times lie between 0 and 11, so they must be equal. The 12 positions are therefore distinct and cover every table. With step size 6, you visit only two tables.
+We can predict the period directly. With @ tables and a positive step size @, the first return to the start requires @ to hold for the smallest possible positive integer @. Let @ and write @ and @. The condition becomes @@@. Since @ and @ are coprime, @. This follows immediately when @, and otherwise we can use an inverse. The earliest return time is @. If any two visits repeated earlier, their time difference would give an earlier positive return time. So you visit exactly @ distinct tables.
+5　Before counting, decide what counts as one outcome
+Volunteers are choosing activities. There are 3 morning talks and 2 afternoon workshops. Assume any talk can be paired with any workshop. Two similar-sounding registration rules give quite different answers.
+@Choose just one session for the whole day.@ Morning and afternoon sessions are distinct and each registration falls into just one category. There are @ possibilities. This is the sum rule. The key is that the categories don’t overlap.
+@Choose one morning session and one afternoon session.@ Choose a morning session first. For each choice there are 2 afternoon options, giving @ possibilities. This is the product rule.
+Morning session
+Afternoon X
+Afternoon Y
+If session A finishes too late to reach X, the first row has just 1 option and the other two have 2 each. Adding by row gives @ possibilities. You can multiply the counts at each stage directly only when every sequence of earlier choices leaves the same number of options at the next stage.
+@Ask three questions when reading a problem in English.@ What does one outcome look like? Does swapping positions produce a new outcome? Can you use the same person or symbol more than once? These questions often help more than memorising a formula first.
+6　Permutations and combinations — Does swapping positions count?
+Choose 3 of 8 distinct volunteers. Call those chosen A, B and C. Compare two tasks.
+Use permutations for distinct roles
+You need one host, one timekeeper and one note-taker. Each person may hold at most one role. Fill three positions in order. You have 8 choices for host, 7 for timekeeper and 6 for note-taker, giving @@@ arrangements. A hosting while B keeps time and B hosting while A keeps time count as different arrangements.
+An ordered selection without repetition is a permutation. Selecting from @ distinct objects, taking @ of them with @, gives
+The factorial @ means multiplying all the integers from @ down to 1. We define @ because when there’s nothing to arrange there’s exactly one empty arrangement. This convention also gives @.
+Use combinations for groups without roles
+Now you just want a group of 3. All six orderings of A, B and C represent the same group.
+In the 336 arrangements above, each group appears exactly @ times. Removing these repetitions gives @ groups. A selection that ignores order is a combination.
+Read @ as ‘@ choose @’. We can divide by @ because @every group was counted exactly the same number of times@. If the number of repetitions varies by group, dividing by a single number can give the wrong answer.
+English keywords
+Condition that determines the answer
+Calculation
+Three different roles, with no person holding more than one
+Group of three with no assigned roles
+Choose from 8 symbols in each position, with repetition allowed
+Choose a symbol not yet used for each position
+What if only some roles are distinct?
+Choose 3 people from 8, then select 1 of those 3 as leader. The other 2 have no distinct roles. Following that order gives @@@. Alternatively, choose the leader first and then 2 members from the remaining 7, giving @. Constructing the same set of outcomes in two different orders is an example of double counting.
+Ordering all three people gives 336, exactly twice the correct total. Swapping the two ordinary members leaves the final arrangement unchanged.
+7　Inclusion–exclusion — Count overlapping groups accurately
+Now consider registrations. Of 40 people, 22 sign up for programming activity @, 21 for maths activity @ and 11 for both. How many sign up for at least one?
+Adding the two list lengths gives 43. Everyone who registered for both appears twice in that count, so remove one copy of each. The size of the union is
+Here @ is the cardinality of a set, the number of elements it contains. Check with four non-overlapping categories. Programming only has 11 people, maths only 10, both 11 and neither 8, for a total of 40.
+@At least one@ includes those who registered for both. @Exactly one@ includes only @ people. For @neither@, use the complement to get @ people.
+Add a third list
+Now include a design activity @. A total of 15 people choose C, 8 choose A and C, 7 choose B and C, and 4 choose all three. Each pairwise count includes those who chose all three.
+Add the sizes of the three lists, then subtract all three pairwise intersections. Someone choosing one activity counts once. Someone choosing two counts @ times. But someone choosing all three counts @ times, so we must add back the triple intersection. This is the inclusion–exclusion principle.
+A useful check is to count only the newcomers. Of the 15 people in C, @ are already in A or B. So C adds @ people, taking the previous 32 to 36.
+Count ‘at least one’ using the complement
+For each of 4 activity check-ins, press a red, green or blue button. Colours may repeat. You must press red at least once. Counting by the first occurrence of red can lead to omissions. There are @ records in total and @ with no red, leaving 65. Subtraction works because each record belongs to exactly one of two categories, ‘red appears’ or ‘red never appears’.
+8　The pigeonhole principle — Why must some people share?
+Each student sits at exactly one of 12 tables, with no limit on seats per table. What’s the smallest number of students that @guarantees@ at least 3 at one table? The result must hold even if the organiser tries to avoid seating 3 together.
+Suppose each table has at most 2 people. That allows at most @ people. Seating 25 contradicts this limit, so at least one table has 3 or more. We must also show why 24 is insufficient. Seat exactly 2 people at each table and no table has 3. So 25 really is the minimum.
+This is the pigeonhole principle. Place each of @ objects into one of @ boxes, where @. At least one box contains at least @ objects. The ceiling function @ rounds upwards to the nearest integer. If every box held strictly fewer than this integer, each integer count would be less than @, giving a total below @.
+To guarantee at least @ objects in some box, with @, consider the largest arrangement with at most @ objects per box. With no further restrictions, the minimum total guaranteeing the target is @.
+Use remainders as boxes
+Choose any 13 distinct integers. Two of them must differ by a multiple of 12. Use the 12 possible non-negative remainders as boxes and put each integer in the box for its remainder. At least one box contains two numbers. They are congruent modulo 12, so by Section 4 their difference is a multiple of 12.
+In a program, mapping 13 distinct keys to 12 buckets by remainder must also place two keys in the same bucket. This is called a collision. The pigeonhole principle guarantees a collision. Which keys collide depends on the input.
+9　Weekend review — Check formulas by listing small cases
+Reduce the volunteer list to four people, A, B, C and D. Without looking at a formula, write down every two-person group. To avoid recording both BA and AB, keep only entries in alphabetical order.
+That gives @ groups, agreeing with @. If the task changes to ‘one leader and one member’, each entry expands into two orders, giving 12 possibilities.
+Add a condition requiring at least one of A and B to take part. Only CD fails among the 6 groups, leaving 5. Alternatively, count 3 groups containing A and 3 containing B, then subtract the repeated AB to get @.
+Write this check as two columns of loop values on paper. The outer loop chooses successive indices @. The inner loop starts at @ and records one group while @ holds, advancing each time. What extra entries appear if the inner loop starts at @? Which groups repeat if it starts at 0 and skips equal indices? Small examples reveal mistakes. For the result to hold for any number of people, explain why each outcome occurs exactly once.
+10　Five exercises to try on your own
+Set aside 50 minutes on Saturday of Week 12 and close the worked examples. Each question is worth 4 marks. Work independently and show your reasoning. No answers are provided. A full 4 marks counts as one completely correct question. Aim to get four of the five completely correct.
+Question 1 · Lockers in a circle
+There are 18 lockers numbered 0 to 17. Start at locker 0, move backwards 7 places and then move forwards 12 places each time. Write down the value of @ in C11 and the first valid index to use. Take the position after the backwards move as your new starting point and calculate how many distinct lockers the repeated forward moves will reach. Explain using the greatest common divisor and check by listing one full cycle.
+Question 2 · Collect a ticket
+Students receive tickets numbered 0 to 99, with one ticket per number. Ticket number @ earns a souvenir sticker if @@@. Use the Euclidean algorithm and back-substitution to find the inverse. List every qualifying ticket number, count the stickers needed and explain why you haven’t missed any numbers.
+Question 3 · A team with assigned roles
+Choose 4 of 9 volunteers for a team. One handles check-in, another takes photographs and the other two have no distinct duties. Each person may hold at most one role. First choose the team and then allocate roles. Then calculate independently in a different order. Give both results and explain why they should agree.
+Question 4 · Overlap among three activities
+Of 50 people, 26 register for A, 23 for B and 18 for C. The pairwise counts are 12 for A and B, 9 for A and C, and 8 for B and C. Each includes the 5 people registered for all three. Find how many registered for at least one, exactly two and none. Use non-overlapping categories to check the total.
+Question 5 · Remainders and guarantees
+Choose distinct numbers from the integers. How many must you choose to guarantee that you can find 4 whose pairwise differences are all divisible by 9? Explain how to choose the boxes and prove your number is sufficient. Then give a specific example showing how one fewer number could fail. Summarise your proof in one English sentence.
+Self-assessment and further practice
+Question
+How to award the 4 marks
+Review
+1 for the C remainder and index, 2 for deriving the period, 1 for checking by listing
+Sections 2–4
+1 for finding the inverse by back-substitution, 1 for solving the congruence, 1 for listing and counting, 1 for completeness
+Sections 3 and 4
+1 for the first construction, 1 for the second, 1 for the result, 1 for the explanation
+Sections 5 and 6
+1 for each of the three results, 1 for checking by category
+Section 7
+1 for the boxes, 1 for sufficiency, 1 for the example with one fewer, 1 for the English explanation
+Section 8
+In the next chapter each table becomes a vertex, and direct routes you’re allowed to take become edges. You’ll use double counting again to explain why each undirected edge contributes exactly twice to the sum of all vertex degrees.
+@← Chapter 23 · Mathematical proofs@ · @Study home@ · @Week 12 plan@ · @Chapter 25 · Graph theory →@

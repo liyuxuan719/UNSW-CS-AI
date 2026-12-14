@@ -1,0 +1,144 @@
+@← Chapter 28 · Stacks and queues@ · @Study home@ · @Week 15 plan@ · @Project source code@ · @Chapter 30 · Software engineering →@
+Chapter 29　Graph search, greedy algorithms and dynamic programming — Which route should you try first?
+You’re standing at S and want to reach G. Each move takes you one square up, down, left or right. A dot marks open ground and a hash sign marks a wall. Every step costs the same.
+A friend suggests going right along the top row and turning when you reach the edge. That route works. Another friend wonders whether there’s a shorter route. A third asks how, on a map of 10,000 squares, you could find a route and explain why there’s no shorter one.
+@Week 15 plan@ On Monday, turn the layer table from @Chapter 25@ into a queue. On Tuesday, switch to depth-first search. On Wednesday, try a plausible greedy rule, then use dynamic programming on Thursday to fix its shortcomings. On Friday, write a maze program. On Saturday, test mazes with no solution and with multiple solutions. On Sunday, draw the search order again.
+The graph traversals in this chapter prepare you for @COMP2521@, and the algorithm design and proofs of correctness prepare you for @COMP3121@. At the end, we’ll use the same map to preview search ideas from @COMP3411@. The exercises and project are original.
+1 · Identify the states, actions and goal
+Separate three requirements. ‘One’ means a single route will do. ‘Shortest’ means you must rule out shorter routes. ‘Four cardinal directions’ means up, down, left and right. If the goal is unreachable, the program must stop and report that result.
+Give each open square a name and draw an edge between squares you can move between directly. You now have an unweighted graph. Walls block movement. Keep numbers for the wall positions too so the diagram and program use the same names.
+Each row has @ columns. Before square @ there are @ full rows and @ squares in its own row, so its number is @. To go the other way, divide the number by @. The integer quotient gives the row and the remainder gives the column. For example, @, so G is in row 2, column 2.
+@Check the boundaries in two dimensions first.@ Square 3 is on the far right. Simply adding 1 gives 4, on the far left of the next row. These squares aren’t neighbours. Checking only that the number is below the total number of squares would let you walk through the boundary.
+Model element
+Rule for this problem
+State
+Current square
+Initial state
+Square containing S
+Action
+Right R, down D, left L or up U, provided the move is legal
+Goal test
+Is the current square G?
+Path cost
+Number of steps taken, increasing by 1 per move
+Why can we record just the current square? On this map, the places you’ve visited have no effect on where you can go next. If you needed a key to pass through a door, the moves available from the same square would depend on whether you had the key. You’d then need to consider a state that records both your square and which keys you hold.
+2 · Monday · How does a queue make sure nearby squares come first?
+Breadth-first search (BFS) explores outwards one layer at a time. The first-in, first-out queue from @the previous chapter@ stores states we’ve discovered but haven’t expanded yet. Expanding a square means checking each of its neighbours in turn.
+Prepare three things.
+@Queue@ The square on the left is next to be processed. Add newly discovered squares on the right.
+@Predecessor (parent)@ Record the square you first came from. Use @ for an undiscovered square. The start records itself as its predecessor.
+@Direction (via)@ Record the move from the predecessor to this square. The start doesn’t need this field.
+Mark the start and add it to the queue. Each time, take one square from the front and check neighbours in the fixed order R, D, L, U. As soon as you find a square that’s within bounds, open and without a predecessor, record its predecessor and direction, then enqueue it.
+Trace the opening maze step by step
+Copy the blank table and use sticky notes to simulate the queue before comparing your work with the trace below. The letters in brackets show the directions used to enter new squares.
+Removed this time
+New discoveries
+Queue afterwards, leftmost first
+Initialisation
+Notice that the third square removed is 4. Although we just saw 2 from 1, square 4 entered the queue earlier, so it leaves first. The first two discoveries, 1 and 4, are both at distance 1 from the start. Only then do we process squares at distance 2.
+Now work backwards from the goal.
+The actions you read are R, R, D, D. They already describe the direction from the predecessor to the current square. Backtracking reads them in reverse order, so just reverse the sequence to get @. Changing R to L and D to U as well would reverse the directions themselves.
+Why can we stop when we find G?
+Call the actual minimum number of steps the distance. The start has distance 0. Suppose all squares at distance @ have been discovered and are waiting in the queue for this layer, and all closer squares have been processed. Each time we remove a square from this layer, any newly discovered neighbour can be reached in @ steps.
+If a new neighbour were reachable in at most @ steps, we’d have discovered it earlier, contradicting the fact that it’s new. Conversely, every square at distance @ has a predecessor at distance @ on a shortest path. By the time we finish this layer we must therefore have discovered every such square. The queue puts new entries behind the existing ones, so the next layer can’t expand early.
+As soon as we discover G, its chain of predecessors gives one shortest route. The project finishes checking the remaining directions for the current square, then stops at the next loop test. To list @all@ shortest paths as in Chapter 25, record other predecessors that give the same shortest distance and finish processing the layer before the goal. Keeping just one predecessor loses other routes of equal length.
+Why mark a square as soon as it joins the queue?
+Look at this small map of four squares.
+The squares to the right of and below the start can both reach G. If you wait until a square leaves the queue to mark it, both neighbours could enqueue G as they expand in turn. Marking each square as you enqueue it means it can enter the queue at most once. That’s why a queue with capacity equal to the total number of squares will be safe later.
+3 · Tuesday · What can depth-first search tell us?
+Depth-first search (DFS) keeps going in an unvisited direction. At a dead end, it backs up to the most recent square that still has another direction to try. In the recursive version, each call remembers the current square and how far it’s got through the directions.
+Use the same order R, D, L, U around the loop in the opening maze. Starting at 0, the recursive version first reaches the goal as follows.
+This route has length 6. BFS found a route of length 4. Finding a route proves the goal is reachable. To establish that a route is shortest, we also need to rule out shorter ones. This example disproves the claim that DFS always finds a shortest path the first time it reaches the goal.
+@When do we actually backtrack?@ Turn square 7 in the opening map into a wall. When the recursive search reaches 3, the square to the left has been visited, the one below is blocked, and up and right are out of bounds. It returns to 2, then 1, then 0 before turning to 4. Squares 3, 2 and 1 stay marked as visited. When checking reachability in an ordinary graph, this saves exploring the same dead end repeatedly.
+To simulate recursion with an explicit stack, store a pair consisting of the square number and the next direction to check. If you simply push all the neighbours in R, D, L, U order, the last one pushed comes off first. The resulting order may differ from recursion. Agree on an implementation first if the question specifies an exact visit order.
+Spell out the cost of searching
+Let @ be the number of vertices and @ the number of edges. With an adjacency list, each vertex is expanded at most once and each undirected edge is checked at most once from each end. A full BFS or DFS therefore takes at most @ time. Besides the graph, the visited markers, predecessors and queue or recursion stack each need at most @ space. Very deep recursion can exhaust the call stack.
+With the adjacency matrix from Chapter 25, removing a vertex means scanning a whole row of @ entries. In the worst case you check @ entries. In a maze, you can generate four candidate neighbours directly from the coordinates. For height @ and width @, reading and initialising the map already involve @ squares. Total time and extra space are both @.
+4 · Wednesday · Can you trust a greedy choice?
+A greedy algorithm makes the choice that looks best locally at each step and usually leaves earlier decisions unchanged. Let’s give it a problem.
+Make a total of 6 units with tokens worth 1, 3 and 4. You have unlimited tokens of each value and want to use as few as possible. Try taking the largest value that fits the remaining amount at each step.
+That takes 3 tokens. Another solution is @, which takes only 2. There’s no token worth 6, so a single token won’t work and 2 really is optimal. One counterexample disproves the claim that this greedy rule works optimally for all denominations and targets.
+A greedy rule we can prove
+The library has just one discussion room and several booking requests with fixed start and finish times. Each booking starts strictly before it finishes. One can start just as another finishes. The goal is to fit in @as many bookings as possible@, with each booking worth the same.
+Booking
+Start
+Finish
+Choose B first because it finishes earliest. Of the remaining bookings that fit after B, choose C because it finishes earliest, then D. This gives 3 bookings. If you choose A for its earliest start, only E can follow, giving 2 bookings.
+To prove the earliest-finish rule always works for this problem, use an exchange argument. Suppose some bookings are still available. Take any schedule with the maximum number of bookings and call its first booking @. Call the earliest-finishing candidate @. Since @ finishes no later than @, replacing the first booking with @ leaves every later booking feasible and keeps the count unchanged. If the first booking is already @, no swap is needed.
+So there’s always an optimal schedule starting with @. Remove conflicting bookings and repeat the argument for the remaining problem until no candidates remain. If bookings earn different amounts and the goal changes to maximising revenue, an exchange that preserves the count might change the income. Check what you’re optimising before applying a proof.
+5 · Thursday · How does dynamic programming keep other choices open?
+Return to tokens worth 1, 3 and 4. Once we chose 4 first, we never looked at a route starting with 3. Instead, ask how much the other tokens must cover if the last token is worth 1, 3 or 4, then compare the three complete solutions.
+Dynamic programming (DP) gives recurring subproblems names and saves their results. Here the state @ is the minimum number of tokens needed to make exactly @. Amounts are non-negative integers, denominations are positive integers and each can be used any number of times. Zero needs no tokens, so @.
+If the last token has value @, the rest must make exactly @. Let @ be the set of available denominations. This gives the following recurrence.
+If no previous state is available, mark the amount as unreachable, written mathematically as @. In C, if you use a special integer to represent an unreachable amount, check that the state is reachable before adding one. Never add one directly to @.
+Every @ is smaller than @, so fill the table in increasing order. A dash below means the token exceeds the current amount and can’t be used.
+Amount @
+Last token 1
+Last token 3
+Last token 4
+For a total of 6, finishing with a 3 takes @ tokens. To find out which tokens you used, save an extra entry @ as you fill the table, recording the denomination that gave the minimum. From 6 subtract 3 to reach 3, then subtract 3 to reach 0. This is much like following predecessors backwards through a maze.
+Why does the minimum formula work?
+Any optimal way to make a positive amount @ has a last token. Remove that token of value @. The remaining tokens must already form an optimal solution for @. Otherwise, you could replace them with fewer tokens, put the @ back and contradict the original claim of optimality. Conversely, every finite term @ gives a feasible solution. Together these arguments show that taking the minimum can neither miss the optimum nor produce an impossibly small count.
+For a target amount @ and @ denominations, a table of length @ has at most @ candidates to try per entry. The time is @ and the space is @. This cost depends on the @numerical value@ of the amount. A very large amount can take few bits to write in binary while its table may still be too large to fit in memory.
+6 · Friday project · Write a maze program that reconstructs a route
+Agree on the input first
+The map is a rectangle of 1 to 20 rows and 1 to 20 columns. All rows have the same length. Omit dimensions and spaces. The only allowed characters are @, @, @ and @. The start and goal must each appear exactly once. Accept LF or CRLF line endings. The last row may have no final newline. Blank lines, duplicate starts, missing goals and oversized maps are invalid. Supply the whole map and finish the input with EOF.
+For a valid, reachable goal, print the minimum step count followed by one path made from the characters in @. Within each layer, follow queue order. For each square, try right, down, left and up in that order.
+For a valid map with an unreachable goal, print @. Both normal outcomes have exit status 0.
+For an invalid map or a read error, print @ and exit with status 1. End every output line with a newline.
+Match the steps on paper to variables before writing code
+On paper
+In the source code
+v is undiscovered
+The start has been discovered
+Move from u to a new square v
+Set @ and record the move in @
+Inspect the unprocessed queue
+Indices from @ to @ inclusive
+Collect directions backwards
+For @, use only the first @ entries. Do not treat the array as a C string
+Save the code as @maze.c@. Read just the @ function on your first pass. On the second, check how the input code ensures the map is valid.
+Check three different outcomes in the terminal
+You should see the following results in order.
+The last line is the exit status the shell prints for the most recent command. On the second map, the start and goal touch only diagonally. You can’t get there with horizontal and vertical moves. The third map has rows of different lengths, so the program should stop before starting the search.
+Why doesn’t this queue use modulo?
+Each square goes from undiscovered to discovered at most once, so there can be at most @ enqueue operations over the entire run. An array of length 400 can hold them all. Both @ and @ only advance. There’s no need to reuse old slots. The service desk in Chapter 28 can keep accepting new arrivals. It may serve far more people over its lifetime than the maximum number waiting at once, so it needs to reuse slots.
+Read @ again. The end of the first row establishes the width. For a single row without a newline, the code records the width after the loop. When reading another row, it checks whether the total number of squares used has reached the maximum allowed row count times the width. On a successful return, both start and goal exist and the width must be positive. Only then is it safe to calculate the row count.
+7 · Saturday · Verify your search with evidence
+Test
+Prediction
+Mistake it catches
+One row @ with no final newline
+One step, R
+Missing the final row
+Two rows @ and @
+Two steps, RD
+Ignoring the rule for choosing between equal-length paths
+One row @
+Unreachable
+Backtracking from G without a predecessor
+Two rows @ and @
+Unreachable
+Treating consecutive numbers across a row boundary as horizontal neighbours
+One row @
+Invalid map
+Accepting duplicate starts
+Open 20 by 20 map with S at top left and G at bottom right
+38 steps
+Rejecting the largest valid dimensions as out of bounds
+Even with no walls, the last map needs at least 19 moves right and 19 down, giving 38 steps in total. Going all the way right and then down achieves that lower bound, proving that 38 is the answer.
+When debugging, start at S and follow each move the program prints. Check for walls, boundary crossings, the final square and the path length. These checks establish that the route works. To prove it’s shortest, use an independent layer table or a lower bound that the route achieves.
+How this relates to search in artificial intelligence
+In a four-direction maze, suppose the current square is @ rows and @ columns from the goal, both values non-negative. You need at least @ more steps. This is the Manhattan distance. It ignores walls, so it can underestimate the actual distance, but it never overestimates the minimum steps in this problem.
+This estimate can serve as a heuristic function. For example, A* search uses @@@ to choose which state to process first. Here @ is the current known cost of reaching the state and @ estimates the remaining cost. When adding an estimate to a shortest-path algorithm, prove that it meets the requirements, record the best known cost to each square and update it when a better path appears. You can’t simply reuse the BFS rule of marking a square permanently on first discovery. If a diagonal move can take one step, Manhattan distance might overestimate the cost, so check it again.
+8 · Weekend self-assessment · Five exercises
+Each question is worth 4 marks, for a total of 20. Keep your diagrams or run logs. Answers are omitted.
+@BFS on paper.@ Use the map below and check directions in R, D, L, U order. After each square leaves the queue, list the updated queue and any new predecessors until G is first discovered. Write down the reconstructed path and explain why it’s shortest.
+@Switch to DFS.@ Run recursive DFS on the same map with the same direction priority. Record the order of entries and returns up to the first visit to the goal. Report the number of squares visited and the number of edges in the final predecessor chain separately. Explain why they measure different things.
+@Counterexamples and guarantees.@ Someone proposes a new rule for the discussion room. ‘Choose the shortest booking, remove every booking that conflicts with it and repeat until finished.’ Construct an example with a unique shortest booking where this rule fits in fewer bookings than possible. Give the greedy schedule and a better one.
+@Dynamic programming.@ Change the denominations to 3, 5 and 7, each available in unlimited quantities. Fill in the table for amounts 0 to 12, keeping all unreachable markers. Reconstruct one optimal solution for 12 and suggest a way to record all tied choices. Explain in one sentence in English why smaller amounts must come first.
+@Programming experiment.@ Save a copy of @ and count each enqueue operation. Compare the maze in Question 1, a map you design with two equally short paths, a valid map with no route and an invalid map. Send debugging messages to standard error and keep standard output unchanged. Explain why the enqueue count can’t exceed the number of squares and give each run’s exit status.
+Questions 1 and 2 use this map.
+@Suggested marking@ Questions 1 and 2 each give 2 marks for the trace table, 1 for the result and 1 for the explanation. Question 3 gives 1 for a valid example, 2 for the two schedules and 1 for the conclusion. Question 4 gives 2 for the table, 1 for reconstruction and ties and 1 for the English explanation. Question 5 gives 1 each for implementation, test coverage, the upper bound argument and output rules.
+On Sunday, pick a map that once gave the wrong result. Remove as many irrelevant rows and columns as possible while keeping the error. Save this minimal failing map, the expected output and a record of the fix. In the next chapter, you’ll organise this work into tests that others can reproduce.
+@← Chapter 28 · Stacks and queues@ · @Study home@ · @Week 15 plan@ · @Project source code@ · @Chapter 30 · Software engineering →@

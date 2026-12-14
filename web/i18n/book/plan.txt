@@ -1,0 +1,221 @@
+@← Study home@ · @Chapter 1@ · @Study plan@
+20-week study plan and 8-week option
+The full plan takes 31 hours a week, or 620 hours in total. Monday to Saturday, spend 90 minutes a day learning concepts and 210 minutes writing programs and solving problems. Set aside 60 minutes on Sunday to review your work.
+@Download the daily tracker (Simplified Chinese)@ · Enter the date of your first Monday in cell B3 on the first worksheet (weekly plan).
+How to plan your day
+Sample time slot
+Task
+Minutes
+Learn one programming concept
+Type out the example and make one change
+Close your notes and write a program on your own
+Learn a new maths concept
+Calculate by hand, write a proof or do practice problems
+Debug your code, review mistakes and explain what you learnt in English
+Finish each day with a working program or a complete maths solution. Write down the cause of one mistake and explain one concept from the day in your own words. Over 20 weeks, you’ll spend 180 hours on theory and 440 hours on practice and review. If time is tight, spread one day’s work over two days and keep the weekend self-tests.
+If you have only 8 weeks
+Week
+Programming
+Maths
+Setting up and compiling
+Algebraic fractions, powers and logarithms
+Variables, input and output
+Functions and trigonometry
+Conditions and loops
+Limits and continuity
+Arrays
+Derivatives and the chain rule
+Functions and strings
+Vectors and matrices
+Structs and pointers
+Sets and logic
+Dynamic memory and linked lists
+Proofs and induction
+Timed debugging and programming
+Mixed practice test
+If you’re starting in Term 1, 2027, you can study from 14 December 2026 to 7 February 2027. O-Week starts the next day. For other intakes, count back from your own O-Week. In Week 8, check that you can solve array and linked list problems on your own. If you’re struggling, spend another week practising before moving on.
+Daily tasks for the 20-week plan
+W01 · Terminal and tools
+Maths to study alongside programming　@Chapter 13 · Algebraic fractions, powers and logarithms@. Spend one maths session on algebraic manipulation, one on inequalities and one on applications of logarithms.
+@Open Chapter 1 notes and exercises →@
+@@Monday　Set up your environment and check that cc and git work@
+@@Tuesday　Draw a directory tree and change directories@
+@@Wednesday　Practise copying, searching and redirecting output@
+@@Thursday　Compile a C program and fix errors@
+@@Friday project　Create a Git repository and commit two versions@
+@@Saturday check　Complete the five Chapter 1 exercises and explain the cause of each error@
+@@Sunday review　Recreate the directory structure and explain the compilation process@
+W02 · Input and data types in C
+@Open Chapter 2 notes and exercises →@
+@@Monday　Integers and decimal numbers@
+@@Tuesday　Characters and format specifiers@
+@@Wednesday　Reading input and checking return values@
+@@Thursday　Algebraic fractions, powers and logarithms@
+@@Friday project　Build a temperature converter@
+@@Saturday check　Pass 5 sets of tests covering decimals, negative numbers and invalid input@
+@@Sunday review　Rewrite the input validation code@
+W03 · Conditions and logic
+@Open Chapter 3 notes and exercises →@
+@@Monday　Comparisons and Boolean values@
+@@Tuesday　Piecewise functions@
+@@Wednesday　Truth tables for AND, OR and NOT@
+@@Thursday　Intervals and boundaries@
+@@Friday project　Build a tiered fare calculator@
+@@Saturday check　Test just below, at and just above each boundary. Get every truth table entry right@
+@@Sunday review　Explain one condition in English@
+W04 · Loops and sums
+@Open Chapter 4 notes and exercises →@
+@@Monday　while loops@
+@@Tuesday　for loops@
+@@Wednesday　Counting, summing and stopping a loop@
+@@Thursday　Sequences and summation formulas@
+@@Friday project　Build a tool that accepts a series of marks and calculates the average@
+@@Saturday check　Avoid division by zero on empty input and pass 5 sets of tests@
+@@Sunday review　Trace the variables by hand through 5 iterations@
+W05 · Arrays and vectors
+@Chapter 5 · Arrays, dot products and a histogram of marks@
+@@Monday　Indexing and traversing arrays@
+@@Tuesday　Searching and finding minimum and maximum values@
+@@Wednesday　Reversing arrays and counting frequencies@
+@@Thursday　Vector dot products@
+@@Friday project　Plot a histogram of marks@
+@@Saturday check　Write a frequency counter on your own in 30 minutes. Pass tests for empty input, a single value, duplicates and boundary values@
+@@Sunday review　Retry a problem where you went outside the array bounds@
+W06 · Functions and strings
+@Monday–Tuesday · Chapter 6 · Functions@ · @Wednesday–Sunday · Chapter 7 · Strings@
+@@Monday　Parameters and return values@
+@@Tuesday　Scope and splitting code into functions@
+@@Wednesday　Character arrays and the null terminator@
+@@Thursday　Reading whole lines and handling newline characters@
+@@Friday project　Build a word counter@
+@@Saturday check　Handle consecutive spaces, empty lines and a missing final newline correctly@
+@@Sunday review　Draw a diagram showing how a string ends@
+W07 · Structs and pointers
+@Monday · Chapter 8 · Structs@ · @Tuesday–Sunday · Chapter 9 · Pointers@
+@@Monday　Records and structs@
+@@Tuesday　Addresses and dereferencing@
+@@Wednesday　Passing arguments by value and using pointer parameters@
+@@Thursday　Pointers, arrays and array lengths@
+@@Friday project　Update a record of marks in place@
+@@Saturday check　Draw a diagram showing how to swap two values, then write the swap function on your own@
+@@Sunday review　Redo 3 pointer tracing exercises@
+W08 · Dynamic memory and linked lists
+@Monday · Chapter 10 · Dynamic memory@ · @Tuesday–Friday · Chapter 11 · Linked lists@ · @Weekend · Chapter 12 · C project@ · @90-minute quiz · PDF (Simplified Chinese)@
+@@Monday　Allocating and freeing memory@
+@@Tuesday　Nodes and null pointers@
+@@Wednesday　Inserting at the head and traversing a list@
+@@Thursday　Deleting nodes and freeing an entire list@
+@@Friday project　Build a to-do list using a linked list@
+@@Saturday check　Solve one array problem and one linked list problem without looking at the answers. Test an empty list, a single node and deletion of the head@
+@@Sunday review　Redraw the pointer arrows before and after deletion@
+W09 · Calculus 1A
+@Monday · Functions and trigonometry@ · @Tuesday · Limits and continuity@ · @Wednesday–Friday · Derivatives and difference quotients@ · @Saturday · Week 9 quiz@
+@@Monday　Functions, radians and graphs@
+@@Tuesday　Limits and continuity@
+@@Wednesday　Derivatives and the chain rule@
+@@Thursday　Monotonicity, extrema and the conditions for applying theorems@
+@@Friday project　Use C to compare a difference quotient with a derivative found analytically@
+@@Saturday check　Get 8 out of 10 right. Explain one error caused by choosing too small a step size@
+@@Sunday review　Redo a problem on extrema@
+W10 · Integration and matrices
+@Monday–Tuesday · Integration and Riemann sums@ · @Wednesday–Friday · Vectors and matrices@ · @Saturday · Week 10 quiz@
+This week, go straight from Chapter 18 to Chapter 21. You’ll cover Chapters 19 and 20 in Week 18.
+@@Monday　Antiderivatives and definite integrals@
+@@Tuesday　Riemann sums and area@
+@@Wednesday　Matrix multiplication and dimensions@
+@@Thursday　Gaussian elimination@
+@@Friday project　Solve a system of linear equations by hand and check it in C@
+@@Saturday check　Solve two systems of equations using back-substitution. Recognise when a system has no solution@
+@@Sunday review　Work through an elimination problem again@
+W11 · Proofs in discrete maths
+@Monday · Sets, relations and functions@ · @Tuesday · Logic and quantifiers@ · @Wednesday–Friday · Proofs@ · @Saturday · Week 11 quiz@
+@@Monday　Sets, relations and functions@
+@@Tuesday　Quantifiers and negation@
+@@Wednesday　Direct proof and proof by contraposition@
+@@Thursday　Mathematical induction@
+@@Friday project　Write two proofs and give one counterexample@
+@@Saturday check　Make the assumptions, reasoning and conclusion clear in both proofs@
+@@Sunday review　Revise a short proof written in English@
+W12 · Counting and graph theory
+@Monday–Wednesday · Number theory and counting@ · @Thursday–Friday · Graph theory and campus routes@ · @Saturday · Week 12 quiz@
+@@Monday　Divisibility and modular arithmetic@
+@@Tuesday　Permutations and combinations@
+@@Wednesday　Inclusion–exclusion and the pigeonhole principle@
+@@Thursday　Graphs, vertex degrees and paths@
+@@Friday project　Draw a graph of campus routes and write down its adjacency matrix@
+@@Saturday check　Get 4 out of 5 counting problems right and verify the sum of the vertex degrees@
+@@Sunday review　Check your count by listing every possibility in a small example@
+W13 · Computer systems
+@Chapter 26 · Bits, bytes and MIPS@ · @Friday · Byte viewer@
+@@Monday　Binary and two’s complement@
+@@Tuesday　Bitwise operations and masks@
+@@Wednesday　Files and bytes@
+@@Thursday　Registers and branches in MIPS@
+@@Friday project　Write a byte viewer in C and trace an assembly loop by hand@
+@@Saturday check　Convert 8 bytes correctly and trace the register values through 3 iterations@
+@@Sunday review　Redo a sign bit problem@
+W14 · Data structures and complexity
+@Monday–Tuesday · Chapter 27 · Recursion and searching@ · @Wednesday–Thursday · Chapter 28 · Data structures@ · @Friday · Searching sorted data@
+@@Monday　Recursion and the call stack@
+@@Tuesday　Big O notation and binary search@
+@@Wednesday　Stacks and queues@
+@@Thursday　Binary search trees@
+@@Friday project　Write a C function to search sorted data@
+@@Saturday check　Test 6 boundary cases and explain the worst-case complexity@
+@@Sunday review　Draw a degenerate tree@
+W15 · Algorithms and search
+@Chapter 29 · Graph search, greedy algorithms and dynamic programming@ · @Friday · Maze with equal step costs@
+@@Monday　Breadth-first search@
+@@Tuesday　Depth-first search@
+@@Wednesday　Greedy algorithms and counterexamples@
+@@Thursday　Introduction to dynamic programming@
+@@Friday project　Use a queue to solve a maze where each step has the same cost@
+@@Saturday check　Give a shortest path, explain why it’s shortest and handle mazes with no solution@
+@@Sunday review　Redraw the order in which you visited the nodes@
+W16 · Software engineering
+@Chapter 30 · From collaborating with Git to interfaces and tests@ · @Marks tool and tests@
+@@Monday　Branching and merging in Git@
+@@Tuesday　Types in JavaScript and TypeScript@
+@@Wednesday　Interfaces, unit tests and failure cases@
+@@Thursday　Java classes and encapsulation@
+@@Friday project　Document the interface for your marks tool and write tests for it@
+@@Saturday check　Follow your instructions to reproduce the results in another directory. Run at least 6 tests@
+@@Sunday review　Look back at one change to the interface@
+W17 · Python and data
+@Monday–Tuesday · Chapter 31 · Python@ · @Wednesday–Thursday · Chapter 32 · NumPy@ · @Friday · Rewrite the marks calculator@
+@@Monday　Lists and dictionaries@
+@@Tuesday　Functions, files and exceptions@
+@@Wednesday　Virtual environments and NumPy@
+@@Thursday　Array shapes, slicing and matrix multiplication@
+@@Friday project　Rewrite your C marks calculator in Python@
+@@Saturday check　Get matching results for the same 5 sets of inputs and explain how division of integers differs between C and Python@
+@@Sunday review　Redo an exercise on array dimensions@
+W18 · Mathematics 1B and probability
+@Monday · Chapter 20 · Multivariable calculus@ · @Tuesday · Chapter 19 · Linear algebra@. On Monday, focus on partial derivatives, gradients and the multivariable chain rule. Save Taylor expansions and differential equations for optional reading. From Wednesday to Sunday, use @Chapter 33 · Probability and statistics@ to compare theoretical probabilities with simulated frequencies using LED inspection data.
+@@Monday　Partial derivatives and the multivariable chain rule@
+@@Tuesday　Linear transformations and eigenvectors@
+@@Wednesday　Conditional probability and Bayes’ rule@
+@@Thursday　Expectation, variance and simulation@
+@@Friday project　Simulate screening results and compare them with probabilities calculated by hand@
+@@Saturday check　Calculate a posterior probability correctly, explain why simulation results vary and interpret a gradient@
+@@Sunday review　Explain how you chose the denominator@
+W19 · Introduction to machine learning
+@Chapter 34 · From a baseline to linear regression@ · @Optional reading · Chapter 35 · Neural networks and backpropagation@. Finish this week’s linear regression work and self-test first. If you have time, spread the reading on neural networks over three sessions.
+Before you start, revisit the @learning rate experiment in Chapter 20@ and compare the mean squared error for two step sizes.
+@@Monday　Features, labels and splitting data@
+@@Tuesday　Baseline models and mean squared error@
+@@Wednesday　Gradient descent@
+@@Thursday　Overfitting, validation and data leakage@
+@@Friday project　Fit a small linear regression model with NumPy@
+@@Saturday check　Calculate one update by hand. Compare your model with the baseline on the validation set and explain the results@
+@@Sunday review　Derive the gradient again@
+W20 · Final readiness check
+@Chapter 36 · Printer queue project@ · @Mock exam@ · @Download the A4 papers (Simplified Chinese)@. Sit Paper B on Wednesday, prepare for Paper C on Friday and sit Paper A under timed conditions on Saturday. Give your oral presentation on Saturday too.
+@@Monday　Solve an array problem without notes@
+@@Tuesday　Solve a linked list problem without notes@
+@@Wednesday　Sit the timed calculus and proof paper@
+@@Thursday　Check the model and review privacy and bias@
+@@Friday project　Submit documentation, tests and an English summary for your local project@
+@@Saturday check　Solve one array problem and one linked list problem in 90 minutes, score 8/10 in maths and explain your experiment in 3 minutes@
+@@Sunday review　Plan the next two weeks based on what caused your mistakes@
+@← Study home@ · @Chapter 1@ · @Study plan@

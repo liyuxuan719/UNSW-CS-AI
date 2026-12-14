@@ -1,0 +1,232 @@
+@Study home@ · @All 36 chapters@ · @Chapter 1@
+English–Chinese glossary of maths and computing
+Choose five terms each day. Cover the Chinese column and try to explain each term. Pick one and give an example from today’s code or calculations. When reading a question in English, look for the verb first. Do you need to calculate something, implement it or prove it?
+Common instructions in class and in exercises
+Chinese
+假设……
+假定……
+判断是否……
+利用前面的结果求出……
+证明或说明……
+证明……
+说明答案成立的理由。
+编写一个满足要求的函数。
+阅读并分析以下代码。
+输出结果是什么？
+找出错误。
+解释推理过程。
+Computers and development tools
+Chinese
+Chinese
+硬件
+软件
+处理器
+内存
+存储
+操作系统
+文件
+目录
+路径
+终端
+命令
+参数、实参
+源代码
+编译器
+可执行文件
+进程
+输入
+输出
+错误
+警告
+调试
+测试
+仓库
+提交
+分支
+合并
+命令解释器
+链接器
+绝对路径
+相对路径
+工作区
+暂存区
+Programming and algorithms
+Chinese
+Chinese
+变量
+常量
+整数
+浮点数
+字符
+字符串
+表达式
+语句
+条件
+循环
+迭代
+函数
+形式参数
+返回值
+数组
+下标、索引
+指针
+地址
+解引用
+结构体
+链表
+节点
+递归
+算法
+栈
+队列
+复杂度
+边界情况
+广度优先搜索
+深度优先搜索
+Reading questions in English in Chapters 2–4
+Words in the question
+What to look for
+Show exactly two digits after the decimal point, including any trailing zeros.
+Check the types of both operands before working out the quotient or remainder.
+Does the range include the endpoint? Test the value at the boundary.
+Both allow equality with the stated limit.
+The condition is false if the two values are equal.
+Check whether the right-hand side will be evaluated at all.
+Read until the input stream ends. Distinguish a read error from a normal end of input.
+Give the running total and the counter separate columns when tracing a loop by hand.
+Try zero iterations, one iteration and exactly the maximum number of iterations.
+Check the exit status separately from any number printed in the terminal.
+Chapters 5–12 · C terms that are easy to mix up
+Chinese
+What to consider
+下标 / 边界
+An array with capacity 5 has valid indices from 0 to 4.
+有效长度 / 容量
+An array has room for 10 items and holds 3. How many items should you read when looping over the stored data?
+按值传递
+C copies the value of each argument. When you copy a pointer, both pointers can still refer to the same object.
+作用域 / 生命周期
+Where can you use this name? How long does the object exist?
+字符串结束符
+The character @ marks the end of a string and takes up one byte.
+空指针
+@ can indicate that there is no next node. Never dereference a null pointer.
+文件结束
+If @ returns @, you may have reached the end of the file or hit a read error. Store the return value in an @.
+字段 / 成员
+@ refers to the score in the record.
+动态分配
+Once @ succeeds, who is responsible for freeing the memory after its last use?
+悬空指针
+The object’s lifetime has ended. You can no longer access it through the old pointer.
+内存泄漏
+The program has lost the last pointer to a block of allocated memory, so it can no longer free that block.
+表头 / 节点 / 后继指针
+If you remove the first node, does the caller need to update its head pointer?
+Calculus and linear algebra
+Chinese
+Chinese
+方程
+不等式
+函数
+定义域
+值域
+极限
+连续性
+导数
+求导
+积分
+偏导数
+梯度
+链式法则
+数列
+级数
+向量
+矩阵
+标量
+点积
+行列式
+逆矩阵
+转置
+特征值
+特征向量
+线性无关
+线性变换
+Look for the verb in a maths question
+English prompt
+First step on paper
+Chapter
+List the restrictions that denominators, roots and logarithms place on the input.
+Check the angle units. Half a turn is π radians.
+For a two-sided limit, find the left-hand and right-hand limits separately.
+List points in the interval where the derivative is zero or undefined. Include any endpoints that belong to the interval.
+Mark the intersections and work out which curve is higher on each interval.
+Put the column of constants on the right. Include it in every row operation.
+Solve the homogeneous system, then pick out linearly independent direction vectors from the parametric solution.
+Take each partial derivative, arrange them in a vector in the specified order, then substitute the coordinates of the point.
+Check the quantifiers. To disprove a universal claim, find one counterexample that satisfies the assumptions.
+Decide whether order matters and which objects you can tell apart.
+Start at one vertex, mark every vertex you can reach and check whether any remain unmarked.
+Discrete maths, probability and AI
+Chinese
+Chinese
+集合
+子集
+并集
+交集
+命题
+蕴含
+证明
+矛盾
+数学归纳法
+反例
+图
+顶点
+边
+概率
+随机变量
+期望
+方差
+分布
+特征
+标签
+训练
+推理
+损失函数
+优化
+过拟合
+泛化
+神经网络
+反向传播
+Chapters 26–36 · English terms for discussing experiments
+Chinese
+How to use the term
+补码
+Explain how the same byte can represent either 255 or −1.
+循环不变式
+State which indices are still possible in a binary search at the start of each iteration.
+先进先出
+Explain how a queue lets a search visit vertices one level at a time.
+哈希冲突
+Describe how to handle two keys that map to the same slot.
+反例
+Try a specific input to test the claim that a greedy strategy always finds an optimal solution.
+接口 / 约定
+Tell someone what to pass to a function, what it returns and what happens if it fails.
+形状 / 广播
+Write down the shapes of both arrays, then work out how many dimensions the result of subtracting them will have.
+误报 / 后验概率
+Distinguish the chance of flagging a good product from the chance that a flagged product is faulty.
+基准模型
+Compare a new approach with a model that always predicts the mean of the training targets.
+验证集
+Use it to choose between approaches.
+留出的测试集
+Use it for the final evaluation once you’ve made your choice.
+数据泄漏
+Check whether the information would have been available at prediction time.
+反向传播
+Use the chain rule to work backwards from the loss, computing gradients for each layer’s parameters.
+平均绝对误差
+Report how many seconds the predictions are off by on average. Check separately for consistent underestimation.
+@Back to study home@ · @All 36 chapters@ · @Mock exam@

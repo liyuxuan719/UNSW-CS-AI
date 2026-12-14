@@ -1,0 +1,144 @@
+@← Chapter 8 · Structs@ · @Study home@ · @Week 7 plan@ · @Project source code@
+Chapter 9　Pointers and in-place updates
+Student 205 spots a mistake in the mark book. Their mark should be 94 instead of 82. You copy the row onto a sticky note and ask your classmate to correct the mark. They write 94 on the note. When you open the mark book again, it still says 82.
+Try a different approach. This time the note just says ‘Open the mark book on the desk and find the second row.’ Your classmate follows the directions to the original and writes 94 there. When you open the book again, the change is still there.
+That’s the problem we want to solve. @How can a function find the caller’s own copy of the data?@ In this chapter, we’ll draw the location of the second row separately from its contents. Each time you see an asterisk, trace the diagram with your finger first.
+@Chapter goals@ Label each variable with its type and contents, explain which object an assignment changes, write a function to update a record through a pointer and recognise when a pointer becomes invalid. The project uses fictional data. Marks and student IDs follow the rules from Chapter 8.
+1　Tuesday · Getting to know an address
+Save this complete program in a practice file called @. Cover the last two lines and predict what the second print statement will show.
+While your program runs, the computer sets aside storage for its variables. Imagine each block of storage as a numbered cell. Each cell has a location and can hold a value. The location of an object in memory is its @address@. To make the diagram easier to draw, let’s call two locations A and B. These letters are just labels on paper.
+Read the three steps in order.
+@ creates an integer object and stores 82 in it.
+@ gives us A, the address of @. Store A in the variable @. A variable that can hold an address is called a @pointer variable@. The @ in its declaration tells us it should point to an integer.
+@ first gets A from B, then goes to A and changes 82 to 94. Following a pointer to access its target is called @dereferencing@. Afterwards, B still holds A.
+Four expressions that are easy to mix up
+Expression
+Type
+Value just after declaring p
+The mark, 82
+Location A, where the mark is stored
+Address A, stored in the pointer
+The mark at A, 82
+A pointer takes up space too, so we can also write @. It gives us B and has type @, read as ‘pointer to a pointer to an integer’. For now, you just need to locate B in the diagram. We won’t need to dereference twice yet.
+To see actual addresses on your machine, insert this line after initialising @.
+The @ format prints a pointer and expects a generic object pointer of type @, so we cast explicitly. The first two items represent the same location. The third is the location of the pointer variable itself. The addresses may change each time you start the program. For the exercises, just draw what points where.
+Why doesn’t an asterisk always mean ‘follow the address’?
+Code
+Where it appears
+How to read it
+Variable declaration
+Create a pointer p to an integer and initialise it with the address of score
+Right-hand side of an assignment
+Read the integer p points to and copy its value into copy
+Left-hand side of an assignment
+Write to the integer object p points to
+Between two numbers
+Multiplication
+Similarly, in @ the single @ is the address-of operator. In a condition, @ means logical AND. When declaring two pointers, start by writing them on separate lines. In @, only p is a pointer. The variable q is an integer.
+2　Tuesday practice · Moving an arrow or changing a cell?
+In the earlier @, replace everything from the declaration of @ to the last print statement with the snippet below. Keep @. Pause at the end of each line and draw a new diagram.
+Step just completed
+p points to
+q points to
+The third row is the easiest to get wrong. At first we copy the contents of p into q, so both arrows point to the same object. Accessing one object through different expressions is called aliasing. Later, changing p leaves the cell holding q untouched. For the last line, start on the right. Follow q to read 75, add one to get 76, then follow p to write 76 into b.
+@Now try it yourself.@ Replace @ with @. Circle the cell that will be written to, then compile the program. The two lines differ by just two symbols. Why do they give different results?
+3　Wednesday · What does a function actually receive?
+C uses @pass by value@. When you call a function, each parameter receives a copy of the corresponding argument’s value. You can give the function a copy of 82 or a copy of address A. In both cases you make a copy. What changes is the value you copy.
+Save this complete program as @. Predict the three output lines before running it.
+Take a snapshot of memory just before each function call returns.
+The first call writes only to C. The second uses the address in D to find A and writes directly to A. Reassigning @ inside the function would change only the contents of D. This also explains why we passed an address to @. It needs to store the integer it reads in your variable. To print an integer, @ only needs the number.
+A useful starting point is to ask what the function needs to give back. If it simply calculates a new mark, returning an integer for the caller to assign is straightforward. If it needs to update an existing record and report whether the update succeeded, pass the record’s address and use the return value to report success or failure.
+4　Wednesday practice · Writing in the mark book
+Use the struct from the last chapter. Write the following definition once, outside the functions.
+Suppose we have a record and a pointer in @.
+The variable @ is a struct, so we use a dot to access a member. The pointer @ holds the struct’s address. The arrow operator @ follows the address to the record and selects a field in one step.
+The expression @ is equivalent to @. The parentheses tell the compiler to dereference the pointer first, giving us the struct, then select the member. In @ the dot binds first, so the compiler tries to find a member on the pointer itself. To choose between a dot and an arrow, first check whether the expression on the left gives you a record or its address.
+The expression @ gives you the address of one member and has type @. That pointer is enough for the earlier @ function to change the mark. If the function also needs to check the student ID, it’s easier to pass the address of the whole record.
+5　Thursday · Finding a student in an array of records
+The mark book from Chapter 8 has five slots. So far we’ve entered three students. The first index is 0.
+Here an ‘empty slot’ means no student has been entered there. The array’s initialiser list causes the remaining members to be set to zero. Those zeros don’t represent two students who scored zero. The capacity is five and the length in use is three. Search only the first three records.
+In the call @, the array name converts to a pointer to the first element, just as if you’d passed @. In the parameter list, C adjusts @ to @. The function can use this address to access elements, but the pointer alone can’t tell it how many records are in use. That’s why we also pass @.
+In this example, @ points to the next complete record. The type a pointer points to determines how far it moves when you add one. All three expressions below read the second student’s mark and give 82.
+These three lines are expressions for comparison. To test them, put each in a call to @. For everyday use, prefer the first form. In the scope where the array is defined, @ gives the capacity, 5. Inside a function with an array parameter, @ gives only the size of the pointer. In neither case can that formula tell you how many students are on the list.
+What should the search return if it finds no match?
+Our search function returns the address of a matching record on success and the null pointer @ on failure. A null pointer indicates there’s no target to access. Including @ makes this name available. A student with a mark of 0 still has a real record, so the search can succeed.
+Before using @, check these three things.
+@Where does it point?@ Initialise a pointer with a known address or @. An ordinary local pointer declared with just @ has an indeterminate value. Even checking it for null is unsafe at this point.
+@Can you access it?@ Check for null first. Also make sure the element is within bounds. For an array of capacity five, you can’t read or write @. Searching the records in use requires the stricter bound @.
+@Does the object still exist?@ The period for which an object exists is its lifetime. When a function returns, the lifetimes of its ordinary local variables end. If it returns the address of such a variable, the caller can no longer use that address to read the value. A pointer to an object whose lifetime has ended is often called a dangling pointer. A null check alone can’t fix it.
+One detail matters in this project. When the search function returns @, the element belongs to the array created in @. After the search finishes, @ is still running and the array still exists. If you declared a temporary struct inside the search function, copied the student’s details into it and returned its address, you’d run into the lifetime problem above.
+6　Friday project · Updating a mark in place by student ID
+The project handles a single update request. Every run starts with the same list of three students. IDs are unique and positive. The new mark must be between 0 and 100 inclusive. Enter the student ID and the new mark, preferably separated by a space. Both must be decimal integers that fit in an @. On success, print the three records from the original array, one per line, so you can check who changed and who stayed the same. Changes are lost when the program ends.
+Try writing the search and update functions yourself, then expand the @complete source code@ below to compare.
+First reading · Which function makes the change?
+Start at the first line of @. After reading two integers from the keyboard, the program validates the input. Then @ searches the list and returns the matching row’s address as soon as it finds a match. The return type appears before the function name. Here @ means ‘pointer to a student record’. The asterisk to the left of the function name belongs to this declaration.
+The function @ writes the new mark. It returns 1 on success and 0 if it rejects the update. In @, the operator @ means logical NOT, so read @ as ‘if the update failed’. The main program has already rejected invalid marks, so the only possible failure here is a missing student. Why check the range again inside the function? Other programs may call it independently. Checking the range itself means the function can work safely without relying on every caller to check first.
+The final loop reads each record from the original array. At no point do we create a new list to replace the old one. Changing an existing object directly is called an @in-place update@.
+Second reading · Follow student 205
+Label the three record locations R0, R1 and R2. Keep one pen on the line where the main program pauses and use another to follow the function.
+Current step
+Value or address observed
+Marks in the original array
+Input complete
+id is 205, score is 94
+Check index 0
+101 differs from 205, so keep looking
+Check index 1
+IDs match, so return R1
+Enter the update function
+Parameter target receives a copy of R1
+Assign through the arrow operator
+Write 94 to the mark field at R1
+Return to the main program
+Function returns 1
+Trace student 307 next. The loop compares all three IDs in turn. When @, the loop condition fails and execution moves to @. The update function returns before reaching the line with the arrow. If your arrow reaches the fourth slot on paper, go back and check the loop condition.
+Third reading · Input and the terminal
+The final 0 on its own comes from @ and means the previous command succeeded. If you run @ directly, enter the two values, press Enter, then press @Ctrl+D@ on a blank line to end the input. Why does the program wait? Look at the format string @. The two @ conversions try to read integers in turn. The space skips any following whitespace, then @ tries to read one character.
+If input ends here, both integers were read but the third item wasn’t. That gives 2 successful conversions.
+For input @, the second integer conversion reads 94, then @ picks up the decimal point. The conversion count rises to 3 and the program rejects the update.
+If you enter just the ID and end the input, the conversion count is 1. The logical OR operator @ uses short-circuit evaluation. Once the left side is true, the rest doesn’t need to be evaluated. This avoids reading a mark that hasn’t been assigned yet.
+The program checks only the two integer conversions, any remaining characters and the numeric ranges. The @ format skips whitespace and accepts a leading sign, so it doesn’t insist on a space between the numbers. Follow the input rules above and avoid using extremely long numbers to test the limits of @. For long text from arbitrary sources, you can read a whole line first and use a conversion method that checks the range.
+Friday test checklist
+Start the program afresh for each row. Write down your prediction, then compare your result with the table. For all three successful cases, check the other two marks and the order of the list.
+Input
+Expected behaviour
+Exit status
+Change the first student’s mark to 0
+Change the last student’s mark to 100
+Succeed and keep the original mark
+Print only @
+@, @ or @
+Print only @
+Empty input, a missing mark, a decimal fraction or an extra item
+Print only @
+7　Debugging · Find the first arrow pointing the wrong way
+If you see a segmentation fault, start by recording the shortest input that triggers it. Invalid access may stop the program immediately or seem to work for a while. This is undefined behaviour. A single successful run can’t establish that the code is safe.
+Symptom
+Check first
+Verify on paper
+Incompatible pointer types
+Does the function need @ or @?
+Write down whether the argument points to a field or a whole record
+Compiler reports a dot used on a pointer
+Check the declaration of the expression on the left of the dot
+How many arrows must you follow to reach the object?
+Crash when the student is missing
+Does the null check come before or after member access?
+Draw a pointer with no target and check each line for an attempt to read the target
+The mark changes inside the function but reverts afterwards
+Did you change a copy of the struct?
+Label the original and the copy with different locations
+The search always misses the last student
+Check the loop’s upper bound and any early returns
+After each comparison, mark the line that runs next
+While debugging, temporarily print @ and the current student ID inside the search loop. Before returning a match, print @. In the update function, use @ to print @. Comparing the two addresses from the same run helps you tell whether you’re working on the same element. Remove the extra output afterwards and run the checklist again.
+8　Saturday tests and Sunday review · Five independent exercises
+Predict the result on paper, then write code to check it. The five exercises are independent and no answers are provided here. Each is worth 20 marks. Award 10 for correct program behaviour or a correct hand trace, 6 for boundary tests or a second case and 4 for explaining how the variables relate to the addresses.
+@Two arrows@ Start with @ and @, then declare @ and @. Execute @, @ and @ in order. Draw x, y, p and q at each step. How would the trace change if you removed the middle statement that redirects the pointer?
+@Swapping with pointers@ Implement @ yourself to swap the values of two integers in the caller. Leave them unchanged if either pointer is null. Draw memory throughout one complete call. Test different values, equal values, two arguments pointing to the same object and one null pointer. Explain which original information you still need to keep before each write.
+@Change just one field@ Implement @. Assume the original mark is valid. The bonus must be between 0 and 5 inclusive and the result can’t exceed 100. Return 1 on success or 0 for a null pointer or invalid request. Leave the original record unchanged on failure. Choose two tests that differ by just one mark and have different outcomes. Draw both fields before and after the attempted update.
+@First student to pass@ Given an array of records, the number in use and a pass mark, write a function that returns the address of the first student whose mark meets or exceeds the pass mark. Return a null pointer if no one qualifies. Test zero records in use, an exact pass, several passes and no passes. Record each index visited in order.
+@How long can you use an address?@ Function A receives an array from its caller and returns the address of its first element. Function B creates an ordinary local array and returns the address of its first element. Assume both arrays have length 3. For each function, draw memory on entry, just before returning and back in the caller. Decide when reads and writes are safe. Then consider what happens after the caller has also left the block containing its array. Trace this on paper only. Don’t run any potentially invalid access.
+@Saturday checkpoint@ Close the notes and complete Exercise 2. Use a diagram to explain which part of memory changes at each step. @Sunday review@ Repeat Exercises 1, 4 and 5. For each, explain in one sentence where the arrow comes from, what it points to and when it becomes invalid.
+Next week, we’ll explore another kind of storage. If you only find out halfway through a run how many records to add, how do you request the space and who releases it? We’ll draw on what you’ve learnt about addresses and lifetimes.
+@← Chapter 8@ · @Study home@ · @Next chapter · Dynamic memory →@

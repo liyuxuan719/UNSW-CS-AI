@@ -1,0 +1,140 @@
+@← Chapter 29 · Graph search and algorithms@ · @Study home@ · @Week 16 plan@ · @Chapter 31 · Python →@
+Chapter 30　Software engineering — How do you get three people’s code to work together?
+You’re calculating marks, An is building the web page and Bo is writing tests. At eight in the evening, An asks, ‘We entered three students. Why does the page say there’s no data?’ You open the console and see your program has printed the right numbers. Both of you got the calculations right. You wrote the results to the screen, while An’s code was waiting for a function to return a value.
+This week, bring all three roles to the same table to agree on how the code should work. First, write down a rule you can test. Then use tools to keep track of it. Finally, change it together with a classmate.
+When
+Activity
+What to finish
+Monday
+Create and merge Git branches in a separate practice directory
+A record of one conflict, why it happened and how you resolved it
+Tuesday
+Compare JavaScript and TypeScript
+A sketch of the two return values for success and failure
+Wednesday
+Design the interface and write failure cases first
+A table of expected results
+Thursday
+Use Java to put rules inside an object
+A diagram of the object’s state
+Friday and Saturday
+Write a tool for summarising marks and reproduce the results in a fresh directory
+@scores.js@ and 12 assertions
+Sunday
+Review an interface change
+A note for your collaborators
+See @COMP1531@ for software engineering fundamentals and @COMP2511@ for software design. The case below is a self-study project for this guide. The exercises use local Git and the built-in Node.js assertion library. For university work, follow the current course requirements for repositories, runtime versions and assessment tools.
+1 · Start by showing everyone the same example
+Bring the marks summary from @Chapter 6@ to a web page. The C program reads numbers and calls @ so people can see the result directly. The web page also wants to chart the number of students who passed, so it needs three values it can access separately. Let the calculation function return a result with named fields, then let the page decide how to display them.
+Circle the verbs in the specification. ‘Implement’ asks you to write the code, ‘returns’ means the function must hand back a result, and ‘mutate’ means change an existing object. The last sentence limits what you can do to the input. If the page lists marks in submission order and your function sorts the original array, a different student could end up first on the page.
+Pass in @. Under the rule we’ve been using, 50 counts as a pass. Everyone should write down the same expected result on paper.
+This result with named fields is called an object. Each entry has a property name and a corresponding value. The expression @ looks much like @ in C.
+@Try asking the question in reverse.@ Should an empty array return three zeros? For input @, the minimum and maximum really are both 0 and the pass count is also 0. The page needs to distinguish the two situations, so we agree on a separate failure result.
+Everyone can now start work independently. An can use these two samples for the interface, Bo can turn them into tests and you can start with the simplest successful case.
+2 · Monday · Play two classmates on one computer
+In Git, a branch is a name that moves as you make commits. When you switch branches, Git updates tracked files to match the target version. With uncommitted changes, Git may refuse to switch or may carry the changes across. In this exercise, commit all the work for each step before switching.
+This assumes you’ve installed Git and configured your local commit identity as in @Chapter 1@, using Git 2.28 or later. @Work in a new, empty practice directory of your own.@ These commands write to @, so choose an unused directory name outside existing repositories. Check the terminal output after each small group of commands. If directory creation fails, stop and choose another name.
+No output from the last command means the working tree and staging area are clean. If Git reports a missing identity when you commit, use @ and @ in the practice repository, followed by your own commit name and email address respectively. Then try the commit again.
+Step 1 · An needs the count
+The command @ creates a branch and switches to it. Use @ to check which line changed before staging it. At this point, @ still points to the initial commit.
+Step 2 · Bo needs the range
+Check the output of @ to confirm you’re starting from the original version this time. You can draw the histories of the two branches like this.
+Step 3 · Combine the two requirements
+You’re on @ and want to merge the changes from @ into it. Run the first command, wait for the conflict message, then run the other two commands.
+Both people changed the same line. Git can’t decide which requirement the team should keep. You’ll usually see @ and the conflict markers below. If your local settings show the common ancestor, the original line will appear too.
+The line numbers and vertical bars on the left are for explanation only. They aren’t in the actual file. Here @ refers to the version on your current branch. Keeping just the top half would lose An’s requirement. Keeping just the bottom half would lose Bo’s. After talking it over, all three of you agree to keep both. Use an editor to replace the entire practice file with the two lines below. Make sure no conflict markers remain when you save.
+The merge commit has two parents, so you can find B and C in the history. The option @ can flag some whitespace issues and leftover conflict markers. You still need tests to check that you kept all three fields.
+From individual practice to teamwork
+In a team project, people often work on separate branches and invite classmates to review changes through a merge request on GitLab or a pull request on GitHub. Reviewers want to know quickly why the change is needed, how to reproduce it and what it might affect. Here’s a short example.
+For actual coursework, use the designated team repository and share only material you have permission to share. This exercise runs locally and requires no push.
+3 · Tuesday · JavaScript values and types
+JavaScript is a language. Node.js is a runtime that lets you run it outside a browser. First run @ in a terminal. This chapter recommends Node.js 22 or 24. If you haven’t installed it yet, choose a long-term support (LTS) release from @the official Node.js site@. If a course project specifies another version, use that version.
+Run @ in a terminal, then enter the expressions below one line at a time. Use @ to leave. The comments show the values to check.
+Web form fields often give you strings. The expression @ joins the two parts together. Strict equality, @, can distinguish text from numbers here. The interface should specify who parses strings. In this project, the calculation function accepts numbers only and rejects all strings.
+The name stays bound but the contents can change
+The output is 80. Think of the variables as two cards bearing the same locker number. The keyword @ prevents you from binding the name to a different value. You can still use the name to change array elements. The pointer diagrams from Chapter 9 can help you picture sharing, though JavaScript doesn’t let you perform arithmetic on arbitrary addresses and then access the memory.
+To sort separately, use @ to copy the outer array, then @. The comparison function sorts numbers by numerical value. If elements include objects, the two outer arrays may still share those objects. To find the minimum and maximum, a single scan is enough, so you can skip both copying and sorting.
+Put the check in a function
+Write the function name after @ and the parameters in parentheses. Use @ to hand back the result. Here @ checks conditions from left to right. For a string, the first check fails and the remaining comparisons are skipped. A more complete interface must also distinguish invalid input from a valid mark below the pass threshold.
+4 · What can TypeScript catch before you run the code?
+Imagine a classmate reads @ even after a failure. JavaScript may give them @, and using that value in a calculation could produce @. TypeScript lets you declare the valid shapes in advance so the editor and compiler can catch some problems before the program runs.
+The @report.ts@ file below is a small independent experiment. Two hand-written samples stand in for the calculation function so you can focus on checking the display logic.
+The vertical bar combines the two possibilities into a union type. The field @ can be true or false, each with a different set of fields. Inside the branch for @, we know we have a failure result, which has @. Returning immediately on failure leaves only the success case afterwards, so you can read @. This is called narrowing.
+Optional experiment · Make the compiler reject the code once
+Place a copy of @ in an empty practice directory. You’ll need @ and @ installed. The first command needs an internet connection. It installs a specific compiler version here and writes project dependency files. For an existing course project, follow its instructions for using its tools.
+You should see @ followed by @. Now, in the copy, find the @ statement and insert @ just before it. Run the compilation command again. The compiler can’t yet rule out the failure object, so it reports that one shape lacks the property. Fix the error before running the code. A file generated earlier may still be there after a failed compilation.
+@Another limit.@ In the first object, replace @ with @. The value still has type @, so it passes the type check. Checking the range requires a test at runtime. Validate external data before passing it to internal code too.
+5 · Wednesday · Write a contract you can run
+An interface tells callers what to supply and what they’ll receive. An application programming interface (API) can be as small as one function. Later you might offer it over a network. For now, we’ll define a local function.
+Item
+This week’s contract
+Function
+@ returns an object synchronously
+Input
+A JavaScript array of 1 to 300 elements, each an integer from 0 to 100
+Counting rule
+Each element represents one mark. Count repeated marks separately. A mark of at least 50 is a pass
+Success
+@ is true and the result contains three numbers, @, @ and @
+Failure
+@ is false and @ contains an agreed error message
+Side effects
+Leave the original array unchanged and print nothing inside the calculation function
+@If several things are wrong, which error comes first?@ Check in the following order and return on the first failure.
+If the argument isn’t an array, return @.
+If the array is empty, return @.
+If the array has more than 300 elements, return @.
+If any element fails the rules for a mark, return @.
+This interface receives the whole array, so it can check the length first. In the next chapter you’ll port the C program from Chapter 6 to Python, reading one number at a time from an input stream. The two interfaces may give different priorities to simultaneous errors.
+Start by designing tests that expose mistakes
+A unit test calls one part of the program in isolation with a specific input and checks the actual result against the expected result. When designing tests, first think about what a faulty implementation might do.
+Possible implementation error
+Input that exposes it
+What to check
+Using strictly greater than 50 for a pass
+The pass count should be 2
+Always starting the minimum at 0
+The minimum should be 100
+Sorting the original array along the way
+The original order should be unchanged after the call
+Accepting numbers written as text
+The function should return a failure object
+Getting the capacity check wrong by one
+300 marks and 301 marks
+The first succeeds and the second reports too many marks
+Use equivalence classes to reduce repetition. To test the rule that every mark below 50 fails, there’s limited value in using only 20, 21 and 22. Add 49, 50 and 51 to cross the boundary that changes the output.
+6 · Thursday · Let each Java object enforce its own rules
+Suppose a program checks mark ranges in many places. One missed check in a new interface could let an invalid value into the system. A class can take responsibility for creating a valid mark. Each time you create an instance, you get an object with its own data.
+The @Score.java@ file below demonstrates encapsulation in Java. Java and JavaScript are separate languages. This file is independent of the earlier scripts.
+With JDK 17 or 21, you can run @ directly in the source directory. If your system has only a runtime without source compilation support, install the full JDK before trying this optional experiment. You can also run @ followed by @.
+Draw two record cards labelled @ and @. Calling @ runs the constructor, which has the same name as the class. The parameter @ holds the 49 passed to this call. The field @ belongs to the new object. The constructor copies the parameter into the field, then the object can answer @ for itself.
+The keyword @ keeps callers from writing directly to the field from outside the class.
+Marking the field @ prevents reassignment of this integer after initialisation.
+For input 101, the constructor throws @. The call can’t return normally with an invalid mark object.
+Every successfully created @ has a mark between 0 and 100. This is an object invariant.
+If the web page changes the colour for a pass from green to blue, do you need to change @? It only needs to say whether the mark is a pass. Leave colour selection to the interface. Separating the reasons for changing different parts of a program helps keep small edits local.
+7 · Friday project · Reproduce a marks tool with assertions
+Put just @scores.js@ in a fresh directory. It uses the strict assertion module built into Node.js. The file loads as CommonJS, so practise in a directory without other package configuration to avoid inheriting another project’s module settings.
+Write @ yourself before comparing it with this implementation. Running the file executes all the assertions first. If any assertion fails, the program stops before it reaches the success message.
+Trace the easily overlooked initial values by hand
+Initially, @ takes the highest legal value of 100 and @ the lowest legal value of 0. An empty array has already caused an early return, so the loop reads at least one element.
+Input processed
+Pass count
+Minimum
+Maximum
+None yet
+The loop @ takes the elements themselves in order. After each iteration, the three statistics summarise all valid input processed so far. The check @ also excludes fractional values, infinity and @. The assertions use @ from the strict assertion module to compare object contents recursively. Comparing two separately created objects directly with @ gives false even when their fields match.
+Check the results in a clean directory
+The final 0 is the exit status displayed in the terminal. As well as checking the expected output, test the tests themselves. Make a copy of @ and change only @ in the implementation to @. Run the copy. The very first test should fail. Read @ and @ and find the one field that differs. Exactly one input mark is 50, so the actual pass count drops to 1 while the expected count is 2. You should see the success message again only after fixing the bug.
+8 · Weekend review · Who does an interface change affect?
+Suppose you plan to rename @ to @. Even if the calculation stays exactly the same, the change affects the web page reading the old field, the tests and the TypeScript definitions. This is a breaking change. Before making it, list the users of the interface, agree on when to update and keep an old input as a regression test. This checks whether a change has broken previously working behaviour.
+Draft a merge request summary without sending it. Include at least one new behaviour, one command to reproduce the result and one risk. Have a classmate use only those three sentences to rerun the project in a different directory. If they still have to guess which runtime you installed, add its version and the dependencies.
+9 · Five individual exercises
+Answers are omitted. Work only in your own practice directory and on copies. Use fictional marks throughout.
+@Merge.@ Start with a one-line rule and change that line on two different branches. One branch requires keeping submission order and the other requires showing the highest mark. Keep both requirements. Submit the merged file, the commit graph and the evidence you used to judge whether the merge succeeded.
+@Recognise inputs.@ A caller might pass @, @, @, @ or @. Write an interface contract for accepting one mark. Write one automated assertion for each input and explain why checking the type alone is insufficient.
+@Find gaps.@ Add three tests to the existing 12 assertions, each targeting a different error. For each, describe the faulty implementation it can catch. Deliberately introduce one of the errors and record which field fails the test and why.
+@Change the design.@ Each class now sets its own pass mark. Propose public methods for a Java class and specify the parameter ranges. Identify who validates the pass mark and draw two example calls with different thresholds. Explain how to avoid changing existing marks.
+@Deliver independently.@ Add a count of students below the pass mark to the tool. Document the differences between the old and new interfaces, give success and failure examples and write at least 6 tests. Reproduce the results in an empty directory, then summarise the change and its compatibility in two sentences in English.
+@Self-assessment@ Each question is worth 4 marks. Give 1 for clear rules or assumptions, 1 for an implementation or diagram others can check, 1 for demonstrating a failure or boundary case and 1 for explaining the impact of the change. If the tool only runs successfully in your original directory, the reproduction step in Question 5 is still incomplete.
+@← Chapter 29@ · @Study home@ · @Weekly plan@ · @Next chapter · Moving from C to Python →@

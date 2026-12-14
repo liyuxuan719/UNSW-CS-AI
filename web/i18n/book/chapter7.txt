@@ -1,0 +1,161 @@
+@← Chapter 6 · Functions@ · @Study home@ · @Week 6 plan@ · @Project source code@ · @Chapter 8 · Structs →@
+Chapter 7　Characters and strings · Reading an entire article eight bytes at a time
+Read @ aloud to a classmate. Say at most seven letters or spaces in each breath. You can only get as far as @ on the first breath. You start the next with @. Will your classmate count @ as a separate word?
+You know to keep listening because the speaker simply paused for breath. In a program, you have to spell out how to tell the difference. This project uses just eight bytes to hold a chunk of text, plus a counter and a variable to keep track of your progress. Even a word with 10,000 letters will count as one word.
+@Chapter goals@ Given some input, draw the contents of a character array, distinguish array capacity from string length and the number of bytes actually read, and write a word counter that handles long lines. You’ll use array indices from Chapter 5 and function parameters and return values from Chapter 6.
+Week 6
+Practical goals
+Wednesday
+Draw the cells occupied by @ and @ on paper, then run the program in Section 2 to check
+Thursday
+Use @ to read a short passage and see where newlines and chunk boundaries fall
+Friday
+Write a function that recognises separators, then put together the word counter
+Saturday
+Test empty input, long words, Chinese text and files with no final newline
+Sunday
+Hide the source code, draw a word that spans two reads and complete the independent exercises
+1　How does a single character differ from a string?
+Take a sheet of squared paper and put one byte in each cell. In the typical Linux environment used in this chapter, a byte has 8 bits and a @ object occupies one byte. In the ASCII encoding from Chapter 1, the letter A has the value 65 and the digit 0 has the value 48.
+Write the following three statements on paper. Look at the quotation marks first.
+@ is a character constant. In C its type is @. Here we store its value in a @. The string literal @ initialises a character array with the letter and a trailing zero byte. If you leave out the length between the square brackets, the compiler works out how many cells the initialiser needs.
+A C string is a contiguous sequence of characters ending at the first zero byte, @. This marker is the @NUL terminator (null terminator)@. You don’t need to add an extra @ at the end of a string literal. The symbols below each serve a different purpose.
+Symbol
+Meaning
+Where you’ll see it
+The visible digit 0, with ASCII value 48
+When someone types the digit 0
+A byte with the value 0
+Marks the end of a C string
+A newline character, usually with the value 10 on Linux
+Usually read when you press Enter. It forms part of the text
+A negative integer constant signalling the end of input or a read error
+Functions such as @ use it to report status
+A null pointer constant indicating that there is no valid target address
+Used when @ fails to return a chunk of text
+As you read the table, imagine copying a letter onto slips of paper. Copy the line breaks as they appear in the original. Each time you finish a chunk, add an end marker to your slip. When you finish the letter, tell the program there’s no more text. Starting a new slip, starting a new line and reaching the end of the letter are three separate events.
+How do you count characters in Chinese text?
+Each ASCII letter takes up one byte in UTF-8. The Chinese character 学 takes up three bytes, written in hexadecimal as @. Here’s how @ looks in memory.
+You see two characters on screen, but the string contains four bytes of text and needs five cells including the terminator. Each @ gives you just one byte. Printing one byte of a Chinese character on its own may produce garbled output. All the Chinese examples below assume UTF-8 for both the input and the source code.
+2　Capacity and length · Predict the output, then run the code
+Imagine a box with eight cells. For now it only holds @. We use two different tools to find out how many bytes the box can hold and how long the string is now.
+@ is a C operator. Applied to an actual array in the current scope, it gives the size of the entire array in bytes.
+@ is a function from @. It counts from the start up to the first @, excluding that zero byte. You must pass it a properly terminated string.
+Save the complete program as @. Predict the three lines of output, then check your answers.
+Why does the last closing square bracket appear on the next line? The @ format prints everything from the start of the array up to the terminator, including the newline. When we initialise the eight-cell array with @, C fills the remaining cells with zeros. We replace the first zero with a newline, then explicitly set the new terminator.
+Both @ and @ give a result of type @. This unsigned integer type can represent the size of an object. Print it with @. Use @ for a single character and @ for a string. For example, @ prints just the first letter followed by a newline.
+When the box is full, what tells the program to stop?
+This statement creates a two-cell array with a letter in each cell. You can access @ and @ individually. But there’s no terminator in these two cells. Calling @ or printing the array with @ makes the program look for an end marker beyond the array, causing undefined behaviour. Even if you happen to see the expected output, that doesn’t prove the program is correct.
+Here’s another easy case to miss. The declaration @ needs just one cell for the terminator. Its capacity is 1 and its length is 0. @Even an empty string needs storage.@
+When you write @ in a function’s parameter list, C adjusts the parameter to a pointer. Then @ gives the size of the pointer. If a function needs the capacity, the caller should pass it separately. In this chapter, we read the input in @, where the array is declared, and pass just one character to the helper function.
+3　Why might you get only part of a line?
+In Chapter 2 you used @. The format @ skips leading whitespace and stops at the next whitespace character. For example, given @, the call @ reads at most seven non-whitespace bytes and adds a terminator. If you enter @, all you get is @. Without a field width, long input could also write past the end of the array.
+This time we want to keep leading spaces, spaces between words and newlines. We’ll use the function declared in @ called @. Start by looking at the three arguments in this call.
+The first is the array that holds the result. The second is the available capacity, including space for the terminator. The third is standard input, which can come from the keyboard or be redirected from a file or pipe in the terminal. Here @ is an actual eight-cell character array.
+@What happens on a successful read@ You get at most seven bytes of input. If the function reaches a newline, it includes it and stops. If it reads a few bytes before reaching the end of the file, you still get those bytes. Finally, @ appends @. The temporary storage for this chunk of text is called a buffer.
+Save the following program as @. It shows just the length of each chunk and whether it includes a newline, leaving the input unchanged.
+The @ operator uses short-circuit evaluation from Chapter 3. Only when @ is true can we safely access the last byte of content, @. If @ is 0, subtracting one from this unsigned value gives a very large number. Using it as an index would take us out of bounds.
+Read number
+Content received
+Program output
+Why the read stopped
+Reached a newline
+All seven input cells are full
+Picked up the newline left over from the previous line
+Reached the end of input with no newline on the last line
+Only the fifth call returns @, so the loop body runs four times. On a normal end of input, @ is zero. A read error sets the error indicator. Report the error and stop. Don’t keep processing the buffer after a failed read.
+Two details to try for yourself
+Try @, then @. The first supplies a single newline byte. The second has no data at all. An empty line and an empty file make the loop run a different number of times.
+To remove a trailing newline, first check that the last byte of content is @, then replace it with @. If you always remove the last byte, you’ll lose the 7 in the second chunk in the table and the Y in the fourth. For word counting, it’s easier to keep the newline.
+This chapter covers only text with no embedded zero bytes. If the file itself contains @, both @ and a standard loop over the string will stop early. Binary data needs to be processed using the actual number of bytes read. You’ll cover that in a systems course.
+4　What counts as a word in this project?
+Use the following rules to assess the examples below. The separators are space, horizontal tab @, newline @, carriage return @, vertical tab @ and form feed @. Count @each uninterrupted run of non-separator bytes@ as one word.
+Input
+Count
+Reason
+There’s no new word between consecutive spaces
+Neither the comma nor the exclamation mark separates words
+There’s one ASCII space in the middle
+The program doesn’t identify individual words in Chinese text
+Just a newline
+No non-separator bytes
+The full-width space (U+3000) is also outside our set of six separators. None of the bytes in a multibyte UTF-8 character can equal any of these ASCII separators. Even if a Chinese character spans two reads, this rule won’t count it as two words.
+Count a word as soon as you see its first byte
+Think back to @. If you count only when you see a space, you may miss the last word because there’s no space after it. Instead, add one to the total as soon as you move from outside a word to inside it.
+The variable @ takes just two values. A 0 means you’re outside a word, and a 1 means you’re inside one. The information you remember to decide what to do next is the program’s state.
+Previous state
+New byte
+Action
+New state
+Outside
+Separator
+Leave count unchanged
+Outside
+Outside
+Non-separator
+Add one
+Inside
+Inside
+Non-separator
+Leave count unchanged
+Inside
+Inside
+Separator
+Leave count unchanged
+Outside
+Trace the short input @ on paper. Write the two adjacent spaces separately so you don’t miss a step.
+Now look at a word that spans chunks. An eight-cell array can take up to seven input bytes per read. The library adds a terminator after each chunk.
+Read
+Actual input bytes
+Initial in_word
+New word starts in this chunk
+Running word count
+None
+The @ between chunks only stops the inner loop. It doesn’t represent a space in the original text. Each new read should start with the previous value of @. If you reset it to 0 for each chunk, the program will wrongly count both @ and the final @ as new words.
+5　Friday project · Putting the rules into a function
+Apply what you learnt about functions in Chapter 6 by giving each function a job. The function @ checks one byte at a time, taking a @ and returning 1 or 0. The function @ handles input and counting. If you want to change how punctuation works, you’ll know which function to look at first.
+@Input@ Read text from standard input until the end of the file. @Output@ On success, print just one line, @, and exit with status 0. If a read fails or another word starts after the count reaches its limit, print the appropriate error message and exit with status 1. The counting rules and exercises in this project were designed for self-study.
+Try writing the state updates from Section 4 yourself, then compare your work with @words.c@. Here’s the complete code.
+Read through the two loops separately
+The outer @ loop takes a new chunk of text each time. The inner @ loop moves right one byte at a time until it reaches the terminator. A successful read always leaves a terminator in the array, so the loop stops within the eight cells. Even if the previous chunk was longer, the loop won’t read any old data past the current terminator.
+On a separator, set @ to 0. Otherwise the program tests the @ condition. It counts a word and switches to the inside state only if @ is true. In the middle of a word, both conditions are false, so the loop simply moves to the next byte.
+The header @ provides @, the largest value a @ can hold. Checking this limit before adding one keeps the counter from wrapping back to zero when it exceeds its range. This check and the call to @ both handle errors. Everyday input is unlikely to reach the count limit, so start by explaining what happens in the normal case.
+6　Saturday lab · Try to break your program
+Run these commands in the directory containing @. For the first test, check the chunk table in Section 4 before looking at the output.
+Input number above
+Expected line
+What you’re testing
+Both words cross buffer boundaries
+Leading spaces, repeated spaces and tabs
+Multiple lines, blank lines and a last line with no newline
+No input at all
+The eight-cell array may split a Chinese character across two reads
+Each command is a separate test. To type a few lines yourself, run @, type your text and press Enter. On a fresh blank line, press @Ctrl+D@ to end the input. The program waits until it knows it has read the whole article before printing the total.
+Make the input a thousand times longer
+Use @ in the terminal to generate 10,000 consecutive lowercase a’s, followed by a space and @. Even if you don’t know the syntax of @ yet, you can think of it as a machine that repeatedly presses keys for you.
+Expect @. Change the array from @ to @, recompile and run the tests again. Each read gives you less text, but the word count for the same article should stay the same. Restore the original size afterwards. Avoid @. An array with room for only the terminator can’t guarantee progress on every read.
+Which line should you check first?
+Symptom
+What to check
+Long words get counted more than once, but short words always count correctly
+Did you initialise @ inside the outer loop?
+The last word of one line runs into the first word of the next
+Did you remove the newline without resetting the state to outside a word?
+You’ve typed some text, but the program keeps waiting
+Have you signalled the end of input in the terminal?
+After @, the first call to @ picks up just a newline
+Reading an integer can leave a newline behind. Decide how the two kinds of input should be split across lines. Reading one line at a time makes this easier to trace
+The result of @ varies wildly
+Check that the read succeeded, then check the terminator and array bounds
+You want to print the original text, but a percent sign causes an error
+Use @ to print the text as it is, keeping the input separate from the format string
+7　Five independent exercises
+Each exercise is worth 20 marks. A suggested breakdown is 10 for the program or hand trace, 6 for boundary tests and 4 for your explanation. No sample answers are provided. Write down the expected result of each example before running it.
+@How many cells are in the drawer?@ In a UTF-8 environment, draw every cell for @, @ and @. Predict the results of @, @ and @, then check with a small program. Mark the first terminator in each array.
+@Number each chunk@ Use a character array with a capacity of 6. For each successful read, print the chunk number, the number of content bytes and whether it ends in a newline. Devise one example with a blank line, one that fills exactly five input cells and one with no final newline. Explain why there can be more chunks than lines.
+@Write a character classification function@ Write @ to test whether a character is an ASCII digit. Use it to count the digits and the remaining bytes separately across the entire input. Count newlines among the remaining bytes. Test the digit 0, the letter O, full-width digits and empty input.
+@How many lines does a sentence take up?@ Write a program that counts lines of text. Each newline ends a line. If the file ends with text that has no trailing newline, count that as a line too. Compare an empty file, a single newline, two non-empty lines with no final newline and a single line longer than the buffer.
+@How long is the longest word?@ Use the six separators from this chapter and print the length of the longest word in bytes. Print 0 for empty input or input made up entirely of separators. You can’t store the whole article. Test at least one long word that spans several chunks and one case where the longest word comes last with no trailing newline. Explain why the byte count for Chinese text can differ from the number of characters you see.
+@Sunday review@ Put the code away and draw the contents of the eight-cell array after each read of @. Mark the zero bytes the library added, the newline from the original text and the call that reports the end of input. In one sentence, explain why we can forget the old text between reads but must remember @.
+If you also want to keep each article’s title, word count and line count, you’ll need to pass several kinds of data together. In the next chapter, we’ll tackle the same problem with a familiar example, using a struct to put a student’s ID and mark on one record card.
+@← Chapter 6 · Functions@ · @Study home@ · @Chapter 8 · Structs →@

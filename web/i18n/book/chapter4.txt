@@ -1,0 +1,160 @@
+@← Chapter 3 · Conditions@ · @Study home@ · @Week 4 plan@ · @Project source code@
+Chapter 4　Loops, counting and averages
+A tutor reads out assignment marks one at a time. You have no idea how many students are in the class and can keep track of only two numbers. How can you calculate the average as soon as you hear the final mark?
+Take two sticky notes. On one, record the total marks so far. On the other, record how many students you have heard marks for. Each time you hear a mark, update the total and then add one to the student count. At the end, if the count is greater than zero, you can divide.
+Those two notes are the two variables for this chapter. The computer also needs you to specify a third thing, @when to continue and when to stop@.
+@Chapter goals@　Trace variable values through each iteration, explain why a loop ends and write a C program that reads marks from the keyboard or a file. Explain how it handles empty input, invalid input and values outside the allowed range. These exercises build core COMP1511 skills. The limits on marks and output formats are specific to this independent study project.
+1　Spot the repeated action
+Imagine that after studying each day, you want an on-screen reminder to review three days of material. Look at these three lines. Which parts stay the same and which part changes?
+Call the changing number @. As long as it is no greater than 3, print the day and get ready for the next one. This is a @while loop@. Save the full program below in a new file called @.
+Run the following commands in the directory where you saved the file.
+Trace the code with your finger first. When you reach the closing brace, move your finger back to the @ line to check the condition again.
+Value of day to check
+Is day ≤ 3 true?
+Printed this time
+Value of day after update
+Yes
+Yes
+Yes
+No
+Nothing
+@Four checks, three executions.@　One execution of the loop body is an iteration. The final check simply decides to exit. If you change the first line to @, the very first check fails and the loop body runs zero times.
+Describe these four parts in your own words.
+Code
+Name
+Question to answer
+Initialisation
+Where do you start?
+Loop condition
+Is there work left to do?
+Statements inside the braces
+Loop body
+What do you do this time?
+Update
+What change brings the program closer to the end?
+Why does a loop sometimes run forever?
+Remove the update and @ stays at 1 forever. Every time the program checks @, the condition is true and it keeps printing. This is an infinite loop. If unexpected output floods the screen, press @Ctrl+C@ to stop it. Then check whether the variable controlling the loop has a chance to change on every possible path.
+Sometimes the terminal stays blank and the cursor waits. The program may have reached @ and be waiting for input. The standard input experiment in Section 5 will help you tell the two situations apart.
+2　Put the starting point, condition and update on one line
+When the number of repetitions is easy to determine, a @for loop@ lets you see all three parts at a glance. In @, replace the section from @ to the closing brace of the @ loop with the code below. Compile and run it again.
+Two semicolons on this line separate the three parts. Here is the order in which they run.
+As a standalone update, @ has the same effect as @. It runs only after the current iteration has finished printing. A variable declared in the @ header, such as @, is unavailable outside the loop. This is an example of variable scope.
+Which version runs one extra time?
+Starting point
+Condition for continuing
+Values used
+Iterations
+Assume each iteration adds one. Running once too often or once too few is an off-by-one error. Before coding, write down @the first value to process, the last value to process and the first value to leave out@. This habit is especially useful in the next chapter, where array indices start at 0.
+Try an experiment. Loop three times using the second row, but still display Day 1 to Day 3. Try changing only the expression in @ that supplies the value for @.
+3　Turn the two sticky notes into code
+Return to the average mark problem. Start by working through three known marks, 70, 90 and 85, by hand.
+Mark just received
+Running total (sum)
+Marks received (count)
+None yet
+Here, @ is the accumulator and @ is the counter. Use another variable for each new mark, then repeat just these two statements.
+The first statement adds @ to the old value of @. It is equivalent to @. The second records that you have processed one more mark. Initialise the variables before the loop starts, or each iteration will erase the previous results.
+How can you tell whether each iteration is correct?
+After each valid mark has been fully processed, @ should equal the number of marks accepted so far and @ should equal their total. A rule that stays true from one iteration to the next is called a @loop invariant@.
+Before the loop starts, there are zero marks and the total is zero. The rule holds.
+Suppose you have accepted two marks totalling 160. After accepting 85, the count rises from 2 to 3 and the total from 160 to 245. The rule still holds.
+Once there are no more marks, the rule tells you that the two variables describe the entire set.
+What goes wrong if you average the previous average and the new mark each time? The first two marks average 80. Averaging 80 and 85 gives 82.5, which gives the third student half the weight. Each student should have one third, so the correct average is 245 ÷ 3, or about 81.67.
+When is it safe to divide?
+First check that @ is greater than zero. Then use the following expression to keep the fractional part.
+The cast @ makes the division use floating-point arithmetic from the start. If you write @, integer division has already given 81, so converting it can only give 81.0.
+4　Maths break · Check a loop with a formula
+Find the total number of questions you complete from Day 1 to Day 5. Assume you do one question on Day 1 and one more each day after that. Put the following snippet inside @ where you previously printed Day.
+The running totals are 1, 3, 6, 10 and 15. Now write the same sum twice, reversing the order the second time. Add the numbers in each column.
+In general, for a positive integer @ there are @ columns and each adds up to @. So @, which gives @. This is also a formula for the sum of an arithmetic sequence.
+Substitute 0, 1 and 10 for @. Calculate the expected totals by hand, then check the loop results. Integers in a program have a limited range, so @ may overflow before you divide by 2. For this section, try only integers from 0 to 100.
+5　When should a loop stop if the input length is unknown?
+Both the keyboard and a file can supply standard input (@) to a program. The call @ tries to read a decimal integer and store it in @. @The function’s return value tells you how the read went.@ This is separate from the mark itself.
+Input situation
+Return value
+Can you use score in a calculation?
+The next input is @
+Yes. One integer was read successfully and the mark is 0.
+The next input is @
+No. The input did not match an integer.
+No more characters are available at the end of the file
+No. This is a normal end of input.
+A read error occurs before conversion
+No. Use @ to identify a read error.
+The end-of-file marker @ comes from @. Do not type those three letters into the terminal. We will see how to end keyboard input shortly.
+Read, check, process and read again
+Here is the outline of the complete project, with error handling and output left out for now.
+Trace the input @ on paper, followed by the end of the file. Pay attention to when each read happens.
+Read number
+Valid mark this time
+sum after processing
+count after processing
+None
+After the final unsuccessful read, @ may still hold the old value. Use it only when the return value is 1 to avoid counting 85 twice.
+Distinguish normal completion from invalid input
+With input @, the second read returns 0. The @ remains in the input. If your loop continues until it sees EOF, it may keep trying to read the same @ and failing. Our approach is to stop and report invalid input without printing an average based on only some of the marks.
+With input @, the first @ may read 90, then the next read fails at the decimal point. The project will report an error. The specifier @ reads an integer prefix it can convert, so it cannot strictly validate a whole line. For example, @ may be read as two consecutive integers. In this chapter, separate values with whitespace and use integers that fit in an @. Avoid testing @ with extremely long numbers. We will cover strict line validation when we get to strings.
+6　Friday project · Average a sequence of marks
+@Input requirements@　Enter integer marks from 0–100, separated by spaces, newlines or tabs, then signal the end of input. The program accepts up to 300 marks. The largest possible total is 30,000, within the range the C standard guarantees for an @.
+@Output requirements@　On success, print the average on one line to two decimal places and exit with status 0. For empty input, an invalid mark, a read error or too many marks, print one line of error text and exit with status 1. Write everything to standard output. Leave out prompts to make comparison with @ easy.
+Try writing a version to meet these requirements, then open @average.c@ to compare. The same code appears below.
+Check four parts of the code
+The declaration @ names the upper limit. The qualifier @ means the program should leave this variable unchanged.
+After each successful read, check the mark and the number already accepted before adding to the total. This accepts the 300th valid mark and rejects the 301st.
+After the loop, @ detects a matching failure and @ checks the input stream’s error indicator. Continue only when the program reaches the end of input normally without a read error.
+Exit early if @. The final division runs only when you have at least one valid mark.
+Try keyboard input first
+Run the following commands in the directory containing @.
+Enter @ and press Enter. In a typical Linux, WSL Ubuntu or macOS terminal, press @Ctrl+D@ on the new line before typing anything else. The program should display the following line.
+Press Enter alone and @ skips the whitespace and waits for the next integer. That explains why you have yet to see any output. Press Ctrl+D on a line containing text and the terminal may send that text first. You may need to press Ctrl+D again on an empty line.
+Try file input next
+Use the filenames below in an empty practice directory to avoid overwriting existing files. Place the compiled @ program in the same directory.
+The @ operator connects a file to standard input and @ writes standard output to a file. The first @ shows the program’s exit status and the second shows the file comparison’s status. Both should be 0. Input ends automatically when the file runs out, with no need to press Ctrl+D.
+Saturday test checklist
+Start a fresh run for each row. “Empty” means end the input immediately. Every expected output line should end with a newline.
+Input
+Expected output
+Exit status
+What the test checks
+Empty
+Avoid division by zero
+A mark of zero still counts as one student
+Both endpoints are valid
+Division keeps the fractional part
+Repeated updates and formatting
+Avoid using a stale value
+@ or @
+Reject marks outside the permitted range
+A decimal point appears in integer input
+300 marks of 100
+Exactly at capacity
+301 marks of 100
+Over the student limit
+Here are two ways to test without typing large amounts of data. Here, @ is a terminal command and the vertical bar pipes its output to the averaging program. The @ command can generate a specified number of input lines. For now, just use it to make test data.
+7　Start debugging with a shorter input
+Symptom
+First check
+Only the final mark affects the result
+Are you reinitialising @ or @ inside the loop?
+The program adds the first mark repeatedly
+Do you update @ and @ at the bottom of the loop?
+The program hangs when it encounters a letter
+Are you repeatedly calling @ on the same character that fails to match?
+The average of two consecutive integers always ends in .00
+Did you perform integer division first?
+Entering a mark of zero gives a message saying there are no students
+Are you testing @ to determine the student count?
+The result appears many times
+Is the final @ still inside the loop body?
+Start with just two numbers. Temporarily insert @ after @ and compare each iteration with your notes on paper. Once you find the difference, remove the debugging output, recompile and run the entire test checklist again.
+8　Five exercises to try on your own
+These exercises come without solutions. Each is worth 20 marks, with 10 for program behaviour or a manual trace, 6 for boundary tests and 4 for an explanation in English or Chinese. Write down your predictions before running your code to check them.
+@Trace variable changes by hand@　Start with @ and @. While @, first add @ to @ and then increase @ by 2. List both values at the start and end of each iteration, including the final failed condition check. Explain why the loop stops.
+@Countdown calendar@　Read an integer @ from 0 to 30. Count down from @ to 1, printing each number on its own line. Print @ just once at the end. Write a @ version and a @ version, then compare the outputs for 0, 1 and 30.
+@Sum of odd numbers@　Read an integer @ from 0 to 100 and add up the first @ positive odd numbers. Write the program first. Then draw a pattern on paper, starting with one small square and adding an L-shaped layer around it each time. Explain whether the pattern helps you check the result.
+@Count students who meet the threshold@　Use the same input requirements as the averaging project. Print the total number of students and the number with marks of at least 50. For empty input, both counts are 0. Test with 49, 50 and 51, then with all marks equal to zero. Draw the counters you need.
+@Find the lowest and highest marks@　Keep the project’s input range, limit on the number of marks and error handling. On success, print only the lowest and highest marks. Use no arrays. Test a single student, equal marks, the highest mark first and the lowest mark last. Explain your choice of initial values.
+Sunday review
+Put the notes away and take a sheet of paper and five marks. Draw a table showing the read result, counter and accumulator for each iteration. In one sentence, explain why you can calculate the average without storing every mark. What would you need to keep if you later wanted to print everyone’s marks in the original order?
+Continue to @Chapter 5 · Arrays →@ to store the marks, then follow the @Week 5 plan@ to build a histogram.
+@← Chapter 3@ · @Study home@ · @Contents@

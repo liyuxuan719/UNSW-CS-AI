@@ -1,0 +1,158 @@
+@← Chapter 33 · Probability and statistics@ · @Study home@ · @Week 19 plan@ · @Project source code@ · @Chapter 35 · Neural networks →@
+Chapter 34　Artificial intelligence and machine learning — how can we tell if a prediction line is useful?
+You’ve just stepped off the bus and have 8 minutes until class. The map app on your phone needs to choose a route and predict how many minutes the walk will take. If one route skips a flight of stairs but takes you through a slow crossing, which route is quicker?
+Separate the two problems first. Given a time for each path segment, we can search the map for the route with the shortest total time. We can also use past trips to estimate the time for this trip from information such as distance. Once the times are estimates, is the route found by the search still guaranteed to be the fastest in real life?
+This chapter draws on @graph theory@, @graph search@, @partial derivatives@ and @NumPy arrays@. It connects problem solving and learning in @COMP3411@ with linear models and evaluation in @COMP9417@. The map, trips and scores are fictional teaching examples.
+Week 19
+Reading
+What to put on paper
+Monday
+Sections 1–3
+A search table and a list of features available before departure
+Tuesday
+Section 4
+A baseline prediction and loss calculated using only the training set
+Wednesday
+Section 5
+One parameter update using two partial derivatives
+Thursday
+Sections 6–7
+Identify a case of data leakage and calculate a confusion matrix
+Friday
+Section 8
+A @working walking-time predictor@ and its validation results
+Weekend
+Sections 9–10
+A conclusion in English and five independent exercises
+1　How can we avoid detours on a map?
+Artificial intelligence (AI) studies how systems can perceive, reason, plan, learn and act. Machine learning (ML) studies how to learn useful patterns from data or experience. Given a map, a search algorithm can find a route using the specified costs even without any past trips.
+Let S be the start and G the goal. Each edge in the diagram below allows travel only in the direction of the arrow. The numbers are minutes. We call the current position a state, following an edge an action and the sum of the times along the whole route its cost.
+The upper route takes just two edges and 6 minutes. The lower route takes three edges and 5 minutes. Breadth-first search from Chapter 29 favours a solution with the fewest edges. With different travel times, we need to rethink the priorities.
+How A* ranks candidate positions
+Imagine comparing two unfinished routes. You can add up how long you’ve already spent walking. For the time remaining, use an easy estimate. A* (pronounced “A-star”) adds the two and picks the position with the lowest estimated total first.
+The value @ is the lowest cost @found so far@ from the start to @. If you find a cheaper route, update the cost and the predecessor.
+The heuristic function @ estimates the remaining cost from @ to the goal. Use the same units as @.
+The set of candidates waiting to be processed is the frontier. You can store it in a priority queue.
+For S, A, B, C and G respectively, set @. Work out the actual minutes remaining from each position on paper first, then check the table row by row.
+Removed from frontier
+Frontier after processing, in ascending order of @
+What just happened
+A has @, B has @
+Try A first
+B has @, G has @
+First route to the goal found, currently 6 minutes
+C has @, G has @
+A quicker route is still possible
+G has @
+G’s cost drops from 6 to 5 and its predecessor changes to C
+Done
+Follow predecessors back through G, C, B, S, then reverse the order
+Greedy best-first search using only @ would favour A and then G, giving 6. The key is to @keep comparing after discovering the goal and stop only when you remove the goal as the valid candidate with the lowest priority value@. If your implementation inserts new entries instead of updating old ones, skip entries whose costs are out of date when you remove them.
+Why can we trust this stopping rule?
+The edges of this finite graph have non-negative weights. Set the estimate at the goal to 0 and require every edge @ to satisfy the following inequality.
+This property is called consistency. For example, S to A gives @ and B to C gives @. Chaining these inequalities along any route shows that @ never exceeds the actual cost of reaching the goal along that route. This also holds for the shortest route, a property called admissibility.
+As you follow a candidate path, the added edge weight at least offsets any drop in the estimate, so @ never decreases along that path. Under these conditions, A* graph search that handles priorities and cost updates correctly has found the shortest path to a vertex the first time it removes a valid entry for that vertex. Suppose there were a shorter path. The first vertex on it yet to be processed would already be on the frontier. By consistency, its priority value would be strictly smaller than that of the vertex just removed, a contradiction. In particular, it’s safe to stop when you remove G.
+Setting every @ to 0 gives uniform-cost search. If you use estimated times as edge weights, the guarantee of optimality applies to that table of estimates. Actual crowds and waiting times can still change the result.
+2　From maps to samples
+Treat each complete trip as one row of data, called a sample. The route length known before departure can serve as a feature @. The travel time measured at the end is the label @. These columns have different roles. During training the model can see the answers to correct its mistakes. At prediction time it can only use inputs known at that moment.
+Input and question
+Desired result
+Task
+How long is the route and how many crossings are there? How many minutes will the trip take?
+A number, such as 6.4 minutes
+Regression
+Given the same inputs, can we arrive within 8 minutes?
+Yes or no, or an estimated probability
+Classification
+Given only trip features, which routes are similar?
+Groups or a representation
+Clustering in unsupervised learning
+Try a route each day and adjust the strategy using a reward based on travel time
+How to choose actions in each state
+One way to model a reinforcement learning problem
+The first two tasks can both use labelled samples for training, so they fall under supervised learning. We’ll start with regression. Write the prediction as @, pronounced “y hat”. Use the same units for actual and predicted travel times.
+@Check what you know before departure.@ You can get the route length and departure time before you set off. You only know this trip’s arrival time and actual average speed once it’s over. Using them as features lets the model see into the future.
+3　Split the data before learning any rules that depend on statistics
+Suppose we have several independent fictional trips, each with distance measured in units of 100 metres. Start with the training data.
+Trip
+@ (minutes)
+Two more trips form the validation set. Their distances are 1.5 and 3.5 and their actual times are 5 and 7. Hold back two test trips until you’ve finished comparing methods.
+Set
+What you can use it for
+What can go wrong
+Training set
+Calculate feature means and fit parameters
+Looking only at training results overvalues memorisation
+Validation set
+Compare methods and choose a step size and number of training rounds
+Trying methods endlessly can gradually tailor them to these particular cases
+Test set
+Evaluate your final choice after fixing the method
+Changing the model after seeing the results costs you an independent check
+This chapter fixes the groups so everyone can work through the same table by hand. There’s no universally best split. To predict next month’s traffic, train on earlier months and use later months for validation and testing. To serve people the model hasn’t seen before, keep all records from each person in the same group. The split should reflect how you’ll use the model.
+Think of validation and testing as two different practice exams. You can change your study method after reviewing mistakes in the first. Before the second starts, write down your rule for choosing a method. This chapter allows two candidates. Choose the one with the lower validation mean squared error. Break ties in favour of the simpler constant model.
+4　Build a simple competitor first
+If you had to give the same prediction for every distance, how many minutes would you predict? First choose a measure. Define the prediction error for each row as @@@. An underestimate is negative and an overestimate positive. Signed errors can cancel, so we square them before averaging to get the mean squared error (MSE).
+Let @ denote the constant prediction and @ the mean of the training labels. Write @ as @@@ and expand. Since @@@, the cross terms sum to zero, leaving
+The second term is independent of @. The first term reaches its minimum of 0 when @. The best constant for the training set is therefore @@@. This gives us a baseline model.
+The training errors are @ and the MSE is @@@.
+Keep predicting 6 for the validation set. The errors are @ and the MSE is 1.
+The validation labels happen to have a mean of 6 too. Add 10 to every validation label and the baseline prediction should still be 6. This change lets you check whether your code quietly recalculates the mean.
+MSE has units of minutes squared. Taking the square root gives the root mean squared error (RMSE), back in minutes. If you want the same extra penalty for every extra minute of error, use the mean absolute error (MAE), the average magnitude of the errors. Squared loss is more sensitive to unusually large errors.
+5　Let the prediction change with distance
+First centre the data using the training feature mean @. Write @. Fit the following straight line.
+When @, the prediction is exactly @. For each additional 100 metres, the prediction changes by @ minutes. The weight @ and bias @ learnt during training are the model parameters. Expand the expression to @ to read off the intercept in the original coordinates.
+Add up each error’s contribution to the parameter gradients
+Write the error for one row as @@@. Then @@@ and @@@. Now apply the chain rule to differentiate the square.
+The gradient points in the direction of steepest local increase. At each step, gradient descent starts from the old parameters and subtracts the learning rate @ times the corresponding partial derivative. Calculate both partial derivatives using @the same old parameter values@.
+Work through the first update by hand, cell by cell
+Start from @ and set @.
+The last two columns sum to @ and @ respectively. The partial derivative with respect to @ is @, and the one with respect to @ is @. This gives
+The prediction for the first training trip is now @@@ minutes. For the other three rows, the predictions are 2.05, 2.75 and 3.45 minutes. Substituting into the MSE formula shows that the loss falls from 38.5 to 13.6225. That’s progress, but still a long way from the constant model’s 2.5.
+Check the endpoint of training with algebra
+Since @, setting the partial derivative with respect to @ to zero gives @. Setting the partial derivative with respect to @ to zero then gives
+In this example, the loss can also be written as
+Both squared terms have positive coefficients, so this point is indeed the unique minimum. Use this expression to recalculate the first update and check the loss above. It also explains the effect of the learning rate. Each update multiplies @ by @ and @ by @. With a rate of 0.2, both deviations shrink. With a rate of 1, the first deviation grows in magnitude and changes sign.
+6　It looks accurate. What could be wrong?
+At the fitted solution, the training predictions are 3.9, 5.3, 6.7 and 8.1. The four squared errors sum to 0.20. Validation distances of 1.5 and 3.5 give predictions of 4.6 and 7.4. Compared with the actual values of 5 and 7, the validation MSE is 0.16. The line outperforms the constant model on these two validation records.
+@Why keep a separate test set?@ Suppose you draw a curve through all the training points. It can achieve zero training loss. You could even add the following term to the curve.
+However large @ is, the extra term is zero at all four training positions. At @, however, it equals @. The training set alone gives no way to tell which curve is more reliable. Overfitting occurs when the model learns details specific to the training samples and performs worse on new samples. A slightly higher validation error than training error is insufficient on its own to establish overfitting, especially with only two validation records.
+Data leakage can also make validation results look too optimistic. Ask three questions when checking for it.
+Is every feature available at departure? “Actual arrival time minus departure time” already gives away the answer.
+Has the same record been copied into two sets? Group by trip identifier or source before splitting.
+Did you use held-out data to calculate the centre or fill missing values? Fit the rule on the training set alone and apply it unchanged to the other sets.
+7　How do we score predictions of whether you’ll be late?
+If we define a positive case as a trip taking strictly more than 8 minutes, we can make a decision by applying a threshold to the regression output. Alternatively, train a classifier directly to estimate the probability of being late. A predicted mean travel time of 8 minutes doesn’t tell you the probability of being late.
+Use another 100 fictional trips to practise reading a confusion matrix. Rows show the actual outcomes and columns show the model’s decisions.
+Actual outcome
+Predicted late
+Predicted on time
+Late
+6 true positives (TP)
+4 false negatives (FN)
+On time
+9 false positives (FP)
+81 true negatives (TN)
+Accuracy asks what proportion of all predictions were correct. Here it’s @@@.
+Precision asks what proportion of warnings that you’ll be late are correct. Here it’s @.
+Recall asks what proportion of actual late arrivals the model caught. Here it’s @.
+Always predicting “on time” gives 90% accuracy but misses every late arrival. Recall is zero. Precision has a zero denominator because there are no positive predictions, so explain how you handle that in your report. If missed warnings are costly, try lowering the probability threshold on the validation set and count the additional false alarms.
+8　Friday experiment · Train, compare and check the test results once at the end
+In the NumPy environment you prepared in Chapter 32, go to @ and save or open @regression.py@. The program needs no data download.
+Expected output
+Cover the test section with your hand as you read the code. Write down your choice based on the validation results first. The call @ unpacks the triple, passing the centre, slope and bias in that order. The function @ creates a constant prediction vector with the same shape as the answers. The function @ checks shapes before subtraction to prevent a column vector of shape @ and an array of shape @ from broadcasting into an entire table of shape @.
+Now check the two test samples. The model outputs approximately 6 and 9.5, and the labels are 6.5 and 10. That gives an MSE of about 0.25 and an RMSE of about 0.5 minutes. Notice that distance 5 is outside the training range. Predicting beyond that range is called extrapolation. One good extrapolation tells us little about accuracy at 15 distance units.
+While learning, you can run the same implementation repeatedly to check it. If you want to keep using these data to select models, prepare fresh independent test data. The original two trips can then serve only as a development reference.
+9　Write three sentences others can check
+First name the methods you compared and the data you used. Then report the result with units. Finish by stating a limitation.
+If the results look wrong after a code change, print the training centre, both partial derivatives from the first update and the shape of the validation predictions, in that order. These checks can reveal an incorrect mean, an update in the wrong order and a broadcasting error respectively. Round only when printing and keep full precision for later calculations.
+10　Five independent exercises
+Each exercise is worth 20 marks. Do the main calculations on paper first, then check with a program. No answers are provided.
+@Search.@ Use the graph from Section 1 with @@@. Check consistency edge by edge. If you break ties in @ alphabetically, record the frontier at each step, the cost when you first discover the goal and the final route.
+@Available information.@ You want to predict someone’s walking time from the bus stop to the classroom next week. The table contains the planned route length, weather forecast available at departure, arrival check-in time and average walking speed for this trip. Choose the usable features, design a time-based split and explain why two copies of the same trip must stay together.
+@One update by hand.@ The training distances are 1, 3 and 5, and the labels are 3, 8 and 10. Centre the distances using their training mean and take @@@. Calculate the constant baseline, both partial derivatives before the update and the new parameters. Compare MSE before and after the update on the same training set.
+@Choose a metric.@ Of 200 trips, 30 ended in late arrivals. The system issued 40 warnings, of which 21 were correct. Write out the confusion matrix and calculate all three metrics. Compare with always predicting an on-time arrival. Explain in one English sentence which kind of error you’d tolerate and why.
+@Review the code.@ In a copy of the program, add 10 to both validation labels. List the parameters that should stay the same and the evaluation results that might change. Run the program and explain what happens. Then pass @ arrays of shapes @ and @ and explain why the program should reject them.
+@Marking guide@　For each exercise, award 4 marks for the model or premises, 8 for the key steps and results, 4 for an independent check and 4 for explaining assumptions or limitations. Final numbers alone make mistakes hard to trace. Keep the input where the first discrepancy appears too.
+What if no rotation of a straight line can separate the two labels? In the next chapter, the model will combine several intermediate features itself. You’ll calculate by hand first, then check the gradient for each parameter.
+@← Chapter 33@ · @Study home@ · @Week 19 plan@ · @Project source code@ · @Chapter 35 · Neural networks →@

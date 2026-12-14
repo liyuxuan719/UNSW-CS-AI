@@ -1,4 +1,4 @@
-# 维护中文学习站
+# 维护三语学习站
 
 [打开学习站](https://liyuxuan719.github.io/UNSW-CS-AI/) · [回到仓库首页](../README.md)
 
@@ -9,11 +9,13 @@
 在仓库根目录执行以下命令。构建使用 Python 3.10 以上版本和 Pandoc 3，浏览器测试额外使用 Playwright 及 Chromium。
 
 ~~~bash
+python3 -m pip install -r web/requirements.txt
 python3 web/build.py
 python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 web/smoke.py
 python3 web/test_study.py
+python3 web/test_languages.py
 ~~~
 
 - [构建脚本](build.py)从讲义生成 MathML，检查章节链接和题库结构，将源码、两个实验、PDF 和打卡表打包进根目录的 [index.html](../index.html)。生成的 [ZIP](../downloads/UNSW-AI-pack.zip) 还包含独立运行的学习材料。构建还会在 [sw.js](../sw.js) 写入新资源版本和完整性校验值。请一并提交这三个生成文件。
@@ -44,12 +46,20 @@ python3 web/test_play.py --all-examples
 - [安装页](pwa.js)提供可选的编辑器和语言包下载。[构建脚本](pwa.py)对网页、应用清单和图片计算校验值。服务工作线程只管理当前站点路径下的缓存。发布时保持这些文件同步。
 - [学习功能测试](test_study.py)通过临时本地服务器验证学习计划、复习间隔、备份迁移、笔记转义、动画，以及断网后的判题和 Python 运行。
 
+## 语言与翻译
+
+- [语言入口](language.js)只提供简体中文、繁體中文和 English。传入 `?lang=zh-Hans`、`?lang=zh-Hant` 或 `?lang=en` 可以指定语言。无参数时读取本机偏好，首次默认为简体中文。站内锚点、题号、答案下标和记录键保持一致。
+- [本地化构建](i18n/localise.py)通过 [OpenCC](https://github.com/yichen0831/opencc-python) 的 `s2twp` 词库生成繁体文本。词库只在构建阶段使用。英语界面用[词条表](i18n/ui.json)，题库文件按原顺序保存题干、三个选项、提示和解析，答案仍从原始数据读取。更改简体文字时一并核对译文。
+- [英文讲义](i18n/book/)每一行对应一段含中文的 HTML 正文。[分段脚本](i18n/segments.py)将每个行内标签、代码片段或公式用一个 `@` 表示。修改讲义后用 `python3 web/i18n/segments.py chapter9` 查看对应原文。先逐段核对上下文，再构建。构建时检查标签数量、题目对应关系、公式以及内部链接。
+- [三语测试](test_languages.py)检查跨语言的讲义位置、收藏、原文笔记、题目顺序和答案，以及离线阅读、判题和 Python。可用 `--quick` 跳过编程包下载和执行。
+- 原始附件、下载的源代码与本地检查器保持原有文件格式和内容。对照阅读和练习请使用三语版 `index.html`。
+
 ## 发布范围
 
 GitHub Pages 从 `gh-pages` 分支的根目录发布。主分支更新后要单独同步发布分支，包含以下内容。
 
 - `.nojekyll`、`index.html`、`downloads/UNSW-AI-pack.zip`。
-- `sw.js`、`manifest.webmanifest` 和 `icons/` 下的全部图标。
+- `sw.js`、`manifest.webmanifest`、`manifest.zh-Hant.webmanifest`、`manifest.en.webmanifest` 和 `icons/` 下的全部图标。
 - `playground/editor/editor.js`，其内部包含依赖许可。
 - `playground/c/` 和 `playground/py/` 下各自的 `worker.js`、`assets.json` 以及清单列出的文件。
 - `playground/c/licenses/` 和 `playground/py/THIRD_PARTY.txt`。

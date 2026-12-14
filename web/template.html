@@ -21,6 +21,12 @@
 <button class="iconBtn" id="menu" aria-label="打开菜单" aria-controls="side" aria-expanded="false"></button>
 <a id="homecrumb" href="#start">学习空间</a><span id="crumb"></span>
 <button id="searchOpen" aria-label="搜索全站"></button>
+<label class="languagePicker">
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+<span id="languageName" aria-hidden="true">简体中文</span>
+<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg>
+<select id="language" aria-label="切换语言"><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="en" lang="en">English</option></select>
+</label>
 <button class="iconBtn" id="theme" title="切换深浅主题" aria-label="切换深浅主题"></button>
 </header>
 <main id="main" tabindex="-1"><noscript>互动功能需要 JavaScript。<a href="https://github.com/liyuxuan719/UNSW-CS-AI">直接阅读 GitHub 版教材</a></noscript></main>
@@ -32,6 +38,7 @@
 <div id="toast" role="status"></div>
 <template id="illustration"><!--ART--></template>
 <script type="application/json" id="content"><!--DATA--></script>
+<!--LOCALES-->
 <script>/*APP*/</script>
 </body>
 </html>

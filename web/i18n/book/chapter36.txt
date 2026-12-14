@@ -1,0 +1,167 @@
+@← Chapter 35 · Neural networks@ · @Study home@ · @Week 20 plan@ · @Comprehensive practice exam@
+Chapter 36　AI capstone project — how long is the wait for the printer?
+You have one minute before you need to leave for class. The screen beside the printer shows “5 pages ahead in 2 jobs”. You want to know how long until @your own job starts printing@. Is the page count enough? Would printing a single five-page document take the same time as switching between five one-page documents?
+In Chapter 13, you calculated time from a known speed. In Chapter 20, you used a few printing records to adjust parameters. Now put the whole problem together. Given a table you’ve never seen before, decide which columns you can use, find a simple method worth comparing against, select a model and judge whether its predictions are ready to share.
+@Project materials@　@queue.csv · 48 simulated records@ · @queue_time.py · Complete reference implementation@ · @Week 20 A4 exam paper@
+@Try choosing a model first.@ @Open the interactive print queue experiment@. You can check each job’s error even before installing NumPy. The complete offline handbook includes this experiment.
+This self-study experiment uses entirely fictional data. The numbers don’t represent the performance of any actual UNSW equipment. The five exercises at the end and the comprehensive practice exam are independent of the demonstration project. No answers are provided.
+1　Plan your week
+When
+Task
+What to have ready by the end of the day
+Monday and Tuesday
+Review @arrays@ and @linked lists@, then write a small function for each from memory
+A table of boundary inputs and an arrow diagram showing how to free a node
+Wednesday
+Complete the maths section of the @practice exam@. Save Saturday’s programming questions for later
+Full reasoning for 10 questions and the causes of any mistakes
+Thursday
+Read Sections 2–5. Decide on the data split, scoring rules and privacy limits before coding
+A list of column names and a set of validation results
+Friday
+Fix your choice of model, complete the final evaluation and analyse failures
+A local project directory, test records and an 80–120 word summary in English
+Saturday
+Complete the array and linked list questions in one 90-minute sitting, then give a 3-minute explanation of the experiment
+Two programs that compile and an outline for your talk
+Sunday
+Use Section 10 to identify weak spots
+A two-week plan with dates for retesting
+If this is your first machine learning project, pause after Section 5 to try your own implementation. Section 6 provides a working reference version. Section 8 reveals the held-out results, so write down your selection rule before reading it.
+2　Define the goal in one unambiguous sentence
+This sentence settles three easily confused details. You make the prediction when you join the queue, start the clock at that moment and stop it when your own job starts printing. How long it takes to finish printing your file is a separate question.
+CSV column
+Meaning
+How we use it
+Order in which records appeared
+Splits the data into time periods. Excluded from prediction
+Total pages still to print ahead of you
+Feature visible when you join the queue
+Number of jobs ahead of you
+Feature visible when you join the queue
+Actual seconds until your job starts printing
+Target known only afterwards
+These data cover only queues with jobs ahead of you. Each job has at least one page. If you see 2 pages and 3 jobs, at least one column breaks the rules of this exercise. Handle an empty queue separately. A real printer might still be warming up even when no one is waiting.
+Read one row, then the whole table
+The third record has only 5 pages ahead, yet the wait is 7 seconds longer than in the first record. That suggests trying the number of jobs as a feature. Two records alone can’t establish that switching jobs caused the extra 7 seconds. The page count changes too, and other factors may be involved.
+Imagine someone suggests adding a column for the time this wait ended. Subtracting the time you joined the queue would give an almost perfect answer. But that column is unavailable when making a prediction. This is called target leakage. Ask yourself about every column, @Would I know this at prediction time?@
+3　Set future records aside first
+Suppose the real aim is to use past data to predict the next batch of waiting times. Split the records into three consecutive groups in ascending order of @.
+Use the training set to fit parameters. It includes actual waiting times because the model needs to know how well its predictions matched past observations.
+Use the validation set to choose between candidates. At this stage you can inspect the scores of the different methods.
+Save the test set until after selection to estimate how the chosen method performs on a new period of data. Repeatedly changing your method based on test results turns those records into another validation set.
+Python indices start at 0. Slices include the left endpoint and exclude the right. Record 25 has index 24. Drawing the three ranges before coding is more reliable than entering two split points from memory.
+@One detail.@ The loader checks the format and value ranges of every record. The training and selection functions receive only the first two groups. Checking the CSV for damage is different from using actual waiting times in the last group to fit a model. Learn any means, scale factors or replacement values for missing data from the training set alone. See @Chapter 32@ for a reminder.
+4　Decide what counts as winning before calculating the scores
+Suppose actual waits are 10, 30 and 50 seconds and predictions are 15, 20 and 50 seconds. Define error as predicted minus actual. The three errors are @ seconds. Their mean is @ seconds. Positive and negative errors can cancel, making the size of the errors look too small.
+Our main measure is mean absolute error (MAE). Take the absolute value of each error before averaging.
+The unit is seconds, which makes it easy to explain to someone in the queue. Also record the mean signed error, called @ in the program. A persistently negative value means that, on average, users are told to expect a shorter wait than they experience. Here the term describes the direction of the error. The bias parameter in a neural network has a different meaning.
+Three candidate methods
+Let @ be the number of pages ahead and @ the number of jobs ahead. Fix the three methods in advance to avoid adding special cases after seeing the results.
+Name
+Prediction for each record
+Parameters to learn
+One constant
+Intercept and coefficient per page
+Intercept, page count coefficient and job count coefficient
+Fit all three using least squares on the training set, then choose the one with the lowest validation MAE. If the values used for comparison are exactly equal, choose the simpler method listed first. We won’t refit after selection so we can check the same coefficients all the way through to the final evaluation.
+Why start with the mean? For any constant @, expand @ as @@@. All the @ terms sum to zero, so the cross terms cancel after expansion, giving
+The final term reaches its minimum of zero when @. A constant model fitted using squared error therefore learns the mean. If we minimise absolute error directly, the median is an optimal constant. This project deliberately distinguishes @what we optimise during training@ from @what we compare during model selection@. The mean is a simple baseline, and other constants can perform better on some problems.
+5　From linear algebra to NumPy
+Start with the most complex candidate. Each training sample occupies one row. Fill the first column with ones so matrix multiplication automatically adds the intercept. This input table is called the design matrix.
+Try the first row. An initial guess of @@@ predicts @@@ seconds. The actual wait is 24 seconds, so the signed error for this row is @ second and its contribution to the sum of squared errors is 1. Fitting needs to account for all 24 rows. An exact match on one row alone isn’t enough.
+Object
+Shape in NumPy
+Common issue
+Two input columns @
+Including the record number or waiting time by mistake
+Design matrix
+Forgetting the column of ones forces the intercept to zero
+Coefficient vector
+Reversing the order of page count and job count
+Predictions and targets
+Both @
+A target of shape @ can make subtraction broadcast to @
+In Chapter 34, gradient descent repeatedly adjusted a line. Here we use @NumPy’s lstsq@ to solve the linear least squares problem directly. The aim is to make @ as small as possible. With 24 observations, a single set of coefficients rarely fits every row exactly, so an approximate fit makes sense.
+If every job has exactly two pages, @, so @@@. These samples alone can’t separate the two effects. The program checks the rank and stops if the columns are linearly dependent, prompting you to inspect the data. This stopping rule is a teaching choice. The numerical library itself can still return a minimum-norm solution.
+Three minutes before coding
+Write down the inputs, outputs and shapes for the functions @, @ and @. Then try writing a function called @ that takes no test set. See whether it can return a choice without knowing any test results.
+6　Reference implementation and steps to reproduce it
+Go to the root directory of the complete course files. We recommend Python 3.11 or 3.12. If you installed NumPy in Chapter 32, reuse that environment. Otherwise, run the following commands in a Linux, macOS or WSL terminal. Create the virtual environment just once. Installing dependencies requires an internet connection.
+In Windows PowerShell, create the environment with @, then replace @ in the commands with @. The script reads @ from its own directory, so keep the two files together. You need no account and the script sends no data to external services.
+Read the program from top to bottom. The function @ parses the CSV into numbers and checks consecutive record numbers, column counts, pages, jobs and times. This demonstration sets input limits of 1,000 pages and 3,600 seconds. The function @ uses three model names in a fixed order to decide how many leading columns to select. The slice @ keeps all rows but has zero features. Adding a column of ones gives the constant model.
+The function @ uses only training data. The function @ stores the coefficients and validation scores for the three models in turn. The expression @ compares the unrounded scores in the dictionary. The option @ only controls whether to calculate test metrics as well. Keep your model choice fixed after seeing this output.
+7　Check the validation results first
+Read this as “On these 12 validation records, using both the page and job counts reduced mean absolute error by about 3.19 seconds compared with using page count alone.” The selection rule alone tells us to keep the third method. Record the reason and coefficients in your notes.
+Check record 25. It has 4 pages ahead in 1 job and an actual wait of 17 seconds. Using the four decimal places shown gives
+This prediction is about 2.50 seconds too short. An individual error can easily exceed the validation MAE. MAE gives no upper bound on any person’s error. The hand calculation uses rounded coefficients, while the program keeps more precision, so the last digit may differ slightly.
+8　Open the test set and spot the misleading claim
+Once you’ve fixed your choice, run the following command in the same environment.
+The first five lines match the validation output above. The following lines appear at the end.
+@“From now on, this printer’s prediction error will be just 3.781 seconds.”@ What’s wrong with that claim? Split the 12 consecutive test records into two halves of 6 each. Because the groups are the same size, the overall average is approximately @@@. Reporting a single average hides the persistent underestimation in the second half.
+Test record
+Actual wait
+Approximate predicted wait
+Approximate prediction minus actual
+Remember the one minute at the start? Tell the person in record 43 they’ll wait 55.81 seconds and they may decide to stay. In fact, their job won’t start for 62 seconds. If they need the printed document, that still leaves out the time to print it. Average prediction error and the chance of getting to class on time answer different questions.
+What happened in these simulated data?
+To make the data easy to check, we used a fixed overhead of 3 seconds, 2 seconds per page and 4 seconds per job, plus small artificial variations. Records 43–48 include another 6 seconds to simulate a change in the printer’s state. The model can’t see that change at prediction time. We know the cause here because we designed the data. With real data, six errors alone can’t distinguish a slower printer from a change in the mix of jobs or random fluctuations.
+Treat “every row in the second half is underestimated” as a diagnostic finding. Check the sign of each error. Two metrics that match after rounding are insufficient evidence that all errors are negative. If you plan to add a new feature available at prediction time to address this issue, reserve a fresh period of data to validate the change.
+Three reproducible checks
+Run the repository’s project check with @. Then calculate one row by hand so you have evidence independent of the code’s own output.
+Copy the entire @ directory to a practice directory. In the copy, change one row to 2 pages and 3 jobs. Check that the error includes the record number. Leave the original data untouched.
+In another copy, add 10 seconds to each waiting time in the last 12 rows only. All five lines of validation output should stay identical. If they change, check the slices and features. This experiment demonstrates how to look for leakage. The modified data can’t serve as a fresh independent test set.
+9　Explain the results to someone who hasn’t read the code
+Submission checklist
+@@Keep @, @, the commands you ran and the versions of Python and NumPy you actually used.@
+@@State when the prediction is made, what it predicts, the units and which inputs are visible at that moment.@
+@@Record the three ranges of record numbers, baseline, selection rule and validation results. Note separately when you first saw the test scores.@
+@@Show one failure and explain its effect on the user. State what new evidence you would collect next.@
+@@Leave out names, student IDs, filenames and file contents. In a real project, consider whether timestamps and queue sequences could indirectly identify people. Collect only authorised data and limit how long you keep them.@
+@@Run the project again in a fresh directory. Ask a classmate to try reproducing it using only your instructions. Keep work that’s being assessed private.@
+Sample summary in English
+Note the purpose of each sentence beside it. The first states the goal, the second explains the split, the third gives the choice, the fourth compares results, the fifth identifies a failure and the last proposes a check. When writing your own summary, close this example and use your own run records to put the results into words.
+Three-minute oral presentation
+Time
+What to explain
+What to show
+0–30 seconds
+Who will make a decision based on this prediction?
+The opening one-minute question
+30–75 seconds
+Which data are actually available?
+One CSV record and a diagram of the three-way split
+75–120 seconds
+Why choose this method?
+The three validation scores and baseline
+120–165 seconds
+Which record could mislead a user?
+Record 43 and the errors in the second half
+165–180 seconds
+How will you check next?
+A practical plan to collect new data
+10　Five independent exercises
+Each exercise is worth 4 marks. Work independently first. These tasks only require analysing the existing project or practising on a copy. Keep the test set out of model selection except when running a controlled debugging experiment.
+@Target and units.@ If the user really cares when they’ll have all their printed documents, redefine the target. List two new features available at prediction time and one column that would cause leakage. Explain each choice.
+@Calculate a baseline by hand.@ Treat training records 1–5 as a separate small sample. Find a constant that minimises the sum of squared errors and another that minimises the sum of absolute errors. Apply both to records 6 and 7 and report their respective MAEs. Avoid calling a fitting function.
+@Can the model separate two factors?@ Construct at least 4 valid records such that the job count column of the design matrix is a linear combination of the other two columns. Give two different sets of parameters that produce identical predictions. Change one record to make the three columns linearly independent again and explain how to verify this.
+@The cost of underestimation.@ Design a metric where underestimating by 1 second costs twice as much as overestimating by 1 second. Write a formula and a Python function. Give two prediction vectors with identical MAE but different scores under the new rule. Explain the effect of this choice on users in one English sentence.
+@Review an experiment.@ After inspecting the last 12 records, a classmate adds a fixed adjustment to all predictions and uses the same 12 records to report an improvement. Identify which conclusion still holds and which needs fresh evidence. Draw the time split for the next round and explain your approach and limitations in 80–120 English words.
+@Self-assessment@　For each exercise, award 1 mark each for the problem definition or assumptions, reasoning, a checkable calculation or example, and the conclusion and its scope. Use the @comprehensive practice exam@ to check arrays, linked lists, maths and communication skills independently. These marks are for reviewing your preparation and can’t be converted into UNSW course marks.
+Schedule another attempt at difficult questions over the next two weeks
+Where you got stuck
+What to revisit in Week 1
+How to retest in Week 2
+Out-of-bounds access or lost linked list nodes
+Review @Chapter 5@ and @Chapter 11@ and draw three boundary inputs by hand
+Time yourself writing a different array function and deleting the head of a list
+Notation, proofs or matrix shapes
+Revisit @Chapter 18@ and @Chapter 23@
+Change the conditions and try two more questions, justifying each line
+Confusing validation and test sets
+Review @Chapter 34@ and describe the roles of all three sets in one sentence
+Draw the prediction time and data split for another application on your own
+You can run the code but struggle to explain it
+Choose one failed prediction and explain it to a classmate in 60 seconds
+Give the full 3-minute talk on the experiment without a script
+@← Chapter 35@ · @Comprehensive practice exam →@ · @All 36 chapters@ · @Study home@

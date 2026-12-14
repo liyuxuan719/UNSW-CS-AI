@@ -1,0 +1,160 @@
+@← Chapter 11@ · @Study home@ · @Week 8 plan@ · @Source code@ · @Chapter 13 →@
+Chapter 12　C capstone project · Build a review list that updates as you practise
+You’ve attempted six exercises today. If you got two questions on the same topic wrong, should that topic appear twice on your review list? If you get the next one right, should you erase the history of your mistakes?
+This project keeps two kinds of information. One is your history of results for each topic. The other is the set of problems you still need to resolve. Use an array of structs for the results and a singly linked list for the review order. Each new attempt can affect the two in different ways.
+@Study sequence@ Read Sections 1–3 first, trace the examples on paper and design your own program. Then read the full implementation in Section 4. Use Sections 5–6 to check and debug your work. Finally, set aside 90 minutes for the five exercises in Section 7. The timed questions come without answers. You can also work directly from the @two-page A4 self-test PDF@.
+@Scope@ This original Week 8 exercise builds on the @COMP1511 arrays and functions lab@, the @structs and dynamic memory lab@ and the @linked lists lab@. The timings, question types and marking scheme here are for self-assessment only.
+1　Turn the English requirements into testable rules
+Start with the verbs. ‘Track’ means keeping cumulative data, while ‘adds’ and ‘removes’ describe changes to the current list. ‘At most once’ limits how many times the same topic can appear on the list.
+ID
+Topic in this project
+Revise
+Arrays and frequency tables
+@Chapter 5@
+Functions and strings
+@Chapter 6@ · @Chapter 7@
+Structs and pointers
+@Chapter 8@ · @Chapter 9@
+Dynamic memory
+@Chapter 10@
+Singly linked lists
+@Chapter 11@
+Input rules
+Each attempt, or event, consists of two characters. An uppercase F means an incorrect answer and P means a correct one. A digit from 1 to 5 follows immediately, as in @ or @.
+Events can run together or be separated by spaces, tabs or newlines. The input @ contains two valid events. In @, the first event is incomplete.
+Process at most 300 events. Input ends at EOF. Whitespace alone means you haven’t attempted any questions today.
+The first time you get a topic wrong, add it at the head of the list. If it’s still on the list when you get it wrong again, increase only the attempt count and keep its position. A correct answer removes the matching node and counts as correct even if the topic wasn’t on the list. A later mistake can put it back on the list.
+Output rules
+In increasing ID order, print one line per topic attempted in the format @. On the last line, print @ and the pending topic IDs from head to tail. For an empty list, print @. End each line with one newline and use no extra spaces.
+Case
+Output
+Exit status
+Normal end of input
+Results report
+Malformed event, ID out of range or input stream error
+A 301st correctly formatted event
+Failure to allocate a required node
+On error, stop reading and print only the relevant error line. You still need to free any memory already allocated. The program checks the format of the current event before checking the event limit.
+2　Trace six events on paper
+On the left of your page, draw a table with five rows and two counters per row. On the right, prepare slips of paper labelled with topic IDs. When you get a question wrong, put its slip at the front. When you get one right, remove the matching slip.
+Event just processed
+Correct answers / attempts for the updated topic only
+Review list
+Reason
+Topic 2, 0/1
+The list was empty
+Topic 1, 0/1
+Add topic 1 at the front
+Topic 2, 0/2
+Topic 2 is already on the list, so keep the order
+Topic 1, 1/2
+Removing the first node requires updating the head
+Topic 3, 1/1
+Correct on the first attempt, so there’s no node to remove
+Topic 5, 0/1
+Add topic 5 at the head
+Here’s the expected output.
+The denominators of the four rows add up to 6. Topic 4 never appeared, so it has no row. You can tell from the result that the last attempt at topic 1 was correct, but you can’t recover when each attempt took place. Before designing a data structure, ask yourself which information you’ll need later.
+How the two data structures look
+IDs start at 1 and array indices start at 0. Use @ for topic 5. Writing @ is already out of bounds. Each list node needs only a topic ID. Copying the two counts into the node could leave the two sets of figures out of sync after an update.
+With just five topics, a practical tool could also store the pending IDs in an ordered array of at most five entries. We use a linked list to practise changing the head, managing node ownership and freeing memory. If all you care about is which topics need review, regardless of order, a flag in each record would do.
+3　Break the problem into pieces you can check separately
+Function
+What it receives
+What it does
+What to check afterwards
+Read-only access to the list head and a topic ID
+Check whether the topic is on the list
+Structure and order are unchanged
+Current head and topic ID
+Unlink and free the matching node, if any
+Save the new head returned by the function
+Read-only access to the array and list
+Print the final results
+Leave the counts unchanged and the nodes allocated
+Standard input
+Validate events, update data and handle all cleanup
+No leaks on either normal or error exits
+Decide what must always be true
+Here are four rules you can use to check your program. They’re called invariants.
+Every ID is between 1 and 5, so its array index is between 0 and 4.
+For each topic, correct answers never exceed attempts. The sum of all attempt counts equals the number of events successfully processed.
+No ID appears twice in the list. An ID is on the list exactly when the most recent attempt at that topic was incorrect.
+After each update, starting at @ lets you reach every node still allocated and eventually arrive at @.
+To check the third rule, consider all four combinations. An incorrect answer can occur with the topic already present or absent, and so can a correct answer. The conditions come from Chapter 3, while the data structures come from Chapters 5 and 11.
+Why return the head?
+Suppose the list is @ and the next event is @. The parameter @ is a copy of an address. If the function updates only its local copy, the caller’s pointer still points to the old node about to be freed. The caller therefore needs to write @.
+For @, first change the next field of node 3 to point to node 1, then free node 2. You can’t read node 2’s next field after freeing it. Finally, return the head, node 3, whose address is still valid.
+Why use int to store input characters?
+The function @ returns an integer representing a character or @. Storing the result in an @ lets you detect the end of input reliably before calling @ or comparing characters. After the event letter, read once more. The second character must be a valid digit. Use @ to turn the character @ into the integer 3. Each ID is a single digit here.
+@Pause before looking at the example.@ Write the function prototypes first. Try reading and printing just the events, then get the array working. Add the linked list last. Rerun the example from Section 2 after each addition. If the result changes, you’ll have a good idea which change caused it.
+4　A working reference project
+Save the program in your own directory as @review.c@. The code below implements this chapter’s teaching project. The timed exercises later have separate instructions.
+Run these commands from the @ directory.
+In the third run, the last F has no ID after it. The program reaches the end of input, keeps error status 1, frees the node for topic 2 that it already added and exits. Since no special shell pipeline options are enabled here, running @ immediately afterwards shows the exit status of the last program in the pipeline.
+Review these four implementation details
+@Initialisation@ The declaration @ starts the counters in all five records at zero. A zero here means no attempts yet. There’s no need to divide by zero to calculate a success rate.
+@Validate before updating@ Access the array only after checking the ID and event count. When allocating a new node, check the result first, then link it at the head and finally increment the attempt count.
+@Read-only traversal@ The functions @ and @ take pointers that give read-only access to objects. Their cursors can still move forward, but the functions can’t change the node contents through those pointers.
+@Shared cleanup@ The input loop uses @ on error and keeps the reason for exiting. This lets us write the cleanup code once. On each iteration, save the successor, free the current node and then move the head.
+How much time and memory does it take?
+Let E be the number of events and K the number of topics. Accessing an array element takes O(1) time. The list has at most K nodes, so a search or removal examines at most K nodes. Processing all events and printing the final report takes O(EK + K) time in the worst case and O(K) extra space. Here K is fixed at 5, so the work increases roughly linearly with the number of events and extra space has a fixed upper bound. Reassess the search cost if the number of topics can grow.
+5　How to check your program
+Check more than whether the program crashes. Different input orders can produce identical counts but different review lists. Start with cases that distinguish them.
+Input
+What to look for
+Where to check first if it fails
+Empty input
+Only @
+The empty-list branch and topics with no attempts
+Final line @
+Did a repeated mistake create an extra node?
+Final line @
+The predecessor’s link
+Topic 1 has 1/3 and the last line contains 1 just once
+Can a topic rejoin the list after removal?
+Topic 5 has 1/2 and the final list is empty
+Did you save the new head when removing the only node?
+Only an error message, exit status 1
+Does validation come before array access?
+301 valid events
+Only the event limit error, exit status 2
+Which condition enforces the limit of 300?
+Run @ from the repository root to retest the project. On failure, first look at the input, expected output and actual output in the script’s report. For additional memory checks, use a compiler that supports the tools below and run the following commands from the @ directory.
+The first test exercises removal from the middle, removal of the head and removal of the only node. The second exits early with two nodes still on the list. Its output, @, is intentional. If the sanitiser reports a memory problem, check the corresponding allocation and release lines. The checks available may vary across platforms.
+6　Explain the project to a classmate
+Close the code and use these three questions for a two-minute spoken review in English.
+@Why do you store the topic ID in each node?@ Explain how array records correspond to list nodes.
+@What happens if the same topic fails twice?@ Describe what happens to the counts and the order separately.
+@Who frees the last node when the input is invalid?@ Identify who handles cleanup on the error path.
+Finally, put your changes, test cases and a one-sentence explanation into a local Git commit. Practise with fictional data and avoid publishing real personal results or assessed coursework.
+7　90-minute independent assessment · Five questions
+@Close the project source and create a new empty directory.@ This self-test contains original questions without answers. Allow 10 + 25 + 10 + 30 + 15 minutes. Each question is worth 20 marks. Record your results for the two programming questions separately and revisit the relevant chapters to practise weak areas.
+Question 1 · Read code and draw diagrams, 10 minutes
+After each statement, draw the four array cells and mark where p points. Explain which statement simply redirects an existing pointer and which statements change elements through a pointer. What is the index of the final element?
+Question 2 · Timed array exercise, 25 minutes
+Implement @. The input values are integers from 0 to 100, @, and the array has at least n available slots. Keep the first occurrence of each distinct number in its original relative order. Write these numbers back to the start of the original array and return the number kept. Old values outside the resulting range won’t be marked. Don’t sort or access the array out of bounds. Write your own @ to test empty input, one element, identical values, adjacent duplicates, scattered duplicates and input containing 0 and 100.
+Question 3 · Strings and input, 10 minutes
+Repeatedly call @ with a character array of capacity 5, passing the full array capacity each time. The input is @, a newline and @, with no final newline. After each successful read, draw the valid bytes and the string terminator. Explain why each successful read can’t automatically count as a whole line. Use a separate symbol for cells untouched by the current read.
+Question 4 · Timed linked list exercise, 30 minutes
+Given the node type @, implement @. Remove and free every node whose value equals target. Keep the remaining nodes in their original order and return the new head.
+The input is guaranteed to be an acyclic singly linked list with each node allocated separately. Don’t build a replacement list or copy the data into an array to rebuild the list. Construct tests for an empty list, a matching single node, several consecutive matches at the head, adjacent matches in the middle, a matching tail, all matches and no matches. The caller must free the remaining nodes in the returned list.
+Question 5 · Counterexamples and explanation, 15 minutes
+A classmate claims, ‘If two inputs have exactly the same number of correct answers and attempts for every topic, their final review lists must be identical.’ Assess this claim and construct two short inputs to test it. Write out the full counts and review list for each run, explain the result and summarise your finding in one or two English sentences.
+Self-assessment and further practice
+Question
+How to award the 20 marks
+Where to practise
+12 for the state at each step, 8 for explaining pointers and values
+@Chapter 9@
+8 for results and order, 4 for returning the length in use, 4 for boundaries, 4 for independent tests
+@Chapter 5@, @Chapter 6@
+12 for byte diagrams, 8 for newlines and stopping conditions
+@Chapter 7@
+8 for correct links and head, 6 for freeing memory, 6 for boundaries and tests
+@Chapter 10@, @Chapter 11@
+10 for constructing and tracing the inputs, 6 for logical reasoning, 4 for the English explanation
+Return to Section 2 of this chapter and redraw the list
+The @2027 COMP1511 Handbook@ currently lists a final exam requirement of at least 50% on at least one array question and at least 50% on at least one linked list question. The five exercises and marks here don’t reflect the official exam’s question count, timing or marking scheme. Follow the course outline for the term you enrol in.
+When reviewing, pin each problem down to one line of code or one input. For example, ‘After removing the first node, the caller still uses the old address.’ Redraw the diagram, fix the code and try again independently with different input. Once you finish this round, follow the Week 9 plan to start Mathematics 1A.
+@← Chapter 11@ · @Week 9 and beyond@ · @Next chapter · Revising high school maths →@ · @Back to home@

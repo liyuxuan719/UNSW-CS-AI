@@ -1,0 +1,150 @@
+@← Chapter 18 · Vectors and matrices@ · @Study home@ · @Weekly plan@ · @Chapter 20 →@
+Chapter 19 · Advanced linear algebra — How many independent numbers are there in three columns of data?
+You keep a record of your study time. Compared with yesterday, you did 2 more units of maths practice today, 1 fewer unit of programming and 1 more unit in total. That gives you three numbers. If you always send a classmate the same selection of columns, how few columns can you send and still let them reconstruct every row?
+Now consider a table showing changes in your maths and programming marks. The two marks often rise together, but sometimes they don’t. Can you still reconstruct each row exactly from one number? If you can afford to lose a little information, which direction should you keep?
+We’ll use elimination to answer the first question and eigenvectors to explore the second. Then we’ll work through principal component analysis, a technique used in machine learning, by hand.
+@Study this chapter on Tuesday of Week 18, or read it as an optional extra after Week 10.@ It covers vector spaces, linear transformations and eigenvalues from @MATH1231 Mathematics 1B@. Principal component analysis is an extension example. You can go straight from Week 10 to Week 11. On Tuesday of Week 18, start with the study plans and reports in Sections 1–5, then do the matrix calculations in Sections 6–7. You can leave Section 8 until the introduction to machine learning in Week 19. If you need a refresher on dot products and row elimination, revisit @Chapter 18@ first.
+1　Plot all possible records
+Let one unit be 10 minutes. Use decimals for fractions of a unit. Each entry is the @difference@ between two days, so it can be negative. Let @ be the change in maths time, @ the change in programming time and @ the change in total time. We count only these two activities and never count the same time twice.
+Maths x
+Programming y
+Total z
+Does the record follow the rule?
+Yes
+Yes
+No
+The third column must satisfy @. For now, ignore the limit on how much time you have each day. Put all the records satisfying this equation into one set.
+Read the expression one symbol at a time. @ is the set of real numbers, @ is the set of all triples of real numbers and @ means ‘belongs to’. The condition after the vertical bar tells you which triples to include. Think of a triple as a point in three-dimensional space or an arrow from the origin to that point. In this chapter, @ is shorthand for a column vector.
+On paper, draw two arrows from the origin. The first follows @ and the second follows @. Take @ steps in the first direction and @ in the second. You arrive at
+A negative step count means going backwards. For example, @@@. Whatever step counts you choose, the endpoint follows the rule. Conversely, given any point that follows the rule, its first two numbers tell you how many steps to take. The plane you can reach using these arrows is exactly @.
+@Check your sketch@　Add the vector @. It lies along the diagonal of the parallelogram with @ as adjacent sides. Even with this extra arrow, you can’t leave the plane.
+2　How can you tell if a set is a vector space?
+A vector space supports two operations. You can add vectors and multiply a vector by a number called a scalar. The results must stay in the space, and the operations must obey certain rules. For example, addition is commutative and associative, and multiplication distributes over addition. There must be a zero vector, every vector must have an additive inverse, and multiplying by 1 must leave a vector unchanged.
+Real column vectors already obey these rules. To test whether a subset forms a subspace @under the same operations@, you only need to check three things.
+Does the set contain the zero vector?
+For any two vectors in the set, is their sum also in the set?
+For any vector in the set and any real number, is their product still in the set?
+The last two conditions are called closure. They must hold every time. A single failure disproves closure.
+Write a proof that explains your reasoning
+Here, ‘show that’ asks for a proof. Trying three records can help you spot a pattern, but your argument must work for any record.
+First, @, so @. Take any @ and @, and any real number @. Adding gives
+Scalar multiplication gives
+After each operation, the third component still equals the sum of the first two. All three conditions hold, so @ is a subspace of @. You could write the final sentence in English as ‘Hence W is a subspace of the given vector space.’
+Three sets that look like planes
+Constraint
+What to try first
+Does it pass?
+The total is the sum of the two entries plus 1
+Set all three numbers to 0
+No. The set excludes the zero vector
+The total is the sum of the two entries, both non-negative
+Multiply (1, 0, 1) by −1
+No. A negative multiple can lie outside the set
+At least one of the first two entries is zero, and the third is their sum
+Add (1, 0, 1) and (0, 1, 1)
+No. The first two entries of the sum are both non-zero
+The last set contains the zero vector and is closed under multiplication by any scalar. Checking only these two conditions would give the wrong answer.
+@A broader view.@ Functions can be vectors too. All real polynomials of degree at most 2, together with the zero polynomial, form the space @. Adding two such polynomials or multiplying one by a real number can never introduce a cubic term. You can use the three polynomials @ to build @. The coordinates we’ll discuss later work here too.
+3　Can you build a vector, and is there only one way to do it?
+Multiply several vectors by coefficients and add the results to form a linear combination. The set of all possible results as the coefficients range over the real numbers is the span of those vectors. We can sum up both directions of the argument in Section 1 in one line.
+Now allow yourself to use @. You immediately have two ways to write the same record.
+Subtract one expression from the other. You get @, a combination that gives the zero vector even though some coefficients are non-zero. This proves linear dependence. You can use this relation to replace one vector with a combination of the others.
+To prove linear independence, start with a combination that gives the zero vector and show that all the coefficients must be zero. Try this with the original two arrows.
+Comparing the first two components gives @. So @ are linearly independent. We need both arrows, and two are enough.
+A set of linearly independent vectors that spans the whole space is called a basis. In a finite-dimensional space, the number of vectors in a basis is the dimension. Here @, even though we write each record using three numbers.
+Why does a basis give unique coordinates?
+Suppose @. Rearranging gives @@@. By linear independence, @. The coefficients in the two expressions are therefore identical.
+Once we fix the ordered basis @, the coordinates of the record @ are
+What if we switch to the basis @? Substituting @ gives @. So @. To check, expand @ to recover @. @The arrow hasn’t moved. We’ve changed the two rulers we use to describe it.@
+Returning to polynomials, in the ordered basis @, the coordinates of @ are @. Three coefficients suffice, and changing any one of them changes the polynomial. So @.
+4　Turn a study plan into a report
+Imagine three types of practice session that you can add or remove. The first is one unit of maths, the second is one unit of programming and the third is one unit of each. Let @ represent changes in the numbers of these sessions. The report still uses @. In each column, record the change that results from adding one session of the corresponding type.
+The three columns of the matrix are exactly @. For example, the plan @ generates the report @. Once you know what each column means, you can repeat the calculation using @.
+A function between vector spaces that preserves addition and scalar multiplication is a linear transformation. For any input vectors @ and scalar @, we require
+Matrix multiplication satisfies both conditions. Conversely, knowing what a linear transformation does to every basis vector tells you what it does to any input. In the plane, let @ and @. If @ and @, then
+So column @ of the matrix holds the output for standard basis vector @. Writing these outputs as columns helps you avoid mixing up rows and columns.
+@Quick check@　A linear transformation always satisfies @ because @. Adding a fixed non-zero vector @ to each report gives the affine transformation @. The zero input produces @, so we know immediately that the transformation fails the linearity test. Passing the zero test alone is insufficient. The real function @ satisfies @, yet @.
+5　What information do you lose when you work backwards from a report?
+For now, take both the input space and the target space to be @. Which changes leave no trace in the report? Which reports can we generate? Can we recover the input uniquely? Can we reach every point in the target space?
+The kernel and free variables
+All inputs that map to the zero vector form the kernel, also called the null space of a matrix. Solve @@@. The final superscript denotes the transpose, which turns a row into a column. From the third row of @, subtract the first row and then the second.
+This gives @ and @. Write the free variable @ as @. Then
+So a basis for the kernel is @@@. Remove one maths session and one programming session, then add one combined session. The report stays exactly the same. This explains the difference between the two earlier decompositions.
+If plan @ generates a report, adding any kernel vector to @ produces the same report. Conversely, if @, linearity gives @, so @ must lie in the kernel. We can now write all the plans for report @ in one line.
+Choosing @ and @ gives two different plans. This function is not injective (one-to-one).
+The image and pivot columns
+The set of all attainable outputs is the image, also called the range. For a matrix, this is the column space. After elimination, the first two columns are pivot columns. Go back to the @original matrix@ and take the corresponding columns @ as a basis for the image. We’ve already checked that the third column is the sum of the first two.
+Why the original matrix? After reduction the first column becomes @, which violates @ and lies outside the original column space. Elementary row operations preserve the linear relations between columns, but can change the space they span.
+The image is exactly @, so @ cannot reach @ and is not surjective (onto) with target space @. Restrict the target space to @ and the same rule becomes surjective. Always check which target space, or codomain, the question specifies.
+An equation worth using to check your work
+The dimension of the image is the rank. The dimension of the kernel is the nullity. After row reduction, each variable column either has a pivot or corresponds to a free variable. The number of pivot columns gives the rank, and the number of free variables gives the nullity. Together they give the dimension of the input space. This is the rank–nullity theorem for finite-dimensional spaces.
+The domain in this formula is the input space. Here @. For a matrix with 5 columns and rank 2, the kernel has dimension @, even if the matrix has only 2 rows. Count the input coordinates first to avoid using the number of rows on the right-hand side.
+6　Which arrows stay on their original line after a transformation?
+Consider a different transformation in the plane with matrix @. Try these three arrows by hand.
+Input
+Output
+Observation
+Moves off the original line
+Length triples
+Stays unchanged
+For a square matrix @, if a @non-zero@ vector @ satisfies @, then @ is an eigenvector and the corresponding number @ is its eigenvalue. A negative eigenvalue reverses the arrow. A zero eigenvalue collapses it to the origin. We exclude the zero vector because it satisfies the equation for every @ and gives no direction. Any non-zero scalar multiple of an eigenvector is still an eigenvector with the same eigenvalue.
+Find the eigenvalues without guessing
+@ denotes the identity matrix, which satisfies @. Rearranging gives
+This is another homogeneous system like the one in Section 5. We need a non-zero solution, which means we need at least one free variable. The determinant tells us whether a square matrix is missing a pivot. For a 2 × 2 matrix, the formula is
+The absolute value of the determinant is the area of the parallelogram spanned by the two columns. When the area is zero, both columns lie on the same line through the origin or at least one column is zero. The columns are then linearly dependent, so some combination with coefficients that are not all zero yields zero. Apply this test to @.
+Setting this expression equal to zero gives eigenvalues 3 and 1. Subtract @ only from entries on the main diagonal, because every other entry of the identity matrix is 0.
+Substitute each eigenvalue to find non-zero vectors
+When @,
+The first row requires @ and the second gives the same condition. The solutions are @. When @,
+Now @, so the solutions are @. Each family of solutions, including the zero vector, forms an eigenspace. To pick an eigenvector, choose @. Finally, multiply by the original matrix to check the two results in the table at the start of this section.
+@Be careful when generalising.@ A square matrix may have no real eigenvector. A rotation through @ anticlockwise in the plane sends @ to @. Its characteristic equation is @, which has no real roots.
+7　Choose new coordinate axes for a symmetric matrix
+The matrix @ is symmetric about its main diagonal, written @. We call this a real symmetric matrix. The dot product of the two eigenvectors is @, so they are orthogonal. Is that a coincidence?
+Suppose @ and @. We can calculate the same number @ from either end.
+The first step in the second line uses symmetry. Hence @@@. If the eigenvalues differ, the dot product must be zero. If they are equal, this argument doesn’t require the vectors to be orthogonal.
+Divide each direction vector by its length @ to obtain the unit vectors
+These vectors are perpendicular to each other, each has length 1 and together they span the plane. They form an orthonormal basis. The spectral theorem guarantees that every real symmetric matrix has an orthonormal basis of eigenvectors, even with repeated eigenvalues. The short proof above explains orthogonality only for distinct eigenvalues.
+Try @. Its coordinates along the new axes are @@@ and @@@. In this basis, applying @ multiplies the first coordinate by 3 and the second by 1. Converting back to the original coordinates gives
+Direct matrix multiplication also gives @. To apply the transformation ten times, simply multiply the first coefficient by @ and leave the second unchanged. This is how diagonalisation simplifies calculations.
+8　AI experiment · Keep one number and preserve as much variation as possible
+Return to the second table from the introduction. Take two marks on the same scale and subtract the mean of each column from its entries. This is called centring. Suppose we get these six observations in order.
+The mean of each component is zero. Write each observation as a column vector @. To compress each record to one number, choose a unit vector @ along an axis and keep only the projection coordinate @@@. Requiring unit length makes comparisons fair. We can’t inflate the numbers just by lengthening the axis vector.
+Step 1　Measure the variation in the data
+Treat the six points as the entire dataset and use 6 as the denominator to calculate the covariance matrix. The diagonal entries give the mean squared deviation for each variable. The off-diagonal entries give the mean product of the two deviations.
+Only the last two points contribute non-zero products to the cross term, each contributing 1. Using 5 as the denominator, as is common for sample covariance, would multiply the whole matrix by @. The directions and the proportion ultimately retained would stay the same.
+Step 2　Compare all directions
+The projected coordinates have mean zero, so their variance is the mean of their squares. Writing each square as a matrix product gives
+Since @, the original eigenvectors @ now have eigenvalues @ and @ respectively. We can write any unit vector as @, with @. Orthogonality makes the cross terms zero, so
+The maximum occurs when @. Projecting along @ or its opposite therefore preserves the most variance. Projecting onto the original horizontal axis gives a variance of only @. This is how principal component analysis (PCA) chooses its first axis.
+Step 3　See what you lose
+The variances along the two orthogonal principal directions add up to @. Keeping only the first gives an explained variance ratio of @@@. This percentage measures the variation in the data that we’ve retained. It tells us nothing about classification accuracy.
+For the observation @, compression leaves only @. Multiplying by @ gives the approximate point @. The observation @ compresses to the same number, so we can no longer tell the two apart. In Section 1 we could reconstruct the total column exactly because one equation held for every record.
+@Pen-and-paper experiment@　Plot the six points on graph paper. Project each point perpendicularly onto the lines @ and @ in turn. For each direction, square the projection coordinates, add them and divide by 6. Compare the results with the two eigenvalues above. If you’re out by a factor of two, check the length of your axis vectors first.
+9　Five exercises to try on your own
+Use a blank sheet of paper and show your reasoning and working for each question. This section has no answers. Each question is worth 20 marks. Use your scores only to plan further practice.
+Question 1 · Testing the limits of a subspace
+In @, decide whether each of the three sets defined by @, @ and @ is a subspace. For each subspace, prove every condition. Otherwise, give a specific counterexample to one condition. Restate one conclusion of your choice in English.
+Question 2 · From polynomials to coordinates
+In @, let @, @ and @. Decide whether they are linearly independent. Give a basis and the dimension of their span. Determine whether @ belongs to this space. If it does, find its coordinates in your chosen ordered basis.
+Question 3 · Readings from two sensors
+Consider the transformation from @ to @ given by @@@. Write down its matrix, find bases for the kernel and image, and check using the rank–nullity theorem. Decide whether the readings @ and @ are each possible. For every possible reading, give all inputs that produce it.
+Question 4 · Find all eigendirections
+Let
+Starting with the determinant, find all the eigenvalues and a basis for each eigenspace. Verify your results using the original matrix. Normalise the basis vectors and check whether they are orthogonal. Finally, explain whether the output @ uniquely determines any input @.
+Question 5 · Choosing a one-dimensional compression
+The four centred records are @@@. Calculate the covariance matrix using 4 as the denominator. If you can store only one projection coordinate, find the unit direction that preserves the most variance and explain why it is optimal. Find the explained variance ratio. Then compress and reconstruct the first record and calculate the length of the reconstruction error vector.
+Question
+Self-marking guide
+Further practice
+6 marks for each conclusion with justification, 2 for the English statement
+Section 2
+6 marks for the linear relation, 6 for the basis and dimension, 8 for membership and coordinates
+Section 3
+3 marks for the matrix, 8 for the kernel and image, 3 for checking dimensions, 6 for readings and inputs
+Sections 4–5
+6 marks for the characteristic equation and roots, 6 for solving and checking by substitution, 4 for normalisation and orthogonality, 4 for recoverability
+Sections 6–7
+5 marks for the matrix, 7 for the direction and justification, 4 for the ratio, 4 for reconstruction and error
+Section 8
+When reviewing mistakes, turn each cause into an action you can take. For example, ‘After elimination, circle the pivot column numbers, then take those columns from the original matrix.’ In the next chapter, functions will take several variables at once. You’ll see how the rate of change can depend on the direction you move.
+@← Chapter 18 · Vectors and matrices@ · @Study home@ · @Weekly plan@ · @Chapter 20 →@

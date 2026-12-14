@@ -1,0 +1,116 @@
+@← Chapter 31 · Python@ · @Study home@ · @Week 17 plan@ · @Experiment source code@ · @Chapter 33 · Probability and statistics →@
+Chapter 32　NumPy and data processing — whose results change when one cell is missing?
+Suppose you record two numbers each day, the minutes you spend reading lecture notes and the minutes you spend writing code. One day you forget to start the timer. Filling the gap with 0 makes the table look tidy, but changes “I didn’t record it” to “I didn’t do any programming today”. Including that zero in the average also lowers the benchmark for comparing the other days.
+In this chapter you’ll work through a small table with missing entries from start to finish. You’ll learn to predict the result and shape of each operation on paper, then check with NumPy. Finally, you’ll apply the same rules to new data from the next two days.
+@Week 17 plan@　On Wednesday, set up your environment and complete Sections 1–3. On Thursday, practise slicing, broadcasting and matrix multiplication in Sections 4–7. Sections 8–9 give you a small experiment you can reproduce. On Friday, finish the statistics program in @Chapter 31@. At the weekend, practise checking shapes with this chapter’s exercises. Revisit @Chapter 18@ if you need help with dot products. You can also review these operations alongside the @official NumPy beginner’s guide@.
+1　Run a small experiment
+NumPy is a Python library for numerical computing. Its central object is the @, a multidimensional array. First, check that Python can find NumPy in your chosen environment.
+The examples below use Linux, macOS or WSL. If you created a virtual environment in the previous chapter, return to the same working directory, skip the creation step and activate the environment. We recommend Python 3.11 or later. The examples use syntax available in Python 3.9 or later and features available in NumPy 1.24 or later. You’ll need an internet connection for the first installation.
+The last two lines print the path to the Python interpreter and the NumPy version, in that order. The path should point to the environment you selected. Once installation succeeds, save the following snippet in @ and run @. Add subsequent snippets to the same file unless instructed otherwise. Try snippets that you expect to fail separately and keep them out of your main file.
+Multiplying a Python list by 2 repeats the whole list once. Multiplying this array by 2 doubles each number individually. This is an element-wise operation. In the output, @ represents the floating-point number 20.0. We use @ as a short name for the module.
+If you see @, check @ and the interpreter path first. Then check that your editor uses the same interpreter. Avoid naming your own file @, as Python may find it first when importing the module. Run @ when you finish practising.
+2　To understand an array, start with what its rows and columns mean
+We’ll use five fictional records. Use the first 3 days to work out the rules and set the last 2 aside to see how those rules work on new data.
+Purpose
+Day
+Reading (minutes)
+Programming (minutes)
+Training
+Monday
+Training
+Tuesday
+Unrecorded
+Training
+Wednesday
+Validation
+Thursday
+Unrecorded
+Validation
+Friday
+Unrecorded
+Each row represents one sample, here a single day. Each column represents a feature, here either reading time or programming time. Keep the day beside the table as a row label, separate from the two numerical features. Enter the first 3 days in Python.
+The first line prints @ and the second prints @.
+Attribute
+Meaning
+How to count it
+Shape
+Count rows first, then columns. There are 3 rows and 2 columns
+Number of dimensions
+You need two indices, one for the row and one for the column, to select a single number
+Number of elements
+@, including the position of the missing value
+Data type
+Each position here stores a 64-bit floating-point number
+The constant @ represents the special floating-point value NaN (not a number). We use it to mark missing values in this table. Ordinary integer arrays have no way to represent NaN, so assigning it will fail. Consider the range when choosing a type too. For example, an unsigned 8-bit integer can’t even store 300 minutes correctly.
+Every row of a two-dimensional array must have the same length. Deleting the missing cell in @ leaves just one item in the second row, so the columns may no longer line up. Keep the position and mark it as unknown so you can tell which column has the missing value.
+3　From selecting one number to selecting a whole column
+Identify the axes before writing the indices
+An axis is a numbered dimension. In a two-dimensional table, the row index changes along axis 0 and the column index changes along axis 1. As in C, the first index is 0.
+The expression @ selects the row at index 2 and then the column at index 1. In the table in Section 2, that’s Wednesday’s 70 minutes of programming.
+Write a slice as @. It includes the start and usually excludes the stop. A single @ selects the entire axis. An ordinary integer index fixes a position on that axis, while a slice keeps the axis in the result.
+Expression
+What it selects
+Resulting shape
+Both numbers for Monday
+Monday’s record kept as a single row
+Each day’s reading time
+Reading times kept as a single column
+Monday and Wednesday
+Programming time on the last day
+@, a scalar
+The trailing comma in @ is Python syntax for a tuple with one element. This one-dimensional vector has no row or column orientation yet. Transposing it with @ adds no axis. For a column vector, use @ or @. Here @ inserts a new axis of length 1, and @ tells NumPy to infer that dimension from the total number of elements.
+Reshaping must preserve the total number of elements. The call @ works, but it groups the original numbers into two rows in the default order, which may lose the meaning of “one day per row”. A transpose with @ turns each original column into a row. The shapes match, but the numbers are arranged differently. Draw both tables by hand and compare them.
+4　How many copies of a column are there?
+Suppose you want to change Monday’s reading time to 999 temporarily to see how an outlier affects the mean. Copy the original table before trying the following experiment.
+The first line prints @ and the second prints @. Think of a view as a piece of card with a window cut into it, laid over a sheet of paper. Change a number through the window and the original sheet changes. A copy is like a photocopy on a separate sheet.
+The assignment @ makes two names refer to the same array object.
+The basic slice @ is a view of the original data. Slicing hasn’t copied the column.
+The method @ allocates separate storage for this numerical table.
+Reading with a list of integer indices or a Boolean array is called advanced indexing. For example, @ returns a copy.
+There’s a subtle distinction here. If you write @ directly, NumPy assigns values at the specified positions in the original array. If you first save the result of an advanced indexing operation in a variable and then modify that array, only the copy changes. Try the two operations separately and print @ each time. This tells you more than simply memorising “advanced indexing returns a copy”.
+5　Which axis do we average over?
+We want the mean of each feature across the training days, ignoring missing entries. First, picture what you want to keep. To keep the two columns, collapse the three rows. The row axis is 0, so write @.
+Notice that the second denominator is 2. Tuesday’s time went unrecorded, so we can’t treat it as a measurement of 0 minutes. A genuine measurement of 0 minutes would still count towards the denominator.
+The function @ turns each cell into a true or false flag. A table of flags that selects positions is called a Boolean mask. The expression @ reverses each Boolean value. In a sum, True counts as 1 and False as 0. Avoid looking for gaps with @. Even NaN compared with itself for equality gives false.
+With ordinary @, a group containing NaN also has NaN as its result. The function @ skips NaN values. First check that every column has at least one valid observation. If a whole column is missing, its mean is undefined. Trying to calculate it gives a warning and NaN.
+Using @ keeps the days and collapses the columns, leaving one number per day. The result for the second day is 30 because that row has only one valid value. You can’t conclude that the two activities took 60 minutes in total that day. To align the result with the original axes later, use @ to keep a dimension of length 1.
+6　How does broadcasting combine data of different shapes?
+You want to find how far each day’s reading and programming times are above or below their respective means. For the complete row @, subtract the column means @ to get @. NumPy can align the arrays automatically through broadcasting to repeat this operation for each row.
+After alignment, the lengths in each pair of axes must match, or one of them must be 1. An axis of length 1 behaves as if it had the other axis’s length. This rule lets NumPy work without first storing three copies of the means in memory.
+First, use the known column means to fill the gaps. Then subtract each column’s mean from its values to centre the data.
+The expression @ selects a value for each cell. The second column of the second row is missing, so it takes the second number in the means vector, 50. Other cells keep their original values. This expression returns a new array, leaving the original gaps available for inspection.
+The bigger risk is subtracting in the wrong direction without an error
+To subtract @each row’s own mean@ from that row, you have 3 row means with shape @. Aligning this with @ from the right gives a mismatch between 3 and 2, so the program raises a @. Keeping the row means in shape @ lets them broadcast across each row.
+You should see @ and @. If the table happens to have two rows and two columns, the incorrect shape @ will also broadcast successfully. Consider the following example.
+The row means are 3 and 12. Subtracting the one-dimensional array @ directly gives @@@ for the first row. The desired calculation is @@@. Check whether each row sums to approximately zero to catch this error in direction.
+7　Two kinds of multiplication — how many numbers should the result have?
+Let’s design a measure. Multiply reading time by 0.25 and programming time by 0.75, then add the products. These weights are just for practice. The score tells us nothing about the actual quality of learning.
+Suppose the table has @ rows and @ columns, and the weight vector has @ elements. The dot product of each row with the weight vector gives the score for that row.
+The formula counts from 1, while Python numbers columns from 0. The first row gives @@@.
+The shape of @ is @, with each cell retaining its own contribution. The shape of @ is @, and the three scores are 25, 45 and 65. The operator @ performs matrix multiplication. Here it has already added the products within each row. The final statement reports an error if the two results aren’t close enough. It prints nothing on success.
+For two scoring rules, arrange each set of weights in a separate column.
+Write @@@ on paper first. The two inner 2s show that the feature counts match. The outer 3 and 2 represent 3 days with 2 scores each. To keep a single output column, use @, which has shape @. Its values match the one-dimensional @ element by element, but the two results will broadcast differently in the next operation.
+8　Thursday experiment · Learn the rules only from days you’ve already seen
+Use Monday to Wednesday as the training set and Thursday and Friday as the validation set. Imagine it’s Wednesday evening. You can only use past data to decide how to fill the gaps. Replacing missing entries with the mean of the observed values in their column is called mean imputation.
+When fitting, use only the training set and save the column means @.
+When transforming, use the same saved means for both the training and validation sets.
+Thursday’s @ becomes @, and Friday’s @ becomes @. With the weights fixed, their scores should be @ and @ respectively.
+If you combine all five days before taking the means, the reading mean becomes @@@ and the programming mean becomes @@@. Friday’s record would change the value used for Tuesday’s missing time. Letting future or held-out data influence how you set the rules is called data leakage. Preprocessing can leak information even when you haven’t looked at the answer column.
+Here is the complete @arrays.py@. It expects two numerical columns of times in minutes, with @ allowed for missing entries. It checks each recorded value independently against the range 0 to 1,440. It doesn’t check whether the two activities overlap. If your application rules out overlap, check each daily total separately too.
+Save the file in this chapter’s directory. Activate the environment and run the program from that directory.
+The function @ converts the input to an array of the specified type and can sometimes reuse the original memory. Both functions therefore only read their inputs and leave the imputation to @, which creates a new result. The expression @ identifies columns where every value is missing. The outer @ then checks whether at least one column has this problem.
+Mean imputation also pulls data towards the centre, hiding some of the original variation. If you’re more likely to forget the timer on particularly busy days, the recorded sample may be biased. In real analyses, keep the missing-value flags, investigate why the values are missing and compare different approaches on the same validation set.
+9　Check your work by changing one condition and tracing its effects
+Create @ in the same directory. Importing @ only defines the functions because @ guards the main program.
+Run it once, then change Thursday’s 90 to 900 in the project. When you run the modified project, the first line, @, and the second line, @, should stay the same. Thursday’s score should change. If either of the first two lines changes, trace the function arguments to see whether the training and validation data have been mixed.
+Finally, at the end of @, try @ as a separate test and check that you see @. Keep this deliberately failing call out of the normal checks.
+10　Five independent exercises
+Each exercise is worth 20 marks. Write your predictions on paper first, then check them in a new file. Save the original inputs, outputs and explanations. No answers are provided at this stage.
+@Shapes.@ Let @. Write down the values and shapes of @, @, @ and @ by hand. Explain the difference between the middle two in one English sentence.
+@Shared memory.@ Recreate @ from the previous exercise. Run @, @, @ and @ in order. Write down the final contents of all three arrays, then use a function to check which objects share memory.
+@Broadcasting.@ Given @, a classmate runs @ and thinks each row will be centred on zero. Calculate the program’s result by hand and assess the claim. Write an expression that centres each row correctly for any positive number of rows and columns. Design a new input that exposes the problem.
+@Two measures.@ The original records are @ and @. Rule A uses weights @@@ and rule B uses @. Express both measures in one matrix multiplication, label each shape, calculate every result by hand and check independently with element-wise operations.
+@New data.@ The training table is @ and the validation table is @. Fill the gaps using this chapter’s rules. Change one observation in the validation set and write a test proving that the rule learnt from the training data hasn’t changed. Then construct three inputs the program should reject and explain why in each case.
+@Self-assessment@　For Exercise 1, award 8 marks each for values and shapes and 4 for English. For Exercise 2, award 12 for the final arrays and 8 for identifying and verifying shared memory. For Exercise 3, award 6 for the hand calculation, 8 for the correction and explanation and 6 for the new example. For Exercise 4, award 6 for the model, 8 for the results and 6 for checking both ways. For Exercise 5, award 8 for imputation, 6 for checking that the data sets stay separate and 6 for invalid inputs.
+You’ll use the same habit of questioning in the next chapter. When you calculate a mean, be clear which days count towards the denominator. When you calculate a conditional probability, first circle the samples that belong in the denominator.
+@← Chapter 31 · Python@ · @Study home@ · @Week 17 plan@ · @Experiment source code@ · @Chapter 33 · Probability and statistics →@

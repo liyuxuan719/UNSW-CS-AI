@@ -33,7 +33,10 @@ const study = (() => {
     d.setDate(d.getDate() + n);
     return day(d);
   }
-  const label = (s) => Number(s.slice(5, 7)) + ' 月 ' + Number(s.slice(8)) + ' 日';
+  const label = (s) =>
+    edition.en
+      ? noon(s).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })
+      : Number(s.slice(5, 7)) + ' 月 ' + Number(s.slice(8)) + ' 日';
   const questionTitle = (id) =>
     id[0] === 'b' ? '分级题 ' + id.slice(1).padStart(3, '0') : '随堂题 ' + id.slice(1);
   const db = () => state.study;
@@ -327,6 +330,26 @@ const study = (() => {
   let filters = { chapter: 0, level: 0, status: 0, term: '', limit: 20 };
   let queue = [];
   let reviewMode = false;
+  // A language change reloads the static page. Keep the current practice queue for this tab.
+  function session() {
+    return { filters, queue, reviewMode };
+  }
+  function resume(value) {
+    if (!value) return;
+    const f = value.filters;
+    if (
+      f &&
+      num(f.chapter, 36) &&
+      num(f.level, 3) &&
+      num(f.status, 3) &&
+      typeof f.term === 'string' &&
+      num(f.limit, 320)
+    ) {
+      filters = { chapter: f.chapter, level: f.level, status: f.status, term: f.term, limit: f.limit };
+    }
+    if (Array.isArray(value.queue) && value.queue.every(validRef)) queue = value.queue;
+    reviewMode = value.reviewMode === true;
+  }
   const letter = (i) => 'ABC'[i];
   function status(id) {
     const r = db().log[id];
@@ -513,7 +536,7 @@ const study = (() => {
       cursor = plus(cursor, -1);
     }
     const info = days[selected] || {};
-    return `<div class="v2-heading"><button data-date="${plus(first, -1)}" aria-label="上个月">‹</button><b>${first.slice(0, 4)} 年 ${+first.slice(5, 7)} 月</b><button data-date="${plus(first, end)}" aria-label="下个月">›</button><button data-date="${today()}">今天</button></div>
+    return `<div class="v2-heading"><button data-date="${plus(first, -1)}" aria-label="上个月">‹</button><b>${edition.en ? noon(first).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' }) : `${first.slice(0, 4)} 年 ${+first.slice(5, 7)} 月`}</b><button data-date="${plus(first, end)}" aria-label="下个月">›</button><button data-date="${today()}">今天</button></div>
       <div class="monthGrid">${Array.from('一二三四五六日', (v) => `<small>${v}</small>`).join('')}
       ${dates.map((s, i) => `<button data-date="${s}" aria-label="${s} ${activeDay(s) ? '有学习记录' : '暂无记录'}" aria-pressed="${s === selected}" class="${activeDay(s) ? 'studied' : ''}" ${i === 0 ? 'style="grid-column:' + (offset + 1) + '"' : ''}>${i + 1}</button>`).join('')}</div>
       <div class="v2-heading"><b>本月学习 ${dates.filter(activeDay).length} 天</b><span>近期连续 ${streak} 天</span></div>
@@ -679,6 +702,8 @@ const study = (() => {
   }
   return {
     zero,
+    session,
+    resume,
     load,
     bump,
     mark,

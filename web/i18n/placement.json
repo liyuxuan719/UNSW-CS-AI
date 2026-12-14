@@ -1,0 +1,134 @@
+[
+  {
+    "ch": 1,
+    "q": "You compiled a program successfully with cc badge.c -o pass in a Linux terminal. How do you run the new program from the same directory?",
+    "options": [
+      "./badge.c",
+      "./pass",
+      "./a.out"
+    ],
+    "answer": 1,
+    "why": "The compiler takes pass after -o as the output filename. The prefix ./ means the current directory, so use ./pass. The source file is badge.c."
+  },
+  {
+    "ch": 4,
+    "q": "Read this C code. What is the value of total after the loop?\nint total = 1;\nfor (int i = 2; i < 7; i += 2) {\n    total += i;\n}",
+    "options": [
+      "12",
+      "21",
+      "13"
+    ],
+    "answer": 2,
+    "why": "The values of i are 2, 4 and 6. At 8, the condition fails. Include the starting value of 1 to get 1 + 2 + 4 + 6 = 13."
+  },
+  {
+    "ch": 5,
+    "q": "Given int seats[] = {8, 3, 5, 2}; what does the second element contain after seats[1] = seats[seats[3]];?",
+    "options": [
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "why": "Work from the innermost index outwards. Since seats[3] is 2, the right side reads seats[2], which is 5. On the left, seats[1] is the second element."
+  },
+  {
+    "ch": 9,
+    "q": "Consider void add(int *p, int n) { *p += n; n = 0; }. After running int a = 4, b = 3; add(&a, b); in main, what are the values of a and b respectively?",
+    "options": [
+      "7 and 0",
+      "7 and 3",
+      "4 and 3"
+    ],
+    "answer": 1,
+    "why": "The pointer p holds the address of a, so writing to *p updates a. The parameter n receives a copy of the value of b. Setting n to 0 leaves b unchanged."
+  },
+  {
+    "ch": 13,
+    "q": "Each compression halves the size of a file. How many compressions does it take to go from 96 MB to 6 MB?",
+    "options": [
+      "4 times",
+      "5 times",
+      "16 times"
+    ],
+    "answer": 0,
+    "why": "Count the 4 arrows in 96 → 48 → 24 → 12 → 6. Alternatively, 2 to the power of n equals 96 ÷ 6 = 16, so n = 4."
+  },
+  {
+    "ch": 16,
+    "q": "A sensor reading varies with time according to s(t) = (3t + 1)². What is the instantaneous rate of change s′(1) at t = 1?",
+    "options": [
+      "8",
+      "16",
+      "24"
+    ],
+    "answer": 2,
+    "why": "Use the chain rule. Differentiating the outer square gives 2(3t + 1). Multiply by the inner derivative, 3. At t = 1, this gives 2 × 4 × 3 = 24."
+  },
+  {
+    "ch": 18,
+    "q": "The rows of matrix A are (2, 1) and (0, 3). Column vector x contains 4 and 5 from top to bottom. What are the entries of Ax from top to bottom?",
+    "options": [
+      "8, 19",
+      "13, 15",
+      "12, 15"
+    ],
+    "answer": 1,
+    "why": "Take the dot product of each row of A with x. The first row gives 2 × 4 + 1 × 5 = 13 and the second gives 0 × 4 + 3 × 5 = 15."
+  },
+  {
+    "ch": 22,
+    "q": "Which statement is the exact negation of “At least one person in every group completed the test”?",
+    "options": [
+      "There’s a group where no one completed the test",
+      "Every group has someone who didn’t complete the test",
+      "There’s a group where someone didn’t complete the test"
+    ],
+    "answer": 0,
+    "why": "Negating “every” gives “there exists a group”. Negating “at least one person completed the test” gives “no one completed it”. If some people in a group finished and others didn’t, the original statement could still be true."
+  },
+  {
+    "ch": 27,
+    "q": "You’re looking up an ID in a sorted array. Each round halves the remaining number of candidates exactly. How many rounds reduce 64 candidates to 1, excluding the final check?",
+    "options": [
+      "5 rounds",
+      "7 rounds",
+      "6 rounds"
+    ],
+    "answer": 2,
+    "why": "There are 6 reductions in 64 → 32 → 16 → 8 → 4 → 2 → 1. This explains why the work in binary search grows logarithmically with the amount of data."
+  },
+  {
+    "ch": 29,
+    "q": "Each campus path takes 1 minute to walk. You want the shortest times from the library to every reachable teaching building. Which method guarantees that the first route you find to each building uses the fewest paths?",
+    "options": [
+      "Use a stack to follow one route to the end, then backtrack",
+      "Use a queue to explore one layer at a time, marking each building when it first enters the queue",
+      "At each step, visit the unvisited building with the lowest ID first"
+    ],
+    "answer": 1,
+    "why": "Breadth-first search (BFS) finds buildings at distance 1 first, then distance 2 and so on. Each path takes the same time, so the fewest paths give the shortest time."
+  },
+  {
+    "ch": 33,
+    "q": "Of 100 emails, 10 are spam. A filter blocks 8 of those and incorrectly blocks 12 genuine emails. If you select one blocked email uniformly at random, what’s the probability it’s spam?",
+    "options": [
+      "40%",
+      "80%",
+      "8%"
+    ],
+    "answer": 0,
+    "why": "The question restricts us to blocked emails, so the denominator is 8 + 12 = 20. The conditional probability is 8 ÷ 20 = 40%. The figure of 80% is the probability that a spam email is blocked."
+  },
+  {
+    "ch": 34,
+    "q": "You have independent samples. You want to fill missing values with column means, then compare three models. How can you keep the final test set independent?",
+    "options": [
+      "Calculate means and fill gaps using all samples, then split into three sets",
+      "Split first, fill all three sets using training means and select the model on test performance",
+      "Split first, fill all three sets using training means, select the model on validation performance and test only at the end"
+    ],
+    "answer": 2,
+    "why": "Imputation rules also learn from the data. Estimate the means using only the training set and select the model on the validation set. Save the test set until the method is fixed so it can’t influence the choice."
+  }
+]

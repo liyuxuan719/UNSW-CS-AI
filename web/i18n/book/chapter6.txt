@@ -1,0 +1,155 @@
+@← Chapter 5 · Arrays@ · @Study home@ · @Week 6 plan@ · @Project source code@
+Chapter 6　Functions · Break mark statistics into tasks you can test separately
+In Chapter 5 you learnt to turn a list of marks into a histogram. Now someone hands you a slip of paper with just three questions.
+How many students scored at least 50?
+What was the lowest mark?
+What was the highest mark?
+You have already checked a list of marks, @. You could give it to three classmates. One counts students who met the threshold, one finds the minimum and one finds the maximum. Then ask a fourth classmate to write all three results on the board.
+You can divide up a program in the same way. Each classmate only needs to know what they receive, what they need to do and what to give back. This is the starting point for understanding @functions@. Calculate the three answers on paper and keep them to compare with the program in Section 6.
+@Week 6, Monday@　Learn to write function declarations and see how arguments go in and results come back.
+@Week 6, Tuesday@　Draw a function call, understand variable scope and separate input, calculation and printing. Finish by rewriting one statistics function on your own using just the input and output requirements.
+1　Start with a single condition
+Suppose your study group treats a mark of 50 or above as a pass. This threshold is just for the exercises in this chapter. Recall the conditions from Chapter 3 and try writing the expression that tests for a pass.
+If you need the same rule in three places tomorrow, someone might write @ in one place and @ in another. The difference only shows up for a mark of 50. Give this test its own name, @, and the rest of the program can simply ask “Is this mark a pass?”
+Save the complete program below as @. Predict how many lines it prints and what each line contains.
+In the terminal, change to the directory containing the source file, compile the program and run it.
+Compare your prediction with the actual output line by line.
+Three uses of the same name
+Name
+Code
+How to read it
+Declaration, also a function prototype here
+Tell the compiler in advance that a function takes an integer and returns an integer
+Call
+Give the function the input calculated for this call and get the result back
+Definition
+Specify the steps the function actually performs
+Read a declaration by starting with the function name, then looking inside the parentheses and finally at the type on the left. Here, @ appears twice. Inside the parentheses it describes the input type. At the far left it gives the return type. A declaration ends with a semicolon. In a definition, an opening brace follows the function header directly. A pair of braces encloses the function body.
+The compiler reads the source file from top to bottom. Before the first call in @, it needs to see the corresponding declaration or definition. You can move the whole definition of @ above @ and then omit the separate prototype. Standard C requires you to define these functions outside one another’s braces.
+@Try it@　First move only the definition and recompile. Do the two output lines change? Restore the original order, make a copy and remove just the prototype at the top of the copy, leaving the definition below. Use the same compile command and check the compiler’s message at the first call. Fix it before continuing.
+2　Who passes what to whom?
+In the function definition, @ inside the parentheses is a parameter. In the calls, @ and @ are arguments. Think of a parameter as a blank on a form and an argument as the entry you supply this time.
+Take a closer look at the first call.
+Follow these five steps.
+The program is running @, the caller. It reads the value of @, which is 49.
+The program enters @, the function being called, or callee. This call creates its own parameter @ with the initial value 49.
+The expression @ evaluates to 0.
+The @ statement ends this call to @ and sends the integer 0 back to the call site.
+Execution resumes in @ to complete the statement, giving @ the value 0. The @ on the next line displays it.
+The argument in the second call is the expression @. The program calculates 50, uses it to initialise @ for this call and gets a return value of 1. The original @ is still 49. The outer @ receives the 1 and prints it.
+What does “return” mean?
+Think of @ as a classmate who uses @ to hand a slip of paper with the answer back to the person who asked. That person can decide whether to store the answer, print it or use it directly in a condition.
+The snippets above go inside @ and assume you have declared @. A statement such as @ on its own also evaluates the call. Since you discard the result, nothing extra appears on the screen.
+In Chapter 1 you saw that @ uses @ to give the program’s exit status to the environment that ran it. Usually 0 means success. Here, when @ returns 0, the mark falls below the threshold. @The meaning of a return value depends on the agreement between the function and its caller.@ A student can score 49 and the statistics program can still run successfully.
+Two places to use void
+On the left, @ means the function returns no value. Inside the parentheses, @ means it takes no arguments. Call it with @. It prints a heading on one line. You cannot write @ because there is no integer to put in @.
+A function with return type @ returns to its caller when it reaches the closing brace. To finish early, write @. For the statistics functions you write in this chapter that return @, check every possible path to make sure it returns an integer. Take special care with a @ inside a loop. The first time execution reaches it, the whole function ends.
+3　Why does changing a mark inside a function leave the original unchanged?
+Save this second standalone experiment as @. Start with two sheets of paper, one for the variables in @ and one for those in @.
+Point in execution
+score in @
+score in @
+What happened
+On entering the first call
+The value is copied into the parameter
+After the addition
+Only the parameter changes
+After the first call returns
+Call ended
+@ receives 50
+After the second call returns and the assignment finishes
+Call ended
+@ stores the 50 it received back in its own @
+So the first line prints @ and the second prints @. C uses @pass by value@. Identical names can make the two variables look as if they share one sheet of paper. Try changing just the four occurrences in the definition of @ from @ to @. Leave @ unchanged. The output should stay the same.
+Scope and lifetime
+@Scope@ tells you where in the code you can use a name. @Lifetime@ tells you when a variable exists as the program runs. Work out where you can use each variable in this loop.
+Since @ is declared outside the loop, all three iterations can use it and you can still print its value of 6 afterwards.
+The variable @ is declared inside the loop body. Each iteration creates and initialises it afresh, giving 0, 2 and 4 in turn. After the closing brace, you can no longer use @ here.
+The variable @ declared in the loop header is available only within this @ statement. If you change the final @ to use @, the compiler will report an undeclared name.
+The ordinary local variables in this chapter reach the end of their lifetime when their block finishes executing. During a call to @, the variable in @ called @ still exists. Inside @, however, the name @ refers to its own parameter. This illustrates the difference between scope and lifetime.
+4　Break down the histogram from Chapter 5
+Keep the original histogram behaviour and extract the step that records one valid mark. Reorganising code while preserving its observable behaviour is called refactoring.
+The histogram in Chapter 5 grouped marks into 5 bands. Extract the part of the loop that finds the band number and increments the corresponding count. Keep the original two macros and avoid defining them twice.
+Put the definition above before @. The calls below go inside @ and assume you have included @ at the top of the file.
+When you read 50 twice, integer division @ gives band 2, the 40–59 band. For 100, dividing by 20 directly would give the invalid index 5, so you still need the final index, 4. In the complete Chapter 5 program, keep the header of the loop that visits the marks. The body now needs only @. Compare the output before and after refactoring using the same input.
+Why does a change inside the function persist this time, giving a printed result of 2? @The key is which value gets copied into the function.@
+When you pass an ordinary integer, the parameter receives a copy of that integer. Here, an array name used as an argument converts to a pointer to the first element. Imagine five drawers in a classroom. A helper receives a copy of a note giving the location of the first drawer. The location is copied, and both of you still use the same row of drawers. When the helper adds one to the count in drawer number 2, you can see the change too.
+We will draw pointer diagrams in Chapter 9. For now, remember two things.
+A parameter written as @ lets the function change elements in the original array. The function above assumes the caller has already checked that @ is between 0 and 100 and that the array has at least 5 positions.
+If the function should only read the data, declare the parameter as @. The compiler will then flag an attempt to change an element through @. This also tells readers that the calculation will leave the marks unchanged through this parameter.
+Two array lengths that are easy to confuse
+Return to the questions on the slip of paper. Calculate statistics from the original array, with marks in input order. Suppose you have just received 4 marks.
+The capacity here is 300, but the number of elements in use (count) is only 4. This initialisation fills the remaining 296 elements with zeros. Do not count them as 296 students. A genuine mark of 0 is also valid, so you cannot simply stop at the first zero.
+As a function parameter, @ is adjusted to a pointer type. The function cannot determine the number of students from this alone. Inside the function, @ applied to the parameter gives the pointer size. Even if you calculate the capacity where the original array is defined, you still need to know how many students you have read in. The simplest approach is to pass both @ and @.
+Find the index range first. Here, the indices to read run from 0 to @. A call to @ receives all the recorded marks, while @ receives just one integer at a time. Even when @ is 0, the loop above naturally skips its body and the function returns 0.
+5　Project design · Define each function’s responsibilities
+Use the input requirements from Chapter 4. Separate integer marks with whitespace and signal the end of input with EOF. Each mark is between 0 and 100, with up to 300 marks. Input numbers must fit in an @. We use the integer input rules of @ and leave out arbitrarily long strings of digits that exceed the integer range.
+Responsible function
+What it receives
+What it returns or does
+Marks from standard input
+Check the range and count, store the data, decide whether to calculate statistics and return an exit status
+One validated mark
+Return 1 for a pass and 0 otherwise
+Array of marks and number in use
+Number of passes
+Array with at least one valid mark and its length
+Lowest or highest mark
+An array of marks confirmed to be non-empty and its length
+Call the three statistics functions, print three lines and return no value
+@Why specify “at least one”?@　To find the lowest mark, we plan to start with the first actual mark, @, as our candidate. Without any marks, there is no candidate. This requirement is a precondition. Reject empty input at the start and the three later functions that need a non-empty list can rely on that check.
+@Why continue from index 1?@　Initialisation has already used element 0. With just one mark, the loop never needs to run and that mark is both the minimum and maximum. If you initialise the minimum to 0, the program will report 0 even when the lowest mark in the class is 49.
+6　Trace a complete call by hand
+For input @, the function @ accepts four marks and calls @ after reaching the end of input. The diagram shows the calls. Moving right means entering another function. When it finishes, execution returns to the previous level.
+The function @ waits for the three functions to return in turn. To make it easy to check by hand, the table below lines up all three traversals. Each column shows the value after processing the given index.
+Index
+Mark
+is_pass this time
+The program actually completes the pass count first, then finds the minimum and finally the maximum. Each function has its own loop variable @. Two extra passes through a small array make each part easier to check on its own. Even for 300 marks, the three loops execute their bodies only 300 + 299 + 299 times altogether.
+7　Complete project and local tests
+Try putting the program together yourself using the table in Section 5. Open @functions.c@ when you need to check it. The input loop from Chapter 4 retains its error handling. The one change is to store marks in an array in input order where the code previously kept a running total.
+In the terminal, change to the directory containing @ and compile first. Run the remaining examples once the first command succeeds.
+The first three lines come from the program. The last line is the exit status displayed in the terminal by @. The program prints no input prompt. When running @ directly, enter your data line by line and press Ctrl+D on an empty line to finish.
+Predict first, then retest
+For successful runs, the table lists the number of passes, lowest mark and highest mark in that order. The program prints each on its own line with an English label. On failure, print only the error message and leave out partial statistics.
+Input
+Three results or error message
+Exit status
+What to check
+Exactly at the pass mark
+One student with a mark of zero
+Repeated marks with no passes
+Highest mark first
+300 marks of 50
+Last valid position
+301 marks of 50
+Check capacity before writing
+Empty file or whitespace only
+No first element to initialise the minimum or maximum
+Run @, @, @ and @ separately
+Integer outside the allowed range or a failed read
+The case @ is worth tracing. The first integer read may successfully take 90. The next read fails at the decimal point and returns 0. The program reports an error because it has yet to reach a normal end of file. Only after checking the entire input can it decide whether to print a summary.
+8　Start debugging by finding which part failed
+Symptom
+Where to check
+Is there a prototype before the first call? Did you spell the function name correctly?
+Compare the declaration and definition side by side. Do the return type, parameter types and parameter order match?
+@ or a missing symbol during linking
+Check for a prototype with no definition or a missing source file containing the definition in the compile command
+Only the first student counts
+Draw a line by the closing brace of @ and check that @ is outside the loop
+Wrong minimum or maximum for a single student
+Check that the initial value comes from the first actual mark and that empty input skips the calculations
+More output lines than expected
+Do both a calculation function and a display function call @?
+If only the pass count is wrong, work in a copy of @ and temporarily print the results of @ and @ separately. If both tests are correct, focus on the counting loop and the length it receives. After the fix, remove the extra output and run the entire test table again. Narrowing a large problem down to one function is especially useful when you start writing longer programs.
+9　Five exercises to try on your own
+Work through these exercises independently. No solutions are provided. For lists of marks, use the input requirements from this chapter. If an exercise allows an empty list, call the function directly in your test program with an effective length of 0.
+@Read a prototype@　Write an explanation of @ in Chinese. Assume both bounds are inclusive and the lower bound is no greater than the upper bound. Write the definition, three calls and a test case exactly on an endpoint. Label the parameters and arguments.
+@Trace pass by value@　Put @ from Section 3 in a new program. Start with @, then execute @, @ and @ in order. Record the visible variables and return values line by line. Explain the effect of the first call.
+@Number of elements in use@　Implement @. Use the same array of 6 elements to count matches in the first 0, the first 3 and all 6 elements in turn. Design a test that exposes the use of capacity in place of the number in use.
+@Display only@　Write @ to print as many stars as the non-negative integer argument specifies, followed by a newline. Use it to separate out the code that prints the stars and newline for each row of the Chapter 5 histogram. Compare the outputs before and after the change for an empty band, a single star and repeated marks.
+@Change the rule@　The group wants separate counts of students who reached 50, 65 and 85. Implement a counting function that takes a threshold parameter and call it three times with the same array. The function must leave the array unchanged and print nothing. Test values immediately below and above each of the three thresholds and explain how the count should change as the threshold rises.
+@20 marks per exercise@　Award 8 marks for a correct result or manual trace, 4 for clear calls and function responsibilities, 4 for explaining parameters, scope or the number of elements in use and 4 for boundary tests with actual results. The next day, rewrite the hardest solution from an empty file.
+@Tuesday review@　Describe the input requirements for @ in one English sentence, then draw the call path from @ to @. Finally, think about an array in which each element holds a letter. How would the program know where a sentence ends? That is where Chapter 7 begins.
+@← Chapter 5 · Arrays@ · @Chapter 7 · Strings →@ · @Study home@

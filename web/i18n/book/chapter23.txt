@@ -1,0 +1,181 @@
+@← Chapter 22 · Propositional logic@ · @Study home@ · @Week 11 plan@ · @Chapter 24 · Number theory and combinatorics →@
+Chapter 23 · Mathematical proofs — How can you convince readers of every step?
+A student writes a program and makes a conjecture. ‘For every non-negative integer @, the number @ is prime.’ A prime number is an integer greater than 1 whose only positive factors are 1 and itself.
+The program tries every integer from 0 to 39. All forty results are prime. Would you write ‘The statement holds for every non-negative integer’ in your report?
+Substitute the next input, 40. Leave the multiplication undone for now.
+The 41st check gives a number with other positive factors. Those first forty trials helped you spot a pattern. They also show the gap between ‘I’ve tested this many times’ and ‘I’ve proved it’.
+@When to study this chapter@　This chapter covers logic and proof from MATH1081. Study Sections 1–4 on Wednesday and Sections 5–6 on Thursday. On Friday, read Section 7, then complete two proofs and a counterexample. Use Section 8 to check your reasoning on Saturday and revise your English on Sunday. For a refresher on ‘if … then’, ‘for all’ and ‘there exists’, revisit @Chapter 22@.
+1　Start by writing the task in two lines
+Rewrite the question in two lines. On the first line, say what you can use. On the second, say what you need to deliver.
+@Hypothesis@　@ are any two odd integers. They may be equal or different.
+@Conclusion@　@ is even. We need to find an integer @ such that @.
+Where do you start? Replace words such as ‘odd’ and ‘even’ with definitions you can write as equations.
+Wording in the question
+Mathematical expression you can use
+@ is even
+There exists an integer @ such that @
+@ is odd
+There exists an integer @ such that @
+@ is a multiple of @, meaning @ is divisible by @
+There exists an integer @ such that @. In this chapter @ is a positive integer
+@ divides @, meaning @ is a factor of @
+Same meaning as the previous row, written @
+Try some boundary cases. Since @, zero is even. Since @, the definition covers negative odd numbers too. Read @ as ‘3 divides 12’. The divisor is on the left. Written as a product, this is @.
+1.1　Write your first direct proof
+A direct proof starts with arbitrary objects satisfying the assumptions and uses definitions and established results to reach the goal step by step.
+Take any odd integers @. By the definition of odd, there exist integers @ such that @ and @. Hence
+Since adding integers gives an integer, @ is an integer. Take @ to get @. By the definition of even, @ is even. This completes the proof.
+Read the proof as a small program. The inputs are two numbers that meet the requirements. Unpack their representations and construct an integer @. This particular @ is called a witness in a proof of existence. The final sentence checks that the output meets the requirement.
+1.2　What happens if you leave out one letter?
+Someone writes ‘Since @ are both odd, let @ and @’. The second equation has quietly imposed the extra condition @.
+Test @. The first equation requires @ and the second requires @. A single @ can’t satisfy both. Using separate letters @ covers all possibilities. The two letters @may also have the same value@, so the case @ is still included.
+@Writing habit@　When you see ‘any two’, give the objects separate parameters unless the question already specifies a relation between them. When you see ‘there exists’, circle the object you constructed at the end and check that it belongs to the required set.
+2　When you get stuck, try the contrapositive
+Consider ‘For every integer @, if @ is even, then @ is even’.
+Applying the definition directly gives @ for some integer @. Writing @ next could even lose the sign. More importantly, this step hasn’t shown why @ is an integer multiple of 2.
+Recall from Chapter 22 that @ and @ are logically equivalent. For a proof by contraposition, first rewrite the full statement.
+Part
+Meaning here
+@ is even
+@ is even
+@ is odd
+@ is odd
+An integer divided by 2 can only leave remainder 0 or 1. So for the integers in this problem, ‘not even’ means ‘odd’.
+@Proof@　Let @ be any odd integer. There exists an integer @ such that @. Expanding the square gives
+The expression @ in brackets is an integer, so @ is odd. This proves the contrapositive and hence the original statement.
+@A common wrong turn@　Starting with @ and deriving @ proves ‘If @ is even, then @ is even’. This converse happens to be true too. Proving it alone leaves the original direction unproved. When the question says ‘if and only if’, you need to prove both directions in full.
+3　Proof by contradiction — What if the conclusion were false?
+A rational number can be written as a ratio of two integers with a non-zero denominator. We want to prove that there is no smallest positive rational number.
+Take one extra step first. The negation of ‘There is no minimum’ is ‘There exists a minimum’. This minimum would have to satisfy two conditions. It must be a positive rational number and it must be less than or equal to every positive rational number.
+@Proof by contradiction@　Suppose for now that such a number @ exists. Since @ is a positive rational number, we can write @, where @ are positive integers.
+To find a smaller positive rational number, try halving this length. Let
+Check two things.
+Both @ are positive integers, so @ is still a positive rational number and belongs to the set under discussion.
+Since @, we have @@@, so @.
+The assumption of minimality requires @, yet we just proved @. These statements can’t both hold. That’s a contradiction. The original assumption must therefore be false, so there is no smallest positive rational number.
+@Why can’t we reuse this proof for positive integers?@ Take @. Halving it gives @, which isn’t a positive integer. The first check fails. In this proof by contradiction, keeping the counterexample in the original set matters just as much as making it smaller.
+3.1　Contraposition and contradiction start similarly. How do they end?
+To prove ‘If @, then @’ by contraposition, start with @ and derive @. In a proof by contradiction, temporarily assume a case where @ and @ both hold, then derive a conflict.
+Take Section 2 as an example. For a proof by contradiction, suppose an integer @ has an even square but is itself odd. The earlier expansion shows that @ must be odd. The same integer @ would be both odd and even, a contradiction. Point to the two conflicting statements and read them again. This way you can show the conflict explicitly instead of ending with a bare ‘obvious contradiction’.
+4　How to search for a counterexample
+Someone claims ‘For any integers @, if @, then @’.
+Start by writing exactly what a violation looks like. From Chapter 22, @ is equivalent to @. A counterexample here must satisfy both
+Why does the second symbol allow equality? The original conclusion requires a strict inequality, so even equal squares refute it. Opposite numbers have equal squares. Try the cases in the table.
+Original premise
+Original conclusion
+Is it a counterexample?
+@ is false
+@ is false
+No. The rule doesn’t cover this input
+@ is true
+@ is true
+No. It satisfies the rule
+@ is true
+@ is false
+Yes
+With the extra restriction @, we can prove the conclusion. Since @ and @, we have @@@. A good counterexample often reveals which condition the original claim left out.
+@How much evidence do you need?@ One valid counterexample refutes the claim ‘Every input satisfies the rule’. To refute ‘At least one input satisfies the rule’, finding one failure is insufficient. You need to show that every candidate fails. If there are only finitely many, listing and checking them all can be a complete proof.
+5　Mathematical induction — How can we prove infinitely many statements at once?
+Build a square out of small tiles. Start with one tile, then add a layer along the right and bottom edges. Watch the side length grow from 3 to 4. Dots represent old tiles and plus signs mark the new tiles.
+Add 3 tiles on the right and 4 along the bottom, making 7 in total. In general, increasing the side length from @ to @ requires @@@ new tiles. Listing how many tiles we add each time suggests the conjecture
+Here @ is a positive integer. Positive odd number @ in order is @, so we can also write the left-hand side in summation notation as @@@. The index @ runs from 1 to @, adding @ to the total each time.
+5.1　Give each letter a clear role
+Mathematical induction has two tasks. First prove the starting case. Then prove that whenever any given case holds, the next case holds too.
+Let @ be the statement ‘The sum of the first @ positive odd numbers equals @’. When writing the proof, put the temporary assumption for the second task on its own line so it’s easy to check.
+@Base case@　When @, the left-hand side is just 1 and the right-hand side is @. So @ holds.
+@Induction hypothesis@　Take any integer @ and assume temporarily that @ holds, meaning
+@Inductive step@　Our goal is @. Split the sum of the first @ terms into the sum of the first @ terms plus one new term. The new term is @@@. So
+The first part on the right matches the induction hypothesis exactly. Substitution gives
+We have now derived @ from @. Since @ was arbitrary, we’ve proved this step for every @. Together with the base case, mathematical induction shows that the identity holds for every positive integer @.
+5.2　Why isn’t assuming @ circular reasoning?
+We temporarily accept @ to prove the conditional statement @@@. The assumption applies only to this step. The base case establishes @ outright. Applying the conditional once gives @, and applying it again gives @. We can reach any particular positive integer in finitely many such steps.
+Check for three common mistakes.
+What you wrote
+Gap in the proof
+How to spot it
+Checked only @
+No reason for passing from an arbitrary case to the next
+Try going from @ to @. Do you have a general step you can use?
+‘By the induction hypothesis, the sum of the first @ terms is @’
+Assumes the very next case you need to prove
+Box the first @ terms you’re allowed to replace and handle the last term separately
+Wrote only @@@
+No starting point known to be true
+Try the false conjecture below
+The false conjecture is ‘Every positive integer @ satisfies @’. If @, then certainly @, so the inductive step works perfectly. But the question starts at 1 and @ is false. Skipping the base case would lead you to claim the result for 1 as well.
+6　From induction back to arrays in C
+In Chapter 5 we used a loop to find the highest mark. Suppose an integer array @ contains @ valid elements, where @ has type @ and @. The values may be negative. Here’s a fragment from inside a function.
+Trace the input @ by hand.
+Elements seen so far
+Value just read
+Current best
+Explanation
+Initialise with the first value
+A larger value appears
+The previous value is larger
+Keep the old value on a tie
+Write one sentence stating a fact that holds in every row.
+When the loop condition is tested, if i equals @, then best is the largest of the first @ elements.
+This is a loop invariant. It specifies @when to check@, @how many elements we’ve seen@ and @what best represents@. Let’s prove it by induction.
+@Initialisation@　At the first condition check, @ is 1. The only element seen is @, which is the value of @.
+@Maintenance@　Suppose we’ve seen @ elements, @ is their maximum and @. The next element has index @. If the new value is larger, the update makes it the maximum of the first @ elements. If it’s less than or equal to the old value, the old maximum is still correct. Then @ increases by 1 and the invariant still holds at the next condition check.
+@Termination@　Each iteration increases @ by 1 and reduces the number of remaining elements @ by 1. The loop exits when that count reaches 0. At this point @, so the invariant tells us that @ is the maximum of all @ elements. For an array of length 1, the loop exits at the first check and the result still holds.
+Change the initialisation to @ and the example input fails on the very first row. You can now pinpoint the error and explain why tests using only positive numbers might miss it. For an empty array, the assumptions no longer guarantee that reading @ is valid. The caller must handle empty input first.
+This argument shows that the invariant remains true while the loop runs and separately establishes that the loop terminates. Keep those two questions separate when analysing more complex programs too.
+7　Write a proof your classmates can follow in English
+Before translating a whole sentence, circle the two premises. Express the goal as ‘Find an integer @ such that @’. If your draft contains only the following two sentences, what’s wrong?
+The first sentence forces the two numbers to be equal and doesn’t say which set @ belongs to. The second skips the most useful reasoning. Revise it into this short proof.
+English extract
+Role in the argument
+Choose arbitrary objects satisfying the conditions and specify the scope of the proof
+Tell the reader why you can introduce two integers
+Expand and factor to reveal the form you need
+Check that the multiplier you constructed belongs to the required set
+Translate the intermediate calculation back into the requested conclusion
+The reasoning still works if you replace 4 with any positive integer @. All we used was the fact that both numbers have the same factor. Chapter 24 applies this kind of calculation to divisibility and remainders.
+8　Friday to Sunday — How to check your draft
+Identify the goal before you start writing. If one approach stalls, look for clues that suggest another.
+Clue in the question
+What to try first
+The conclusion can be written as ‘a multiple of some integer’
+Expand the given quantities using definitions and factor out the required number
+You want to prove @ and it’s easy to expand @
+Write the full contrapositive, then start from @
+Assuming an object exists leads to a conflict
+Use contradiction and finish by stating the two conflicting claims
+Cases are indexed by consecutive integers and the next contains the previous one
+Check the starting case, write the induction hypothesis and goal, then identify the new part
+You suspect a universal claim is false
+Write the premise together with the negation of the conclusion. Try very small values, zero, negative numbers or equal values
+@Friday project@　Complete Questions 2, 3 and 4 in Section 9 independently. Submit two proofs in Chinese and one counterexample. Start each proof on a fresh page and keep at least one visible revision.
+@Saturday check@　Cover the notes and rewrite both proofs. Label every step ‘given’, ‘definition’, ‘algebra’, ‘previously proved’, ‘induction hypothesis’ or ‘conclusion’. Fill in any missing justification. Finally, do Questions 1 and 5 to check whether you can spot an argument in the wrong direction or one that skips the starting point.
+@Sunday review@　Rewrite Question 2 as a paragraph in English. Draft it in your own words, then revise line by line using Section 7. Circle the first place you specify the variables’ domain and underline the last use of a definition.
+9　Five exercises to try on your own
+Each question is worth 4 marks, for a total of 20. No answers are provided. Give reasons and show your calculations or reasoning.
+Question 1 · Direction of a proof
+The goal is ‘For every integer @, if @ is odd, then @ is odd’. Someone starts with @ and proves that @ is odd. State what the argument actually proves and explain how it relates to the goal. Then prove the original statement by contraposition.
+Question 2 · Friday proof A
+Write a direct proof independently. On Sunday submit a revised English version and add one sentence in Chinese explaining which easily overlooked justification you supplied.
+Question 3 · Friday proof B
+Use mathematical induction to prove that for every positive integer @,
+In the inductive step, mark where you use the induction hypothesis and identify the new term added when moving from @ to @. Show the steps from substitution to the required identity.
+Question 4 · Friday counterexample
+Someone claims ‘If the product of positive integers @ is a multiple of 6, then at least one of @ is a multiple of 6’. Refute this with two positive integers both smaller than 6. Check the premise and conclusion separately, then explain in one English sentence why this pair is enough.
+Question 5 · Where is the starting point?
+A student wants to prove ‘All integers @ satisfy @’. They first check @, then assume @ and derive @@@. Finally they declare the original statement proved.
+Decide whether the original statement is true. Check the reasoning line by line and find the range of integers the proof actually covers. Revise the claim to a true statement with the smallest possible starting point that covers all subsequent positive integers, and complete the proof.
+Self-assessment and further practice
+Question
+How to award the 4 marks
+Review
+1 for identifying the direction, 1 for the contrapositive, 2 for the complete derivation
+Section 2
+1 for scope and parameters, 1 for algebra, 1 for returning to the definition of divisibility, 1 for the English revision
+Sections 1 and 7
+1 for the base case, 1 for the induction hypothesis, 1 for reaching the next case, 1 for the conclusion and scope
+Section 5
+1 for suitable values, 1 for verifying the premise, 1 for checking the conclusion, 1 for explaining in English
+Section 4
+1 for truth value and reasons, 1 for locating the error, 1 for correcting the range, 1 for a complete proof
+Sections 5 and 8
+@← Chapter 22 · Propositional logic@ · @Study home@ · @Week 11 plan@ · @Chapter 24 · Number theory and combinatorics →@

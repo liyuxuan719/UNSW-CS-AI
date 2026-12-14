@@ -24,7 +24,12 @@ def finish_pwa():
         for lang, specs in data["engines"].items()
         for spec in specs
     ]
-    core = ["index.html", "manifest.webmanifest"]
+    core = [
+        "index.html",
+        "manifest.webmanifest",
+        "manifest.zh-Hant.webmanifest",
+        "manifest.en.webmanifest",
+    ]
     core.extend("icons/" + icon.name for icon in sorted((ROOT / "icons").glob("*.png")))
     digest = hashlib.sha256((before + after).encode())
     integrity = {}

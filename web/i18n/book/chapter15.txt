@@ -1,0 +1,158 @@
+@← Chapter 14 · Functions and trigonometry@ · @Study home@ · @Week 9 plan@ · @Chapter 16 · Derivatives →@
+Chapter 15　Limits and continuity — how fast are we moving at one instant?
+A cart travels along a straight track. After @ seconds, its position is @ metres. At the 2-second mark, it passes the 4-metre mark. What's its velocity at that instant?
+Pause the footage and you can read the position. Compare two frames and you can calculate the average velocity over that interval. How do we get from an interval to an instant? That's where a limit comes in.
+@Chapter plan@ This is Tuesday's work in Week 9 and leads into the calculus component of MATH1131 / MATH1141. Fold a sheet of paper in half lengthways. Label the left column “approaching the point” and the right column “at the point”.
+1　Bringing two instants closer together
+Take the 2-second mark as our reference time. Write the other time as @, where @ is the time difference in seconds. For now, assume @@@ so we're comparing two distinct times after the start.
+Average velocity is the change in position divided by the corresponding change in time. This ratio is called a difference quotient.
+Hold off on cancelling. Take @, so the other time is 1.9 seconds. The change in position is @@@ metres and the time difference is @ seconds. Dividing gives @ metres per second. The negative signs come from looking back to an earlier time. The cart is still moving forwards.
+Time difference @ (s)
+Other time (s)
+Change in position (m)
+Average velocity (m/s)
+Division undefined
+Read towards the centre of the table from either end. The velocities approach 4. What about the time differences we haven't tested? Try expanding the square. Remember we need @ to cancel @.
+The average velocity differs from 4 by exactly @ in numerical terms. To keep the error below 0.001 metres per second, choose any non-zero time difference with absolute value below 0.001 seconds. The same reasoning works for any tighter error tolerance.
+Read this as “The limit of @ as @ approaches zero is four.” Here @ means “@ approaches zero”. @The instantaneous velocity at the reference time is 4 metres per second. The original difference quotient is still undefined at @.@ Write 4 in the left column and “zero denominator” in the right.
+Position is measured in metres and velocity in metres per second. The numbers happen to match here. At the 3-second mark, the position is 9 metres and the same method gives an instantaneous velocity of 6 metres per second.
+2　Look to the left, to the right and at the point itself
+2.1　One graph can answer three questions
+Let @ be the input and @ the point of interest. Start by assuming inputs can get arbitrarily close to @ from either side.
+Symbol
+Term
+How to choose inputs
+Left-hand limit
+Approach from values less than @
+Right-hand limit
+Approach from values greater than @
+Two-sided limit
+Check the left and right sides separately
+Function value
+Use only the rule for an input exactly equal to @
+For example, for @ you could take @@@. These numbers are all negative. The superscript plus sign means they lie to the right of @.
+@The two-sided limit equals a real number @ if and only if both one-sided limits exist and equal @.@ At an endpoint of the domain, check continuity from the side accessible within the domain. For example, for @ at @, look from the right.
+2.2　The function value can differ from the limit
+Send the cart's average velocity to a plotting program. Suppose the programmer makes the screen display 7 whenever the time difference is zero. Write the screen reading as a piecewise function.
+Draw the line near the origin. An open circle marks a point excluded from that piece of the graph, and a filled dot marks the actual value. The diagram below shows only the relative positions.
+The left-hand and right-hand limits are both 4, so the two-sided limit is 4. The filled dot in the middle tells us @. Even if we change 7 to a million, the formulas on either side stay the same and the limit remains 4.
+2.3　A genuine jump
+A parcel locker charges 3 yuan for up to and including 2 hours of storage. The charge jumps to 5 yuan as soon as you exceed 2 hours. Let @ be the number of hours in storage.
+Approach 2 hours from 1.99 and the charge stays at 3 yuan. Approach from 2.01 and it stays at 5 yuan. The one-sided limits differ, so the two-sided limit does not exist (DNE). At exactly 2 hours, the equals sign in the first piece sets the charge at 3 yuan. Even if storage were free at exactly 2 hours, the two sides would still disagree.
+3　Substitute first, then choose a method
+3.1　When direct substitution works
+At an interior point of a continuous function's domain, you can find the limit by direct substitution. Polynomials are continuous on the whole real line. For fractions, check the denominator. For even roots, check that the expression under the root is non-negative. For logarithms, check that the argument is positive.
+If @ and @, where @ are finite real numbers, the limits of the sum, difference and product are @, @ and @ respectively. A quotient also requires @. For example,
+3.2　If substitution gives zero over zero, look for a common factor
+When the numerator and denominator both approach zero, we get the indeterminate form @. We need to compare how quickly they approach zero. Consider three examples as @.
+Original expression
+Simplified for @
+Limiting behaviour
+Approaches 0
+Approaches 1
+Different behaviour on the two sides
+Now find @@@. Factor the numerator as a difference of squares.
+The original expression agrees with @ everywhere near 3 except at 3 itself. A limit uses only nearby values, so the answer is @. If the question then asks for the value of the original expression at 3, the answer is still “undefined”.
+3.3　For a difference involving a root, try multiplying by the conjugate
+Find @@@. Direct substitution again gives @. Recall @@@ and multiply the numerator and denominator by the conjugate @. It's positive near 0, so this amounts to multiplying by 1.
+In the last line, the denominator approaches @, so the limit is @. Check with @ to get about 0.16662. If your answer is close to 6, check whether you dropped the fraction bar in the last line.
+@Connection to programming@ Subtracting two very close floating-point numbers can cost you many significant digits. On paper, try rounding everything to 3 decimal places. For @, the value of @ rounds to 3.000. The original numerator becomes zero, yet the simplified expression still gives about 0.167. You'll encounter this cancellation error again on Friday when calculating difference quotients in C.
+4　Can a rapidly oscillating function have a limit?
+Consider @@@ as @. Work in radians. As @ gets closer to zero, the absolute value of @ grows and the sine oscillates. Trying to find a final angle on your calculator won't get you far.
+Ask a different question. Whatever real number you feed into sine, the output lies between @ and 1. Multiplying by the non-negative quantity @ keeps the inequality signs pointing the same way.
+When @ has absolute value 0.1, the absolute value of the middle expression is at most 0.01. When @ has absolute value 0.001, the bound is just 0.000001. Both bounds approach 0, so the middle expression approaches 0 as well.
+This is the squeeze theorem. Suppose @@@ holds everywhere near the point of interest except possibly at the point itself. If @ and @ both approach the same real number @, then @ also approaches @.
+@Why isn't boundedness enough?@ The function @ on its own has upper and lower bounds, but they never close in on each other. For positive integers @, take
+Both sequences of inputs approach zero from the positive side. Substitute them into @ to get @@@ and @@@. Even the right-hand limit fails to exist. If you'd tried only @, you'd have seen 0 every time. Sampling can miss crucial behaviour.
+5　Does infinity go under the arrow or after the equals sign?
+5.1　When the input grows large
+A program takes 12 milliseconds to start up, then 3 milliseconds to process each record. For @ records, the average time per record is
+For 1, 10, 100 and 1,000 records, the average times are 15, 4.2, 3.12 and 3.012 milliseconds respectively. To get the average time strictly within 0.01 milliseconds of 3 milliseconds, solve @@@ to obtain @. The number of records is a positive integer, so you need at least 1,201.
+We write @@@. This is a limit at infinity. Infinity here describes the input increasing without bound.
+For rational functions, a useful trick is to divide the numerator and denominator by the highest power of the variable in the denominator.
+As the input grows, the graph approaches the line @. This line is a horizontal asymptote. For @, check signs carefully too. For example, @ equals @ on the negative half-axis, so the limit of @ at negative infinity is @.
+5.2　When the input approaches a point and the output has no upper bound
+For @, the inputs 0.1, 0.01 and 0.001 give outputs 10, 100 and 1,000. Negating each input reverses the sign of every output.
+The first statement means that however large a positive threshold @ you choose, @@@ guarantees @. This is an infinite limit. The line @ is a vertical asymptote.
+For @, both sides tend to positive infinity. We can write @@@. If the question specifically asks whether a finite limit exists, answer no and state that the function diverges to positive infinity.
+6　What does continuity guarantee?
+6.1　Three checks to start with
+To decide whether @ is continuous at an interior point @ of its domain, write down the following three checks in order.
+Is @ defined?
+Does @@@ exist as a finite number?
+Does the limit equal @?
+The program displaying 7 in Section 2 passes the first two checks and fails the third. Setting @ to 4 fixes this removable discontinuity. The parcel locker fee has a jump discontinuity at 2 hours. It fails the second check, and changing a single point won't help.
+Continuity on a closed interval @ requires continuity at every interior point, right continuity at the left endpoint @ and left continuity at the right endpoint @.
+6.2　The intermediate value theorem and binary search
+“Show that” calls for an argument. “At least one” allows multiple solutions. Move the right-hand side of the equation to the left so the question becomes “When is the function value zero?”
+The intermediate value theorem (IVT) says that if @ is continuous on @, it takes every value between its two endpoint values somewhere in that interval. If the target lies strictly between the endpoint values, some interior point is guaranteed to give that value.
+Here, let @. It's a polynomial, so it's continuous on @. We get @ and @. Since @@@, there exists @ such that @. Here's one way to write the argument in English.
+Want to locate the root? Take the midpoint of the interval whose endpoint values have opposite signs. Keep the half whose endpoint values still have opposite signs. This is the bisection method. If the function value at the midpoint is exactly 0, you've found a root.
+Current interval
+Midpoint
+Value at midpoint
+Interval to keep
+After each round we can guarantee that the interval we keep contains at least one root. This is a loop invariant, just as in C. Unless we find a root earlier, after 10 rounds the interval has length @ and its midpoint is at most @ away from some root.
+@What if we leave out a condition?@ The function @ has opposite signs at @ and 1 but never equals 0 in between, because it's undefined at 0. Conversely, @ has the same sign at both endpoints and a root in the middle. Continuity and opposite signs at the endpoints together guarantee a root. If the signs match, we need another argument.
+6.3　The extreme value theorem
+The extreme value theorem (EVT) guarantees that a real-valued function continuous on a finite closed interval @ attains both a maximum and a minimum there. “Attains” means there's an input that gives the value. The theorem guarantees such inputs exist. We'll learn how to find them in Chapter 16.
+For @ on @, the function attains both 0 and 1. Switch to the open interval @. However close to 1 you choose @, you can always pick @. This is still in the interval and greater than @. The number 1 remains an upper bound, but the function has no maximum.
+7　Making “close enough” a testable guarantee
+Imagine buying an instrument. The supplier says “When the input is about 2, the output is about 4.” You might ask “How tightly must I control the input to keep the output error below 0.01? What if I need the error below 0.0001?”
+7.1　The order of the definition matters
+Write the allowed output error as @ (epsilon) and the allowed input distance as @ (delta). Suppose other points of the domain can get arbitrarily close to @. The precise meaning of @@@ is
+Here @ denotes the domain. Read the definition in order.
+Someone specifies any positive tolerance for the output. Read @ as “for every”.
+You then give a positive input tolerance. Read @ as “there exists”. Your choice of @ can depend on @.
+Only now does the other person choose the input @. Whenever it meets the distance condition on the left, you must guarantee the statement on the right. You can't look at this @ first and go back to choose @.
+The condition @ excludes @. That's why moving the filled dot in Section 2 had no effect on the limit.
+7.2　A complete proof for the square function
+Our goal is to prove @@@ using the definition. Work backwards on scrap paper, then write the proof forwards.
+@Rough working@ We want @@@. Factor the difference of squares.
+We can control the first factor. The second also contains @. How can we give it a fixed upper bound? Start by requiring @. Then @, so @@@. This gives @@@. Now we only need @@@.
+Both requirements must hold at once. Choosing the smaller bound achieves this. For example, given @, we can take @. If we're given @, we still choose just @ so that the bound we used remains valid.
+@Formal proof@ Given any @, choose
+Suppose @@@ holds for an arbitrary input @. Since @, we have @ and hence @. Therefore
+By definition, @@@. This completes the proof. Many values of @ meet the requirement. Finding one that works is enough.
+8　A checklist for your reasoning
+Claim in your working
+What to check
+“The function is undefined here, so the limit can't exist.”
+Cover the point and compare the values approaching from either side.
+“Substitution gives @, so the answer is 0.”
+Try factorising or multiplying by the conjugate, then examine what remains.
+“Ten sample points gave similar results, so I've proved it.”
+Can you give an equality or bounds that cover all nearby inputs?
+“The endpoint values have opposite signs, so there's exactly one solution.”
+Check continuity on the entire closed interval first. Uniqueness needs a separate argument, such as strict monotonicity.
+“I tried one @, so I've verified the definition.”
+Start with an arbitrary positive @, then choose @ and verify your choice.
+Cover the opening calculation. Explain why we first require the time difference to be non-zero when finding velocity and then let it approach zero. The next chapter applies this method at any instant.
+9　Five exercises to do on your own
+Start a fresh page and show your working. Each question is worth 4 marks, for a total of 20. Only the marking guide is provided below.
+Question 1 · Check a sensor display
+A sensor takes input @ and displays the reading
+As @, find the left-hand and right-hand limits separately and decide whether the two-sided limit exists. Find all values of @ that make the reading continuous at 3 and mark the endpoints on a graph. If the formula on the right changes to @, can you still achieve continuity by changing only @?
+Question 2 · Simplify two indeterminate forms
+Find each limit below. State which values of @ make each algebraic step valid. Choose one problem and check it numerically with one value on each side.
+Question 3 · Choose appropriate bounds and signs
+Find @@@. Give upper and lower bounds that work for both positive and negative inputs. Then find @@@ and explain how you handle the sign of @ when taking the square root.
+Question 4 · Write an argument in English for a classmate
+Give your argument in two to four English sentences, then perform two rounds of bisection. Record the midpoint, function value and interval you keep at each round. Explain whether the existence theorem you used can establish uniqueness on its own.
+Question 5 · Prove a limit from the definition
+Use the @ and @ definition to prove @@@. Explain your choice of @, then write a separate, complete proof working forwards. Direct substitution alone won't meet the requirements.
+Self-assessment and further practice
+Question
+Allocation of 4 marks
+Sections to revisit
+One-sided and two-sided limits 1, continuity condition 1, graph 1, revised case 1
+Sections 2 and 6
+Limits 1 each, valid algebraic steps 1, numerical check 1
+Section 3
+Bounds valid on both sides and reasoning 2, sign under the root and limit 2
+Sections 4 and 5
+Theorem conditions and English conclusion 2, interval updates 1, uniqueness explanation 1
+Section 6
+Order of quantifiers 1, error estimate 1, choice of tolerance 1, complete verification 1
+Section 7
+@← Chapter 14 · Functions and trigonometry@ · @Study home@ · @Week 9 plan@ · @Chapter 16 · Derivatives →@

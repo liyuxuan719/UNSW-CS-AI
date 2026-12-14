@@ -1,0 +1,156 @@
+@← Chapter 27 · Searching and sorting@ · @Study home@ · @Week 14 plan@ · @Project source code@ · @Chapter 29 · Search and algorithms →@
+Chapter 28　Stacks, queues, trees and hash tables — Which item comes out first?
+The library has just received three reserved books, A, B and C. You log them on the computer in order of arrival and stack them on the desk in the same order. The screen tells you to process A first, but the only book you can pick up directly is C. Both arrangements hold the same three books. What’s the difference?
+Get four sticky notes ready. Stack them, line them up, draw a tree using their numbers, then give each note a slot. Ask two questions about each arrangement. Which operation can you guarantee will be easy? If the requirements change, which operation will slow down?
+@Week 14 plan@ On Wednesday, work through the traces on paper and the C experiment in Sections 1–4. On Thursday, study Sections 5–7. On Friday, return to @Chapter 27@ to finish the sorted search project, then compare implementations in Section 8. On Sunday, redraw two trees built in different insertion orders. These topics prepare you for @COMP2521 Data Structures and Algorithms@. The examples and exercises are original.
+1 · Agree on the rules before choosing a container
+A stack follows last in, first out (LIFO). Putting a book on top is a push. Taking one off the top is a pop. Looking at the top book without removing it is a peek.
+A queue follows first in, first out (FIFO). A new arrival joins at the back, an operation called enqueue. The next person leaves from the front, an operation called dequeue.
+Simulate the same operations on two sheets of paper. In both cases, @write the next item to come out on the far left@. A dash in the table means nothing was removed.
+Action
+Queue remaining
+Removed from queue
+Stack remaining
+Removed from stack
+A arrives
+B arrives
+C arrives
+Remove one
+D arrives
+Remove one
+The two containers release different items, but their sizes always match. The project later in this chapter uses that fact to share one length between them. If an operation could affect only one container, each would need its own length.
+Why use a stack for undo?
+You turn a heading blue, make it bold, then increase its font size. Pressing undo once should restore the font size first. The editor can push the previous state onto a stack before each change. Undo pops the most recent record. To support redo, use another stack to hold the actions you’ve undone. If you type new content after undoing an action, you’ll need to decide whether the old redo records still apply.
+Recall recursion from the previous chapter. The outer function waits for the inner function it called to return. The last active call to start is the first to finish. When you draw a call stack, record each call’s own parameters and where it should resume after the next call returns.
+Specifying which operations are allowed and what each returns defines the contract for an abstract data type (ADT). You can implement a stack with an array or a linked list. Give several implementations the same contract, then test them with the same sequence of operations.
+2 · A stack in an array — start with the length
+Prepare an array with capacity 4. Let @ be the number of items it holds. The valid items occupy consecutive slots starting at index 0.
+With a length of 2, the next write goes to index 2 and the top item is at index 1. Check @ before writing and @ before popping. Popping an empty stack is underflow. Trying to add an item to a full fixed-capacity stack is overflow. In either case, this chapter’s program reports the state and leaves the data unchanged.
+You might want to clear slot 2 after popping C. For the single characters in this example, shortening the valid length is enough. If an element is a pointer to dynamically allocated memory you manage, think about ownership. Does the caller take over after a pop, or does the container free the memory? Simply shortening the length could lose the last usable pointer.
+An off-by-one mistake
+If you decrease the length first and then use @, popping a stack that had one item gives index @. Try the same code on an empty stack, a stack with one item and a stack that’s exactly full. These cases are more likely to reveal errors than testing only a half-full stack.
+3 · Join the ends of a queue
+If the front of the queue always sits at index 0, removing the first item from an array of length @ means moving the remaining @ items to the left. Emptying the whole queue one item at a time takes the following number of moves.
+To avoid all those moves, call the index of the first item @ and advance it each time you remove an item. After the end of the array, wrap round to index 0. This gives a circular queue.
+Let the capacity be @. Suppose the front is at @ and the queue has @ items. Starting from the front, zero steps takes you to the first item, one step to the second and @ steps to the next write position. Wrapping any extra steps around the array gives three calculations.
+The actual index of position @ in the queue is @, where @ and we count from 0.
+If the queue has room, the next write index is @.
+If the queue has an item, removing it moves the front to @ and reduces the length by one.
+Here we use C’s @ operator for modulo. All the indices and lengths in these calculations are non-negative.
+Draw a wrap-around
+The capacity is 4. Cover the last column with your finger and work through the rows.
+Operations so far
+Array indices 0, 1, 2, 3
+Contents read from the front
+Enqueue A B C D
+Remove A
+Add E
+Remove B and C
+Add F
+In the second row, A is still in the array but has left the queue. Before adding E in the third row, calculate @@@. That lets you overwrite A. In the last row, start at index 3, read 0 and 1 next and stop before 2.
+@Why is it easy to confuse full and empty?@ In an empty queue, the calculated write position equals the front. In a full queue, the formula wraps all the way round to the front too. Writing there would overwrite the first waiting item. We keep track of @ and check whether it’s zero or equal to the capacity before deciding what to do.
+4 · Wednesday lab · The same arrivals in two processing orders
+Look for three verbs first. ‘Process’ means follow the rules. ‘Reject’ means leave both containers unchanged when an arrival is refused. ‘Query’ means inspect only. To check the last rule, send two identical queries in a row.
+Input and output
+The program maintains two independent versions of the same registration process, each with capacity 4. Run it in a standard ASCII environment.
+Character
+Meaning
+What you’ll see
+@ to @
+Add the item to both versions. Repeated names are allowed
+No output on success. Print @ if full
+Remove one item from each
+Print the queue item first, then the stack item. If empty, print only @
+Print the remaining items in both
+One line each, in the order the items will come out
+Whitespace
+Skip
+No change in state
+Any other character
+Stop
+Print @ and exit with status 1
+Reaching the end of input normally gives exit status 0. On a read error, print @ and exit with status 1. Keep all earlier output. Save the code below as @structures.c@.
+Change to the @ directory before running the commands.
+The first time E arrives, there’s no room. The next @ frees one slot in each version. When E arrives again, the queue writes E back into slot 0 and the stack writes E into slot 3. The same new character now has different indices in the two arrays.
+Pause at three points while reading the code
+The declaration @ initialises both integers and both arrays to zero. The functions @ and @ receive its address, so changes to the fields persist.
+The function @ takes a pointer to a const-qualified object, so it can’t use that pointer to change the record. The loop that reads the stack backwards uses a signed @. On an empty stack it starts at @, so the condition fails immediately. If you simply switch to an unsigned type, decrementing zero wraps around to a very large number.
+Store the result of @ in an @. Check for @ before passing a valid character to @. Storing the return value in a @ can lose the information needed to tell the end of input from a real byte.
+If capacity can vary, enqueue, dequeue, push and pop each take a constant number of index operations. A query must print all @ items, so its time grows linearly with @. If the capacity is fixed at 4, even a query has a fixed upper bound on its work. When discussing complexity, say which quantity is growing.
+5 · What if I want a particular ID?
+Now you need to find a book by its key. Draw the book IDs in the nodes of a binary search tree (BST). Each node has at most two children. We’ll assume all keys are distinct and inserting a duplicate leaves the tree unchanged. At each node, @every@ key in its left subtree is smaller than its key and @every@ key in its right subtree is larger.
+Insert 8, 3, 10, 1, 6, 14, 4, 7 and 13 in order. The first item becomes the root. For each later item, start comparing at the root. Go left for a smaller key and right for a larger one. Put the item in the first empty position you reach.
+To find 6, start at 8 and go left. At 3, go right. You reach 6 and the search succeeds. To find 5, follow 8, 3, 6, 4 to the empty position on the right of 4. That tells you 5 is absent. You can’t have missed it because every subtree you discarded contained only keys on the wrong side of the comparison for 5.
+Try changing the node with key 7 to 9. It’s larger than its parent 6, but it sits in the left subtree of 8, violating the upper bound set by an ancestor. Checking each parent and child pair alone won’t validate the whole tree.
+Connect recursion with searching ordered data
+Recursively traversing the left subtree, visiting the current node, then recursively traversing the right subtree is called in-order traversal. An empty subtree needs no action. For the tree above, the output order is
+Why is the output in ascending order? Assume both smaller subtrees produce ascending sequences. Every key on the left is smaller than the root key, and every key on the right is larger. Joining the three parts keeps them in ascending order. This clearly holds for an empty tree and a single node. It’s another use of induction from @Chapter 23@.
+Which link changes when you delete a node?
+Start each of the three cases below from the original diagram. As you draw the arrows, remember that something must also store the root pointer.
+Node to delete
+Case
+Link to change
+No children, so it’s a leaf
+Set the left pointer of 3 to null
+One child, 13
+Make the right pointer of 10 point directly to 13
+Two children
+Find 4, the smallest key in the right subtree. Replace the node’s record with it, then remove 4 from its old position
+The third case needs a closer look. The smallest existing key greater than 3 is 4, its in-order successor. It’s greater than 1 in the original left subtree and smaller than 6 and 7 in the right subtree after deletion. To find the successor, go right once, then left until there’s no left child. The successor can therefore have only a right child, if any, so removing it reduces to one of the first two cases.
+If a key has a book title and stock count attached, move the whole record with it. If each node was allocated separately with @, reconnect the links before freeing the node you actually removed. Deleting the root may return a new root, which the caller must save. A shallow copy of a record that owns pointers could lead to freeing the same memory twice. One solution is to move the node itself.
+Draw two trees with the same keys
+Define the height @ as the number of edges from the root to the deepest leaf. Inserting 4, 2, 6, 1, 3, 5, 7 gives a tree of height 2. Inserting 1, 2, 3, 4, 5, 6, 7 gives a long chain of height 6. Finding the largest key takes 3 and 7 node visits respectively.
+In an ordinary BST, the worst-case time for one search, insertion or deletion grows in proportion to @. If the tree stays balanced, this can be @. If it degenerates into a chain, the worst case for one operation is @. Even sorted data can be slow to insert into an ordinary BST. Inserting @ distinct keys in ascending order takes about @@@ comparisons.
+6 · Turn an ID directly into a candidate slot
+A hash table uses a hash function to map a key to a position, then checks whether the keys really match. For this example, use non-negative integer keys, a table with 5 buckets and the following simple demonstration function.
+Insert 12, 7, 19 and 22 in order. The keys 12, 7 and 22 all map to bucket 2. This is a collision. The bucket number alone can’t distinguish these three books.
+Method 1 · Attach a list to each bucket
+Link the items in each bucket in order of arrival using a linked list. This is called separate chaining.
+To find 22, you compare three keys in bucket 2. Searching for 17 also takes you through all three items. Only when you reach a null pointer do you know 17 is missing. To delete 7, link 12 directly to 22. It’s the same operation as removing a node from the middle of a linked list in @Chapter 11@.
+Method 2 · Keep probing when a slot is occupied
+Start with an empty table again and insert the same keys using linear probing. On a collision, try the next slot, wrapping around to index 0 after the end. Each slot holds at most one record.
+Key to insert
+Indices visited
+Result
+Place in slot 2
+Place in slot 3
+Place in slot 4
+Place in slot 0
+What happens if you delete 7 from slot 3 and mark it ‘never used’? A search for 22 starts at slot 2. The next slot looks unused, so the search wrongly concludes that 22 is missing. One solution is a special ‘deleted’ marker called a tombstone. Search past tombstones until you find the target, reach a never-used slot or complete a full circuit. For insertion, remember the first deleted slot and keep looking for a matching key to avoid inserting a duplicate.
+Set an upper limit on the number of probes too. If every slot has been used, waiting for a never-used slot could keep the search going forever.
+If lookup is fast on average, why might it still scan a whole chain?
+With @ keys and @ buckets, the load factor is @. Assuming roughly uniform hashing, the expected work for a lookup with separate chaining is @. If capacity grows with the data to keep @ bounded and both hashing and comparing keys take constant time, we usually say the expected time is @.
+Try replacing all the keys with multiples of 5. Our hash function sends every item to bucket 0, so a worst-case search still takes @. Linear probing can also produce long runs of occupied slots. Increasing the capacity may change the hash results, so you need to place the records again using the new capacity.
+7 · Choose a structure based on the operations you need
+Main requirement
+Consider
+A cost to keep in mind
+Undo the latest action
+Stack
+Reaching an old record at the bottom may mean going through every item
+Serve in arrival order
+Circular queue
+You need a rule for handling a full queue
+Repeated exact lookups in fixed, sorted data
+Sorted array and binary search
+Inserting in order may require moving many items
+Print a range of book IDs in order
+Balanced search tree
+Maintaining balance has a cost, and printing the results takes time too
+Frequent stock checks by complete book ID
+Hash table
+You need a collision strategy. Bucket order can’t guarantee book ID order
+When reading a question, highlight three things. Does the data need a particular order? Which operation is most frequent? Must you guarantee worst-case time or can you discuss expected time? The same 1,000 books may need a completely different arrangement when the requirements change.
+8 · Compare these structures with the search in Chapter 27
+On Friday, choose 7 distinct keys in ascending order for the sorted search project. Draw the indices visited during a binary search, then insert the keys into an empty BST in the same order. Both structures compare values at each step. Why can the number of visits differ so much?
+Binary search chooses the middle element of the current interval, controlling the size of what remains. An ordinary BST can rule out one side without guaranteeing equally sized sides. If the data rarely changes, start building the tree at the midpoint of the sorted array and process the two subintervals recursively. This keeps the initial height under control, though arbitrary later insertions can still unbalance the tree.
+On Saturday, check the sorted search contract with six cases. Try an empty array, a match in a one-element array, a target below the minimum, one above the maximum, a gap between two valid keys and duplicate values. For duplicates, check whether the question wants any matching position, the first occurrence or a particular insertion position.
+9 · Five individual exercises
+Each question is worth 4 marks, for a total of 20. Keep the tables or diagrams each question asks for. Answers are omitted.
+@Draw both versions.@ With capacity 4 and input @, write down every line of output. At each @, list @, @ and the indices the queue currently occupies. Explain whether the last item was added successfully.
+@Change the interface.@ In a copy of @, add @ to inspect the next item to come out of each container without removing it. Choose the output for an empty container. Give at least four tests, including one with wrap-around and one with two consecutive peeks followed by a removal.
+@Delete from a tree.@ Insert 12, 7, 17, 4, 9, 15, 19, 16 in order. Then delete 4, 15 and 12 in succession. After each deletion, draw the updated tree and give its in-order traversal. Use the in-order successor for nodes with two children. Finally, explain in English why deletion preserves the BST property.
+@Collisions and deletion.@ Use @ and linear probing to insert 13, 20, 27, 14, 21. Draw the slots after each step. Delete 20, then trace a search for 27. Explain when an unsuccessful search should stop.
+@Choose and justify a structure.@ A library needs to send notifications in reservation order, look up exact book IDs and print ranges of book IDs. Pick a structure for each task and give the complexity of the key operation and the conditions it depends on. Give an insertion order of eight items that degenerates an ordinary BST into a chain. Draw the tree and count the comparisons needed to find the deepest node.
+@Suggested marking@ For each question, give 2 marks for showing the process, 1 for the result or implementation and 1 for boundary cases, conditions or reasoning. On Sunday, rearrange the degenerate tree into a shallower tree and compare the same query again. Keep your circular queue diagram. In the next chapter, places waiting to be explored will leave the queue in order.
+@← Chapter 27 · Searching and sorting@ · @Study home@ · @Week 14 plan@ · @Project source code@ · @Chapter 29 · Search and algorithms →@

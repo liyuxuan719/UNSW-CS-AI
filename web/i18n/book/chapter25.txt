@@ -1,0 +1,144 @@
+@← Chapter 24 · Number theory and combinatorics@ · @Study home@ · @Week 12 plan@ · @Project source code@ · @Chapter 26 · Computer systems →@
+Chapter 25　Graph theory — Which road closure would cut off the sports field?
+You get off the bus and head to the sports field to meet your classmates. The map shows two rows of buildings with a few paths between them. If a maintenance crew closes one path today, which closure should you watch out for? If all paths are open, how many routes take you there in the fewest steps?
+A is the bus stop, B the library, C the lecture theatre, D the canteen, E the square, F the lab building and G the sports field. Each horizontal or vertical line joins two neighbouring places and represents a two-way path. The map is fictional and the lengths of the lines do not represent actual distances.
+@Week 12 plan@ On Thursday, draw the graph, count degrees and check paths. On Friday, turn the map into a matrix and check it with a @C program@. On Saturday, try the individual exercises and check the sum of the degrees and the shortest distance. On Sunday, list all the shortest routes and compare your result with the counting methods in Chapter 24. You can work through the whole chapter on paper first.
+1 · Split the information on the map into two groups
+You can describe a graph using two sets. A vertex (plural vertices) is an object of interest. An edge records a direct connection between two objects. Write @ for the set of vertices and @ for the set of edges. The graph is then @.
+To avoid confusing the name of the graph with the sports field G, we’ll call the whole campus graph @ and write its edge set as @. A label such as @ stands for the unordered pair @.
+Working from left to right, copy the two rows of horizontal paths first, then the three vertical ones. The order of a set’s elements doesn’t matter. We treat @ and @ as the same path and record it once. The expression @ means there are seven vertices and @ means there are eight edges.
+@Try it yourself@ Move B to the left of D on paper, keeping the same endpoints for each edge. Some lines may cross. Unless you add a vertex at a crossing, you can’t change paths there. A footbridge and a path below it can cross on a map, but you still have to walk to the stairs to get onto the bridge.
+First, specify the kind of graph you’re using
+Situation
+What the graph needs to show
+Model
+You only care whether two places are directly connected in both directions
+Record each connected pair once and omit connections from a place to itself
+Simple undirected graph
+One path only allows travel from A to B
+Starting at A may give a different result from starting at B
+Directed graph
+You want the route with the shortest total travel time
+Record a travel time for each edge
+Weighted graph
+Two separate paths between the same places need independent maintenance plans
+Two edges share the same pair of endpoints
+Multigraph allowing parallel edges
+You can combine these models. A campus bus might run in one direction, for instance, and you might need to record travel times in minutes. This chapter covers finite simple undirected graphs. There are no loops from a vertex to itself, each pair of vertices has at most one edge and each edge takes one step to traverse.
+2 · The handshaking lemma — counting the same things two ways
+If @ is an edge, A and B are adjacent, which makes them neighbours. The degree of a vertex is the number of edges that meet it. In a simple undirected graph, you can find the degree by counting neighbours.
+Place
+Neighbours
+Degree
+Adding up all the degrees gives @@@. There are only 8 paths. Where did the other 8 counts come from?
+Imagine seven students, one at each place, putting a sticky note on their end of every path that meets there. A and B each put a note on @. Each edge contributes exactly two notes, so counting by edge gives @ notes. Collecting the notes by place gives the sum of all the vertex degrees. Both counts cover the same notes.
+This is the handshaking lemma. The text below @ tells you where to take @ from. Take one vertex at a time, calculate @ and add the results. This argument is called double counting.
+Rule out some answers without drawing a graph
+The right-hand side is always even. Adding an even number leaves the parity of the sum unchanged. Adding an odd number changes it each time. For the final sum to be even, there must be an even number of vertices with odd degree. The campus graph has four of them, B, E, F and G.
+If a graph with five vertices has a degree list of @, the sum is 11, so you know the record is wrong. An even sum passes just one check. For example, @ sums to 8, but in a simple graph with four vertices, both vertices of degree 3 must connect to every other vertex. Each of the remaining two vertices would then have at least two neighbours, which rules out degree 1.
+@A common counting mistake@ Label the sum of degrees and the number of edges separately in your answer. If the sum of degrees is 16, you can work out that there are eight edges. When you count the neighbours of a single place in an adjacency list, there’s no need to divide by 2.
+3 · Can you travel along the same path twice?
+When you read a route written as a sequence of letters, first check that each consecutive pair has a direct connection. A, C and F are all places, but @ is missing from the edge set, so you can’t even take the first step of A → C → F.
+Once you know each step is possible, check what can repeat. This chapter uses the terms in the table below. Other textbooks may add a qualifier such as ‘simple’ to ‘path’, so check the rules on repetition when reading a question.
+Term
+Key feature
+What may repeat?
+Any sequence of valid steps
+Both vertices and edges may repeat
+Uses each edge at most once
+Vertices may repeat, but edges may not
+Visits each vertex at most once
+No vertex may repeat
+Returns to the start
+Only the first and last vertices coincide. No edge may repeat. In the graphs in this chapter, a cycle has at least three edges.
+Let’s look at each case on the same map.
+@A → B → A → D@ is a walk. The first two steps traverse the same undirected edge in both directions, so it doesn’t qualify as a trail.
+@A → B → E → F → C → B@ is a trail. The five edges in order are @@@. No edge repeats, but B appears twice, so this isn’t a path.
+@A → D → E → F → G@ is a path. It visits five vertices and traverses four edges, so its length is 4.
+@A → B → E → D → A@ is a cycle of length 4. Count the final step back to the start in the length.
+@Zero steps can be useful too.@ You can get from A to A by staying where you are, giving a length of 0. Initialising the distance from a vertex to itself to zero saves a special case in the algorithm we’ll use later to explore the graph in layers.
+Why can we rule out repeated vertices when looking for a shortest route?
+If a walk visits B twice, you can remove the whole detour between the two visits. The next step still starts at B, so the route still works. Each edge you remove counts as a step, making the total length strictly smaller. In the graphs in this chapter, a shortest walk can never include such a detour.
+You can write your reasoning like this. ‘If a walk visits a vertex twice, removing the part between the two visits gives a shorter walk with the same endpoints.’ The key phrases are ‘shorter’ (the length strictly decreases) and ‘same endpoints’ (the start and finish stay the same).
+4 · Connectivity, bridges and trees — which edges can we spare?
+A graph is connected if there’s a path between every pair of vertices. You can split a disconnected graph into connected components. From any vertex in a component, you can reach every other vertex in that component and none outside it. A single vertex can form a component.
+Try two independent experiments on the original map. Start with all eight edges each time.
+Close @. You can still take B → A → D → E. Any route that needed @ can use this detour. The graph stays connected.
+Close @. G loses its only edge and becomes an isolated vertex of degree 0. The remaining six vertices stay connected. There are now two connected components, one containing A to F and one containing only G.
+An edge like @ is a bridge if removing it increases the number of connected components. This is the only bridge on the map. Every other edge belongs to at least one of the two square cycles on the left and right. If you remove an edge on a cycle, you can still go round the other side.
+Why does a tree have exactly one fewer edge than vertices?
+A tree is a connected undirected graph with no cycles. Remove @ and @ together from the original graph, keeping the following edges.
+From A, follow @ to B. From B you can reach C and E, from E you can reach D and F, and from F you can reach G. All seven places are reachable. Each edge you add introduces one new vertex, so no cycle can form. A tree that includes every vertex of the original graph is called a spanning tree.
+Here’s a proof for any non-empty tree. Suppose it has @ vertices. Lay out all the vertices without any edges. There are now @ connected components. Put the tree’s edges back one by one. If the endpoints of an edge were already connected, the existing path and this edge would form a cycle, contradicting the definition of a tree. Each step therefore merges exactly two distinct components, reducing the count by 1. We finish with one component, having added @ edges.
+Counting @ edges alone is insufficient. Draw a triangle on three vertices and place an isolated vertex beside it. This graph has four vertices and three edges, yet it contains a cycle and is disconnected. When deciding whether a graph is a tree, always state which conditions you checked.
+5 · Record the map in an adjacency matrix
+Write A, B, C, D, E, F, G down your page as row labels, then use the same order for the column labels. If place @ and place @ have a direct connection, put 1 in row @, column @. Otherwise, put 0. This square table is the adjacency matrix, denoted by @.
+Start with row A. The two 1s are in columns B and D, so you can reach B or D from A in one step. The zero in column F only tells you that you can’t reach F in one step. You’ll need to keep looking to see if you can get there in several steps.
+Three properties you can check in a program
+Every entry is 0 or 1. The model records whether a connection exists.
+Every entry on the main diagonal is 0. The campus graph has no loops.
+@. Every path works in both directions, so the matrix is symmetric about its main diagonal.
+The sum of a row equals the degree of that vertex. The total number of 1s in the matrix equals the sum of the degrees. Count only the 1s above the main diagonal, where the row number is smaller than the column number, and you count each undirected edge exactly once.
+Revisit matrix multiplication from Chapter 18
+How many ways can you start at A and finish at E in exactly two steps? Choose an intermediate vertex @. The first step from A to @ and the second step from @ to E must both be possible for the product @ to equal 1. Taking the dot product of row A and column E gives the following result.
+The two 1s come from B and D, corresponding to A → B → E and A → D → E. Matrix multiplication also counts walks that revisit vertices. For example, @ counts both A → B → A and A → D → A. Use this method for the number of walks of exactly two steps. Finding the shortest distance takes a separate check.
+6 · Friday lab — check your counts independently in C
+On paper, record the number of edges, the degree of each vertex and whether A and B, and A and F, are adjacent. Then run @campus.c@ and compare its results with yours. The program uses a fixed map and takes no keyboard input.
+The @ declaration numbers A to G from 0 to 6. The last name, N, automatically gets 7, the number of vertices. The expression @ is equivalent to @. The program uses @ to turn an index back into a letter for output. The symmetry check reads two rows, so we initialise the entire matrix.
+Run the following commands in this chapter’s directory.
+You should see six lines of output.
+Trace one row by hand to understand the two counters
+When the program processes row E, @ is 4. The columns containing 1 are B, D and F, with indices 1, 3 and 5. The value of @ becomes 3. Only F has a column index greater than 4, so @ increases by just 1 in this row. The program already counted the other two edges in rows B and D.
+The output code uses the conditional expression @. If the condition is true, it selects the first string. Otherwise, it selects the second. The function @ adds a newline after the string it prints.
+Introduce two different errors
+Make a copy of the file and work on the copy. Recompile after each change.
+Change only row A, column B to 0. Row B, column A still contains 1, breaking symmetry. The program reports @ and immediately exits with status code 1.
+Keep that change and set row B, column A to 0 as well. The matrix is now symmetric, the degree sum is 14, there are 7 edges and the handshaking lemma still holds. But A and B are no longer adjacent, so the program prints @ and exits with status code 1.
+Another kind of error is easy to miss. Restore the original matrix, then change just row B, column E and row E, column B to 0. The program still passes its current checks. It checks the graph’s structure and two specific pairs of places, so it can’t tell whether you copied every path correctly. This is where @the eight edges you recorded independently on paper@ come in handy. Check them one by one, then make sure there are no extra paths.
+7 · Starting from A, how can you prove there’s no shorter route?
+Circle three requirements first. ‘Distance’ asks for a number, ‘all shortest paths’ asks for a complete list of routes, and ‘justify’ asks you to rule out shorter routes. Giving one four-step route only shows that at most four steps are needed.
+In an unweighted graph, the distance between two vertices is the minimum length of a path between them. Label A with 0. In each round, start only from the previous layer, find its unlabelled neighbours and label them with the next layer number. If two places reach the same new place in one round, record both predecessors but label the new place only once.
+Layer
+Places in this layer
+How to get here from the previous layer
+Starting point
+Both from A
+C from B, E from B or D
+From C or E
+From F
+Exploring a graph layer by layer is called breadth-first search (BFS). We can use induction from Chapter 23 to explain why it works.
+At the end of round 0, A is the only place reachable in zero steps, so we’ve labelled every such place.
+Suppose that at the end of round @, we’ve labelled every place reachable in at most @ steps. Each label equals the shortest distance from A and is at most @. Take a shortest path to a place whose minimum distance is @ steps. The second-last place must have a shortest distance of @. Otherwise, a shorter route to it followed by the last edge would shorten the whole path. Round @ will therefore discover the new place.
+Conversely, every place discovered in this round is one step from layer @ and was missing from all earlier rounds. Its shortest distance is therefore exactly @.
+G is still missing at the end of layer 3 and first appears in layer 4, so the distance is 4. To recover all the shortest routes, work backwards from G using the predecessors in each layer. G must come from F, and F can come from C or E. There’s one way to trace back through C and two through E.
+Check by counting again. There’s 1 shortest route to C and there are 2 to E. Group the shortest routes to F by their last step. The two groups don’t overlap, giving @ routes. There’s only 1 choice for the last step from F to G, so there are 3 routes in total.
+If you close @, no new places appear after layer 3. G is then unreachable from A. Record ‘unreachable’ or use infinity for the distance. Zero already means the distance from the start to itself.
+@When this method applies@ If paths take different amounts of time, the route with the fewest steps may take longer. A direct trip might take 10 minutes, while two separate steps take 2 minutes each. Ordinary BFS still discovers the direct edge first. As you study more graph search algorithms, first identify what the question asks you to minimise.
+8 · Weekend check · Five individual exercises
+Each question is worth 4 marks, for a total of 20. Close the example program and keep your own sketches and reasoning. Use pen and paper for Questions 1–4. You can use a computer for Question 5. Work through each question independently. Answers are omitted.
+Question 1 · Check a degree list
+Someone claims a simple undirected graph with six vertices has degrees @. Use the handshaking lemma to find how many edges it would have if it existed. Then construct an edge set that meets the requirements or prove that none exists. Explain how you checked your answer. A degree sum alone is insufficient.
+Question 2 · Which routes work?
+Return to the original campus graph and check the three routes in order. For each, say whether it is a walk, a trail, a path or a cycle. More than one description may apply. If a route fails to be a walk, identify the first impossible step. Give the length of each valid route.
+Question 3 · Add an edge, then close paths
+Add a new path between D and G in the original graph. Draw the new graph, list all its bridges and explain your reasoning. Then remove only @ and @ from this new graph. List the resulting connected components and decide whether the remaining graph is a tree. Explain your decision in one sentence in English.
+Question 4 · Layers and counting
+Start at D in the original graph. Draw the vertices first reached in each layer and all their predecessors in the previous layer. Find the distance from D to C and list all the shortest paths. Then close @ and calculate the new distance and number of shortest paths. Explain the principle that guarantees you haven’t missed a shorter route.
+Question 5 · Check someone else’s map
+Design a connected simple undirected graph with five vertices and five edges. Draw it, list the edge set, write down its adjacency matrix and predict each vertex’s degree. Edit a copy of @, keeping the letters A to E. Adjust the enumeration, matrix, labels and two adjacency checks. Choose one adjacent pair and one non-adjacent pair for the checks. Run the correct version first, then change just one off-diagonal entry so the program detects an error. Submit both outputs and explain why they differ.
+Self-assessment and review
+Question
+How the 4 marks are awarded
+Review
+Edge count 1, construction or proof of impossibility 2, verification 1
+Section 2
+Classification and first impossible step 2, lengths 1, explanation of repetition rules 1
+Section 3
+Bridges and reasons 1, components 1, tree decision 1, explanation in English 1
+Section 4
+Layers and predecessors 1, original routes 1, results after closure 1, proof of shortest distance 1
+Section 7
+Graph and matrix 1, predictions 1, successful checks 1, error test and explanation 1
+Sections 5 and 6
+On Sunday, get out your layer table from Question 4. First count routes by listing them. Then count by adding the route counts for the predecessors in the previous layer. If the results differ, start at the first layer where they disagree and look for an edge you missed or counted twice. Keep the table as test data for the search programs you’ll write later.
+@← Chapter 24 · Number theory and combinatorics@ · @Study home@ · @Week 12 plan@ · @Project source code@ · @Chapter 26 · Computer systems →@

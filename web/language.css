@@ -1,0 +1,218 @@
+/* The native selector is the full hit target on touch screens. */
+.languagePicker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--deep);
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  flex: none;
+}
+.languagePicker select {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.languagePicker:hover,
+.languagePicker:focus-within {
+  border-color: var(--accent);
+  background: var(--mint);
+}
+.languagePicker:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#crumb {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html:lang(en) .intro h1 {
+  font-size: clamp(27px, 2.55vw, 41px);
+  letter-spacing: -0.036em;
+  line-height: 1.2;
+}
+html:lang(en) .intro p {
+  line-height: 1.55;
+}
+html:lang(en) .brand small {
+  letter-spacing: 0.5px;
+}
+html:lang(en) #side nav a {
+  padding-inline: 12px;
+  gap: 10px;
+  font-size: 14px;
+}
+html:lang(en) #side nav a svg {
+  flex: none;
+}
+html:lang(en)
+  main
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    .btn,
+    .rowLabel,
+    .option,
+    .feedback,
+    .mo-caption,
+    .btitle,
+    .judgeCard,
+    .judgeLink,
+    summary
+  ) {
+  overflow-wrap: anywhere;
+}
+html:lang(en) .sect {
+  flex-wrap: wrap;
+}
+html:lang(en) .sect a {
+  line-height: 1.4;
+}
+html:lang(en) .divide,
+html:lang(en) .chapterActions {
+  flex-wrap: wrap;
+}
+html:lang(en) .goalRow small {
+  white-space: nowrap;
+}
+html:lang(en) .prose p {
+  line-height: 1.78;
+}
+html:lang(en) .axisList {
+  gap: 5px 12px;
+}
+html:lang(en) .v2-heading {
+  flex-wrap: wrap;
+}
+html:lang(en) .mo-tabs a {
+  font-size: 13px;
+}
+html:lang(en) #calendarBox .v2-heading button {
+  padding-inline: 7px;
+}
+html:lang(en) .group .range {
+  white-space: nowrap;
+}
+html:lang(en) .bmeta {
+  letter-spacing: 0;
+}
+html:lang(en) .metrics small {
+  line-height: 1.4;
+}
+@media (max-width: 1130px) {
+  header {
+    gap: 9px;
+  }
+  #searchOpen {
+    width: 230px;
+  }
+  #homecrumb {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  #searchOpen {
+    width: 38px;
+  }
+  .languagePicker {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  html:lang(en) .intro h1 {
+    font-size: clamp(22px, 5.4vw, 27px);
+  }
+  html:lang(en) .v2-pad summary {
+    margin-right: 100px;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    padding-inline: 12px;
+    gap: 7px;
+  }
+  #crumb {
+    font-size: 14px;
+    display: block;
+  }
+  .languagePicker {
+    font-size: 12px;
+    gap: 4px;
+  }
+  html:lang(en) .hero .btn {
+    padding-inline: 9px;
+  }
+  html:lang(en) .hero .subtle {
+    padding-inline: 3px;
+  }
+  html:lang(en) .goalRow {
+    gap: 8px;
+  }
+  html:lang(en) .bcard {
+    font-size: 14px;
+  }
+  html:lang(en) .axisList span {
+    display: grid;
+  }
+}
+@media (max-width: 359px) {
+  .languagePicker > svg:first-child {
+    display: none;
+  }
+  html:lang(en) #side nav a {
+    font-size: 13px;
+  }
+  html:lang(en) .hero .btn,
+  html:lang(en) .hero .subtle {
+    font-size: 12px;
+  }
+}
+
+html:lang(en) .chapterActions {
+  gap: 5px 14px;
+}
+html:lang(en) .chapterActions > * {
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+html:lang(en) .mo-tabs a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+  html:lang(en) .mo-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html:lang(en) .v2-pad summary {
+    margin-right: 98px;
+  }
+  html:lang(en) .v2-pad .btn {
+    padding-inline: 9px;
+  }
+}
+
+@media (max-width: 540px) {
+  html:lang(en) .mo-config label:has(select) {
+    flex: 1 1 170px;
+  }
+  html:lang(en) .mo-config select {
+    width: 100%;
+    max-width: 100%;
+  }
+  html:lang(en) .mo-config label:has(select[name='goal']) {
+    flex: 1 1 75px;
+  }
+}

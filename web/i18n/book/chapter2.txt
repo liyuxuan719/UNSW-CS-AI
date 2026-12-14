@@ -1,0 +1,155 @@
+@← Chapter 1@ · @Study home@ · @Companion code@ · @Chapter 3 →@
+Chapter 2　Reading numbers into a C program
+@This week’s project@　Build a temperature converter. Enter @ degrees Celsius and the program prints @. The same program should work for @ or @. If you enter @, it should stop the calculation and report an error.
+@Before you start@　You should be able to compile and run @ from the previous chapter in a terminal. If you still need to install a compiler, go back to @Chapter 1@. This chapter covers input and output, arithmetic expressions and simple conditions in preparation for the @COMP1511 26T3 Week 2 lab@. These are original exercises. Adjust the weekly schedule to suit your pace.
+Study sequence
+Try this as soon as you finish reading
+Day 1 · Variables
+Trace each assignment on paper, then run the program to check
+Day 2 · Types and operations
+Try three ways of dividing and identify where the fractional part disappears
+Day 3 · Formatting and input
+Try two successful inputs, one invalid input and one end-of-input case
+Day 4 · From formula to code
+Derive the formula from two known pairs of temperatures and check it against a third
+Friday to Sunday
+Rewrite the converter on your own, complete five exercises and document one debugging session
+1　How does a computer remember a number?
+In the last chapter, @ printed the same message every time. For a program to make different calculations based on what the user enters, it first needs somewhere to store that input.
+Imagine you manage a study room and have a whiteboard with a box labelled “Free seats”. When you open the room, 12 seats are free. Three people arrive and one leaves. Each time, you erase the old number and write the new one. The label stays the same.
+Create @ in your practice directory, enter the code and save it. Predict the output before you run it.
+Statement just executed
+What happens first
+Value of seats afterwards
+Give the new box an initial value
+Take the old value, 12, and subtract 3
+Take the old value, 9, and add 1
+A @variable@ has a name and a type and can hold different values as a program runs. Here, @ is the integer type and @ is the name you choose. Giving a variable a starting value when you create it is called initialisation. Updating it later with @ is called assignment.
+In maths, @ looks like a contradiction. In C, first add 1 to the old value on the right, then store the result in the variable on the left. Use @ to test whether two numbers are equal. You will practise this in Chapter 3.
+@Try it 1@　Print @ after each of the two updates and match each number to a line of code. Then change only the initial value and predict the two new lines of output.
+Will one variable change when another does?
+This prints @. The second line copies the current value, 12, into @. When you change @, the earlier copy keeps its value. If a total changes but the average stays the same, check which line calculated the average.
+Choose names like @ and @ that show the meaning and units. Avoid spaces and hyphens, and never start with a digit. Names are case-sensitive, so @ and @ are distinct. To define a value that should stay fixed, write @.
+If you declare a local variable with just @, you cannot assume it starts at 0. Initialise it straight away or make sure you successfully store a value before reading it. Reading an uninitialised variable can cause undefined behaviour.
+2　Choose the right type for your data
+A “3” might mean 3 seats, 3.0 hours or the character '3' on a keyboard. A data type determines how to interpret a value, what operations you can perform and what range and precision you can represent.
+C type
+Typical use
+Initialisation
+printf output
+scanf input
+@ Integer
+Number of people or minutes
+@ Double-precision floating point
+Height or average
+@ or @
+@ Single-precision floating point
+Lower-precision approximations
+@ One byte
+A single English letter
+Use @ for most calculations involving fractions in this chapter. Single quotes enclose a character constant such as @. Double quotes enclose a string such as @, which also has a terminating null character in memory. A Chinese character usually takes several bytes in UTF-8, so practise using @ with English letters first.
+How much memory does a number need?
+Put the following three lines inside your existing @ function, before @.
+The @ operator gives the size in bytes. Its result has type @, so print it with @. In a typical 64-bit development environment, you might see 1, 4 and 8. C guarantees that @ is 1. The other two sizes depend on the implementation. With a limited number of bits, integers have a limited range. You cannot rely on the result of signed integer arithmetic that exceeds this range.
+Recall binary numbers from Chapter 1. For example, 13 = 8 + 4 + 1, so 13 in binary is @. To the right of the binary point, the places represent halves, quarters, eighths and so on. Since 0.625 = 1/2 + 1/8, its binary form is @. Decimal 0.1, however, repeats forever in binary. A floating-point number with a fixed number of bits can only approximate it.
+A common result is @. If you later write a billing program and the rules allow you to work in whole cents, using integer cents makes it easier to check each item.
+3　Why does 7 divided by 2 sometimes equal 3?
+Predict the result for each row. The key is @the type on each side when the operation takes place@.
+Expression
+How C evaluates it
+Result
+Divide two integers and truncate the quotient towards zero
+Truncate towards zero, so a negative result moves closer to zero
+Find the remainder after integer division
+Convert 7 to floating point before dividing
+An explicit type conversion (cast) takes place before division
+The output is @. The first line completes the integer division, then converts 3 to 3.0. The second line converts the 3 already calculated inside the parentheses. Only the third line changes an operand’s type before division.
+@Choose an operator for an everyday problem@　How many whole hours are there in 137 minutes, and how many minutes are left? Group the minutes into lots of 60. Use integer division @ to count the groups and the remainder operation @ to find what is left. For hours as a decimal, use @. The input stays the same, but each question calls for a different operation.
+The operators @, @ and @ take precedence over @ and @. These binary operators group from left to right within each precedence level. When calculating an average, put the whole numerator in parentheses.
+The @ operator takes integer operands only. Before integer division or a remainder operation, check that the divisor is non-zero.
+In Python 3, @ gives 3.5 and @ rounds down to -4. With negative numbers, Python’s @ and C’s integer division can give different results.
+In C, @ means bitwise exclusive OR. For now, use @ to square a number.
+4　Display results in the required format
+The first argument to @ is the format string. Think of it as a report card with blanks that the remaining arguments fill in order.
+Output
+The specifier @ displays two decimal places. It controls how this line prints. The value stored in @ does not change to 82.38. To print a percent sign, write @ in the format string. Each format specifier that uses a value needs an argument of the matching type. Ignoring compiler warnings about formats can lead to undefined behaviour.
+@Try it 2@　Print the same variable to two decimal places, then to three. Compare the outputs and explain why you can still see the third decimal place.
+5　Read keyboard input into variables
+Save the following code as @ in your practice directory.
+If the cursor sits on a blank line, type @ and press Enter. The program is waiting for standard input (stdin). We have left out a prompt so you can compare the output character by character with an expected output file.
+Follow the value 85 line by line
+The declaration @ sets aside space for an integer. You cannot use it to calculate a mark yet.
+The call @ tries to read a decimal integer from the input and store it in @.
+The expression @ gives the contents of the box and @ gives its address. Just as a parcel needs a delivery address, the input function needs to know where to store the value. Chapter 9 explores pointers in detail.
+The variable @ holds the number of successful assignments. After you enter 85, @ is 1 and @ is 85.
+Read @ as “is not equal to”. If the number of successful assignments differs from 1, the program reports an error and returns early inside the braces. Otherwise, it continues and displays the mark.
+Run the following three commands separately. Each starts a fresh copy of the program.
+Input case
+Return value of scanf
+What happens next
+Enter @
+Read score and print the mark
+The first character is @
+Matching fails. Print an error.
+Input ends before the first conversion
+No value was read. Print an error.
+The end-of-file marker @ is a negative value. If you enter the number 0, the count of successful assignments is still 1. Pressing Enter alone usually leaves @ waiting because it skips whitespace. On Linux and macOS, press Ctrl+D on an empty line to signal the end of input.
+Read two items at once
+Entering @ should give two successful assignments. Entering @ gives only one, so you cannot use @ yet. Here, @ uses a lowercase L followed by f to read a @. For input, @ requires a @. The two pointer types are not interchangeable.
+Why does reading a character pick up a newline?
+If you type @ on the first line and press Enter, a newline may remain in the input stream. The specifier @ reads the very next character, including a space or newline. The leading space in @ skips any run of whitespace before reading a character. Leave it out if you need to read spaces themselves. Also avoid casually changing @ to @. In interactive use, the final whitespace instruction may keep the program waiting for another non-whitespace character.
+@Input limits for this chapter@　Use ordinary numbers within the range of the relevant type. A successful conversion only tells you that one value was read. For example, in @, the 85 may have been accepted by @ while the letters remain in the input stream. Strict checks for a complete line, overflow or special floating-point values require further study of line input and number conversion. In these exercises, do not rely on @ to validate arbitrary external input in full.
+6　Friday project · Convert Celsius to Fahrenheit
+@Task@　Read a temperature in degrees Celsius and print the equivalent temperature in degrees Fahrenheit to two decimal places.
+Circle the verbs first. “Read” identifies the input and “print” identifies the output. “To two decimal places” tells you to show two digits after the decimal point.
+Derive the formula before writing the program
+Water freezes at 0 °C, equivalent to 32 °F. At standard atmospheric pressure, it boils at 100 °C, equivalent to 212 °F. The two scales have a linear relationship. An increase of 100 degrees on the Celsius scale corresponds to 180 degrees on the Fahrenheit scale.
+For every 1 °C rise, the increase in degrees Fahrenheit is @.
+At the starting point of 0 °C, the Fahrenheit reading is already 32 °F.
+Let C be the temperature in Celsius and F the temperature in Fahrenheit. This gives @F = C × 1.8 + 32@.
+In C code, @ performs integer division inside the parentheses, giving a scale factor of 1. Use @ to keep the correct factor. Testing only the freezing point would miss this error because both factors give 0 when multiplied by 0.
+Write your own solution, then compare it with @temperature.c@
+Change to the directory containing @ and compile it with the command below. Run the tests only after the first command succeeds.
+The last line checks the exit status for the invalid input case. Here, returning 1 means the program deliberately reported an input failure. Earlier, a return value of 1 from @ meant it successfully read one item.
+Use different tests to catch different errors
+Input
+Complete line of expected output
+What the test checks
+Did you add the starting offset?
+Is the scale factor correct?
+A negative value where the two scales agree
+Did you keep the fractional part of the input?
+Did you display the trailing zero?
+@ or an empty input stream
+Did the program stop when input failed?
+The project assumes a single ordinary, finite decimal number that will not cause overflow in the calculation. This example only checks whether it can read the number. The label @, the space after the colon and the final newline are all part of the output.
+Read the same formula in Python
+This Python 3 snippet illustrates valid input only. The expression @ reads text and converts it. If you have written Python before, pay particular attention to @ in C. The mathematical relationship is the same, but the rules for the operator differ.
+7　Where to start debugging
+Symptom
+What to check first
+How to check
+The program seems stuck
+Is it waiting for stdin? Does the format string end in whitespace?
+Pipe in a line of known input
+The compiler says “format expects argument”
+Check @, @, the argument types and the @ used to pass an address for input
+Start with the first line that triggered a warning, fix it and recompile
+The average always looks like a whole number
+The types on both sides of the division
+Print @ and @ separately
+A character variable holds a newline
+A separator left by the previous input
+Compare @ with @
+The numbers are right but the text comparison fails
+Prompts, spaces, decimal places and newlines
+Redirect the output to a file and use @ from Chapter 1
+8　Five exercises to try on your own
+Each exercise is worth 20 marks. No solutions are provided. Submit only your own code, actual output, reasons for choosing the tests and a one-sentence explanation in English. All numbers fit the types used in this chapter.
+@Trace the state@　Start with @ and @, then execute @, @ and @ in order. Draw a table of variable values for each line, then verify it in C. Explain why b stayed the same when a first changed.
+@Split a time into units@　Read an integer from 0 to 10000 representing minutes. Print one line in the form @, replacing H and M with numbers. Test 0, 59, 60, 61 and one value of your choice. Explain the roles of integer division and remainder.
+@Fix the average@　Read two integer marks from 0 to 100. Print @ followed by the average to two decimal places. First write a version that loses the fractional part, find an input that exposes the error and then fix it. If you read only one number, print @ and exit with status 1.
+@Group label@　Read an integer ID followed by an English letter. Allow the two values to appear on one line or on separate lines. Print @, replacing X and N with the actual letter and ID. Test both input styles and explain the role of the space in the format string.
+@Reverse the temperature conversion@　Derive the reverse conversion from this chapter’s formula. Read a temperature in Fahrenheit and print @ followed by the result to two decimal places. Write five tests, including a negative value, a fraction and an input where no number can be read. Work out one result by hand and check it with your program.
+@Self-assessment for each exercise@　Award 8 marks for a correct program or reasoning, 4 for explaining types and the order of calculations, 4 for boundary tests and 4 for clear records and compilation without warnings. If you can only change numbers in the examples, try Exercise 3 again from an empty file the next day.
+@← Chapter 1@ · @Next chapter · Expressions and conditions →@ · @This week’s tasks@

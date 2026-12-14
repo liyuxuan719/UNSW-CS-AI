@@ -1,0 +1,110 @@
+@Study home@ · @Chapter 1 · Setting up your environment@
+Check your C practice programs
+This page covers @41 programming exercises and 263 tests@ from Chapters 2–12. Choose one exercise to check at a time. Once your code compiles, the checker stops at the first failing test and shows the actual output, the expected output and a troubleshooting hint. You’ll still need to do the hand calculations, diagrams, explanations and test design in the notes yourself.
+Check your first exercise
+Use Linux, macOS or the Windows Subsystem for Linux (WSL). Run @ and @ in a terminal. You’ll need Python 3.8 or later and GCC or Clang with C11 support. No extra Python packages are needed.
+Click @Download check_c.py@ at the top of this page. Put it in the same directory as your single C source file. The example below assumes you’re doing Exercise 2 in @Chapter 2@ and your file is called @.
+Open a terminal in that directory. These three commands list the exercise numbers, show the format for one exercise and check your program, in that order.
+If you’ve downloaded the whole GitHub repository, run @ from the repository root to check an array exercise. Replace @ with the path to your file. Put double quotes around paths containing spaces. The script supplies the test input, so you don’t need to type it.
+@Run only trusted programs you’ve written yourself.@ The checker compiles and runs C programs with your user permissions. It works locally without uploading code or requiring an account. A temporary directory, a two-second time limit per case and an output size limit help with accidental errors. They can’t isolate untrusted code.
+Two kinds of exercise
+@Complete programs@ Include @, read from standard input and write results to standard output. Leave out prompts and remove any debugging output.
+@Functions@ Use the names and signatures below. If a struct is required, include its type definition in the same source file. You can still write your own @ for testing. The script uses a test driver with a temporary copy to call your function. Apart from @, the functions under test should print nothing. If you reuse chapter code, check for functions or macros with the same names. Put all required standard library headers at the top of your source file.
+@General format@ Exercise numbers come from the final exercises or timed tests in each chapter. The tables below specify any input and output details left open in the original exercises so you can check them locally. Separate values on a line with a single ASCII space and put a newline immediately after the last value. Exit with status 0 on success. For input errors, print the error line specified below and return 1. Leave standard error empty. Unless stated otherwise, tests use valid input only. EOF means end of file. The literal string @ won’t appear in the input.
+1　Complete programs
+For exercises in @Chapter 2@ and @Chapter 3@ that test invalid input, print @ and return 1 on error. Exercises 2.2 and 2.4 use only valid data.
+Exercise
+Input
+Output
+Total minutes
+@ with integers in place of H and M
+Two integer marks, possibly incomplete
+@ followed by the mean to two decimal places
+Integer ID and a letter, possibly on separate lines
+@ with X and N replaced
+A temperature in Fahrenheit
+@ followed by the temperature to two decimal places
+An hour on the hour
+@ or @
+Three side lengths
+For valid lengths that can’t form a triangle, print @. For three equal sides, exactly two equal sides or three different sides, print @, @ or @ respectively
+Item count and box count, possibly unreadable
+@ or @. For zero boxes, print @ and return 0
+Page count
+Total price in cents as an integer, without a unit
+Exercises 4 and 5 in @Chapter 4@ both read marks until EOF. Print @ for an invalid mark or a failed read and @ for more than 300 marks. Return 1 in either case. The variable-length sequences in @Chapter 5@ also end at EOF and have no leading student count.
+Exercise
+Input
+Output
+One countdown number per line, then @ on the last line. Test the two loop versions separately
+Sum as an integer
+Marks
+Total students and number meeting the threshold. For empty input, print @
+Marks
+Minimum and maximum marks. For empty input, print @ and return 1
+Target mark followed by a sequence of marks
+First and last matching indices starting at 0. For no match, print @
+Sequence of marks
+Rotated marks on one line. For an empty list, print just a newline
+Sequence of marks
+Print each mark and its frequency on a separate line in ascending order of mark. An empty list produces no output
+Two test marks per student for three students, grouped by student
+Print two lines in test order. Each gives the highest mark and the zero-based index of the first student to achieve it
+Three marks
+Weighted mark to two decimal places
+@Chapter 7@ reads the entire UTF-8 text, which may have no final newline. In @Chapter 8@, each record is an ID followed by a mark, with up to five students. Print one record per line, ID first and then mark, with no labels.
+Exercise
+Input
+Output
+Original text, buffer capacity 6
+One line per chunk with its number starting at 1, byte count including any newline read, and a final newline flag (1 if present, 0 otherwise). Empty input produces no output
+Original text
+Number of ASCII digits and number of other bytes
+Original text
+Line count
+Original text
+Longest word length in bytes
+One ID–mark pair and an adjustment
+Original and adjusted records, one per line
+Three ID–mark pairs and two zero-based indices
+For an invalid index, first print @ on its own line. In every case, print the final list one record per line and return 0
+Student count, that many records, target ID and new mark
+Print the final list one record per line, or @ for an empty list. If the ID is missing or the new mark is invalid, print the original list. Return 0 in every case
+Records until EOF, with no leading count
+Print all records tied for the highest mark, one per line. For an empty list, print @ and return 0
+In @Chapter 10@, follow the original project rules and read the count before the marks. For an empty class, print @ and exit normally. Print @ for a missing or invalid count and @ for a missing or invalid mark. Return 1 in either error case. Wait until you’ve read all the data before printing any results.
+Exercise
+Input
+Output
+Student count and one set of marks
+One line of marks taken alternately from the left and right ends
+Student count and one set of marks
+One line of marks strictly above the mean. If no marks qualify, print @
+Student count, all first test marks, then all second test marks
+One difference per line
+2　Functions
+See @Chapter 6@, @Chapter 9@, @Chapter 11@ and @Chapter 12@. Use the same struct fields as in the corresponding chapter. Of the types below, include only the one you need for the current exercise.
+Exercise
+Function signature
+How to read the feedback
+Return 1 if the value is in range and 0 otherwise
+Test arguments are the length in use, the target and six array elements, in that order
+Print only n asterisks followed by a newline
+Use the same array to count how many students reach 50, 65 and 85 in turn
+Test arguments are a mode and two values. Mode 0 is normal, 1 uses the same address, 2 makes the left pointer null, 3 makes the right pointer null and 4 makes both null
+Arguments are the original mark, bonus and null pointer flag. Feedback gives the return value, ID and final mark
+Arguments are the length in use, threshold and marks. Feedback gives the original array index or @
+The first line gives the number of occurrences and the second shows the list after the call
+New nodes have the prefix @. Simulate allocation failure separately by hand
+Only the remaining nodes are shown
+The first test argument is the number of consecutive rotations
+The length in use appears first, followed by the elements in that range
+The node member here is called @, unlike the one in Chapter 11
+For linked list tests, the first input value is the target ID or rotation count. The rest are the original IDs from head to tail. The script labels each original node as @, so @ represents two distinct nodes with ID 9. An empty list appears as a single newline. The test driver frees any nodes you return. Your function must still free the nodes the exercise assigns to it.
+Understanding the first failure
+If compilation fails, find the location of the first error. For function exercises, @ is a temporary copy of your source file and @ is the test driver that calls your function.
+The checker displays output in quotes, using @ for a newline and @ for a tab. Your program shouldn’t print the quotes or the escape notation. For long inputs, you may see only the start and end.
+If the output is correct but the exit status is wrong, check the return value of @. For a timeout, first check your loop variables, whether the program stops at EOF and whether a list node accidentally links back to an earlier node.
+If your compiler supports it, rerun the check with @. AddressSanitizer and UndefinedBehaviorSanitizer can detect some invalid memory accesses and arithmetic errors. Memory leak reports depend on the platform.
+Passing all examples shows that your program handled those inputs. The script can’t prove correctness in every case or replace a review of in-place operations, allocation and release, complexity, coding style and reasoning. Continue assessing your work against the original exercise. Choose a fresh input, work out the result by hand, then test again.
+These are original preparatory exercises. The checker doesn’t connect to the university’s submission system or calculate official course marks.

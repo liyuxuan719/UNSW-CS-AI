@@ -1,0 +1,181 @@
+@← Chapter 20 · Multivariable calculus and series@ · @Study home@ · @Week 11 plan@ · @Chapter 22 · Propositional logic →@
+Chapter 21 · Sets, relations and functions — What mathematical objects are hiding in a sign-up form?
+A classmate hands you three sheets. The first lists the study group’s members, the second records when each person is available and the third shows which session each person will attend. On the second sheet, An’s name appears twice. On the third, Bo and Ci have chosen the same session.
+Are both repetitions mistakes? Write down your judgement now. After Section 5, try explaining to the group leader which checks each sheet needs.
+@When to study this chapter@　Monday of Week 11 introduces set theory and discrete mathematics from MATH1081. All you need is pen and paper. If you’ve studied functions in @Chapter 14@, notice that this time even a name can be an input. You can also start here.
+1　A list without duplicates
+A set is a collection of objects for which we can tell unambiguously whether an object belongs. Each object in the set is an element. Use An, Bo and Ci as names for three different students. Let the set of group members be
+The braces enclose all the elements. Read @ as ‘An is an element of S’, meaning An belongs to the group. The expression @ means Di doesn’t belong. We’re considering the membership list at a single point in time.
+Two rules help us decide whether sets are equal.
+Order doesn’t affect membership. Writing Bo first leaves the set unchanged.
+Repeating an element adds no new member. Even if An signed up twice by mistake, the list still has just one An.
+The cardinality of a set is the number of elements it contains. We write @. Here the vertical bars count distinct elements. There could be four numbered registration records but only three people. When writing a program, first decide whether to count records or distinct people.
+Describe a set using a condition
+Number the three sessions 1, 2 and 3. We can list them individually or specify a condition.
+The second form is called set-builder notation. @ denotes the integers, @ reads ‘such that’, and the condition on the right filters the values. In words, we want all integers satisfying @, with @ denoting the session number. If we used real numbers instead of integers, @ would slip in too.
+Distinguish a person from a list of people
+Let @@@ be the set of students available for session 1. Since every member of @ belongs to @, we say @ is a subset of @ and write @. This allows the two sets to be equal. To specify a proper subset, which must be strictly smaller, write @.
+Notation
+Ask yourself
+Answer
+Is the name An on the list?
+Yes
+Does everyone on this one-person list belong to @?
+Yes
+Is any entry in @ itself a one-person list?
+No
+Is everyone in the group a member of the group?
+Yes
+The empty set, written @, has no elements. The set @ contains a single empty list. So @, while @@@. Picture an empty folder and a folder containing exactly one blank form.
+The empty set is a subset of every set. To disprove @@@, you’d need an element that belongs to the empty set but doesn’t belong to @. You can’t even find an element that meets the first requirement.
+2　Who can come? From everyday language to set operations
+Let @ and @ be the students available for sessions 1 and 2 respectively. Here are the two lists.
+Start with two columns showing availability for the sessions. Use 1 for available and 0 for unavailable. Give each student one row and fill in each cell according to the column heading.
+Student
+Session 1
+Session 2
+At least one session
+Both sessions
+Session 1 only
+Exactly one session
+Now read the students marked 1 in each column as a set.
+The union @ contains everyone on at least one list. All three students are in it.
+The intersection @ contains only those on both lists. The result is @.
+The set difference @ contains those in @ who aren’t in @. The result is @. Reverse the order and you get @@@.
+The symmetric difference @ contains those on exactly one list. Taking the union of the two set differences above gives @@@.
+To find a complement, first specify the universal set. If it’s @, then @@@. If we expand the universe to a class of four including Di, the session 1 list still has just An and Ci, but the complement must now include Di.
+Check the headcount in two ways
+Each list has two people. Why are there only three when you combine them? Adding the counts directly counts An twice, so subtract the overlap once. For any two finite sets,
+Here we get @, which agrees with counting row by row. Picture three non-overlapping regions, those only in @, those in both and those only in @. Adding the two counts counts the middle region twice. This is the two-set version of the inclusion–exclusion principle we’ll meet later.
+Negation in an English sentence
+If a question asks who ‘cannot attend both sessions’, remove those who can attend twice. Bo and Ci remain. Anyone who can’t attend both must miss at least one. So, within the same universal set,
+If you mean those who can’t attend either session, a clear English phrase is ‘available for neither session’. Calculate @, which here is the empty set. When spoken instructions in class are ambiguous, write your interpretation as a formula and ask the speaker to confirm it.
+3　List all possible groups
+The leader can choose any number of the three members to help set up tables and chairs, including no one that day. How can you list every possibility exactly once?
+Write each choice as a subset of @. The set of all subsets is the power set, denoted @. List its elements by the number of people chosen.
+Number chosen
+Corresponding subsets
+Number of choices
+The counts add up to 8. Here’s another way. Fix the order An, Bo, Ci and give each person a switch. On means chosen, off means left out. For example, 101 selects An and Ci. Each of three switches has two states, giving @ possibilities. Each list corresponds to exactly one switch pattern, and each pattern gives exactly one list.
+The same reasoning works for any finite set @. If @, then @@@. This holds even when @. The empty set’s only subset is itself, so @@@.
+@Look back at Section 1.@ We can also write @ as @. The first statement checks the members on a list. The second looks for one list among all possible lists.
+4　Pair people with sessions
+An ordered pair @ combines two items in a specific order. Put the student first and the session second. The positions in @ and @ differ, so their meanings differ too.
+The Cartesian product of sets @ and @, written @, contains every possible ordered pairing. You can draw it as a blank table.
+Student
+Session 1
+Session 2
+Session 3
+Each student has three possible cells, so @@@. We’re counting cells. To find out when people are actually free, we still have to ask them.
+Choose six of the nine possible pairs
+Add the availability list for session 3. Bo and Ci can attend. Enter 1 in the cells where the student is available and 0 elsewhere.
+Student
+Session 1
+Session 2
+Session 3
+The pairs marked 1 form a binary relation from @ to @, which we’ll call @. Any subset of @ can be a relation. Here we give it a specific meaning, ‘this student can attend this session’.
+You can read the table in three ways.
+Read one cell. @@@ means Bo is unavailable for session 1.
+Read a row. Ci’s set of available sessions is @.
+Read a column. The students available for session 2 form @@@, exactly the set @ from Section 2.
+Transpose the table so that sessions are rows and students are columns. It now describes the inverse relation. Each pair swaps its two entries. Where we had @@@, we now have @@@. An inverse relation can be one-to-many, so it needn’t be an inverse function.
+5　From availability to final allocations
+The leader decides that each person must attend exactly one session. A valid allocation must assign @one and only one@ session to each student. This is the defining feature of a function, also called a mapping.
+Write an allocation as @. The input set @ is the domain and the specified target set @ is the codomain. The set of actual outputs obtained by evaluating every input is the image, also called the range, written @.
+Check rows first, then columns
+Consider two allocations. Each cell shows the number of the assigned session.
+Student
+Allocation @
+Allocation @
+Both allocations give each student exactly one output, so both are functions from @ to @. Both also respect availability. For each @, the pairs @ and @ both belong to @.
+Keep these two checks separate. Suppose we move only An to session 3. Everyone still has one session, so we still have a function, but An is unavailable then. The mathematical definition tests whether we have a function. Scheduling adds practical constraints.
+Back to the opening question. An can appear twice on the availability sheet because it records a relation. Bo and Ci can share a session on the allocation sheet because a function requires a unique output for @each given input@. If each session has room for at most one student, we need an extra condition.
+Injections, surjections and bijections
+First check that the table represents a function. Then draw an arrow from each student to their assigned session. Count how many arrows reach each session to test three properties.
+Property
+English term
+Arrows reaching each target
+What the question requires
+Injection
+At most one
+Different inputs must have different outputs
+Surjection
+At least one
+Every element of the codomain must be used
+Bijection
+Exactly one
+Both injective and surjective
+For @, sessions 1, 2 and 3 receive 1, 0 and 2 arrows respectively. Since @@@, two different students share an output, disproving injectivity. Nobody chooses session 2, so the function also fails to be surjective. Its image @ is smaller than the original codomain @.
+For @, the sessions receive 1, 1 and 1 arrows, so @ is a bijection. Reverse all the arrows. Each session now points to exactly one person. This gives an inverse function, with @@@ as one example.
+Keep the three rows of @ unchanged but specify the codomain as @. This gives a new function @. Every target has a student, so the function is surjective. Bo and Ci still share a session, so it isn’t injective. @When asked about surjectivity, circle the codomain first.@
+Preimages and inverse functions
+Even though @ has no inverse function from @ to @, we can still ask ‘Who was assigned session 3?’ Collecting all inputs that satisfy this condition gives the preimage.
+Similarly, @@@. Here the input is a list of targets and the result is also a list. If an English question says ‘find the preimage of a set’, there’s no need to prove the function has an inverse first.
+Combine two assignments
+Define another function @ that maps session numbers to room numbers. Let @, @ and @. To find Bo’s room under allocation @, first look up the session and then the room.
+This is function composition. Read from right to left. The output of each step must be a valid input for the next. Although @ puts everyone in different sessions, An and Bo still use the same room at different times. The composite function is no longer injective.
+6　Relations between objects of the same kind
+Earlier we paired students with sessions. Now pair students with students. The following four properties concern a relation on a single set @, written @@@. Abbreviate @ to @ and picture an arrow from @ to @.
+Property
+Rule to check
+Where to look for a counterexample
+Reflexivity
+For every @, we have @
+Find a point with no arrow to itself
+Symmetry
+If @, then @
+Find an arrow with no reverse arrow
+Antisymmetry
+If @ and @, then @
+Find two distinct points with arrows in both directions
+Transitivity
+If @ and @, then @
+Find a triple with a two-step path but no direct arrow
+Symmetry requires every arrow to have a reverse. Antisymmetry rules out arrows in both directions only between @distinct elements@. For example, the equality relation has only loops from each point to itself. Every reverse arrow exists, and no two distinct points have arrows in both directions. So equality is both symmetric and antisymmetric.
+Group people in the same session
+Using allocation @, let @ mean @, so the two students are in the same session. We can use properties of equality directly, without listing all nine cells.
+@, so everyone shares a session with themselves. Reflexivity holds.
+Given @, we have @. Symmetry holds.
+If @ and @, the two ends are equal too. Transitivity holds.
+A reflexive, symmetric and transitive relation is an equivalence relation. All members equivalent to a given person form an equivalence class.
+The distinct equivalence classes cover all of @ without overlapping. They form a partition. If two groups share a member, everyone in both groups attends that member’s session, so they’re the same group. Nobody attends session 2. An empty list doesn’t count as a separate equivalence class.
+Can we group people by having at least one free session in common?
+Consider another survey. Student A is free only for session 1, B is free for sessions 1 and 2, and C is free only for session 2. Draw an arrow whenever two students have at least one free session in common.
+A and B share a free session, as do B and C, but A and C don’t. We’ve found a two-step path with no direct arrow. The relation fails transitivity, so we can’t use it directly to form equivalence classes. To refute a universal claim, show both how the premises hold and how the conclusion fails.
+Which roster contains the other?
+Switch to the set @, where each object is a possible roster. Use the subset relation @ to compare rosters.
+Every roster is a subset of itself, so reflexivity holds.
+If @ and @, the rosters have exactly the same members, so @. Antisymmetry holds.
+If @ and @, take anyone from @. They belong to @ and therefore to @. So @ and transitivity holds.
+A reflexive, antisymmetric and transitive relation is a partial order. A partial order allows incomparable objects. For example, neither @ nor @ contains the other. If every pair of objects is comparable, the partial order is a total order, like the three sessions arranged by number.
+7　Explain your reasoning in English
+First circle ‘first allocation’ and find @ in Section 5. Then look at ‘exactly one’, which tells you each student chooses just one session. Finally, ‘justify’ asks you to explain your reasoning. You could write the following.
+The first sentence gives two distinct inputs with the same output. The next part establishes that session 2 belongs to the codomain, then points out that no input maps to it. If you write only ‘there is an empty session’, the reader has to guess whether that session belongs to the specified codomain.
+@Try it yourself@　Close this page and draw three tables. List members in the first, record availability with 0s and 1s in the second, and select one allowed cell per row in the third. To check whether everyone has a session, count by row. To check whether each session is used exactly once, count by column. Tomorrow’s chapter on propositional logic uses this same availability table to analyse two English requirements that differ in the order of just a few words.
+8　Five exercises to try on your own
+Each question is worth 4 marks. No answers are provided. Write the conditions, calculations and reasons separately so others can follow your argument without guessing.
+Question 1 · Reading group
+The universal set is @@@. The students who borrowed the textbook have IDs @@@ and those who borrowed the workbook have IDs @@@. Find the sets of students who borrowed only the textbook, exactly one type of book, and neither type. Check the number who borrowed at least one type in two ways.
+Question 2 · An empty list can be an element too
+Let @@@. List every element of @. Decide whether each statement is true or false and explain why. The statements are @, @@@, @@@ and @.
+Question 3 · Reallocate the sessions
+The available sessions for An, Bo and Ci are @, @ and @ respectively. List every feasible student–session pair and draw a table of 0s and 1s. Each student must receive one session they can attend, with exactly one student in each of the three sessions. List every function meeting these conditions and explain why your list is complete.
+Question 4 · Change the codomain
+Answer each part. Keep the domain and calculation rule fixed but use the image as the new codomain. Reassess both properties and write one sentence in English explaining your answer.
+Question 5 · Test a relation
+On @@@, define @ if and only if @ is an integer multiple of @. Draw the relation table and test reflexivity, symmetry, antisymmetry and transitivity. For each, give a general argument or a specific counterexample. Then decide whether the relation is an equivalence relation, a partial order or a total order.
+Self-assessment and further practice
+Question
+How to award the 4 marks
+Review
+1 for each of the three sets, 1 for checking the count in two ways
+Section 2
+2 for the power set, 2 for the four decisions with reasons
+Sections 1 and 3
+1 for pairs and table, 2 for valid allocations, 1 for proving completeness
+Sections 4 and 5
+1 each for image and preimage, 1 for both classifications, 1 for the English explanation
+Sections 5 and 7
+1 for the relation table, 2 for the four properties and justifications, 1 for final classification
+Section 6
+@← Chapter 20 · Multivariable calculus and series@ · @Study home@ · @Week 11 plan@ · @Chapter 22 · Propositional logic →@

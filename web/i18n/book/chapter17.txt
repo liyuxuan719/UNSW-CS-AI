@@ -1,0 +1,145 @@
+@← Chapter 16 · Derivatives@ · @Study home@ · @Week 10 plan@ · @Chapter 18 · Vectors and matrices →@
+Chapter 17　Integration — from flow rate to the volume of water in a tank
+When you turn on a tap, the flow meter reads 1 litre per minute. Three minutes later it reads 10 litres per minute. How much water flowed into the tank in those three minutes?
+With only these two readings, there's no unique answer. The flow might have surged in the first ten seconds or picked up only in the last ten. You need to know what happened throughout the interval or make assumptions about it. That's where our study of integration begins.
+@Monday, Week 10@ Read Sections 1–4. First work backwards from the derivatives in Chapter 16 to find the volume of water. Then use small rectangles to understand the definite integral. Close your notes and explain an antiderivative, an initial value and a net change in one sentence each.
+@Tuesday, Week 10@ Read Sections 5–8. Derive the Riemann sum yourself and sketch the positive and negative areas on paper. If you're short of time, save integration by parts in Section 7 for your Mathematics 1B revision. Finish with the five independent exercises in Section 9.
+This chapter focuses on the Riemann integral from Mathematics 1A. Two examples introduce integration techniques from Mathematics 1B. On your first reading, treat all functions as real-valued, measure time in minutes unless specified otherwise and use radians for angles.
+@Open the interactive lab (HTML)@ Select this chapter, make a prediction and then move the slider.
+1　Units tell you what to add
+Suppose the tank initially contains 8 litres of water, has ample capacity and has only an inlet. Let @ denote the minutes since you turned on the tap and @ the volume of water in litres at that time. We now have a formula for the flow rate throughout the interval.
+For example, @ means that at the 2-minute mark water is flowing in at 5 litres per minute. If that rate held for half a minute, the tank would gain @@@ litres. The actual rate keeps rising, so this estimate is too low.
+Quantity
+Name
+Unit
+Meaning in this problem
+How much water is already in the tank
+How quickly the volume is increasing now
+How much time one reading represents
+Estimated volume added using that reading
+Start by bounding the answer. The flow stays between 1 and 10 litres per minute, so the added volume lies between 3 and 30 litres. To get the final volume, add the original 8 litres. Even before learning to integrate, you can rule out plenty of wrong answers.
+Read the question carefully
+Circle “initially”, “at a rate of”, “change in volume” and “volume at the end”. The last two phrases ask for two separate results. Write down how they're related before you start.
+The brackets may look unnecessary, but they separate the two results. The flow rate function lets you calculate the quantity in brackets. Finding the final volume also requires the starting reading.
+2　Reversing differentiation to find possible volume functions
+If @@@ throughout an interval, we call @ an antiderivative of @. You can start with a guess, then differentiate to check it.
+To get the constant 1, try @ because @.
+To get @, try @. Its derivative is @, three times too large, so divide by 3 first.
+Putting the pieces together, @ has derivative exactly @.
+Are there other possibilities? Take a tank that starts with 8 litres and an empty tank. If both receive exactly the same inflow, their volume curves will always differ by 8 litres. The derivative can't detect this vertical offset.
+The left side is an indefinite integral. It represents all antiderivatives. The constant of integration @ can be any real number. Why does adding one constant cover all possibilities? If two antiderivatives @ have the same derivative, then @. Apply the mean value theorem from the last chapter between any two points in the interval. The difference @ has the same value at both points, so it's constant throughout the interval.
+Here the initial condition is @. Substitution gives @, so
+Over three minutes, @12 litres flow in and the tank ends up with 20 litres@. Differentiate to check the flow rate, then substitute the starting time to check the initial value. The first check alone wouldn't catch a missing 8 litres.
+A table you can reconstruct by differentiating
+Function to integrate
+One antiderivative
+Conditions or checks
+For a general real exponent @, start with @ and require @. Non-negative integer powers work on the whole real line.
+Apply separately on the positive and negative half-axes
+Unchanged by differentiation
+Check against the derivative of sine
+Watch the minus sign
+Check against the derivative of arctangent
+Each row gives just one antiderivative. Remember to add @ for the full indefinite integral. Handle the exponent @ separately or the formula would require division by 0. For @, we have @@@. Differentiating gives @@@. Zero splits the domain into two intervals, and the constants of integration can differ on the two sides.
+3　Dividing time into small intervals to define the definite integral
+Let's solve the tank problem again. This time, suppose you can't think of an antiderivative and have only a table of flow readings.
+Time @ (min)
+Flow rate @ (L/min)
+Each interval is 1 minute wide. Using the reading at the start of each interval gives a left endpoint sum. Using the reading at the end gives a right endpoint sum.
+Draw three rectangles of width 1. Give them heights 1, 2 and 5. Then use another colour for heights 2, 5 and 10. Since @ increases over this interval, the first rectangles lie below the curve and the second set covers it. The actual inflow of 12 litres lies between 8 and 17. For a decreasing function, the estimates switch places.
+Now divide a general interval @ into @ equal parts, where @. Each has width @@@. In subinterval @ choose any sample point @. Multiply each height by its width and add the products.
+This is a Riemann sum. The capital Greek letter @ works like a loop you've written before. Let @ run through @, adding the signed area of one small rectangle to the total each time. For a continuous function, as the partition gets finer, the result approaches the same number however we choose the sample points.
+This number is the definite integral of the continuous function over the interval. More generally, the subintervals can have different widths. Multiply each term by its own width and require the largest width to approach 0. If you keep subdividing near the start but leave a whole interval untouched elsewhere, the error may persist.
+Reading integral notation
+In @@@, 0 is the lower limit, 3 is the upper limit, @ is the integrand and @ reminds you to accumulate contributions along the time axis. Writing @@@ gives the same result. This locally used letter is a dummy variable.
+With fixed endpoints, a definite integral gives a number. Replace the upper limit with a variable @ and each @ gives its own accumulated value, producing a function. We'll use this distinction in the next section.
+4　The fundamental theorem of calculus — why two endpoints suffice
+A Riemann sum uses readings from many subintervals, while the antiderivative method seems to use just the endpoints. The fundamental theorem of calculus (FTC) connects these two approaches.
+Part 1　The derivative of an accumulation function
+Suppose @ is continuous on @ and let
+Choose an interior point @ and move the endpoint by a small step @, keeping @ inside the interval. Subtracting the two accumulated amounts cancels the part they share.
+For @, the right side is the signed area over this short interval divided by its width, giving the average height. It lies between the minimum and maximum of @ there. For @, the direction of integration and the sign of the denominator both reverse, so we still have the average height. Continuity ensures that as the interval shrinks towards @, the highest and lowest values both approach @. Hence
+This explains why the instantaneous rate of change of water volume equals the inflow rate. If the flow rate jumps suddenly, we can't apply this continuity argument directly at the jump.
+@What if the upper limit moves faster?@ Let @@@. First write @@@. Part 1 gives @@@. Now use the chain rule from Chapter 16.
+Simply replacing @ with @ would miss the rate at which the endpoint moves as @ changes. If both limits move, calculate two accumulated amounts from the same fixed point and subtract them.
+Part 2　Using an antiderivative to find net change
+Suppose @ is continuous on @ and @ is continuous on the closed interval with @ in the interior. Part 1 tells us @ and @ have the same derivative in the interior, so they differ by a constant. Since @, we can find that constant immediately.
+Setting @ equal to @ gives the formula we use most often. Read the labels on the right of the square brackets as “substitute the upper limit, then subtract the result at the lower limit”.
+Even if we choose @, the two copies of @ cancel when we subtract. A definite integral with fixed endpoints needs no extra @.
+For example, from the 1-minute mark to the 3-minute mark, the volume that flows in is
+When the lower limit is 0, some omissions happen to leave the answer unchanged. Put brackets around the entire expression for the lower limit, then practise with a non-zero lower limit.
+5　Tuesday practice — adding rectangles as their widths approach zero
+In the tank example, each subinterval has width @ and subinterval @ has right endpoint @. Write down the width and sample position first, then insert them into the sum.
+To find the sum of squares, sum @@@ from @ to @. The middle terms on the left cancel in pairs, leaving @. On the right, use @@@. To see why this works, add the terms in forward and reverse order. Each pair sums to @. Rearranging gives
+Substitute this result back in, keeping @ in every step.
+As @ tends to infinity, the last two terms approach 0 and the right endpoint sum approaches 12. The left and right sums share every interior division point. Only the two ends differ, so
+The left endpoint sum also approaches 12. We got this result entirely from small rectangles, without needing to know @ in advance.
+Number of subintervals @
+Width (min)
+Left endpoint sum (L)
+Right endpoint sum (L)
+Gap between estimates (L)
+Check your sum with C
+Save this standalone experiment as @sum.c@. Predict the output from the table before running it. For this increasing flow rate, the left and right sums together give reliable bounds.
+The first right endpoint in the formula has index 1, but @ starts at 0 in the code, so use @ for the right endpoint. In a copy, try changing @ to @. With 3 subintervals there's no visible problem, but with 6, integer division truncates the width to 0. One correct output can't confirm a formula works for every input.
+6　How do we count area below the horizontal axis?
+Take motion to the right along a straight line as positive. A cart has velocity @ metres per second over @ seconds. How far from the start does it finish, and how far does it travel in total?
+First find where the velocity changes sign. Solving @ gives @. The cart moves left for the first two seconds and right for the next three. Its velocity graph is a straight line from @ through @ to @.
+Time interval
+Triangle base and height
+Signed area
+Distance travelled
+0 to 2 s
+2 s and 4 m/s
+@ m
+4 m
+2 to 5 s
+3 s and 6 m/s
+@ m
+9 m
+Displacement keeps track of direction. Total distance travelled adds the lengths of all parts of the journey.
+The cart ends up 5 metres to the right of the start and travels 13 metres in total. Taking the absolute value after integrating gives only the magnitude of the net displacement. Taking the absolute value first and then integrating counts every part of the journey, including any backtracking.
+Geometric area between two curves
+On @, we have @. Slice the region between the curves into thin vertical strips. Each strip has height equal to the upper function value minus the lower one and width @. Adding them gives
+If the interval includes an intersection, check whether the curves switch order and split the integral if needed. Integration limits also carry direction. Swapping them changes the sign of the entire integral. Going forwards over an interval and then backwards gives a net change of 0.
+7　Two integration techniques and the differentiation rules behind them
+Substitution　Unpacking a composite function
+Try @@@. Look inside the brackets at @. Its derivative @ is right beside it. Treat @ as a new scale and write @. This notation comes from the chain rule because differentiating @ introduces a factor of @.
+Change the limits to the new scale too. The original @ corresponds to @, and @ corresponds to @.
+Alternatively, first find the antiderivative @ and substitute the original @ endpoints. When you differentiate, the 4 cancels the denominator and the chain rule supplies @. If the original leading factor were only @, we'd have @, so keep the constant factor @.
+Integration by parts　Reversing the product rule
+The product rule gives @@@. Integrate over the same interval and move one term to the right. If @ are continuously differentiable on the closed interval, we have
+Consider @@@. Choose @ because its derivative is 1. Set @ and take @. The remaining integral has one fewer factor of @.
+Check the antiderivative @ independently. Its derivative is @@@. If the integral you're left with is harder, reconsider which factor to differentiate.
+8　Four checks before handing in your work
+@Check the interval first.@ The integral @@@ has a problem at 0. For it to exist as an improper integral, the parts on the left and right must converge separately. In fact, the left part tends to negative infinity and the right to positive infinity. You can't simply cancel them.
+@Differentiate the antiderivative.@ For example, if you evaluate @@@ as @, differentiating gives @, three times the original integrand. Correct the answer to @.
+@Check bounds and units.@ If @ and @ is integrable on @ with @, then @@@. Flow rate times time should give volume, and velocity times time should give a length.
+@Check what the question asks for.@ “Estimate” calls for an approximation. “Evaluate exactly” requires an exact value. “Show using a Riemann sum” requires the subinterval width, sample points, summation and limit. Giving only the number obtained from an antiderivative won't meet that last requirement.
+9　Five exercises to do on your own
+Allow 65 minutes. Each question is worth 20 marks, for a total of 100. Write the conditions, derivations and units first. Use a calculator or program to cross-check at the end. No answers are provided.
+Question 1　Where did the initial reading go?
+A device initially stores 15 MB of data. Over the next 4 seconds, data is written at a rate of @ MB/s and none is removed. Find all antiderivatives, then write the stored data function satisfying the initial condition. Find the amount added from the 1-second mark to the 4-second mark and the total stored at 4 seconds. Explain the difference.
+Question 2　Using only small rectangles
+Divide @ into @ equal subintervals and use a right endpoint Riemann sum to find @@@. Show the width, sample points, simplification of the finite sum and limit. Check independently using an antiderivative. In one English sentence, explain whether the right endpoint estimate is high or low for a finite partition and why.
+Question 3　Both limits move
+Let @@@. Without finding an explicit antiderivative of the integrand, find @ and @. Explain why the FTC applies here and which endpoint contributes each term in your expression.
+Question 4　A cart turns back
+Draw a sign chart and list the integrals for each interval. Explain both results on the same number line. Write one sentence identifying which calculation misses the distance travelled while backtracking.
+Question 5　Choose a method and check it
+Evaluate @@@ and @@@ separately. For each, justify your method, explain the roles of the variables or factors, show the endpoint substitutions and give the exact result. Finally, differentiate to check each antiderivative.
+Question
+Marking guide
+Sections to revisit
+Antiderivative and initial value 8, two calculations 4 each, explanation and units 4
+Sections 1 and 2
+Partition and sampling 4, sum and limit 10, check 4, English explanation 2
+Sections 3 and 5
+Theorem conditions 4, derivation for each endpoint 6, substitution 4
+Section 4
+Sign chart 4, displacement and distance 6 each, diagram and explanation 4
+Section 6
+For each part, method and roles 3, calculation 5, derivative check 2
+Section 7
+As you finish on Tuesday, take another look at the heights and widths of the rectangles. Multiplying each height by its corresponding width and adding all the products is the same operation you saw in the vector dot product in Chapter 5. In the next chapter we'll use it to pair a row of numbers with a column in matrix multiplication.
+@← Chapter 16 · Derivatives@ · @Study home@ · @Week 10 plan@ · @Chapter 18 · Vectors and matrices →@

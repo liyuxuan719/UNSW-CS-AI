@@ -157,6 +157,13 @@ function launchInFrame() {
   });
   addEventListener('pagehide', () => worker?.terminate());
 }
+// Translate messages from the bundled workers, never the student's program output.
+function workerLabel(text) {
+  for (const [raw, translated] of Object.entries(data.workerMessages || {})) {
+    if (text?.startsWith(raw)) return translated + text.slice(raw.length);
+  }
+  return text;
+}
 function executeStudyCode(lang, job, onState, onOutput, onFinish) {
   const controller = new AbortController();
   let frame,
@@ -194,7 +201,8 @@ function executeStudyCode(lang, job, onState, onOutput, onFinish) {
       port = channel.port1;
       port.onmessage = (event) => {
         if (done) return;
-        const { type, text, exit } = event.data;
+        const { type, text: rawText, exit } = event.data;
+        const text = type === 'phase' || type === 'failure' ? workerLabel(rawText) : rawText;
         if (++messageCount > 1600) return finish('limit');
         if (type === 'phase') {
           onState(text);

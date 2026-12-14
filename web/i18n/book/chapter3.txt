@@ -1,0 +1,131 @@
+@← Chapter 2@ · @Study home@ · @Week 3 plan@ · @Source code@
+Chapter 3　Use conditions to calculate a tiered fare
+Suppose campus bike hire is free for the first 10 minutes, costs 20 cents per minute from minute 11 to minute 30 and costs 10 cents per minute from minute 31 onwards. You ride for 31 minutes. Some people say you owe 310 cents. Others say 410 cents. @Does riding for one more minute make the first 30 minutes cheaper too?@
+Once you have answered that question, you have the outline of a program. These are fictional rates for practice. All amounts are in whole cents. Assume the duration is already in whole minutes. We will leave seconds for later.
+@Chapter goals@　Turn rules written in English into conditions, predict which part of a program will run and decide what to test at a boundary. Type along with the notes first, then close the source file and rewrite the program on your own. Finish with five self-test questions without solutions.
+1　Get the computer to answer yes or no
+In the previous chapter, @ produced the value 5. A piece of code that evaluates to a value like this is called an expression. Comparing two numbers also produces a value. In C, a comparison operator returns the integer 1 for true and 0 for false.
+Save the short program below as @. Before running it, write down the two lines of output you expect.
+On the first line, “10 is less than 10” is false, “10 equals 10” is true and “10 is less than or equal to 10” is also true. For the second line, the program takes the original 10, adds one and stores 11 back in @. All three comparisons now give 0.
+C syntax
+How to read it
+Common wording in English questions
+Less than 10
+At most 10, including 10
+Greater than 10
+At least 10, including 10
+Equal to 10
+Not equal to 10
+@Assignment and equality@　The expression @ changes the variable, while @ only tests its current value. If you write @, C can treat it as a valid assignment and use the assigned value, 10, as the condition. The compiler may warn you, but the program can still run.
+In an @ condition, 0 counts as false and every non-zero integer counts as true, including negative numbers. So @ accepts negative durations. To check for a positive number, write @ explicitly.
+To name the result of a test in C11, include @ and use the Boolean type @. For example, once you have checked that the duration is valid, you could write @ and then use @ to read the result. Changing @ later does not automatically recalculate the stored value of @.
+2　Trace a path through the program
+Imagine a staff member asking questions as you wait in a queue. Once they know which counter to send you to, they can skip the remaining questions. Put the following snippet inside @. Assume you have already read @ and it is between 0 and 1440 inclusive.
+The @ starts the first test. If the condition is true, the statements inside the braces run.
+An @ condition is checked only if none of the earlier branches matched.
+The @ handles the remaining cases. After executing the selected branch, the program continues with the statements after the whole chain.
+Input
+Test @
+Test @
+Output
+True
+Skipped
+True
+Skipped
+False
+True
+False
+True
+False
+False
+The second test only needs @. By the time the program gets here, it already knows that @. Using what you already know saves a condition and reduces the chance of introducing an error when changing a boundary.
+What happens with two separate if statements?
+Enter 8 and both messages appear. Both facts can be true at once. If the task requires exactly one category, combine the conditions into an @ chain.
+@An easy punctuation mistake to miss@　The extra semicolon at the end of @ makes the conditional statement empty. The separate block in braces that follows may run every time. Use braces consistently as you practise and watch for the compiler’s @ warning.
+3　Combine conditions
+To enter an activity room, you need a booking and your student ID card. Let A mean you have a booking and B mean you have brought your card. To require both, write @. If either one is enough, write @. To express “no booking”, write @.
+AND
+OR
+NOT A
+The table above is a truth table. Logical OR includes the case where both conditions are true. In C, a single @ or @ between two integers performs a bitwise operation. To combine conditions, use the double symbols @ and @.
+Two questions about the same range
+Suppose the maximum daily use is 1440 minutes. To include both endpoints, 0 and 1440, write the following condition.
+To ask which values to reject, negate the whole expression or spell out the two ways a value can fall outside the range.
+The two expressions are equivalent. This is an example of De Morgan’s law. Negating “both conditions hold” gives “at least one condition fails”.
+@Why can’t you copy a chained comparison from maths?@　If you translate @ into C as @, C first evaluates @ to 0 or 1. It then asks whether this result is less than or equal to 1440. Both values pass. Try substituting @ to see the problem.
+Precedence and parentheses
+For the operators used in this chapter, the order from highest to lowest precedence is roughly @, multiplication/division/remainder, addition/subtraction, relational comparisons, equality comparisons, @, @ and finally assignment. When in doubt, use parentheses to make your intent clear.
+The expression @ applies logical NOT to the duration first, producing 0 or 1, then compares that result with 10.
+The expression @ compares first and then negates the result. You can also write @.
+Short-circuit evaluation stops once the result is known
+C specifies left-to-right short-circuit evaluation for logical AND and OR.
+For @, if A is false, C skips B because the whole result is already false.
+For @, if A is true, C skips B because the whole result is already true.
+Suppose you want to share 24 stickers equally among a group of people and check whether there will be any left over. Here, @ is the remainder operator.
+When @ is 0, the left side is already false, so the remainder operation on the right never runs. Reverse the two conditions and the program first tries to use 0 as the divisor, causing undefined behaviour. @Put the condition that makes a later operation valid first.@
+4　Turn the fare rules into maths
+Return to the bike problem. Draw a 31-minute ride and try breaking the bill into three parts.
+A 31-minute bill covers 10 free minutes, 20 minutes at the standard rate and 1 minute at the discounted rate. The total is @ cents. The discount applies only to the extra time. Multiplying 31 by 10 would apply the discount to every earlier minute too.
+Let m be the duration in whole minutes and F(m) be the total fare in cents. This is a piecewise function.
+Duration
+What we know
+The entire ride is free
+Charge only for the minutes beyond 10
+The standard-rate period is full. Calculate the extra time separately.
+On paper, substitute 30 and then 31. The extra minute adds just 10 cents. If an extra minute makes the fare cheaper, check whether you applied the new rate to the entire ride.
+5　Friday project · Turn the rules into a C program
+Write your own version using the table above, then open @fare.c@ to compare. The program reads input once and prints no prompt, making it easy to test with files or pipes. Assume the input is a decimal integer that fits in an @. Valid durations are 0–1440. If reading fails or the duration falls outside this range, print @ on one line and return 1.
+Break down the input check
+Ask three questions in order.
+Did we read one integer successfully? The function @ returns the number of successful assignments. We expect 1. If it returns 0 or the end-of-file marker @, the leftmost condition is true. Short-circuit evaluation skips the remaining comparisons, so the program never reads the uninitialised @.
+Once we have read a duration, is it negative? If so, take the error branch.
+If the first two conditions are false, does the duration exceed 1440? If this is also false, continue to the fare calculation.
+In the error branch, @ ends @. On normal completion, @ tells the shell that the program succeeded.
+@Input limits@　The specifier @ can read just the integer at the start. For example, @ may be read as 12 and @ also gives 12. This example practises reading a value and checking its range. It does not validate the whole line. Avoid very large numbers outside the range of @. After learning about strings, you can use @ to read a whole line and @ to check the conversion.
+Understand variables and constants
+The directive @ defines a preprocessor macro that replaces a name before compilation. For example, @ stands for 10 and @ stands for 10 cents per minute. These two 10s have different meanings. To change the free period to 8 minutes, edit only the first macro. Leave off the semicolon at the end of a macro definition.
+The declaration @ gives the variable no initial value. Every path that reaches the final @ has already assigned it a value. If you remove the final @, an input of 31 minutes could cause the program to use an uninitialised variable.
+Calculating in cents avoids rounding problems when representing amounts such as 0.1 dollars in binary floating point. The largest bill is @ cents, within the integer range for this exercise.
+6　Compile and check your program
+In the terminal, change to the directory containing @. Compile first, then run.
+When the cursor waits, enter @ and press Enter. The program should print this line.
+You can also pipe input into the program. Each run reads one number. Run @ immediately after the command whose exit status you want to check.
+The final test feeds the program an empty input stream so it never waits for keyboard input. Pressing Enter alone sends only whitespace and @ keeps waiting.
+Boundary testing
+Write down your expected results before running the program. For each boundary, test three values, @just below, exactly on and just above the boundary@. In the table, an amount of 20 means the complete line @. End every output line with a newline.
+Boundary or case
+Inputs to run separately
+Results in cents or error text
+Exit status
+Smallest valid value
+End of free period
+Just before the discount starts
+Largest valid value
+Input failure
+abc, empty file
+Invalid input both times
+Some errors are hard to spot from the output alone. For example, changing the first @ to @ sends 10 minutes to the next branch, but @ also happens to be 0. To find out which branch ran, temporarily add a different print statement to each branch. Remove them afterwards. As well as checking the fare, talk through the tests the program made.
+Common symptoms and first checks
+Symptom
+What to do first
+Negative numbers pass the check
+Look for a chained comparison or two out-of-range cases joined with @
+The program prints two fares for one trip
+Check for two independent @ statements or printing both inside a branch and at the end
+A 31-minute ride costs only 10 cents
+Circle the missing standard-rate portion on your diagram
+The program always prints the same value
+Look for an accidental @ in a condition and reread the first compiler warning
+The program keeps waiting after you enter a number and press Enter
+Check whether the @ format string ends with an extra space or @
+7　Saturday exercises to try on your own
+Each exercise is worth 20 marks. Write your tests first. Assume all numeric inputs fit in an @. Where input is required, handle read failures too. Process one set of data per run. Keep your reasoning and any examples that failed.
+@Read the program@　For each of @, work out the value of @ by hand. Mark the comparisons that actually run in each case and explain which ones short-circuit evaluation skips.
+@Opening hours@　A study room opens at 08:00 and closes at exactly 22:00. Read a whole hour from 0–23 and print @, @ or @ as appropriate. List tests on both sides of each changeover time.
+@Triangles@　Read three integer side lengths from 1–1000. To form a triangle, the sum of any two sides must be strictly greater than the third. Distinguish invalid input, valid lengths that cannot form a triangle, an equilateral triangle, exactly two equal sides and three different sides. Explain the risk of changing the order of the tests.
+@Debug short-circuit evaluation@　The variable @ counts 0–100 items and @ counts 0–10 boxes. Identify the risk in @. Rewrite it on paper first, then write a program to decide whether the items can be divided evenly among the boxes. Report zero boxes as a separate case.
+@Apply what you have learnt@　A print shop offers the first 5 pages free, charges 12 cents per page for pages 6–20 and 8 cents per additional page beyond 20. The limit is 200 pages per job. Write a piecewise function and a C program using integer cents. Print @ if the page count falls outside 0–200 or reading fails. Design three inputs per boundary and explain why the total cannot fall as the page count rises.
+Self-assessment and explanation in English
+Check four things for each exercise. Award 8 marks for the rules and results, 6 for boundary or short-circuit analysis, 4 for clear code or reasoning and 2 for explaining the decisive condition in one English sentence. On Sunday, put your notes away and use the sentence pattern below to describe one boundary you designed.
+Once you can draw the fare intervals independently, explain why a failed read lets you skip the remaining tests and pass the boundary tests, you are ready to make a program process repeated inputs.
+@← Chapter 2@ · @Chapter 4　Loops →@ · @Study home@

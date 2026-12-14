@@ -11,6 +11,7 @@ import re
 from subprocess import run
 import zipfile
 from judge import judge_data
+from i18n.localise import bundle
 from pwa import finish_pwa
 
 WEB = Path(__file__).resolve().parent
@@ -278,23 +279,20 @@ def build():
             "/*STYLE*/",
             "\n".join(
                 read(WEB / (part + ".css"))
-                for part in ["style", "play", "study", "animations", "judge", "pwa"]
+                for part in ["style", "play", "study", "animations", "judge", "pwa", "language"]
             ),
         )
         .replace("<!--ART-->", illustration)
+        .replace("/*APP*/", read(WEB / "language.js"))
         .replace(
-            "/*APP*/",
-            "\n".join(
-                read(WEB / part)
-                for part in [
-                    "runner.js",
-                    "play.js",
-                    "study.js",
-                    "animations.js",
-                    "judge.js",
-                    "pwa.js",
-                    "app.js",
-                ]
+            "<!--LOCALES-->",
+            bundle(
+                data,
+                {
+                    k: read(WEB / (k + ".js"))
+                    for k in ["runner", "play", "study", "animations", "judge", "pwa", "app"]
+                },
+                draft=preview,
             ),
         )
         .replace("<!--DATA-->", payload)

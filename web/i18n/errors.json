@@ -1,0 +1,167 @@
+[
+  {
+    "title": "Command not found in the terminal",
+    "msg": "command not found",
+    "ch": 1,
+    "cause": "The shell could not find the name you typed in its command search path. Common causes include a spelling mistake, trying to run the school's dcc on your own computer, or leaving out ./ when running a program in the current directory.",
+    "steps": [
+      "Read the command name before the error. If you just compiled hello, use ls to check that the file exists, then try ./hello.",
+      "If the missing command is the compiler, run command -v cc to see whether your computer can find cc. If there is no output, follow Chapter 1 to install and check the tools."
+    ],
+    "example": "command -v cc\ncc -std=c11 -Wall -Wextra hello.c -o hello && ./hello"
+  },
+  {
+    "title": "Compiler cannot find the source file",
+    "msg": "No such file or directory",
+    "ch": 1,
+    "cause": "When you run cc hello.c, the compiler looks for hello.c in the terminal's current directory. The file open in your editor may be in another directory.",
+    "steps": [
+      "Check which filename the message says is missing. For hello.c, use pwd and ls to check the path, capitalisation and whether the file has an extra .txt extension.",
+      "Search for the file under the current project directory. Change to the directory containing it and compile again. If a .h file is missing, check the header's name and installation path."
+    ],
+    "example": "pwd\nls -l\nfind . -name 'hello.c'"
+  },
+  {
+    "title": "A missing semicolon triggers an error on the next line",
+    "msg": "expected ‘;’ before ‘return’",
+    "ch": 1,
+    "cause": "The compiler only realises that the previous statement is incomplete when it reaches return. The function call on the previous line may be missing its final semicolon.",
+    "steps": [
+      "Find the filename and line number in the first error, then inspect the statement immediately above that line.",
+      "Check for standard semicolons, matching quotation marks and paired brackets. Save and compile again to see which errors remain."
+    ],
+    "example": "puts(\"Ready\");\nreturn 0;"
+  },
+  {
+    "title": "The scanf format does not match the variable type",
+    "msg": "format ‘%d’ expects argument of type ‘int *’",
+    "ch": 2,
+    "cause": "scanf needs to know where to write and what type of value to store. %d requires the address of an int. Passing an integer value or the address of a double gives the wrong type.",
+    "steps": [
+      "Find the argument number in the message and check its declaration. For int n use %d with &n. For double x use %lf with &x.",
+      "When reading one item, check that the return value is 1. Test with a number and then a letter to confirm the program never uses an unwritten variable after a failed read."
+    ],
+    "example": "double x;\nif (scanf(\"%lf\", &x) != 1) {\n    return 1;\n}"
+  },
+  {
+    "title": "Dividing 5 by 2 loses the fractional part",
+    "msg": "2.00",
+    "ch": 2,
+    "cause": "In double x = 5 / 2; integer division gives 2 before assignment converts it to a floating-point value. Even printing two decimal places can only give 2.00.",
+    "steps": [
+      "Check the types on both sides of the division operator. To keep the fractional part, convert at least one operand to floating point before dividing.",
+      "Test with 5 and 2 and expect 2.50. Then try 4 and 2 to check exact division. If the denominator comes from input, check for zero before dividing."
+    ],
+    "example": "int a = 5, b = 2;\ndouble x = (double) a / b;\nprintf(\"%.2f\\n\", x);"
+  },
+  {
+    "title": "Accidental assignment in a condition",
+    "msg": "suggest parentheses around assignment used as truth value",
+    "ch": 3,
+    "cause": "if (mode = 1) stores 1 in mode. The expression also evaluates to 1, so the branch runs even if mode was originally 0.",
+    "steps": [
+      "Decide whether you want to compare or change the value. To test for equality, use two equals signs (==).",
+      "Test with mode set to 0 and then to 1. Only the second test should print On. Adding parentheses around an assignment still changes the value."
+    ],
+    "example": "if (mode == 1) {\n    puts(\"On\");\n}"
+  },
+  {
+    "title": "The loop gets stuck after a letter",
+    "msg": "scanf = 0",
+    "ch": 4,
+    "cause": "If the loop stops only when scanf returns EOF, a letter causes %d to fail and scanf to return 0. The letter remains in the input stream, so the next iteration encounters it again. The message here comes from a debugging print statement you add yourself.",
+    "steps": [
+      "Press Ctrl+C to stop the program. Store the return value of scanf in r and temporarily add printf(\"scanf = %d\\n\", r); then retry with 8 x.",
+      "When reading one integer, process it only if the return value is 1. On 0, report a format error and exit. On EOF, check whether you reached the end of the input or encountered a read error."
+    ],
+    "example": "int n, r;\nwhile ((r = scanf(\"%d\", &n)) == 1) {\n    printf(\"%d\\n\", n);\n}\nif (r == 0 || ferror(stdin)) return 1;"
+  },
+  {
+    "title": "Array index out of bounds",
+    "msg": "runtime error: index 3 out of bounds for type 'int [3]'",
+    "ch": 5,
+    "cause": "An array of length 3 has only indices 0, 1 and 2. Accessing a[3] goes past the end. With runtime checks enabled you may also see stack-buffer-overflow.",
+    "steps": [
+      "Find the first line number in the report that refers to your own source file. Write down the array capacity, the number of elements already stored and the index being accessed.",
+      "During traversal, keep the index strictly below the number of stored elements. Before appending, check that space remains. Retest with no elements, exactly enough to fill the array and one extra element."
+    ],
+    "example": "int a[3] = {4, 8, 9};\nfor (int i = 0; i < 3; i++) {\n    printf(\"%d\\n\", a[i]);\n}"
+  },
+  {
+    "title": "Calling a function before declaring it",
+    "msg": "implicit declaration of function",
+    "ch": 6,
+    "cause": "At the call site, the compiler has no declaration giving the function's name, parameters and return type. Possible causes are a spelling mistake, a missing header or a function defined after its first call.",
+    "steps": [
+      "Check the spelling and capitalisation of the function name. Include the correct header for standard library functions. For example, printf requires stdio.h.",
+      "If you define your own function after main, add its prototype before main. Check that the return type, parameter types and parameter order match the definition."
+    ],
+    "example": "int square(int n);\n\nint main(void) {\n    return square(3) == 9 ? 0 : 1;\n}\n\nint square(int n) { return n * n; }"
+  },
+  {
+    "title": "Linker cannot find a function definition",
+    "msg": "undefined reference to",
+    "ch": 6,
+    "cause": "A declaration tells the compiler how to call a function. The linker still needs to find its body. Linking can fail if you wrote only a prototype or left out the file containing the definition.",
+    "steps": [
+      "Read the missing name in the message. If it is main, check that you saved the file you are compiling and that it contains a correctly spelt main function.",
+      "If the missing function is one you wrote, find its definition. For example, if main.c calls square defined in square.c, pass both files to the compiler together."
+    ],
+    "example": "cc -std=c11 -Wall -Wextra main.c square.c -o demo"
+  },
+  {
+    "title": "Entering Hi gives a string length of 3",
+    "msg": "length=3",
+    "ch": 7,
+    "cause": "If the buffer is large enough, fgets keeps the newline it reads. When you type Hi and press Enter, strlen counts H, i and the newline. It excludes the final null byte.",
+    "steps": [
+      "Check that fgets succeeded. Use printf(\"length=%zu\\n\", strlen(line)); to check the length. Include string.h for strlen.",
+      "If you want only the text, check that the last character is a newline before removing it. Test input with and without a trailing newline so you can catch accidental deletion of the final letter."
+    ],
+    "example": "char line[32];\nif (fgets(line, sizeof line, stdin)) {\n    size_t n = strlen(line);\n    if (n > 0 && line[n - 1] == '\\n') {\n        line[n - 1] = '\\0';\n    }\n}"
+  },
+  {
+    "title": "Using a struct pointer as a struct object",
+    "msg": "did you mean to use ‘->’?",
+    "ch": 9,
+    "cause": "The dot operator selects a member of a struct object. If p holds a struct's address, p.score uses the wrong operator.",
+    "steps": [
+      "Find the declaration of the variable to the left of the dot. The declaration struct student s gives you an object and struct student *p gives you a pointer.",
+      "First check that the pointer still points to a valid object, then use p->score. It means the same as (*p).score."
+    ],
+    "example": "struct student { int score; };\nstruct student s = {80};\nstruct student *p = &s;\np->score = 90;\nprintf(\"%d\\n\", s.score);"
+  },
+  {
+    "title": "Segmentation fault after a failed search",
+    "msg": "Segmentation fault",
+    "ch": 9,
+    "cause": "A segmentation fault can have many causes. If the program crashes only when a record is missing, check whether the search returned NULL and the caller still tried to read *p. A runtime checker may report load of null pointer.",
+    "steps": [
+      "Keep the shortest input that triggers the error. Follow the result from the search function's return statement to the first line that uses *p or p->member.",
+      "Handle NULL before reading through the pointer. Test an empty list, a missing item and an existing item. If the problem persists, check for out-of-bounds access or use of memory that has already been freed."
+    ],
+    "example": "if (p == NULL) {\n    puts(\"Not found\");\n    return 1;\n}\nprintf(\"%d\\n\", *p);"
+  },
+  {
+    "title": "Memory leak on early return",
+    "msg": "LeakSanitizer: detected memory leaks",
+    "ch": 10,
+    "cause": "After malloc succeeds, an input failure may cause the program to return immediately and lose the last pointer to the block. Platforms with leak detection can report where the block was allocated.",
+    "steps": [
+      "Start at the allocation line in the report. Trace the paths for success, input failure and early return. Mark which code is responsible for freeing the block on each path.",
+      "Free each successful allocation exactly once after its last use. Rerun the build with checks enabled, first with complete input and then with input cut short."
+    ],
+    "example": "int *p = malloc(sizeof *p);\nif (p == NULL) return 1;\nif (scanf(\"%d\", p) != 1) {\n    free(p);\n    return 1;\n}\nprintf(\"%d\\n\", *p);\nfree(p);"
+  },
+  {
+    "title": "Reading a linked list node after freeing it",
+    "msg": "AddressSanitizer: heap-use-after-free",
+    "ch": 11,
+    "cause": "Reading head->next after free(head) accesses memory that has already been released. Getting the expected output occasionally does not establish that the access is safe.",
+    "steps": [
+      "Compare the invalid access line in the report with the line under freed by. Check whether any other pointers still refer to the same old node.",
+      "When clearing a list, save the next node's address before freeing the current node. If the function received a copy of the head pointer, make sure the caller also clears its old head pointer afterwards. Retest with empty, single-node and multi-node lists."
+    ],
+    "example": "while (head != NULL) {\n    struct node *next = head->next;\n    free(head);\n    head = next;\n}"
+  }
+]

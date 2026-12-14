@@ -1,0 +1,46 @@
+@Study home@ · @Study plan@ · @Download the four-page A4 quiz (Simplified Chinese)@
+Weeks 9–12 · Maths quiz
+Work through one page on your own each week. There are 26 original questions in all. Try a timed session on Saturday, then check your work using a different method on Sunday. Answers are not provided. The suggested times and marking guidelines are for your own preparation and have no bearing on formal university assessments.
+Week 9 · Functions, limits and derivatives
+@Allow 45 minutes@ Give one line of reasoning for each answer. For Question 10, you may refer to the experiment output you saved in Chapter 16.
+@Domain@ Give the real domain of @@@ in interval notation.
+@Radians@ A sector has a radius of 6 cm and an arc length of 5 cm. Find the central angle in radians.
+@Graphs@ Find the smallest positive period and the maximum value of @@@. Angles are in radians.
+@Limits@ Evaluate @@@. Show how you simplified the expression.
+@Continuity@ For @, let @. For @, let @. If @ is continuous at 2, what is the value of @?
+@Chain rule@ Differentiate @@@. Underline the factor that comes from differentiating the inner function.
+@Product rule@ Find the slope of the tangent to @ at @.
+@Conditions of a theorem@ Can you apply the mean value theorem to @ on @? Check each condition and explain your answer.
+@Monotonicity and extrema@ For @ on @, find the intervals where the function increases or decreases. Give its absolute maximum and minimum and state where each occurs.
+@Floating-point error@ Choose two rows of data from the Chapter 16 experiment to explain why reducing the step size @ increased the error in the difference quotient. Identify the step where the computer lost significant digits.
+@Marking and review@ Count a question as correct only if you have the right result and the key reason. Aim for at least 8 correct answers and use data to explain the error in Question 10. On Sunday, cover your working, redo Question 9 and check the endpoints.
+Review the notes in @Chapter 14@ · @Chapter 15@ · @Chapter 16@
+Week 10 · Integrals, matrices and systems of equations
+@Allow 55 minutes@ Work by hand first. Once you’ve finished Questions 4–6, use the Chapter 18 program to check them. Leave fractions in exact form.
+@Antiderivatives and definite integrals@ Find all antiderivatives of @@@, then evaluate the definite integral of the original function over @. Check by differentiating.
+@Riemann sums and area@ Divide @ into three equal subintervals. Use the right endpoint of each to estimate the definite integral of @. Then find the exact integral and the total area between the graph and the horizontal axis. Explain why they differ.
+@Matrix dimensions@ Matrix @ has rows @ and @, in that order. The column vector is @@@. Decide whether each of the products @ and @ is defined. Give your reasons and calculate all valid products.
+@System A@ Use elimination to solve the system of equations @ and @. Substitute your solution back into both original equations.
+@System B@ Use elimination to solve the system of equations @ and @. Substitute your solution back into both original equations.
+@System C@ How many solutions does the system of equations @ and @ have? Show one line of elimination to justify your answer.
+@Marking and review@ For Questions 1–3, check your differentiation, the sign of each area contribution and the matrix dimensions, respectively. For Questions 4 and 5, show both substitutions for each system. For Question 6, explain how the elimination result tells you the number of solutions. On Sunday, redo one system using a different order of elimination.
+Review the notes in @Chapter 17@ · @Chapter 18@
+Week 11 · From quantifiers to complete proofs
+@Allow 55 minutes@ For each proof, state the domain, assumptions, key steps and conclusion. Attach an extra page if you need more space.
+@Sets, relations and quantifiers@ Let @@@ and let @ mean that @ divides @. Decide whether @@@ is true and write its negation. Return to the original statement and move @ before @, keeping @ unchanged. Decide whether the new statement is true and explain why.
+@Proof 1 · Short proof in English@ Prove that if @ and @ are odd integers, then @ is divisible by 8. Write your proof in English and state which set of numbers each new variable belongs to.
+@Proof 2 · Mathematical induction@ For every positive integer @, prove that @@@. Mark the first step where you use the induction hypothesis.
+@Construct a counterexample@ Consider the claim that for any functions @ and @, if @ is injective, then @ must be injective. Construct a counterexample using finite sets and two functions. Check the premise and conclusion separately.
+@Marking and review@ Both proofs should clearly identify the assumptions, reasoning and conclusion. Give all values of both functions in your counterexample. On Sunday, revise your English proof and circle a word or phrase that links an assumption to a conclusion.
+Review the notes in @Chapter 21@ · @Chapter 22@ · @Chapter 23@
+Week 12 · Five counting questions and a route map
+@Allow 45 minutes@ For each of the first five questions, state what you’re counting, your method and your answer. For Question 6, draw the graph first, then check your answer another way.
+@Divisibility and remainders@ How many integers from 1 to 80 inclusive are divisible by 3 and leave a remainder of 2 when divided by 5? Explain why your count includes every such integer.
+@Arrangements@ Six students line up for a photo. Students A and B cannot stand next to each other. How many different arrangements are possible?
+@Choosing a group@ Choose four students from five first-year and four second-year students. Exactly two group members must be in second year. How many groups can you form if members have no distinct roles?
+@Overlapping groups@ Of 40 students, 23 have studied C, 18 have studied Python and 7 have studied both. How many have studied neither? Check with a diagram.
+@Guarantees and counterexamples@ Each exercise is labelled with exactly one of five question types. What is the smallest number of exercises you must collect to guarantee at least four of the same type? Show why one fewer would be insufficient.
+@Campus route map@ Five buildings @ are linked by just six two-way paths, @@@. Draw the undirected graph, write its adjacency matrix in alphabetical order and list the degree of each vertex. Use the edge count to check the sum of the degrees. Give a shortest path from @ to @ and explain why it is shortest.
+@Marking and review@ Aim for at least four correct answers out of the first five. For Question 6, check that the matrix is symmetric and that each row sum matches the vertex degree in your graph. Use the edge count to verify the sum of the degrees. On Sunday, try Question 2 with fewer students and list all arrangements to check your method.
+Review the notes in @Chapter 24@ · @Chapter 25@
+@Study home@ · @Study plan@ · @All chapters@

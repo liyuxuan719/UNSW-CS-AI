@@ -1,0 +1,137 @@
+@← Chapter 12 · C project@ · @Study home@ · @Weekly plan@ · @Chapter 14 · Functions and trigonometry →@
+Chapter 13　Revising high school maths — which steps are valid?
+A printer in a study room takes 12 seconds to warm up, then 2 seconds to print each page. Printing 3 pages takes 18 seconds in total, an average of 6 seconds per page. What's the minimum number of pages you need to print to average at most 3 seconds per page?
+You can solve this with junior high school algebra. The tricky part often comes after you write down the expression. Can you multiply both sides by the denominator? Should you reverse the inequality sign? Once your calculator gives you a number, why check it against the original question?
+By the end of this chapter, you should be able to write a short reason beside each step. This habit will serve you well when you work with limits, differentiate functions, solve systems of linear equations and train machine learning models.
+@When to study this chapter@ On the 20-week plan, use any three maths practice sessions in the first 8 weeks for Sections 1–3, 4–5 and 6–8 respectively. Use Section 9 to check your progress before Week 9. On the intensive 8-week plan, cover this chapter in Week 1. If you only have time for the essentials on your first pass, start with Sections 1, 3 and 4.
+1　Define what each letter means
+Let @ be the number of pages, @ the total time and @ the average time per page. Draw up a small table.
+Pages @
+Warm-up time (s)
+Printing time (s)
+Total time (s)
+Average time (s/page)
+The total time is the fixed 12 seconds plus 2 seconds per page times the number of pages. Divide the total time by the number of pages to get the average time.
+Treat @ as a variable and 12 and 2 as constants. We call @ an expression. Writing @ gives us an equation with an unknown to find. We call @ an inequality.
+@Write down the restrictions first.@ Here @ is a positive integer. An average per page makes no sense for zero pages, and we don't count negative pages or half pages. The set of all allowed inputs is the domain. The context here imposes tighter restrictions than the division alone.
+Now solve the problem.
+First subtract 2 from both sides. Then multiply both sides by @. We know it's positive, so the inequality sign stays the same. The arrow @ means each statement implies the other, so they have exactly the same solutions.
+Back at the printer, 12 pages average exactly 3 seconds per page and 11 pages average about 3.09 seconds. Testing the boundary and the value just below it verifies the minimum. If we needed an average strictly below 3 seconds, we'd have to start at 13 pages.
+Key phrases in maths questions
+Wording
+In your own words
+Symbols
+No more than 3, including 3
+Less than 3, excluding 3
+At least 3, including 3
+More than 3
+A positive integer
+A non-negative real number
+You could explain the step like this. “Since the number of pages is positive, multiplying both sides by it preserves the inequality.” State the condition first, then the operation it allows.
+2　Evaluate the numerator and denominator before dividing
+A fraction bar does two jobs. It means division and groups the terms above and below it separately. Consider the following example.
+Writing it as @ gives 11 instead. If you've just learnt C, remember that @ uses integer division and gives 2. For real-number calculations in this chapter, use @. In C, @ means bitwise exclusive OR. To square a value, write @.
+Only cancel whole factors
+Share 12 apples and 6 pears equally among 3 people. Each gets @ pieces of fruit. You have to divide both terms by 3. If you divide 12 and leave 6 unchanged, you end up handing out more fruit than you had.
+Similarly, if @, we have
+If you simply cross out @ above and below the bar and write 4, try substituting @. The original expression gives 3. A single valid input for which the two sides differ disproves a claim that they agree for every input. We call that input a counterexample.
+Now look at a similar expression.
+Here we divide the numerator and denominator by the same non-zero factor. Why does this factorisation work? Expand @ and the cross terms @ and @ cancel out.
+Keep @ in the last line. The original expression is undefined at 3, whereas @ on its own takes the value 6 there. In Chapter 15 we'll use this example to distinguish being near a point from being at that point.
+Use a common denominator to add fractions
+To add one half and one third, express both in sixths to get @. The same principle applies to algebraic fractions.
+Multiply the numerator and denominator of the first term by @ and those of the second by @. Both steps are valid only if @ is neither 0 nor @. List excluded values at the top of your working so you remember them as you simplify.
+3　Which operations can you apply to an equation?
+Think of an equation as a balanced pair of scales. Adding or subtracting the same quantity on both sides keeps the scales balanced. Multiplying or dividing both sides by the same @non-zero@ number is reversible. If the multiplier could be zero, the scales stay balanced but working backwards can give a wrong answer.
+Case 1　Dividing straight away can lose a solution
+For real numbers, if a product is zero, at least one factor is zero. So @ or @. If you start by dividing both sides by @, you assume it's non-zero and lose the valid solution 0.
+For more general quadratics, you can complete the square. Let's see why that's useful.
+The 9 in the middle comes from halving the coefficient of the linear term and squaring the result. Now we can see the minimum value is @ and solve the equation. Setting the original expression equal to zero gives @, so @ or @. The solutions are 5 and 1.
+Case 2　Clearing denominators can leave invalid candidates
+Solve @@@. Write @ first. Under this condition, multiplying both sides by @ gives
+The only candidate, @, conflicts with the restriction in the first line. The original equation has no solution. Substituting @ into it gives @ on the left, which is undefined.
+Case 3　Squaring can introduce extra solutions
+Solve @. The expression under the square root must be non-negative. The principal square root on the left is also non-negative, so @ on the right must be at least 0.
+Rearranging gives @@@. The candidates are 2 and @. Substitute them into the original equation. For 2, both sides equal 2. For @, the left side is 1 and the right side is @. The latter candidate is an extraneous solution. The one-way arrow is deliberate. Squaring alone only gives candidates, so keep the sign restriction too.
+The same reasoning explains why @. Take @. Squaring gives 16 and taking the principal square root gives 4. Absolute value measures distance from 0, so it can never be negative.
+4　Watch the direction and endpoints of inequalities
+On the number line, larger numbers lie further to the right. Multiplying all numbers by @ reflects the line about the origin. For example, @ but @. This gives us two rules.
+Multiplying or dividing both sides by a positive number keeps the inequality sign unchanged.
+Multiplying or dividing both sides by a negative number reverses the inequality sign.
+If you don't know the sign of a multiplier, consider each sign separately or move all terms to one side and draw a sign chart.
+A rational inequality, step by step
+Find all real numbers that satisfy @@@. We can't simply multiply by @ because it has opposite signs at @ and @.
+First find where the sign could change. The numerator is zero at 2 and the denominator is zero at @. These points split the number line into three intervals. Neither linear expression crosses zero within an interval, so we only need to test one value in each.
+Interval
+Test value
+Numerator
+Denominator
+Quotient
+Decision
+Negative
+Negative
+Positive
+Include
+Negative
+Positive
+Negative
+Exclude
+Positive
+Positive
+Positive
+Include
+Finally, check the boundary points separately. Always exclude @ because it makes the denominator zero. At 2 the fraction equals zero, which satisfies “greater than or equal to”. The solution set is
+Round brackets exclude an endpoint, square brackets include it and @ joins the two sets. Infinity is never an endpoint we can include, so always use a round bracket there.
+Express an error as an interval
+A measurement @ is at most 0.2 away from the target of 50. It can lie on either side of the target, so
+For “an error of at least 0.2”, the answer lies in the two outer regions, @ or @. Try substituting the centre value, 50, to see the difference between the two requirements.
+5　What does an exponent count?
+A folder contains one copy of a data file. Each round, make one copy of every file. You have 2 files after round 1, 4 after round 2 and 8 after round 3. After round @ you have @ files. The base 2 tells you what to multiply by each round. The exponent @ counts the rounds.
+Start by assuming @. Multiplying @ by @ gives 5 factors in all. Multiplying @ by itself gives 6 factors. So
+If going back one round always means dividing by the base, the term before @ must be @ and the one before that must be @. This gives @. Similarly, @ and we take the positive root @.
+Expression
+Order of operations
+Value
+Square first, then negate
+Square the entire negative number
+Square first, then take the reciprocal
+Take the cube root first, then square
+These rules describe multiplication. Handle addition separately. We have @@@, whereas @.
+6　What question does a logarithm answer?
+Suppose all you know is that you now have 32 copies of the data. If you started with 1 and doubled the number each round, how many rounds did you complete? In @, you're looking for the value of @. In logarithmic notation we write @.
+Why do we need these conditions? A positive base raised to any real power is positive, so @ must be greater than zero. If @, the result is always 1 and we can't recover a unique exponent. The natural logarithm @ has base @@@.
+Why does multiplication become addition?
+Let @ and @, where @ are both positive. Multiplying gives @. Expressing the question “Which power gives this result?” as a logarithm gives
+Similarly, a quotient becomes a difference and an exponent can move out in front. Use @ to test a common mistake. We have @@@, whereas @@@. You can't split the logarithm of a sum into the sum of two logarithms.
+If your calculator only has natural logarithms, start with @ and take @ of both sides. This gives @, so
+Solving a logarithmic equation
+Solve @@@. Both logarithms must be defined, so @. Combining them gives
+The candidates are @ and @. Only 3 meets the restriction. Substituting it into the original equation gives @. If we'd checked only that the combined product was positive, we'd have kept @ as well.
+When the base is greater than 1, the exponential function @ increases as @ increases. When the base is between 0 and 1, the function decreases. For example, in @ the right side is @. To get a value that small or smaller, we need @. Try @ and @ to check the direction.
+7　Applying algebra to algorithms
+A program has to identify one target among 1,000 candidates using only yes-or-no questions. One question can distinguish at most two outcomes, and two questions at most four. With @ questions, there are at most @ distinct sequences of answers. Fewer than 1,000 sequences won't be enough.
+So we need at least 10 questions in the worst case. We still need to show that 10 will do. Ask each time whether the target lies in the first half. The maximum number of remaining candidates after each question is
+The most even split of 125 items gives groups of 62 and 63, so use 63 in the worst case. Ten questions suffice, so the minimum is exactly 10. We write this using the ceiling function as @@@.
+You can also simulate this using only integers. Assume @ is a positive integer. At each step, calculate the size of the larger half using @ to avoid the potential overflow from calculating @ first.
+Put this code in the @ function you've already learnt about and use @ to see the result. Then try 1, 2, 3, 512 and 513. Here the target is guaranteed to exist, so you can stop with one candidate left. A typical binary search may also need to test for equality or report a missing target, so the exact round count here won't apply to every implementation.
+8　Show your working so someone else can check it
+Draw four columns on a sheet of paper. For each tricky problem, fill in the first column before you begin. Check it again whenever you divide, square, take a root or use a logarithm.
+Input restrictions
+Valid operation
+Candidates
+Check against the original problem
+Combine two logarithms with the same base
+3 works. The other candidate is outside the domain.
+@ is a positive integer
+Multiplying both sides by @ preserves the inequality
+12 works and 11 doesn't
+A useful sentence for class is “The candidate is outside the domain of the original expression.” Writing this beside the relevant step makes it easier to trace the problem than simply writing “wrong”.
+9　Five exercises to do on your own
+Each question is worth 4 marks, for a total of 20. Work through them independently, then use the marking guide to spot any steps you missed. No answers are provided here.
+@Fractions.@ Simplify @@@ and list every real number excluded from the original expression. Give an example of a value you can substitute into the simplified expression but can't use in the original.
+@Equations.@ Solve @. Check each candidate and explain which step might change the solution set.
+@Inequalities.@ Solve @@@. Draw a sign chart, give your answer in interval notation and explain what happens at each endpoint separately.
+@Logarithms.@ Solve @@@. List the restrictions on each logarithm's argument and check your final answer by substituting it into the original equation.
+@Application.@ In a search game there are 2,049 candidates. You can ask one yes-or-no question at a time and group the candidates however you like. The target is guaranteed to exist. Find the minimum number of questions that guarantees you can identify it. Show both why fewer questions can't work and why your number is enough. Then explain in one English sentence why you round up.
+@Marking guide@ For each of the first four questions, award 1 mark each for restrictions, algebraic steps, result and verification. For Question 5, award 1 mark each for the question count, lower bound, workable strategy and English explanation. If you lost most marks on restrictions, revisit Sections 2 and 3 and circle any values each step could exclude.
+@← Chapter 12@ · @Study home@ · @Weekly plan@ · @Next chapter · Functions and trigonometry →@

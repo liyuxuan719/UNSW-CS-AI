@@ -1,0 +1,100 @@
+@Study home@ · @Chapter 1@ · @English–Chinese glossary@
+From your first program to artificial intelligence · 36-chapter syllabus
+Get started with @Chapter 1 · Computers and development tools@. Each of the 36 chapters includes notes, worked examples and exercises to try on your own. Choose a topic below to study chapter by chapter, or follow the @20-week plan@ to study week by week. You can study maths alongside programming. The chapter order is a suggestion for preparing before term starts. When choosing courses, check the UNSW Handbook for your year of entry.
+1　Computers and C programming
+These chapters prepare you for COMP1511. Start by getting a program to run, then learn to organise your code and manage memory.
+Chapter
+Topic
+Key concepts and exercises
+@Computers and development tools@
+CPU, memory, the Linux terminal, VS Code, compilation and Git
+@Your first C program@
+Use variables, data types, input and output to build a temperature converter
+@Expressions and decisions@
+Use operators, Boolean logic, if and else to test the boundaries between fare tiers
+@Loops@
+Study while and for loops, loop control and infinite loops, then calculate an average mark
+@Arrays@
+Indexing, traversal, searching, counting and two-dimensional arrays
+@Functions@
+Use parameters, return values and scope to break a program into small functions
+@Characters and strings@
+char, ASCII, the string terminator and fgets
+@Structures@
+Use struct to store records and build arrays of structures
+@Pointers@
+Draw memory diagrams to explore addresses, dereferencing and pointer parameters
+@Dynamic memory@
+malloc, free, memory leaks and dangling pointers
+@Linked lists@
+Nodes, insertion, deletion, traversal and freeing memory
+@C project@
+Build, test and debug a program on your own, then tackle timed array and linked list problems
+2　University maths
+These chapters prepare you for MATH1131 / MATH1141 and MATH1231 / MATH1241. Chapter 13 revises the maths you’ll need. Chapters 14–18 cover Weeks 9–10 of the study plan. Save Chapters 19 and 20 for Week 18. For weekly revision, go straight to the @maths quiz@.
+Chapter
+Topic
+Key concepts and exercises
+@High school maths refresher@
+Algebraic fractions, equations, inequalities, powers and logarithms
+@Functions and trigonometry@
+Domains, ranges, inverse functions and radians
+@Limits and continuity@
+Infinity, the definition of a limit and continuity
+@Differentiation@
+Rates of change, differentiation rules, the chain rule and extrema
+@Integration@
+Antiderivatives, definite integrals and the fundamental theorem of calculus
+@Vectors and matrices@
+Vectors, dot products, matrix multiplication and Gaussian elimination
+@Further linear algebra@
+Vector spaces, linear transformations, eigenvalues and eigenvectors
+@Multivariable calculus and series@
+Partial derivatives, gradients, Taylor expansions and differential equations
+3　Discrete maths and computational thinking
+These chapters cover material from MATH1081 and lay the groundwork for COMP3121.
+Chapter
+Topic
+Key concepts and exercises
+@Sets, relations and functions@
+Set operations, mappings and relations
+@Propositional logic@
+Truth tables, quantifiers and logical equivalence
+@Mathematical proof@
+Direct proof, proof by contradiction and induction
+@Number theory and combinatorics@
+Modular arithmetic, divisibility, permutations, combinations and the inclusion–exclusion principle
+@Graph theory@
+Vertices, edges, paths, trees and connectivity
+4　Computer systems, algorithms and software engineering
+Chapter
+Topic
+Related courses
+@Binary, two’s complement, bitwise operations and MIPS assembly@
+@Time complexity, recursion and sorting@
+@Stacks, queues, trees and hash tables@
+@Graph search, greedy algorithms and dynamic programming@
+@Collaborating with Git, JavaScript, TypeScript, Java and software design@
+5　Programming and maths for AI
+These chapters prepare you for COMP3411, COMP9417, COMP9444 and COMP9517.
+Chapter
+Topic
+Key concepts and exercises
+@From C to Python@
+Lists, dictionaries, functions, exceptions and virtual environments
+@NumPy and data processing@
+Arrays, slicing, broadcasting and matrix operations
+@Probability and statistics@
+Conditional probability, Bayes’ rule, expectation and variance
+@Artificial intelligence and machine learning@
+Search, regression, classification, splitting datasets and evaluating models
+@Neural networks and deep learning@
+Loss functions, gradient descent and backpropagation
+6　Readiness check before term starts
+@@Chapter 36 · Printer queue prediction project@@ · @Mock exam@ · @Interactive labs@
+@@Solve one array problem and one linked list problem on your own in 90 minutes. Test the edge cases.@
+@@Answer 10 questions on calculus and proofs, getting at least 8 right.@
+@@Submit a Python project that others can reproduce locally. Explain how you trained and validated your model.@
+@@Write a technical summary in English and give a 3-minute talk explaining your results and their limitations.@
+These targets are for self-study. Your course outline for the term lists the assessment weightings and any minimum marks required on individual tasks.
+@Start Chapter 1 →@ · @Back to study home@

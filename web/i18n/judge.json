@@ -1,0 +1,289 @@
+{
+  "2.2": {
+    "name": "Hours and minutes",
+    "text": "Read an integer number of minutes from 0 to 10000. Print one line in the form `H h M min`, replacing H and M with numbers. Test 0, 59, 60, 61 and a value of your choice. Explain which step uses integer division and which uses the remainder.",
+    "contract": "Total minutes → `H h M min` with integers in place of H and M",
+    "hint": "Compare 59 minutes with 60 minutes. Check where the whole hours and leftover minutes go.",
+    "io": "All inputs are valid."
+  },
+  "2.3": {
+    "name": "Fix the mean calculation",
+    "text": "Read two integer marks from 0 to 100. Print `Mean: ` followed by the mean to two decimal places. First, deliberately write a version that loses the fractional part. Find an input that exposes the error, then fix it. If you can read only one number, print `Invalid input` and exit with status 1.",
+    "contract": "Two integer marks, possibly incomplete → `Mean: ` followed by the mean to two decimal places",
+    "hint": "When the total is odd, does the first floating-point value enter the calculation before or after the division?",
+    "io": "If a read fails, print `Invalid input` and return 1."
+  },
+  "2.4": {
+    "name": "Group labels",
+    "text": "Read an integer ID followed by a letter of the English alphabet. Accept the two values on one line or on separate lines. Print `Group X / ID N`, replacing X with the letter and N with the ID. Test both input formats and explain what the space in the format string does.",
+    "contract": "An integer ID and a letter, possibly on separate lines → `Group X / ID N` with the letter and ID in place of X and N",
+    "hint": "The %c conversion reads newlines and spaces as characters.",
+    "io": "All inputs are valid."
+  },
+  "2.5": {
+    "name": "Fahrenheit to Celsius",
+    "text": "Derive the reverse conversion from the formula in this chapter. Read a temperature in Fahrenheit and print `Celsius: ` followed by the result to two decimal places. Write five tests, including a negative number, a fractional value and an input that cannot be read as a number. Work out one result by hand and check it with your program.",
+    "contract": "A temperature in Fahrenheit → `Celsius: ` followed by the result to two decimal places",
+    "hint": "Start with the freezing point of water. Then check negative values, the type of division and the number of decimal places.",
+    "io": "If a read fails, print `Invalid input` and return 1."
+  },
+  "3.2": {
+    "name": "Opening hours",
+    "text": "The study room opens at 08:00 and closes at exactly 22:00. Read an integer hour from 0 to 23 and print `Open`, `Closed` or `Invalid input` as appropriate. List tests on both sides of the opening and closing times.",
+    "contract": "Hour of the day → `Open` or `Closed`",
+    "hint": "Try the opening time and the closing time separately in your condition.",
+    "io": "If a read fails or a value is out of range, print `Invalid input` and return 1."
+  },
+  "3.3": {
+    "name": "Classify a triangle",
+    "text": "Read three integer side lengths from 1 to 1000. They form a triangle only if the sum of any two sides is strictly greater than the third. Distinguish invalid input, valid lengths that cannot form a triangle, three equal sides, exactly two equal sides and three different sides. Explain what could go wrong if you changed the order of the checks.",
+    "contract": "Three side lengths → `Not a triangle` if the lengths are valid but cannot form a triangle. Otherwise print `Equilateral` for three equal sides, `Isosceles` for exactly two equal sides or `Scalene` for three different sides.",
+    "hint": "Any of the three sides could be the longest. Which branch does an equilateral triangle reach first?",
+    "io": "If a read fails or a value is out of range, print `Invalid input` and return 1."
+  },
+  "3.4": {
+    "name": "Pack boxes evenly",
+    "text": "The number of items, `items`, is between 0 and 100. The number of boxes, `boxes`, is between 0 and 10. Identify the risk in `items % boxes == 0 && boxes > 0`. Rewrite the condition on paper, then write a program to check whether you can divide the items evenly among the boxes. Report the case of zero boxes separately.",
+    "contract": "Item count and box count, possibly incomplete → `Yes` or `No`. For zero boxes, print `No boxes` and return 0.",
+    "hint": "Can you guarantee that the number of boxes is positive when you calculate the remainder?",
+    "io": "If a read fails or a value is out of range, print `Invalid input` and return 1."
+  },
+  "3.5": {
+    "name": "Printing costs",
+    "text": "A print shop offers the first 5 pages free. Pages 6–20 cost 12 cents each and each page beyond 20 costs 8 cents. The limit is 200 pages per job. Write a piecewise function and a C program to calculate the cost in whole cents. Print `Invalid input` if the page count is outside 0–200 or the read fails. Design three test inputs for each boundary and explain why adding pages can never reduce the total cost.",
+    "contract": "Page count → Total cost in cents as an integer, without the unit",
+    "hint": "Write down the bills for 5, 6, 20 and 21 pages. Compare the cost of adding one page at each boundary.",
+    "io": "If a read fails or a value is out of range, print `Invalid input` and return 1."
+  },
+  "4.2": {
+    "name": "Countdown",
+    "text": "Read an integer `n` from 0 to 30. Count down from `n` to 1, printing each number on its own line. Finally, print `Go!` exactly once. Write one version with a `for` loop and one with a `while` loop. Compare their output for 0, 1 and 30.",
+    "contract": "n → One number per line, with `Go!` on the last line. Test the two versions separately.",
+    "hint": "Which line must you print even if the loop never runs?",
+    "io": ""
+  },
+  "4.3": {
+    "name": "Sum of odd numbers",
+    "text": "Read an integer `n` from 0 to 100 and sum the first `n` positive odd numbers. Write the program first. Then draw a pattern on paper, starting with one small square and adding an L-shaped layer around the outside at each step. Explain whether the pattern helps you check your result.",
+    "contract": "n → The sum as an integer",
+    "hint": "Draw each step. Track the number you are adding separately from the number of terms you have already added.",
+    "io": ""
+  },
+  "4.4": {
+    "name": "Count students who passed",
+    "text": "Use the input rules from the averaging project. Print the total number of students and the number who scored at least 50. Both counts are 0 for empty input. Check your result with 49, 50 and 51, then with all marks equal to zero. Draw the counters you need.",
+    "contract": "Marks → Total number of students and number who passed. For empty input, print `0 0`.",
+    "hint": "Which group does a mark of 50 belong to? Remember that a mark of 0 still represents a student.",
+    "io": "Read marks until EOF (end of file). If a read fails or a mark is outside 0–100, print `Invalid score`. If there are more than 300 marks, print `Too many scores`. Return 1 in either case."
+  },
+  "4.5": {
+    "name": "Lowest and highest marks",
+    "text": "Use the project’s mark range, limit on the number of marks and error handling. On success, print only the lowest and highest marks. Do not use an array. Test a single student, all marks equal, the highest mark first and the lowest mark last. Explain your choice of initial values.",
+    "contract": "Marks → Lowest mark followed by highest mark. For empty input, print `No scores` and return 1.",
+    "hint": "If there is only one valid mark, what should the highest and lowest marks be?",
+    "io": "Read marks until EOF (end of file). If a read fails or a mark is outside 0–100, print `Invalid score`. If there are more than 300 marks, print `Too many scores`. Return 1 in either case."
+  },
+  "5.1": {
+    "name": "Find repeated marks",
+    "text": "Read a target mark followed by a sequence of marks. Print the first and last indices where the target occurs. If it is absent, print -1 for both indices. Test an empty sequence, a single occurrence and three consecutive occurrences.",
+    "contract": "Target mark followed by a sequence of marks → First and last matching indices, starting at 0. If there is no match, print `-1 -1`.",
+    "hint": "The target mark itself has no index. Should you update both indices every time you find a match?",
+    "io": "There are at most 300 marks, all integers from 0 to 100. For a variable-length sequence, read until EOF (end of file). There is no count at the start."
+  },
+  "5.2": {
+    "name": "Rotate in place",
+    "text": "Move the last mark to the front and shift all other marks one place to the right. Do not create another array of the same size. First draw the order of assignments using at least four cells. Explain how you handle empty input and a single element.",
+    "contract": "Sequence of marks → Rotated marks on one line. For an empty sequence, print just a newline.",
+    "hint": "Which end should you start from so you can read each old value before overwriting it?",
+    "io": "There are at most 300 marks, all integers from 0 to 100. For a variable-length sequence, read until EOF (end of file). There is no count at the start."
+  },
+  "5.3": {
+    "name": "Mark frequencies",
+    "text": "You have 30 minutes. Count how often each mark occurs. Print only the marks that occur and their counts, in ascending order of mark. Test all zeros, all full marks, unsorted marks and empty input. Explain why the maximum index is independent of the maximum number of students.",
+    "contract": "Sequence of marks → One mark and its count per line, in ascending order of mark. For an empty sequence, print nothing.",
+    "hint": "Leave room for the highest possible mark. Should you print a line for a count of zero?",
+    "io": "There are at most 300 marks, all integers from 0 to 100. For a variable-length sequence, read until EOF (end of file). There is no count at the start."
+  },
+  "5.4": {
+    "name": "Two columns of marks",
+    "text": "Read two quiz marks for each of three students. For each quiz, find the highest mark and the first student to achieve it. Include a tie in your tests. Draw the coordinates the nested loops visit at each step.",
+    "contract": "Two quiz marks per student, one student at a time, for three students → One line per quiz, in order. Print the highest mark and the zero-based index of the first student to achieve it.",
+    "hint": "Should your comparison allow a tie to replace the previous index?",
+    "io": "There are at most 300 marks, all integers from 0 to 100. For a variable-length sequence, read until EOF (end of file). There is no count at the start."
+  },
+  "5.5": {
+    "name": "Weighted mark",
+    "text": "Three tasks have weights of 20%, 30% and 50%, respectively. Read three integer marks from 0 to 100. Use two arrays and a single dot product to calculate the weighted mark. Print it to two decimal places. Test equal marks and cases where only one task earns full marks.",
+    "contract": "Three marks → Weighted mark to two decimal places",
+    "hint": "Set just one mark at a time to a non-zero value and check its weight.",
+    "io": "There are at most 300 marks, all integers from 0 to 100. For a variable-length sequence, read until EOF (end of file). There is no count at the start."
+  },
+  "6.1": {
+    "name": "Read a function prototype",
+    "text": "Explain `int between(int value, int lower, int upper);` in Chinese. Both bounds are inclusive and the lower bound is no greater than the upper bound. Write the function definition and three calls. Include a test with the value exactly at an endpoint. Label the parameters and arguments.",
+    "contract": "int between(int value, int lower, int upper)",
+    "hint": "Test a value equal to each bound separately, then try equal bounds.",
+    "io": "Return 1 if the value is in the interval and 0 otherwise."
+  },
+  "6.3": {
+    "name": "Length and capacity",
+    "text": "Implement `int count_equal(const int values[], int count, int target);`. Use the same 6-element array to count matches in the first 0 elements, the first 3 and all 6. Design a test that catches a function using the array’s capacity as its length.",
+    "contract": "int count_equal(const int values[], int count, int target)",
+    "hint": "The input gives the number of elements to consider and the target, followed by all 6 array elements. Should you count matches beyond the specified length?",
+    "io": "The test inputs are the length to use, the target and 6 array elements, in that order."
+  },
+  "6.4": {
+    "name": "Print a row of stars",
+    "text": "Write `void print_stars(int n);` to print the given non-negative number of asterisks followed by a newline. Use it in the Chapter 5 histogram to handle the stars and newline for each row. Compare the output before and after the change for an empty band, a single star and repeated marks.",
+    "contract": "void print_stars(int n)",
+    "hint": "Even an empty band needs its own line.",
+    "io": "Print only n asterisks followed by a newline."
+  },
+  "6.5": {
+    "name": "Change the threshold",
+    "text": "Your group wants to know how many students scored at least 50, at least 65 and at least 85. Write a counting function that takes the threshold as a parameter. Call it three times with the same array. The function must leave the array unchanged and print nothing. Test marks just below and just above each threshold. Explain how the count should change as the threshold rises.",
+    "contract": "int count_pass(const int values[], int count, int threshold)",
+    "hint": "Test the same array with thresholds of 50, 65 and 85, in that order. Where does the counter reset for each call?",
+    "io": "Use the same array to count marks of at least 50, then 65, then 85."
+  },
+  "7.2": {
+    "name": "Number each chunk of text",
+    "text": "Use a character array of capacity 6. After each successful read, print the chunk number, its length in bytes and whether it ends in a newline. Design one example with a blank line, one that fills exactly five input slots and one without a final newline. Explain why you may have more chunks than lines.",
+    "contract": "Text, buffer capacity 6 → One line per chunk. Print the chunk number starting at 1, the byte count including any newline read, and a flag showing whether the chunk ends in a newline (1 for yes, 0 for no). For empty input, print nothing.",
+    "hint": "One of the six slots holds the string terminator. What happens to the chunk number if you read the newline in the next chunk?",
+    "io": "Read the entire UTF-8 input. It may lack a final newline. The separators are space, tab, newline, carriage return, form feed and vertical tab."
+  },
+  "7.3": {
+    "name": "Classify characters",
+    "text": "Write `int is_digit(char c)` to check whether a character is an ASCII digit. Use it to count ASCII digits and all other bytes separately across the entire input. Count newlines among the other bytes. Test the digit 0, the letter O, full-width digits and empty input.",
+    "contract": "Text → Number of ASCII digits followed by number of other bytes",
+    "hint": "Try a full-width digit, the letter O and the ASCII digit 0 separately.",
+    "io": "Read the entire UTF-8 input. It may lack a final newline. The separators are space, tab, newline, carriage return, form feed and vertical tab."
+  },
+  "7.4": {
+    "name": "Count lines of text",
+    "text": "Write a line counter. Each newline ends a line. Count any text left at the end of the file without a terminating newline as one more line. Compare an empty file, a single newline, two non-empty lines with no final newline and a single line longer than the buffer.",
+    "contract": "Text → Number of lines",
+    "hint": "When you reach the end of the file, what was the last byte you actually read?",
+    "io": "Read the entire UTF-8 input. It may lack a final newline. The separators are space, tab, newline, carriage return, form feed and vertical tab."
+  },
+  "7.5": {
+    "name": "Length of the longest word",
+    "text": "Use the six separators from this chapter. Print the length of the longest word in bytes. Print 0 for empty input or input containing only separators. Do not store the entire text. Test at least one long word spanning several chunks and a longest word that comes last with no trailing newline. Explain why the byte count for Chinese text can differ from the number of characters you see.",
+    "contract": "Text → Length of the longest word in bytes",
+    "hint": "Do you keep the current word length across buffer reads? Remember to include the last word in the comparison.",
+    "io": "Read the entire UTF-8 input. It may lack a final newline. The separators are space, tab, newline, carriage return, form feed and vertical tab."
+  },
+  "8.2": {
+    "name": "Preview a mark adjustment",
+    "text": "Write a function that takes a student record and an adjustment from -10 to 10. Return the adjusted record, keeping the mark between 0 and 100 and the ID unchanged. After the call, print both the original and proposed records. Test a negative adjustment, a zero adjustment and an adjustment that would exceed the upper limit.",
+    "contract": "One record (ID and mark), then an adjustment → Original record and adjusted record, each on its own line",
+    "hint": "Draw the original and proposed records in separate boxes. Which field may change?",
+    "io": "There are at most 5 students. Each record contains an ID followed by a mark from 0 to 100. Print one student per line, ID first."
+  },
+  "8.3": {
+    "name": "Swap two records",
+    "text": "Start with three records with distinct IDs. Given two indices, swap the entire records if both indices are valid. If either is invalid, leave the list unchanged and report an error. Test equal indices, swapping the first and last records, and an index equal to the number of students.",
+    "contract": "Three records (ID and mark), then two zero-based indices → If either index is invalid, first print `Invalid index` on its own line. In all cases, print the final list one record per line and return 0.",
+    "hint": "Indices start at 0. Check both before writing anything. Move the ID and mark together when you swap records.",
+    "io": "There are at most 5 students. Each record contains an ID followed by a mark from 0 to 100. Print one student per line, ID first."
+  },
+  "8.4": {
+    "name": "Correct a mark",
+    "text": "Find a student by ID in an existing list. If you find the student and the new mark is valid, update only that mark. Keep the same number of students in the same order. If the ID is missing or the new mark is invalid, leave the list unchanged. Test an empty list, a match at the start, a match at the end and an ID absent from the list.",
+    "contract": "Student count, that many records, target ID and new mark → Print the final list one record per line, or `No records` for an empty list. If the ID is absent or the new mark is invalid, print the original list. Always return 0.",
+    "hint": "Keep the original list intact both when the ID is missing and when the ID exists but the new mark is invalid.",
+    "io": "There are at most 5 students. Each record contains an ID followed by a mark from 0 to 100. Print one student per line, ID first."
+  },
+  "8.5": {
+    "name": "Ties for the highest mark",
+    "text": "Print the ID and mark of every student with the highest mark, in registration order. Give a clear message if the list is empty. Leave the input array in its original order. Test one student, all marks zero, two students tied for the top mark with several records between them, and a class where only the last student has the highest mark.",
+    "contract": "Records until EOF, with no count at the start → Print each record with the highest mark on its own line. For an empty list, print `No records` and return 0.",
+    "hint": "If everyone scored zero, which records should you keep?",
+    "io": "There are at most 5 students. Each record contains an ID followed by a mark from 0 to 100. Print one student per line, ID first."
+  },
+  "9.2": {
+    "name": "Swap with pointers",
+    "text": "Implement `void swap(int *left, int *right)` on your own to swap the values of two integers in the caller. Leave both values unchanged if either pointer is null. Draw a memory diagram for one complete call. Test different values, equal values, two pointers to the same object and one null pointer. Explain which original values you still need before each write.",
+    "contract": "void swap(int *left, int *right)",
+    "hint": "The test supplies a mode and two integers. Mode 0 is a normal swap, 1 uses the same address twice, 2 has a null left pointer, 3 a null right pointer and 4 two null pointers. What information do you need to preserve before writing?",
+    "io": "The test inputs are a mode and two values. Mode 0 is a normal swap, 1 uses the same address twice, 2 has a null left pointer, 3 a null right pointer and 4 two null pointers."
+  },
+  "9.3": {
+    "name": "Update just one field",
+    "text": "Implement `int add_bonus(struct student *s, int bonus)`. The original mark is valid. The bonus must be from 0 to 5 points and the result must be at most 100. Return 1 on success. For a null pointer or an invalid request, return 0 and leave the original record unchanged. Choose two tests that differ by one point and give different outcomes. Draw both fields before and after the attempted update.",
+    "contract": "int add_bonus(struct student *s, int bonus)",
+    "hint": "The input gives the original mark, bonus and null pointer flag. The output shows the return value, ID and final mark. Check that both fields stay intact when the request fails.",
+    "io": "The test supplies the original mark, bonus and null pointer flag. It reports the return value, ID and final mark."
+  },
+  "9.4": {
+    "name": "First student to pass",
+    "text": "Given an array of student records, the number of records in use and a pass mark, write a function that returns the address of the first student whose mark meets or exceeds the pass mark. Return a null pointer if no one qualifies. Test zero records, a mark exactly at the pass mark, several students passing and no one passing. Record the indices visited in each test.",
+    "contract": "struct student *first_pass(struct student students[], int count, int threshold)",
+    "hint": "The input gives the number of records in use, the threshold and then the marks. The result is an index in the original array or NULL. Check the address of the first student who passes.",
+    "io": "The test supplies the number of records in use, the threshold and the marks. It reports an index in the original array or `NULL`."
+  },
+  "10.3": {
+    "name": "Alternate between the two ends",
+    "text": "Read marks using the project’s input rules. Print the first mark, the last, the second, the second-last and so on until every student appears exactly once. Follow the project’s rule for an empty class. Test class sizes of 0 and 1, then odd and even sizes. Explain how you avoid printing the middle student’s mark twice.",
+    "contract": "Class size and one set of marks → One line of marks taken alternately from the left and right ends",
+    "hint": "When only one student remains, do the left and right indices refer to the same position?",
+    "io": "Accept only decimal digits. Leading zeros are allowed, but signs and decimal points are not. The class size must be in the range 0–1000 and each mark in the range 0–100. For an empty class, print `Empty` and return 0. Print `Invalid count` for a missing or invalid class size, `Invalid score` for a missing or invalid mark, or `Allocation failed` if memory allocation fails. For each of these three errors, print only one line and return 1."
+  },
+  "10.4": {
+    "name": "Marks above the mean",
+    "text": "Store the marks in dynamically allocated memory. Once you have read them all, print the marks strictly above the mean in their original order. Print `None` if no mark qualifies and `Empty` for an empty class. Test equal marks, a fractional mean and a missing final mark. Explain whether the type you chose for the sum can hold the largest possible total.",
+    "contract": "Class size and one set of marks → All marks strictly above the mean on one line, or `None` if no mark qualifies",
+    "hint": "Does a mark equal to the mean qualify? Keep the qualifying marks in their original order.",
+    "io": "Accept only decimal digits. Leading zeros are allowed, but signs and decimal points are not. The class size must be in the range 0–1000 and each mark in the range 0–100. For an empty class, print `Empty` and return 0. Print `Invalid count` for a missing or invalid class size, `Invalid score` for a missing or invalid mark, or `Allocation failed` if memory allocation fails. For each of these three errors, print only one line and return 1."
+  },
+  "10.5": {
+    "name": "Change in marks across two tests",
+    "text": "Read the class size, then all marks from the first test and all marks from the second test in the same student order. Allocate a separate block of memory for each test. Once you have read both sets in full, print each student’s second mark minus their first, one difference per line in the original order. Draw the exit paths for a failed second allocation and an invalid final mark on the second test. Compare what you need to free in each case.",
+    "contract": "Class size, all first test marks, then all second test marks → One difference per line",
+    "hint": "Have you read both sets in full? If a read fails, you should not have printed any differences yet.",
+    "io": "Accept only decimal digits. Leading zeros are allowed, but signs and decimal points are not. The class size must be in the range 0–1000 and each mark in the range 0–100. For an empty class, print `Empty` and return 0. Print `Invalid count` for a missing or invalid class size, `Invalid score` for a missing or invalid mark, or `Allocation failed` if memory allocation fails. For each of these three errors, print only one line and return 1."
+  },
+  "11.2": {
+    "name": "Count matching IDs",
+    "text": "Implement `size_t count_id(const struct node *head, int id)`. Traverse the list without changing it or printing anything. Test an empty list, no matches, all matches and matching IDs separated by other nodes. Explain when the loop stops.",
+    "contract": "size_t count_id(const struct node *head, int id)",
+    "hint": "The first number is the target. The output shows the count followed by the original list after the call. Check whether your loop stops at the first match.",
+    "io": "The first line shows the count and the second shows the list after the call. The first input is the target value, followed by the values in the list. The output identifies each node by `original_index=value`."
+  },
+  "11.3": {
+    "name": "Append a task",
+    "text": "Implement `struct node *append(struct node *head, int id)`. Return the updated head on success. If allocation fails, return `NULL` and ensure the caller can keep the original list. Test an empty list, a single node and three consecutive appends. Compare the number of nodes visited with the number visited when inserting at the head.",
+    "contract": "struct node *append(struct node *head, int id)",
+    "hint": "The first number is the ID to append, followed by the original list. Check the empty list, the link at the tail and the head you return.",
+    "io": "The new node has a `+` prefix. Simulate allocation failure separately by hand. The first input is the target value, followed by the values in the list. The output identifies each node by `original_index=value`."
+  },
+  "11.4": {
+    "name": "Remove all matches",
+    "text": "Implement `struct node *remove_all(struct node *head, int id)`. Keep the remaining nodes in their original order and allocate no new nodes. Test consecutive removals at the head, adjacent duplicates in the middle, a match at the tail, all nodes matching and no matches. Check your allocation and deallocation records before submitting.",
+    "contract": "struct node *remove_all(struct node *head, int id)",
+    "hint": "The first number is the target. When two consecutive nodes need to be removed, which node do you check next?",
+    "io": "The output shows only the nodes you keep. The first input is the target value, followed by the values in the list. The output identifies each node by `original_index=value`."
+  },
+  "11.5": {
+    "name": "Move the first node to the end",
+    "text": "Implement `struct node *rotate_left(struct node *head)`. Leave empty lists and single-node lists unchanged. Otherwise, move the head node to the tail. Do not create or free nodes or swap IDs. Rotate a three-node list three times in a row. After each rotation, draw the list and explain whether all three invariants still hold.",
+    "contract": "struct node *rotate_left(struct node *head)",
+    "hint": "The first number is the rotation count. Check that you keep the original node addresses, especially when two IDs are identical.",
+    "io": "The first test input is the number of consecutive rotations. The remaining inputs are the values in the list. The output identifies each node by `original_index=value`."
+  },
+  "12.2": {
+    "name": "Timed array exercise",
+    "text": "Implement `int keep_first(int values[], int n);`. The inputs are integers from 0 to 100, `0 <= n && n <= 300`, and the array has room for at least n elements. Keep the first occurrence of each distinct number. Write those values back to the start of the original array in the order you first saw them. Return the number of values kept. The judge ignores old values beyond that length. Do not sort the array. Keep all reads and writes within bounds. Write your own `main` to test empty input, one element, all values equal, adjacent duplicates, separated duplicates and input containing both 0 and 100.",
+    "contract": "int keep_first(int values[], int n)",
+    "hint": "The output shows the returned length followed by the retained elements. Should the write position change when a number appears for the second time?",
+    "io": "The test displays the number of elements kept followed by those elements."
+  },
+  "12.4": {
+    "name": "Timed linked list exercise",
+    "text": "Given the node type `struct item { int value; struct item *next; };`, implement `struct item *remove_all(struct item *head, int target);`. Remove and free every node whose value equals target. Keep the remaining nodes in their original order and return the new head.\n\nThe input is a singly linked list with no cycles. Each node has its own dynamic memory allocation. Do not create a replacement list or copy the data into an array to rebuild the list. Construct your own tests for an empty list, a single matching node, several consecutive matches at the head, adjacent matches in the middle, a match at the tail, all nodes matching and no matches. The caller is responsible for freeing the remaining nodes in the returned list.",
+    "contract": "struct item *remove_all(struct item *head, int target)",
+    "hint": "The first number is the target. Redraw the steps for removing several head nodes in a row. Check the order of the original nodes, the head pointer and when you free each node.",
+    "io": "The node field here is called `value`, which differs from Chapter 11. The first input is the target value, followed by the values in the list. The output identifies each node by `original_index=value`."
+  }
+}

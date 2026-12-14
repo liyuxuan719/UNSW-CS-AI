@@ -1,0 +1,116 @@
+@← Chapter 4@ · @Study home@ · @Week 5 plan@ · @Source code@ · @Chapter 6 →@
+Chapter 5　Arrays, from a list of marks to a histogram
+A teacher reads out three students’ marks. You write down only “total 240, students 3”. That is enough to calculate an average of 80. Then the teacher asks, “What did the second student get? How many students got the highest mark?”
+Write down two sets of marks that both add up to 240. Try to make the second mark different in each set, as in @ and @. These two sets leave exactly the same result in the averaging program from Chapter 4. To answer questions about order, we need to keep the original data.
+@Chapter goals@　Draw the valid range of an array and implement search, reversal and frequency counting on your own. Finish by turning a set of raw marks into a text histogram and explaining why a mark of 100 is especially likely to cause an out-of-bounds access.
+Week 5
+Today’s work
+Check your progress
+Monday
+Read Sections 1–3
+Close the notes and draw an array with capacity 5 and 3 elements in use
+Tuesday
+Read Section 4
+Trace a search by hand for a missing value and a repeated value
+Wednesday
+Read Sections 5–6
+Reverse an array of odd length and count the occurrences of each value
+Thursday
+Read Section 7
+Calculate a vector dot product, then write a nested loop
+Friday
+Complete the project in Section 8
+Enter 100 and explain why you cannot use the quotient directly as an index
+Weekend
+Sections 9–10
+Rewrite the counting code in 30 minutes and give tests that can catch errors
+1　From one box to a row of boxes
+A variable is like a named box. Writing a separate variable for every student in a class would be tedious. An array groups a row of elements under one name. The elements @share a type and occupy consecutive locations in memory@. Each has an index.
+Draw a picture of these two lines. The 5 in square brackets is the capacity. The program uses @ to keep track of how many marks you have entered.
+Here, partial initialisation with braces automatically fills the last two boxes with zeros. If you write only @ inside a function, you cannot safely read boxes you have yet to fill. @A mark of 0 is a valid record@, so looking for the first zero will not tell you how many students there are.
+Why start numbering at 0? Think of the index as the number of boxes to move from the start. The first box is at the start, so you move 0 steps. If each @ takes exactly 4 bytes, the second box is 4 bytes from the start and the third is 8 bytes away. The 4 here is just an example. Use @ to find the actual size.
+What you want to do
+Expression
+Required condition
+Read the first mark
+Read the kth mark, counting from 1
+Read the last mark
+Append a mark at the end
+Keep two boundaries in mind. The array has valid indices 0 to 4, but only indices 0 to 2 currently hold recorded marks. Reading @ stays within capacity yet counts a spare zero as a student’s mark. Reading or writing @ goes beyond the entire array and causes undefined behaviour. You must fix this even if the program happens to keep running.
+2　Your first complete traversal
+A traversal visits each element once in some order. Save the code below as @. Write down the three lines of output you expect before running it.
+The computer uses @ as the index. The program prints @ for people who count from 1. When the loop reaches @, the condition @ is false, so the final check skips the loop body.
+@Try it@　Keep the capacity at 5 and set @ to 0, 1 and 3 in turn. Compare the number of output lines. Then, with @, change the condition to @ and work out where the extra mark comes from. Restore @ afterwards. Avoid testing the incorrect @ version with a full array.
+Can you calculate the length automatically?
+For an actual array declared in the current scope, @ divides the total size in bytes by the size of one element. This gives the capacity, 5, as a value of type @. It cannot tell that you have entered only three students. In the next chapter, when you pass an array to a function, C treats an array parameter as a pointer. This formula cannot recover the capacity from that parameter. Get into the habit of writing down the array and the number of elements in use together.
+3　Append safely from an input stream
+Accept one validated mark at a time. Check first, write the value, then increase the student count. In this snippet, the program has already read @ successfully and checked that it is an integer from 0–100.
+Suppose @ and the new mark is 81. First put 81 at index 3, then change the count to 4. Increasing the count first skips index 3 and may eventually write beyond the array.
+Each time you are ready to read the next item, the marks already stored occupy exactly the index range @ and @ holds. A condition like this that holds at the start of each iteration is a loop invariant. In the interval notation, the square bracket includes 0 and the closing parenthesis excludes count.
+4　Searches and extremes, starting with the empty case
+Try the following snippets one at a time in @. Put each inside @ after initialisation and before @. Recompile after every change.
+Find the first occurrence
+The sentinel value @ means the search found nothing. A valid index cannot be negative, so this value is distinct from the first index. The statement @ immediately exits the innermost enclosing loop. For @, keeping @ records 1 and removing it records 2. First check whether the task asks for the first or last occurrence.
+Before printing the corresponding mark, always check @. If the search failed, accessing @ would read before the start of the array.
+Find the maximum and its first position
+The first mark is the first candidate. After each element, @ holds the index of the highest mark seen so far. Starting with a real element works even if you later replace marks with temperatures that are all negative. For tied marks, @ keeps the earliest index.
+Scanning from start to finish is a linear search. In the worst case, you check n elements. The work grows in proportion to n, written O(n). Reading an element directly at a known valid index takes a single lookup, usually written O(1).
+5　Printing in reverse order and reversing in place
+To print in reverse order, start with @, use @ after each iteration and continue while @. Use a signed @ here. With an unsigned type, decrementing again after reaching 0 can wrap around to a very large value.
+If the question asks you to @reverse the array in place@, the array itself must change. Imagine reversing a line of people. Swap the two people at the ends, then move inwards one pair at a time.
+Step
+Array contents
+Next pair of indices
+Start
+0 and 4
+After the first swap
+1 and 3
+After the second swap
+2 and 2, stop
+A temporary variable saves the original left-hand value before the first write overwrites it. For an empty array, @ is -1 and the loop body never runs. With an odd number of elements, the centre stays in place. A useful retest is to reverse the array in place twice and check that every element is back where it started.
+6　Frequency tables give indices a new meaning
+To find how often each mark occurs, set up 101 counters, one box for each possible mark.
+Assume you have checked that all marks are in the range 0–100. The expression @ asks “What did the third student get?” while @ asks “How many students got 90?” Check the range before using a value as an index. There are 101 possibilities from 0 to 100, so 100 boxes would leave out full marks.
+Trace @. The first 90 changes @ from 0 to 1 and the second changes it from 1 to 2. The sum of all counters should equal the number of students entered. This check can reveal missing or double-counted marks.
+7　From one-dimensional arrays to vectors and matrices
+Vector dot product
+Suppose you buy 2 exercise books, 1 pen and 3 folders at $4, $5 and $2 each respectively. Multiply each quantity by its unit price, then add the results to get @ dollars.
+Multiplying corresponding entries in two vectors of equal length and adding the products gives a single number. In machine learning, the core calculation when you multiply a row of features by corresponding weights and add a bias is this dot product. When working by hand, check that the two rows have the same order and length. These numbers are small. In a real project, also consider the range of the products and the running total.
+Two-dimensional arrays
+Arrange two quiz marks for each of three students in three rows and two columns. The first dimension selects the student and the second selects the quiz.
+The element @ holds 90, the second student’s mark on the first quiz. For each new student, @ must start at 0. Move the initialisation before the outer loop and you will print running totals instead. Even if some elements sit next to one another in memory, @ is an invalid way to access the next row. Check the bounds of each dimension separately.
+8　Friday project · Draw a histogram from raw marks
+@Task@　Read at most 300 integer scores in the range 0 to 100 inclusive. Print a five-band histogram with one star per student.
+@Input requirements@　Read whitespace-separated decimal integers that fit in an @ until EOF. A mark of 0 is valid. For empty input, print @. For a read failure or a mark outside the range, print @. On the 301st valid mark, print @. Exit with status 1 in each error case. Text representing values outside the range of @ is beyond this exercise.
+The bands start 20 marks apart. Count each student once and include the full mark of 100 in the last band.
+Mark
+Frequency table index
+Work it out on paper first. With integer division by 20, 19 gives 0, 20 gives 1, 99 gives 4, but 100 gives 5. The array has only five boxes, so assign 100 to the final box @before accessing the frequency table@.
+Compare with @histogram.c@
+This code makes three passes. The first reads and validates the entire data set. The second maps marks to the frequency table. The third prints each band, with an inner loop controlling the number of stars. Print a count of 0 for empty bands too, with no extra space at the end of a line. Keeping the original array lets you look up marks in their original order later. If you only need the distribution, you can count as you read and keep just five counters and the total number of students.
+Run the following commands in the directory containing @.
+Check two totals. The student counts should add up to 7 and there should be 7 stars. Deliberately change the input order and rerun the program. The histogram should stay the same. Checking only the total number of students can miss a mark in the wrong band, so test the boundaries below too.
+9　Check your program like a tutor
+Test case
+Error to catch
+An empty file and a single 0
+Confusing no students with one student who scored zero
+One value on each side of every boundary
+Putting 19 and 20 in the same band
+100 once and 100 repeated
+Using full marks as an out-of-bounds index or overwriting repeated marks
+300 and 301 valid values
+Mistaking the capacity for the last valid index
+A valid number followed by @
+Mistaking a matching failure for normal EOF
+If you have all the files in the chapter directory, run @ from the repository root to check this chapter’s project automatically. To diagnose out-of-bounds access yourself, you can also build another version locally with GCC or Clang if your installation supports sanitizers.
+If you see @ or @, find the first line number in the report that refers to your own source file. Record the array capacity, the current student count and the index in use. A runtime checking tool, or sanitizer, can check only the paths that actually run. It cannot tell you whether you really entered a mark in the fourth position.
+10　Five exercises to try on your own
+Each exercise is worth 20 marks. No sample solutions are provided. Unless stated otherwise, accept up to 300 valid marks in the range 0–100.
+@Locate repeated marks@　Read a target mark, then a sequence of marks. Print the first and last indices where the target appears. If it is missing, print -1 for both positions. Test no records, one occurrence and three consecutive occurrences.
+@Rotate in place@　Move the last mark to the front and shift the others back one position. You may not create another array of the same size. First draw the order of assignments for at least four boxes. Explain how you handle empty input and a single element.
+@Frequency challenge@　In 30 minutes, count the frequency of each exact mark. Print only the marks that occur and their counts, in ascending order of mark. Test all zeros, all full marks, unsorted data and empty input. Explain why the highest index is independent of the student limit.
+@Two columns of marks@　Read two quiz marks for each of three students. Find the highest mark for each quiz and the first student to achieve it. Include a tie in your tests. Draw the coordinates visited at each step of the two nested loops.
+@Weighted mark@　Three tasks have weights of 20%, 30% and 50%. Read three integer marks from 0–100. Use two arrays and one dot product to calculate the weighted mark to two decimal places. Test equal marks and a case where only one task receives full marks.
+@Self-assessment@　Award 8 marks for results and output, 6 for boundary tests, 4 for a diagram explaining the indices and 2 for compiling without warnings. On Sunday, revisit one boundary mistake you made and explain it in one English sentence, such as “The last valid index is one less than the capacity.”
+@← Chapter 4@ · @Chapter 6 · Turn repeated calculations into functions →@

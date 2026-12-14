@@ -1,0 +1,36 @@
+Computing tools|CPU, memory, the Linux terminal, VS Code, compilation and Git
+Your first C program|Variables, types and I/O in a temperature converter
+Expressions and decisions|Operators, Boolean logic, if and else, testing a tiered fare
+Loops|while, for, loop control and infinite loops, computing an average
+Arrays|Indexing, traversal, searching, counting and 2D arrays
+Functions|Parameters, return values, scope and program structure
+Characters and strings|char, ASCII, string terminators and fgets
+Structures|Records, struct and arrays of structures
+Pointers|Addresses, dereferencing, pointer parameters and memory diagrams
+Dynamic memory|malloc, free, memory leaks and dangling pointers
+Linked lists|Nodes, insertion, deletion, traversal and freeing memory
+C project|Build, test and debug a program, then tackle timed exercises
+School maths refresher|Fractions, equations, inequalities, powers and logarithms
+Functions and trigonometry|Domains, ranges, inverse functions and radians
+Limits and continuity|Infinity, defining a limit and continuity
+Differentiation|Rates of change, rules, the chain rule and extrema
+Integration|Antiderivatives, definite integrals and the fundamental theorem of calculus
+Vectors and matrices|Vectors, dot products, matrix multiplication and Gaussian elimination
+Further linear algebra|Vector spaces, linear maps, eigenvalues and eigenvectors
+Multivariable calculus and series|Partial derivatives, gradients, Taylor expansions and differential equations
+Sets, relations and functions|Set operations, maps and relations
+Propositional logic|Truth tables, quantifiers and logical equivalence
+Mathematical proof|Direct proof, contradiction and induction
+Number theory and combinatorics|Modular arithmetic, divisibility, permutations, combinations and inclusion–exclusion
+Graph theory|Vertices, edges, paths, trees and connectivity
+Binary, two’s complement, bit operations and MIPS|COMP1521
+Time complexity, recursion and sorting|COMP2521
+Stacks, queues, trees and hash tables|COMP2521
+Graph search, greedy algorithms and dynamic programming|COMP2521, COMP3121, COMP3411
+Git, JavaScript, TypeScript, Java and software design|COMP1531, COMP2511
+From C to Python|Lists, dictionaries, functions, exceptions and virtual environments
+NumPy and data processing|Arrays, slicing, broadcasting and matrix operations
+Probability and statistics|Conditional probability, Bayes’ rule, expectation and variance
+Artificial intelligence and machine learning|Search, regression, classification, data splits and model evaluation
+Neural networks and deep learning|Loss functions, gradient descent and backpropagation
+Printer queue prediction project|From raw data to model evaluation and reporting

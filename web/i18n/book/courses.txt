@@ -1,0 +1,206 @@
+@← Study home@ · @Chapter 1@ · @Study plan@
+Degree structure and course map
+@Three-year plan@ · @What to practise before term@ · @Required core courses@ · @Three core choices@ · @Prescribed AI electives@ · @Further reference@
+What to focus on before term starts
+If you’re starting from scratch, try spending 50% of your study time on COMP1511, 30% on MATH1131 and 20% on MATH1081. Adjust the split as you go. If you can already solve array problems on your own but haven’t started writing proofs, shift some programming time to maths.
+Start with C for COMP1511, especially arrays and linked lists. Alongside that, practise functions, calculus and vectors for MATH1131, and logic and proofs for MATH1081. You can also choose Higher Mathematics 1A. If you have only eight weeks, follow Weeks 1–8 and spend 45 minutes each day rotating through the basic maths exercises from Weeks 9–12.
+The @3778 single degree@ takes three years of full-time study and totals 144 units of credit (UOC). @COMPI1@ accounts for 96 UOC, including 72 UOC of core courses, at least 18 UOC of prescribed AI electives and 6 UOC of computing electives. You’ll also take 36 UOC of free electives and 12 UOC of General Education. MATH and DATA courses don’t count towards General Education in this program. The 2027 AI elective list adds COMP3110 and COMP6713 to the @2026 list@. COMP2020 is outside both the core and prescribed AI elective lists.
+UNSW Sydney still has three main terms in 2027. From 2028, it will run two semesters with 12 teaching weeks each, plus optional short summer and winter terms. Check the @academic calendar@ and course offerings for the relevant year. Term numbers from previous years may no longer apply.
+Key dates for students starting in 2027
+The table shows standard teaching dates from the @Sydney academic calendar@. Check exam dates and special teaching periods separately.
+Term
+Standard teaching period
+15 February to 23 April, with O-Week on 8–12 February
+31 May to 6 August
+13 September to 19 November
+The @guide to the 2028 semester change@ confirms that each optional short term lasts 6 weeks. If you start in 2027, work out the order of your prerequisites first, then check the timetable for each subsequent year.
+Three-year plan
+Stage
+Suggested order
+What you’ll be able to do
+Year 1
+COMP1511, Mathematics 1A → 1B and MATH1081. Once you pass COMP1511, start adding COMP1521, COMP1531 and COMP2521 to your plan
+Write C programs, construct mathematical arguments and use Git to track your team’s work
+Year 2
+COMP1531 + COMP2521 → COMP2511. COMP2521 + MATH1081 → COMP3121 or COMP3821 if you meet the mark requirements. COMP2521 → COMP3411
+Explain why an algorithm works and how efficient it is, and implement search and learning algorithms in Python
+Year 3
+Complete AI electives that interest you and take COMP3900 once you have enough UOC. You can take COMP4920 earlier if you meet the prerequisite
+Deliver a group project and explain data bias, privacy and model evaluation
+This example follows a typical path through 3778. The arrows show common prerequisite relationships. You can take COMP2521 late in Year 1 or early in Year 2. When planning electives, remember that COMP3411 is a prerequisite for COMP6713 and COMP4418. COMP9417 is a common route into COMP9418. In 2027, COMP6713 is listed only for T1 and COMP3821 only for T3.
+Before choosing courses
+The default specialisation is COMPA1. Once you choose AI, check that your record shows COMPI1. See @3778@ for degree details.
+The 12 core courses include 9 required courses and 3 pairs of options. Choose one course from each pair. The usual sequence starts with COMP1511, followed by COMP1521, COMP1531 and COMP2521. Take COMP2521 before COMP3411, the core AI course.
+In the COMP1511 final exam, you need to score 50% or more on at least one array question and on at least one linked list question. In COMP2521, the final exam was worth 45% in T3 2026. The 2027 Handbook lists a 40% final exam and a 20% midterm. Check the @course outline for your term@ for details.
+@3779 / COMPIH@ is a four-year Advanced Computer Science (Honours) pathway. You can also apply for @4515@ after completing 3778.
+What to practise before term
+These difficulty estimates reflect the background knowledge, assignment formats and exam hurdles for each course. Use them only to plan your preparation. We couldn’t find official failure rates that allow a direct comparison between courses.
+Course
+Difficulty and common challenges
+Test yourself
+High. Pointers, arrays and linked lists each need separate practice
+Write code on your own to count frequencies and delete a linked list node. Test an empty list, a single node and deletion of the head
+Very high. You’ll switch between C, binary and MIPS assembly
+Work out a two’s complement representation by hand and trace the register values through three loop iterations
+High. You’ll need to keep up with group work and prepare for your individual exam
+Test both successful and failed calls to an interface, then explain your changes to a teammate
+High. A single problem can involve functions, trigonometry and vectors
+Explain when a differentiation rule applies, then solve a system of equations by elimination and back-substitution
+Very high. Questions in English often ask you to prove a general result
+Negate a universal statement, then give a counterexample or write a proof by induction
+Very high. You’ll need to implement algorithms and manage memory
+Implement a search tree in C and explain its time complexity when the tree degenerates
+Very high. You’ll have to justify both correctness and complexity
+Write pseudocode, then look for counterexamples to your greedy strategy
+Very high. You’ll need to build models, use maths and interpret experiments
+Work through one gradient update by hand and explain why training and test data must be kept separate
+Even the standard Mathematics 1A course assumes a solid grounding in high school calculus. If you’re unsure about graphing functions, radians or logarithms, start there. Higher Mathematics 1A places more emphasis on proofs. See the @School of Mathematics and Statistics course descriptions@.
+The @UNSW guide to grades@ lists HD (High Distinction) as 85–100. If a course has a hurdle, check both the overall mark you need and the separate requirement for that assessment.
+Why start with C before moving to Python?
+In @COMP1511 labs@, you compile C programs on Linux using dcc. In @COMP2521 labs@, you keep working in C and learn about build tools and memory debugging. Once you understand variables, functions and arrays, you can focus on algorithms and experiments when you start processing data in Python.
+Calculate the same sum in both languages and compare how each handles type declarations and output.
+Both programs print @. C checks variable types at compile time. When you allocate memory dynamically, you have to manage its lifetime. In Python, a name can refer to objects of different types, and the runtime reclaims most memory for you. Pay particular attention to division. In C, the integer expression @ gives @. In Python 3, the same expression gives @. Try rewriting your first C program for summarising marks in Python, then compare the results on the same inputs.
+Further reading　@Background to the Python examples in COMP3411@ · @COMP9444 notices@ · @COMP9517 notices@
+Sample AI elective combinations
+Interest
+18 UOC combination
+General machine learning and computer vision
+Natural language processing
+Engineering and product development
+Theory and research
+Each course is worth 6 UOC. WAM means weighted average mark and CR means Credit. Select a course code to read its 2027 Undergraduate Handbook entry or a term to see the 2027 timetable. The tools listed here come from 2026 teaching materials and course descriptions. Assessment weightings come from the 2027 Handbook. For 2028 and later years, check the timetable again.
+Required core courses
+@COMP1511@　Programming basics
+Core · Programming Fundamentals
+Prerequisites　No formal prerequisites listed
+Tools or format　C, Linux, dcc · @T1 / T2 / T3@
+Assessment　Final exam 40%, assignment 2 (25%), assignment 1 (20%), problem sets 15%
+@COMP1521@　Introduction to computer systems
+Core · Computer Systems Fundamentals
+Prerequisites　COMP1511, DPST1091, COMP1911 or COMP1917
+Tools or format　C, MIPS assembly · @T1 / T2 / T3@
+Assessment　Labs 15%, two assignments worth 30% combined, tests 10%, final exam 45%
+@COMP1531@　Introduction to software engineering
+Core · Software Engineering Fundamentals
+Prerequisites　COMP1511, DPST1091, COMP1917 or COMP1921
+Tools or format　JavaScript, TypeScript, GitLab · @T1 / T2 / T3@
+Assessment　Group project 45%, labs 10%, final exam 45%
+@MATH1081@　Discrete maths
+Core · Discrete Mathematics
+Prerequisites　No formal prerequisites listed
+Tools or format　Numbas, Möbius · @T1 / T2 / T3@
+Assessment　Lab tests 20%, assignment 15%, weekly exercises 15%, final exam 50%
+@COMP2521@　Data structures and algorithms
+Core · Data Structures and Algorithms
+Prerequisites　COMP1511, DPST1091, COMP1917 or COMP1921
+Tools or format　C, make, memory checking · @U1 / T1 / T2 / T3@
+Assessment　Quizzes 10%, midterm 20%, final exam 40%, labs 30%
+@COMP2511@　Software design and architecture
+Core · Software Design and Architecture
+Prerequisites　COMP1531 and (COMP2521 or COMP1927)
+Tools or format　Java, Gradle · @T1 / T2 / T3@
+Assessment　Object-oriented design 15%, refactoring and design patterns 20%, coursework 15%, final exam 50%
+@COMP3411@　Artificial intelligence
+Core · Artificial Intelligence
+Prerequisites　COMP2521 or COMP1927
+Tools or format　Python · @T1 / T3@
+Assessment　Final exam 50%, tutorial exercises 10%, assignment 1 (20%), assignment 2 (20%)
+@COMP3900@　Computer science project
+Core · Computer Science Project
+Prerequisites　COMP1531 and (COMP2521 or COMP1927), enrolment in the BSc (Computer Science) or Advanced Computer Science (Honours), and 102 UOC completed
+Tools or format　Tools depend on the project · @T1 / T2 / T3@
+Assessment　Proposal 10%, project delivery 55%, progress checks 15%, individual contribution and peer assessment 20%
+@COMP4920@　Professional issues and ethics in IT
+Core · Professional Issues and Ethics in Information Technology
+Prerequisites　18 UOC of COMP courses completed
+Tools or format　Written case studies and arguments · @T1 / T3@
+Assessment　Group presentation, tutorial exercises, group report and final exam (hurdle applies)
+Three core choices
+@MATH1131@　Maths 1A
+Choose one 1A course · Mathematics 1A
+Prerequisites　No formal prerequisites listed
+Tools or format　Maple, Möbius · @T1 / T2 / T3@
+Assessment　Assignment 10%, final exam 50%, lab tests 25%, weekly exercises 15%
+@MATH1141@　Higher maths 1A
+Choose one 1A course · Higher Mathematics 1A
+Prerequisites　No formal prerequisites listed
+Tools or format　Maple, Möbius · @T1 / T3@
+Assessment　Weekly exercises 15%, assignment 10%, final exam 50%, lab tests 25%
+@MATH1231@　Maths 1B
+Choose one 1B course · Mathematics 1B
+Prerequisites　MATH1131, MATH1141 or DPST1013
+Tools or format　Maple, Möbius · @T1 / T2 / T3@
+Assessment　Final exam 50%, weekly exercises 15%, lab tests 25%, assignment 10%
+@MATH1241@　Higher maths 1B
+Choose one 1B course · Higher Mathematics 1B
+Prerequisites　MATH1131 (CR), MATH1141 (CR) or DPST1013 (CR)
+Tools or format　Maple, Möbius · @T1 / T2@
+Assessment　Lab tests 25%, assignment 10%, weekly exercises 15%, final exam 50%
+@COMP3121@　Algorithm design and analysis
+Choose one algorithms course · Algorithm Design and Analysis
+Prerequisites　(MATH1081 or enrolment in 3785) and (COMP1927 or COMP2521)
+Tools or format　Pseudocode and proofs · @T1 / T2 / T3@
+Assessment　Learning portfolio 60%, final exam 40%
+@COMP3821@　Extended algorithm design and analysis
+Choose one algorithms course · Extended Algorithm Design and Analysis
+Prerequisites　At least 70 in COMP1927 or COMP2521, plus either at least 70 in MATH1081 or enrolment in 3785
+Tools or format　Algorithm proofs and projects · @T3@
+Assessment　Learning portfolio 20%, project 20%, midterm 20%, final exam 40%
+Prescribed AI electives
+@COMP3110@　Machine learning engineering
+Prescribed AI elective · Machine Learning Engineering
+Prerequisites　COMP1531
+Tools or format　Tools depend on the project · @T3@
+Assessment　Portfolio of tasks 60%, final project 40%
+@COMP3431@　Software architecture for robots
+Prescribed AI elective · Robotic Software Architecture
+Prerequisites　(COMP2521 or COMP1927) and WAM ≥ 70
+Tools or format　ROS robotics software framework · @T3@
+Assessment　Two assignments worth 40% and 20%, final report 40%
+@COMP4418@　Knowledge representation and reasoning
+Prescribed AI elective · Knowledge Representation and Reasoning
+Prerequisites　COMP3411
+Tools or format　Declarative programming and logic · @T2@
+Assessment　Assignment 1 (15%), final exam 55%, assignment 3 (15%), assignment 2 (15%)
+@COMP6713@　Natural language processing
+Prescribed AI elective · Natural Language Processing
+Prerequisites　COMP3411
+Tools or format　Jupyter Notebook · @T1@
+Assessment　Final exam 45%, quizzes 20%, group project 25%, programming assignment 10%
+@COMP9417@　Machine learning
+Prescribed AI elective · Machine Learning
+Prerequisites　(MATH1081 and (COMP1531 or COMP2041)) or (COMP1927 or COMP2521)
+Tools or format　Python · @T1 / T2 / T3@
+Assessment　Project 20%, assignment 2 (15%), final exam 50%, assignment 1 (15%)
+@COMP9418@　Advanced machine learning
+Prescribed AI elective · Advanced Machine Learning
+Prerequisites　MATH5836 or COMP9417
+Tools or format　NumPy · @T2@
+Assessment　Quizzes 10%, assignment 2 (15%), assignment 1 (15%), final exam 60%
+@COMP9444@　Neural networks and deep learning
+Prescribed AI elective · Neural Networks and Deep Learning
+Prerequisites　COMP1927, COMP2521 or MTRN3500
+Tools or format　Python, Jupyter · @T2 / T3@
+Assessment　Final exam 50%, tutorial exercises 10%, assignment 15%, group project 25%
+@COMP9491@　Applied AI
+Prescribed AI elective · Applied Artificial Intelligence
+Prerequisites　COMP3411 plus 12 UOC from COMP9444, COMP9417, COMP9517 and COMP4418, and WAM ≥ 70
+Tools or format　Tools depend on the project · @No timetable found yet@
+Assessment　Project proposal 10%, literature review presentation 20%, project report 40%, project demonstration 30%
+@COMP9517@　Computer vision
+Prescribed AI elective · Computer Vision
+Prerequisites　COMP2521 or COMP1927
+Tools or format　Python, OpenCV · @T1 / T2 / T3@
+Assessment　Labs 10%, group project 30%, final exam 60%
+@COMP9727@　Recommender systems
+Prescribed AI elective · Recommender Systems
+Prerequisites　COMP1927, COMP2020 or COMP2521
+Tools or format　Python, NLTK, scikit-learn · @T2@
+Assessment　Assignment 30%, project design 20%, system and evaluation 50%
+Further reference
+@COMP2020@　AI fundamentals
+Further reference · Foundations of Artificial Intelligence
+Prerequisites　COMP1010, COMP1511, COMP1911 or ENGG1811
+Tools or format　Python · @No timetable found yet@
+Assessment　Test 2 (15%), labs 10%, test 1 (15%), final exam 60%
+@← Study home@ · @Chapter 1@ · @Study plan@

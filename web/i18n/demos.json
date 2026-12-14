@@ -1,0 +1,114 @@
+[
+  {
+    "title": "Your first greeting",
+    "tip": "Replace UNSW inside the quotation marks with your nickname. Run the program again and see which line changes."
+  },
+  {
+    "title": "Celsius to Fahrenheit",
+    "tip": "Change the input to -40. Predict whether the two scales will give the same reading, then run the program to check."
+  },
+  {
+    "title": "Tiered bike hire fees",
+    "tip": "Change the ride time to 30 minutes. Compare the two fees. How many Australian cents did the 31st minute cost?"
+  },
+  {
+    "title": "Average marks with a loop",
+    "tip": "Add another 0 at the end of the input. How will it affect the total marks and the number of students?"
+  },
+  {
+    "title": "A histogram of marks",
+    "tip": "Change 79 to 80. First predict which two rows will have different numbers of stars."
+  },
+  {
+    "title": "Summarise marks with functions",
+    "tip": "Change PASS_MARK from 50 to 51 in the code. Which statistic changes?"
+  },
+  {
+    "title": "Count the words in a sentence",
+    "tip": "Replace three consecutive spaces with one newline and check whether the word count changes."
+  },
+  {
+    "title": "Student marks",
+    "tip": "Each line gives an ID followed by a mark. Change ID 6 on the last line to 4 and see how the program handles duplicate IDs."
+  },
+  {
+    "title": "Update a mark through a pointer",
+    "tip": "The first number is the ID and the second is the new mark. Change the ID to 309 and check that only one row is updated."
+  },
+  {
+    "title": "Print a dynamic array in reverse",
+    "tip": "The first line gives the number of students. Change 3 to 4 but supply only three marks. What happens at the end of the input?"
+  },
+  {
+    "title": "A linked list of tasks",
+    "tip": "Use a plus sign to insert, a minus sign to delete and a question mark to inspect the list. Change -2 to -3 to try deleting the head."
+  },
+  {
+    "title": "Make a list of mistakes to review",
+    "tip": "F marks a wrong answer and P a correct one. Append P2 and check the record for Question 2 and the review list."
+  },
+  {
+    "title": "Ferris wheel heights",
+    "tip": "Change the radius from 8.0 to 5.0. Compare the difference in height between minutes 3 and 9."
+  },
+  {
+    "title": "Estimate velocity with a difference quotient",
+    "tip": "Change the constant t from 2.0 to 1.0. At the smallest step size, how far is the central difference quotient from the exact value?"
+  },
+  {
+    "title": "Estimate area with Riemann sums",
+    "tip": "Change 30 in parts to 300 and compare the gap between the left and right estimates in the last row."
+  },
+  {
+    "title": "Solve two linear equations in two unknowns",
+    "tip": "The three numbers on each line represent ax + by = c. Change the second line to 2 4 10. How are the two lines related?"
+  },
+  {
+    "title": "Find a time when everyone is free",
+    "tip": "Each row represents one student. Change the third row’s timetable to {1, 1, 1} and check whether everyone can attend at the same time."
+  },
+  {
+    "title": "Campus routes and vertex degrees",
+    "tip": "In the adjacency matrix, change both zeros for A to C and C to A to ones. How much do the edge count and the sum of degrees each increase?"
+  },
+  {
+    "title": "Four ways to read one byte",
+    "tip": "Replace AB with one Chinese character and keep the final newline. Compare the byte counts and find the 0A that represents the newline."
+  },
+  {
+    "title": "Find the leftmost match with binary search",
+    "tip": "The first number is the search target and the rest form a sorted array. Change the target to 8 and predict its index, counting from 0."
+  },
+  {
+    "title": "Order in queues and stacks",
+    "tip": "A letter marks an arrival, a minus sign removes one person and a question mark shows the contents. Replace one minus sign with two and compare the removal orders."
+  },
+  {
+    "title": "Find the shortest way out of a maze",
+    "tip": "S is the start and G is the goal. Change the second row to “###.” without the quotation marks. How many extra steps does the shortest route take?"
+  },
+  {
+    "title": "Summarise marks in Python",
+    "tip": "The input matches Chapter 6. Change PASS_MARK from 50 to 51 and compare the results in the two languages."
+  },
+  {
+    "title": "Fill in missing data",
+    "tip": "Change the weights from [0.25, 0.75] to [0.5, 0.5] and check how the weighted scores in the two rows change."
+  },
+  {
+    "title": "Bayes’ theorem and false alarms",
+    "tip": "Reduce the false alarm rate false_alarm from 0.03 to 0.01. Compare the theoretical value with the estimate from 100,000 simulated trials."
+  },
+  {
+    "title": "Predict walking time with a straight line",
+    "tip": "Change the number of training steps, steps, from 40 to 1. Compare the line’s errors on the training and validation sets."
+  },
+  {
+    "title": "Teach a neural network XOR",
+    "tip": "Change range(2000) in the training loop to range(20). Check the loss and the four predicted labels."
+  },
+  {
+    "title": "Predict the print queue wait",
+    "tip": "The program reads the supplied queue.csv. Select a model using validation error first, then use the --final option to see the test results."
+  }
+]

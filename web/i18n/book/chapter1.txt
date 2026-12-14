@@ -1,0 +1,143 @@
+@← Study home@ · @Source code@ · @Expected output@ · @Glossary@
+Chapter 1　From an empty folder to your first commit
+UNSW Sydney · 3778 / COMPI1 prep notes　|　Independent study material　|　2026-12-13
+@Goal@　Without referring to the tutorial, create a source file in a new directory, compile and run it, check the output and save two versions. If something goes wrong, work out whether the problem is with the path, compilation, execution or the result.
+1　How a computer runs a line of C
+Start with pencil and paper
+Find the largest of the five numbers @. Imagine you can see only one number at a time. On a slip of paper, keep track of the largest number so far. Write down the first number, then change it only when you see a larger one.
+Number read
+Number on the slip
+Reason
+Start with the first number
+No larger than the current value
+Update the value
+Keep the value
+Keep the value. All numbers processed.
+The five numbers are @data@. The steps for finding the largest number form an @algorithm@. Write those steps in a language like C as instructions a computer can execute and you have a @program@. This method needs at least one number. Starting with the first number has an advantage. It works even when every number is negative. Try @ and think about what would happen if you started with 0 on the slip.
+Where does the data go?
+You keep a textbook on a shelf, open it on your desk, then read and follow the instructions line by line. The shelf is like a disk, which stores files long term. The desk is like memory (RAM), which usually loses its contents when the power goes off. The central processing unit (CPU) carries out the instructions. The operating system (OS) manages how programs use resources such as the CPU, memory and files.
+You save the text as hello.c. The compiler translates the program and the linker connects it to the libraries it needs, producing a file called hello that your computer can run. When you type ./hello, the operating system starts the program as a process. A single file can give rise to several processes running at once. The program writes characters to standard output, which usually appears in the terminal. When the process ends, the source file remains.
+@A common first mistake@　Editing text, saving the file, rebuilding the executable and starting the new program are four separate actions. Stop after the first two and the old program will still produce the old result.
+Numbers, letters and bits
+A bit has two possible states, 0 and 1. On the computers we use here, eight bits make up one byte. From right to left, the place values in decimal are 1, 10, 100 and so on. In binary, each place value is double the previous one.
+Place value
+Binary number
+Add up the place values where the bit is 1. For @, that gives 4 + 1 = 5.
+Text needs an encoding too. ASCII assigns numbers to common English characters. Uppercase @ is 65 and lowercase @ is 97. The number 0 has the value 0, while the character @ has ASCII code 48. This distinction matters when you learn to read numbers from the keyboard. Unicode can represent Chinese and many other characters. Files often use UTF-8 encoding.
+2　Choose your development environment
+Recent versions of Windows 10 or Windows 11　Start with @Microsoft’s WSL installation guide@. Open PowerShell as an administrator, run @, then follow the prompts to restart and set a Linux username and password. It is normal for nothing to appear as you type your password. Then open @Ubuntu@ and follow the next step. Install VS Code and Microsoft’s @WSL extension@ on Windows. Do your practice work in your Ubuntu home directory.
+Ubuntu or Ubuntu on WSL　Run @ and then @. The sudo command gives that one command administrator privileges. You do not normally need it to edit or compile files.
+macOS　Open Terminal, run @ and follow the prompts to install the command line tools. macOS is a Unix-like system, so the basic commands below also work there. Once the term starts, test your work again in the Linux environment specified by the course.
+If you already have a UNSW CSE account　Follow the @26T3 Week 1 lab@ to access the course environment. You can use the university’s setup and skip the system installation.
+Enter the following two lines separately in the terminal where you plan to work. Check that both commands display version information before continuing.
+The terminal is the window where you type and see output. The shell interprets your commands. A $ or % at the start of an example is usually the prompt. Leave it out. Press Enter after each line. A command may succeed without printing anything. Press the up arrow to recall the last command, Tab to complete a path and Ctrl+C to interrupt the current foreground command.
+Understanding the command line
+In a graphical user interface (GUI), you can right-click to create a folder and name it @. In a command line interface (CLI), type @ to do the same thing. Here, @ is the command and @ is its argument. Bash is common on Ubuntu and Zsh on macOS. Both are shells. On Windows, run the WSL installation command in PowerShell and the Linux commands that follow in Ubuntu.
+Common shortcut
+What it does
+Complete a path or command to reduce typing errors
+Move through previous commands
+Interrupt the foreground program
+Clear the terminal display while keeping your files and command history
+Jump to the start or end of the input line
+Search your command history by keyword
+3　Where are you now?
+The file system looks like an upside-down tree. The root directory is /, your home directory is ~, and the symbols . and .. represent the current directory and its parent respectively. An absolute path starts with /, as in /home/lin/ai-prep/src. A relative path starts from the current directory. Each terminal keeps track of its own location. Linux is usually case-sensitive.
+Here is how the project might look for a Linux user called lin.
+If you are in @, use @ to refer to the source file above. If you are already in @, the same file is simply @. Typing @ from there makes the system look for another src directory inside the current one. When you get a path error, start by checking your location with @.
+Use a fresh directory for this first walkthrough. If ai-prep already exists, use ai-prep-02 instead. After each command, predict the result of the next one.
+Check your predictions　You now have two text files with two lines each. If diff prints nothing, their contents match. The > operator clears any existing file of the same name before writing. The >> operator appends to the end. A pipe (|) sends standard output from the left command to the right command as standard input, as in @. Put double quotes around filenames containing spaces. Once you are sure backup.txt is the copy you just made, run @ and decide whether to delete it at the prompt. Deleted files usually bypass the recycle bin.
+Check your work at three points.
+After @, use @ to check that both directories appear. Creating a directory leaves you in your current directory.
+After you write the second line, @ should show both lines in order. The command @ uses @ to show line numbers. You should see @. The command @ should count two newline characters.
+The @ command keeps the original file and @ renames the copy. The @ command starts in the current directory and searches for names matching @. The quotes tell the shell to pass the pattern to find unchanged.
+4　Quick reference for 15 commands
+Commands usually follow the pattern “action options target”. In @, l requests the long format and a includes hidden entries.
+Command
+Meaning
+Example
+Show the current directory
+List directory contents
+Change directory
+Create a directory
+Create an empty file or update its timestamps
+Copy and keep the original
+Rename or move
+Delete a file. Use -i to ask first.
+Display text
+Print a short piece of text
+Find matching lines
+Find files by name or other criteria
+Count items. Use -l to count newlines.
+Compare text files
+Read the command manual. Press q to quit.
+Each row is a separate example. Minimal Linux installations may lack man. On Ubuntu, try @. To move up a directory, type @ with a space in the middle.
+5　Write your first program in VS Code
+Keep your terminal in ai-prep. Run @ or choose File → Open Folder in VS Code to open the folder. If you use WSL, check that WSL appears in the bottom left. Open src, create hello.c and make sure the filename has no .txt extension. You can install Microsoft’s C/C++ extension for suggestions. The cc command handles compilation.
+Read the code line by line
+The @ directive includes the standard input/output header so the compiler knows how to call @. This is a preprocessor directive and needs no semicolon at the end.
+The line @ defines the function where the program starts. Here, @ means it returns an integer and @ means it takes no arguments. Braces mark the start and end of the function body.
+The first @ writes a greeting to standard output. Double quotes enclose the string and the final @ represents a newline.
+The second @ combines text with a calculation. Inside the quotes, @ appears exactly as written. Outside the quotes, @ evaluates to 5. The format specifier @ inserts this integer in decimal at the corresponding position.
+The statement @ tells the operating system that the program finished normally. It does not print an extra zero. Both the @ call and the @ statement end with a semicolon.
+What happens when you compile?
+A typical C toolchain follows the steps below. A single @ command can run all of them. The intermediate files usually disappear once the command finishes.
+Stage
+What happens
+Preprocessing
+Handle directives such as header inclusions and macro definitions
+Compilation
+Check syntax and types, then translate the program into a lower-level form
+Assembly
+Convert assembly instructions into an object file containing machine code
+Linking
+Combine the required object files and libraries into an executable
+Save, compile and run
+Press Ctrl+S or Cmd+S on a Mac. Return to your terminal and run the commands from ai-prep. If you open a new terminal, check your location with pwd and ls first.
+The option -std=c11 selects the C11 standard. The -Wall and -Wextra options enable a range of warnings. Put the output filename after -o. Avoid using hello.c there. The prefix ./ means the current directory, where the shell usually does not look for commands automatically. Here is the expected output.
+Next, create expected.txt under src in VS Code. Enter the two lines above with a newline at the end of each. Save the file with LF line endings. Let the program write its own output and compare the two files.
+The && operator runs the right-hand command only if the left-hand command succeeds. This prevents an old version from running after a failed compilation. Check that compilation succeeded before looking at diff. The last line displays the previous command’s exit status. For diff, 0 means the files match, 1 means they differ and anything greater than 1 indicates an error. The > operator sent normal output to a file, so the greeting never appeared in the terminal. Error messages usually go to a separate channel called standard error (stderr).
+6　Learn to read error messages
+Introduce one error at a time. Remove the semicolon at the end of the first printf, save the file and compile. Read the first error and identify the file, line and column. The compiler often detects a problem only when it reads the next line, so check the previous line too. Restore the semicolon and recompile. Next, change the addition to subtraction while keeping the printed text the same. Compare the results again. The code runs, but the test still catches the logic error. Restore the original code when you finish.
+Symptom
+What to check first
+Did you mistype the command, miss a tool installation or run a university-only command on your own computer?
+Use pwd, ls and find to check your location, capitalisation and file extensions
+Are you trying to run the source file? Can you write to the directory you are using?
+Check the first line flagged and the line before it for semicolons, brackets and straight quotes
+Did you save the file, spell main correctly and compile the right file?
+Old output or differences reported by diff
+Save and recompile first, then check spaces, newlines and calculations
+The program accessed memory incorrectly while running. Keep the input that triggered it and check array bounds and pointers.
+From error message to fix
+Suppose the terminal shows @. Find hello.c and look near line 5, column 5. If the compiler only realised the previous statement was incomplete when it reached return, check the line above. Some input methods also produce curly quotes @ or a full-width semicolon @. Use straight quotes and standard ASCII semicolons in source code.
+@Compilation error@　The compiler failed to build a new program. Fix the first reported error, save and compile again.
+@Runtime error@　The program starts and then stops unexpectedly. Record the input that triggered the problem and try to reproduce it with a smaller input.
+@Logic error@　The program runs but the result fails to meet the requirements. Work through a small example by hand, then check each step. In @ output, lines starting with a single minus sign come from the first file and those starting with a single plus sign come from the second.
+7　Use Git to save versions you can revisit
+First check that you are in ai-prep/src. Return to ai-prep before initialising the repository. Git is a local version control tool. GitHub and GitLab host repositories remotely. You can complete this section offline.
+If you have yet to set your commit identity, run @ and @ separately in the new repository. Git records this sample local identity in your commits. Review your email privacy before making your work public.
+Think of the working tree as all the drafts on your desk, the staging area as the pages you have selected for filing and a commit as a numbered record. If you edit a file after the first add, run add again to include those edits in the commit. Use git diff to see unstaged changes and git diff --staged to see what you are about to commit. It is normal to see ?? src/hello and ?? src/actual.txt. These two generated files are untracked. You can create .gitignore in the repository root, put /src/hello and /src/actual.txt on separate lines, then commit .gitignore separately.
+@Optional GitHub exercise@　Follow @GitHub Hello World@ to create a private practice repository and initialise it with a README. Edit one sentence on a new branch, commit it and open a pull request. Check the changes and merge. This repository is separate from the offline one. To send local commits to a remote you have linked, use git push. Upload only material you have permission to publish or share. Keep course solutions, keys, student IDs and group code out of public personal repositories.
+Think of your commit history as a series of photos. Saving a file updates the working tree. Running @ selects the version to include in the photo and @ records the snapshot. Later, when you work in a team, @ can fetch remote changes and integrate them according to the repository settings. As a beginner, check the state of your working tree with @ before deciding what to do next.
+8　What changes when you start at UNSW?
+The @COMP1511 26T3 lab@ uses dcc to compile. Examples include @ and @. The first builds the program and the second runs the course tests. Submitting an assignment involves a separate give step. Follow the current term’s instructions and check your receipt. Avoid copying old submission commands. The @COMP2521 26T3 lab@ also introduces make and tools for detecting memory errors. Even after your own tests pass, make sure you can explain your logic to a tutor.
+9　Five exercises to try on your own
+Create a separate @ directory in your home directory, alongside @, to avoid putting one Git repository inside another. Each exercise is worth 20 marks. No sample solutions are provided. Keep the commands, output and a one-sentence explanation for each exercise.
+@Navigation@　Create two directories, code and data, directly under practice. Enter code, then switch to data using only a relative path. Show the absolute paths before and after the change. Explain the difference between . and .. in a path.
+@Files@　In the data directory, write three lines of study notes in English in @. Exactly two lines must contain lowercase cse. Show the matching lines with their line numbers, count the lines in the whole file, make a copy and rename only the copy. Show that the two files have identical contents.
+@Program@　Create @ in code. Print @ on the first line. On the second line, print @ followed by the integer your program calculates. Use the multiplication operator, @ and the integer format specifier. Enable warnings when compiling. Write the output to a file, compare it with an expected output file you prepared in advance and record the exit status.
+@Diagnosis@　Introduce a compilation error into your solution to Exercise 3, then a logic error that still compiles. For each, record the first error message or difference, your diagnosis, your fix and the result of retesting.
+@Versions@　Create a local Git repository in practice. In the first commit, include only the source and expected output files. In the second, include only a @ that explains in simple English what the program does and how to compile, run and test it. Show the last two commits and the files changed in the second. Explain why saving a file leaves the commit history unchanged.
+Self-assessment
+Mark each exercise against the five criteria below, for a total of 100 marks. This guide is for independent preparation. Once the course starts, use the marking criteria for your term.
+Criteria for each exercise
+Marks
+Your commands or code meet the requirements
+You can explain each step in your own words
+You can locate an error or explain what you would check first
+You have recorded your checks and considered cases that are easy to miss
+Your names, formatting and explanations are clear
+Once you reach 85 marks, put the notes away and try the whole walkthrough from scratch in a new directory. If you need the tutorial for any step, practise that step again first.
+When asking for feedback, include the exercise number, operating system, current directory, command, full output and your diagnosis. You can replace your real name or student ID in paths. Never send passwords, tokens or private keys.
+@← Study home@ · @Next chapter · C input and types →@ · @Study plan@

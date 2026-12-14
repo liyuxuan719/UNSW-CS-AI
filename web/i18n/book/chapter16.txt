@@ -1,0 +1,151 @@
+@← Chapter 15 · Limits and continuity@ · @Study home@ · @Week 9 plan@ · @Lab source code@ · @Chapter 17 · Integration →@
+Chapter 16　Derivatives — how do we measure velocity at an instant?
+You've fitted a sensor to a cart moving in a straight line. The sensor reports position and a clock reports time. Two readings give you the average velocity. But how many times should you press the button to find the velocity @exactly 2 seconds in@? What would happen if you took both readings at exactly the same time?
+In this chapter we'll solve the problem on paper, then do the same thing in C. You'll see how a method that gives ever more accurate results on paper can sometimes give progressively worse results on a computer.
+Week 9
+Reading
+Practical checks
+Wednesday
+Sections 1–4
+Find a slope from the definition, choose the appropriate differentiation rules and show the derivative of each layer
+Thursday
+Sections 5–6
+Check theorem conditions, draw a derivative sign chart and compare endpoints with interior candidates
+Friday
+Sections 7–8
+Calculate two approximations by hand, run the program and explain the last line
+Weekend
+Section 9
+Work independently, then choose one optimisation problem and write your conclusion in English
+This chapter prepares you for calculus in @MATH1131@ and @MATH1141@. We use C to combine programming and maths. Courses may have their own software requirements. For example, MATH1131 also specifies the Maple computer algebra system. Check the current arrangements when you enrol.
+@Open the interactive lab (HTML)@ Select this chapter, make a prediction and then move the slider.
+1　Start with something you can measure directly
+At time @ seconds, the cart's position in metres is @. Consider only the first 4 seconds. At 2 seconds the cart is at 8 metres, and at 3 seconds it's at 27 metres. Its displacement over 1 second is 19 metres, so its average velocity over this interval is 19 metres per second.
+Now take the second reading at @ seconds. The time increment @ is also called the step size. Use @ to mean “second reading minus first reading”. The Greek capital letter delta denotes a change here.
+This whole fraction is called a difference quotient. Plot time on the horizontal axis and position on the vertical axis. The line joining the two readings is a secant line. Its slope is the difference quotient. If @, the second point comes before the 2-second mark. Subtract in the same order in the numerator and denominator and the signs take care of themselves.
+Step size @ (s)
+Other time (s)
+Position (m)
+Secant slope (m/s)
+The numbers on both sides seem to approach 12. How can we rule out a coincidence among the few values we tried? Expand the cube, then use @ to cancel a common factor.
+The original fraction is undefined at @. A limit needs only its behaviour near 0. The polynomial on the right is continuous at 0, so as @ approaches 0 from either side, the difference quotient approaches 12. This limit gives the instantaneous velocity at the 2-second mark, @ metres per second.
+From one cart to any function
+For a function @ at an interior point @, we define the derivative by the following limit, provided it exists as a finite real number.
+Read @ as “f prime at a”. It's a number. Let @ vary over all points where the function is differentiable. Recording the slope at each point gives the derivative function @. When we write @, the notation @ also denotes the derivative with respect to @. The symbol @ plays a different role from a variable in an ordinary fraction. As you learn to differentiate, treat @ as a single instruction to perform an operation.
+Replace 2 in our earlier calculation with a variable @ and replace 8 with @. Whenever @, we have
+Setting @ as the reference time before forming the difference quotient and differentiating first and then substituting @ both give 12. If you replace the entire function @ with the constant 8 before differentiating, the 0 you get is the velocity of a different cart that stays at 8 metres forever.
+2　Tangents, approximations and points with no derivative
+How can a derivative help you estimate quickly?
+Move the second point along the curve. If the secant slopes approach a finite value, we can draw a tangent line through the original point with that slope. The point–slope form of a line gives
+The tangent to the cart's position graph passes through @, so its equation is @. Use it to estimate the position at 2.01 seconds and you get @@@ metres. This differs from the exact position in the table by @ metres, about 0.6 mm. At 3 seconds the same line gives only 20 metres, an error of 7 metres.
+This is a local linear approximation. For small @, the change in the function is approximately @. The mathematical guarantee comes from the definition of the derivative.
+Split the numerator back into two parts and you have the difference quotient minus its limit approaching 0. When using a tangent estimate, specify the point you're working near. There's usually no guarantee far away. A tangent can even cross the curve. For example, the tangent to @ at the origin is @.
+Does an unbroken graph guarantee a unique slope?
+If @ is differentiable at @, use the following equation to check continuity.
+So differentiability implies continuity. To test the converse, try @. To the left of 0 the difference quotient is @. To the right it's @. The graph joins up at the origin but has a corner with different slopes on each side. Remember to check such points when looking for minima later.
+3　Breaking a function into manageable parts
+Starting from the definition every time is slow. Differentiation rules let us reuse results we've already proved. Let @ be differentiable functions of @ and let @ be a constant.
+A polynomial
+For a constant function, the numerator of the difference quotient is always 0, so the derivative is 0. Multiplying @ by a constant @ also multiplies its difference quotient by @. The difference quotient of a sum is the sum of the two difference quotients. If both limits exist, we can differentiate each term separately and add the results.
+For a positive integer @, we can prove the power rule by factorisation. The difference of two numbers divides the difference of their @th powers. For @ we have
+The symbol @ means add the terms indexed from @ to @. For example, when @, the right-hand side is @@@. As @, each of the @ terms approaches @, giving @@@. Hence @@@.
+Why does a product give two terms?
+Imagine a rectangular tabletop increasing in length and width. Even if you ignore the tiny piece at the corner, you still have to count the extra strips along both the long and short sides. For an exact calculation, change the length first, then change the width using the new length.
+Let @ and @ and use the same notation for @. Add and subtract the same term @ in the total change to split it into two changes.
+Since @ is differentiable, it's continuous, so @ approaches @. The two difference quotients approach their respective derivatives. This gives the product rule @@@. Test it on @. The result is @@@, which agrees with the power rule.
+When the denominator changes too
+If @, continuity guarantees it stays non-zero in a sufficiently small neighbourhood. Start with the difference quotient of the reciprocal and put the terms over a common denominator.
+Write @ as @ and apply the product rule to obtain the quotient rule.
+For example, @@@ has an everywhere positive denominator. The derivative of the numerator is 1 and that of the denominator is @, so
+Near the origin, @ is approximately @, so the slope should be close to 1. Substitute to check that @. If you've reversed the two terms in the numerator, you'll spot it immediately.
+4　How do rates of change combine in a composite function?
+Start with two layers
+Air temperature changes over time, and a cooling unit's power use changes with temperature. Near the current temperature, a rise of 1 degree Celsius adds about 30 watts. If the temperature is rising at 2 degrees Celsius per hour, power use is increasing at an instantaneous rate of 60 watts per hour. Here we assume temperature is the only cause of the change. Multiply the two rates and the degrees Celsius cancel out.
+Let @ and @. If @ is differentiable at @ and @ is differentiable at @, the chain rule gives
+When working by hand, circle the outer function first. Differentiate it with the inner function left intact, then multiply by the derivative of the inner function. For example, in @, the inner function @ has derivative @. The derivative of the outer function @ with respect to @ is @, so
+@A closer look@ Multiplying two difference quotients directly raises a subtle issue. The inner change @@@ can be 0, in which case we can't divide by it. Define @ for @ to equal @@@, and for @ to equal @. By the definition of the derivative, @ is continuous at 0. Whether or not @ is zero, we have
+As @, continuity of @ gives @. The two factors on the right approach @ and @ respectively. This explains why we can multiply the rates of change.
+Trigonometric, exponential and logarithmic functions
+When differentiating trigonometric functions, we assume angles are in radians. Expand the difference quotient using the sine addition formula.
+Use the standard limit @@@. The first fraction can be written as @@@, which approaches 0. This gives @@@. Now write @ as @ and use the chain rule to obtain @@@.
+For the natural exponential function, use the standard limit @@@ to obtain
+For the natural logarithm @, first require @. Write @ and let @. By continuity of the logarithm, as @ we have @. From @@@ we get @. Hence
+We can now extend the power rule to any real exponent for @. Write @ as @ and differentiate to obtain @@@. For example, use the formula @@@ only for @.
+Reading a question — identify the outermost operation first
+“Differentiate” asks for a derivative, “with respect to” identifies the variable and “evaluate” asks for a particular value. The outermost operation here is multiplication. Each factor is itself a composite function.
+On the left, differentiating the exponential leaves @. Then multiply by the derivative of the exponent, @.
+On the right, differentiating gives @, then multiply by 3.
+Combine the results using the product rule and finally substitute 0.
+Replacing @ with @ changes the sign of the original function, so its graph is symmetric about the origin. Its derivative should be even. Check that both terms inside the square brackets have this property. Checks like this can reveal missing factors.
+5　What can a slope at one point tell us about an interval?
+The cart's average velocity from 1 second to 3 seconds is @@@ metres per second. Must it travel at exactly that velocity at some instant in between?
+@Mean value theorem (MVT)@ Let @. If @ is continuous on the closed interval @ and differentiable on the open interval @, there is at least one @ such that
+The cart's position is a polynomial, so it satisfies both conditions. Solve @ to get the value in the interval, @@@ seconds. If a question says “justify the use of the mean value theorem”, establish continuity and differentiability before using the formula.
+Why does the theorem hold?
+Start with endpoints at the same height. This is Rolle's theorem. A continuous function on a closed interval attains a maximum and a minimum. If the function varies, at least one extreme value differs from the common endpoint value and must occur in the interior. At a differentiable interior maximum, difference quotients are non-positive to the right and non-negative to the left. The one-sided limits must agree, so both must be 0. The same argument works for a minimum. For a constant function, the derivative is 0 at every interior point.
+If the endpoints are at different heights, subtract the line through them to make the new function zero at both ends.
+The function @ satisfies the conditions of Rolle's theorem, so at some interior point we have @, or equivalently @.
+Using the theorem to tell whether a function increases or decreases
+Choose any two points @ in an interval. If the MVT conditions hold, then @@@. A positive derivative throughout the interior guarantees a strictly increasing function. A negative derivative guarantees a strictly decreasing function. A derivative of zero throughout means the function is constant. A non-negative derivative guarantees the function never decreases, though it may have a flat section.
+Watch for gaps in the domain. The derivative of @ is negative on each side of 0. Yet as we cross 0 from @ to @, the function value goes from @ to @. A point is missing in the middle of the interval, so we can't apply the MVT across it.
+6　Why can you lose marks by solving only for a zero derivative?
+A local minimum only has to be as low as nearby function values. A global minimum must be as low as every value in the specified domain. The same distinction applies to maxima. A point where the derivative is zero is called a stationary point. It's only a candidate.
+The derivative of @ at 0 is 0, but the function is negative on the left and positive on the right, ruling out both a local maximum and a local minimum.
+The function @ is non-differentiable at 0 but attains its minimum there.
+The maximum of @ on @ occurs at the right endpoint. There are no interior stationary points.
+A worked example with units
+A rectangular training ground runs along a wall. You have 24 metres of fencing for the other three sides. The width @ perpendicular to the wall must be between 2 and 9 metres. Which dimensions maximise the area? What's the minimum area?
+@Step 1　Write down the objective and the domain.@ The two widths use @ metres, leaving a length of @ metres. The area is @@@, where @. This function is continuous on a closed interval, so it attains both extremes.
+@Step 2　Find interior candidates.@ We have @@@. The function is differentiable throughout the interior and its only stationary point is at @. Check the sign on either side.
+Interval or point
+Test value
+Sign of derivative
+Change in area
+Positive
+Increasing
+Zero
+Stationary point
+Negative
+Decreasing
+One test point in each interval suffices because the graph of the derivative is a continuous straight line with no zeros inside either interval.
+@Step 3　Substitute into the original function.@ We get @, @ and @. The maximum area is 72 square metres at a width of 6 metres and a length of 12 metres. The minimum is 40 square metres at a width of 2 metres and a length of 20 metres. Checking only the stationary point would leave the second question unanswered.
+@Try a different constraint@ Change the restriction to @. The maximum still exists, but the minimum is never attained. By taking @ sufficiently close to 2, we can make the area as close as we like to 40 without ever reaching 40. Changing an interval bracket changes the answer.
+Applying the idea to AI
+Suppose a small model outputs @ and we want it close to 6. Use the loss function @@@ to represent the squared error. The chain rule gives @@@. Take @. Then @ and the slope is @. A negative slope tells us that a small step to the right can reduce the loss.
+Take one step in the direction of the negative derivative. With learning rate @, we get @@@ and a new loss of @. With @, one step takes us to 17 and the loss jumps to 784. The direction gives local information. We still need to choose the step size. This one-dimensional example introduces gradient descent.
+7　Friday lab · Which difference quotient gets closer to 12?
+Return to the cart. Suppose the sensor can give the position at any time but can't give the derivative. We'll check our algorithms against the known analytical derivative @ before considering what happens when we have only samples.
+@Forward difference@ Use the current point and a future point. From Section 1, for @ we have
+@Central difference@ Use points equally far on either side of the target time. From @ to @ the gap is @ seconds, so the denominator must change too.
+The @ terms in the two expansions cancel. Cover the next two columns with paper and try the calculation yourself. The absolute error is the absolute value of the difference between the approximation and 12.
+Forward estimate
+Central estimate
+Forward absolute error
+Central absolute error
+These calculations use exact arithmetic. Dividing the step size by 10 cuts the forward error by a factor of about 10 and the central error by exactly 100. The error from using a finite step size in place of a limit is called truncation error.
+A central difference needs readings on both sides. If the experiment starts at time 0, you can't read data from negative times to estimate the right derivative at the start. There's another trap. For @ at the origin, the central difference quotient is 0 for every @, yet Section 2 showed there's no derivative there. A central difference quotient alone can't prove a derivative exists.
+8　Exploring the limits of precision in C
+Save the following program as @difference.c@. It needs no keyboard input. Predict both columns for @ before running it. Keep the original subtraction of positions. Replacing the difference quotients with simplified polynomials would change what the experiment measures.
+Run the following commands in the directory containing the source file. The flag @ lets the linker find functions in the maths library.
+The function @ simulates the sensor and @ provides the true value for comparison. The notation @ means @. In C, @ means bitwise exclusive OR and can't be used for exponentiation.
+Use @ for the absolute value of a floating-point number. If you accidentally use the integer function @, an error smaller than 1 may disappear during type conversion.
+The format @ displays 15 decimal places in scientific notation. Printing more digits helps you inspect the stored number but can't improve the precision of the calculation.
+The first output row lists the step size, forward estimate, central estimate, true value, forward absolute error and central absolute error, in that order. The table shows selected results from a typical double-precision run, with errors rounded to about three significant figures. The last digits may vary with the compiler, hardware and optimisation settings.
+Step size
+Why is the last row the least accurate?
+Imagine a ruler marked only in millimetres. Two positions a micrometre apart might give the same millimetre reading. A computer's @ also represents only discrete numbers, though the spacing changes with their magnitude.
+With standard IEEE 754 double precision and rounding to nearest, the next number above 2 is approximately @@@ and the next below is approximately @@@. A step of @ is so small that @ and @ both round to 2.
+Both positions read as 8, so the numerator becomes 0 while the denominator remains non-zero. Both derivative estimates are 0 and both errors are 12.
+The problem starts earlier. Even while the readings are distinct, subtracting two close numbers cancels their shared leading digits. Tiny round-off errors then look large relative to the remaining difference. Dividing by a very small step size magnifies the errors further.
+@Try it yourself@ In a copy of the program, add this line inside the loop immediately after @, then recompile.
+Circle the first row where all three time columns show the same value. Find the row with the smallest error in each error column. Do they use the same step size? Change @ to @ and repeat, updating the true value on paper too. Choosing a step size means balancing truncation error and round-off error. The best step for one experiment may not suit every function and input.
+9　Five exercises to do on your own
+These five questions come without answers. Start by recording the definition or theorem you use, then give your calculations and conclusion. Keep your first incorrect step so you can review it later.
+@Start from the definition@ Let @@@. Use only a difference quotient and a limit to find @. State the restrictions on @ before cancelling, find the equation of the tangent and estimate @.
+@Identify the structure@ Differentiate @@@ and @@@ and state the real domains. Use brackets or arrows to mark every application of the chain rule.
+@Theorem conditions@ Consider @ on @ and @ on @ separately. Check each hypothesis of the MVT, then determine directly whether an interior point has derivative equal to the slope of the secant through the endpoints. Summarise each conclusion in one English sentence.
+@Constrained optimisation@ Start with a square of cardboard of side length 18 cm. Cut a square of side length @ cm from each corner and fold up an open box. Given @, find the maximum and minimum volumes. Include the model, derivative sign chart, all candidate values and units.
+@Question the experiment@ In a copy of the program, use @ in place of the original position function, keep @ and update the function giving the true value. Derive exact expressions for both difference quotients, then record the actual errors for at least four step sizes. Explain why an equality that holds on paper may fail to hold exactly on a computer.
+@Self-assessment@ Each question is worth 4 marks, for a total of 20. Award 1 mark for the method and its conditions, 2 for the key derivation or experimental record and 1 for the conclusion and check. If you have only a final number, fill in the reasoning first. On Sunday cover your working for Question 4 and try it again. Check whether you missed any endpoints.
+We started with position and found velocity. The next chapter turns the problem around. If you know the velocity at every instant but remember only the starting position, how can you find the position later on?
+@← Chapter 15 · Limits and continuity@ · @Study home@ · @Week 9 plan@ · @Chapter 17 · Integration →@

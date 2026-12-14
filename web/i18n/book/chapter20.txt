@@ -1,0 +1,162 @@
+@← Chapter 19 · Advanced linear algebra@ · @Study home@ · @Weekly plan@ · @Chapter 21 · Sets, relations and functions →@
+Chapter 20 · Multivariable calculus and series — Which way should you step next?
+A printer has two parameters, the number of seconds it takes to warm up and the extra seconds it needs per page. You guess both values, then discover that printing 1 page and printing 3 pages both take longer than predicted. Which parameter should you increase? Could increasing both take you too far?
+Now consider a cup of hot tea. A thermometer gives a reading every minute, but the tea cools continuously. Can you work backwards from ‘How fast is it cooling?’ to ‘Roughly how hot will it be after 5 minutes?’ Using just the four basic arithmetic operations, how many decimal places can you trust?
+The first problem will take you through a machine learning parameter update by hand. The second brings together sequences, series and differential equations.
+When to study
+What to read
+What to keep from the session
+Monday of Week 18
+Sections 1–4
+A diagram of how each variable affects the result, a handwritten parameter update and completed Exercises 1 and 2
+Optional preparation for Mathematics 1B
+Sections 5–6
+A minute-by-minute temperature table, a check of the equation and completed Exercises 3 and 4
+One more maths practice session
+Sections 7–8
+An approximation with an upper bound on the error and a completed Exercise 5
+This chapter covers partial derivatives, the multivariable chain rule, ordinary differential equations, sequences and series from @MATH1231@ and @MATH1241@. Fitting the printer model prepares you for the machine learning exercises in Week 19. You can read this chapter straight after @Chapter 18@. If you’re following the 20-week plan, return to @Chapter 19@ on Tuesday of Week 18.
+1　Slice a surface into two curves you can differentiate
+Start with a function that’s easy to expand. Picture the horizontal coordinate @ and vertical coordinate @ as two perpendicular scales on a map. The height @ depends on both.
+At @, the height is @. To ask ‘What’s the slope here?’ you need one more detail. Which way will you walk?
+Cover the table with a piece of paper, leaving just the middle row visible. Then show only the middle column. Each time, let just one coordinate change.
+@ versus @
+The middle row sets @, giving the function of one variable @@@. Differentiating at @ gives @. The middle column sets @, giving @@@. The derivative at @ is @.
+The derivative with respect to one variable while holding the others fixed is a partial derivative. The symbol @ reminds you that the function has other inputs. The subscripts @ and @ indicate which variable changes.
+It’s easy to miss the middle term. When differentiating with respect to @, look at @. The factor @ plays the same role as 3 in the single-variable expression @, so the derivative is @. The entire last term @ stays constant as @ varies, so its derivative is zero.
+Why does moving one square right raise the height by 5 when the partial derivative is 4?
+Recall the @difference quotient from Chapter 16@. Move @ squares to the right, with @. Start by fixing @ at 2.
+For a full square, the average slope is 5. For 0.1 squares, it’s 4.1. Let the step size tend to zero to get the instantaneous rate of change of 4 to the right at the starting point. Differences between adjacent table entries and derivatives at a point answer different questions.
+An important condition
+Checking only along the two coordinate axes can miss changes that appear when you move diagonally. Define @ and, elsewhere, let
+Along either axis the function is always zero, so both partial derivatives at the origin are zero. Along @, whenever @, the function is always @. It isn’t even continuous at the origin. @The existence of partial derivatives alone doesn’t guarantee that one plane can approximate the surface in every direction.@ The polynomials we use below have continuous partial derivatives, a common sufficient condition for differentiability.
+2　How does the gradient predict what happens when both inputs change?
+Arrange the two partial derivatives in input order to form a vector called the gradient. The symbol @ is pronounced ‘nabla’. Keep using the function from Section 1.
+Let the horizontal displacement be @ and the vertical displacement be @. Expand the expression to see where the two gradient components come from.
+Subtract the initial height of 7. The linear terms give exactly the dot product of the gradient and the displacement, @. If you reduce each displacement to a tenth of its size, the linear terms shrink to a tenth, while the quadratic terms shrink to a hundredth. That’s why we focus on the linear terms for small movements.
+For example, move 0.02 squares right and 0.01 squares down. First predict the change in height.
+The quadratic terms contribute @@@. So the predicted height is 7.03 and the actual height is 7.0303. Using a tangent plane to estimate nearby function values is called linear approximation.
+@Check a zero that’s easy to misinterpret.@ For displacement @, the linear terms sum to zero, but the quadratic terms sum to @. In this direction, the rate of change is zero at the instant you set off, yet the height can still change after a short step.
+For a fixed distance, which direction climbs fastest?
+Take the unit vector @. Its length is 1. Walking @ units in this direction gives displacement @. Divide the linear term above by @ and let @ tend to zero to obtain the directional derivative.
+Substituting @ directly gives 32, but you also travel 5 times as far per unit of time. If the question asks for the rate of change per unit distance, first divide the direction vector by its length.
+Let @ be the angle between the gradient and the unit direction. The angle formula for the dot product gives
+When the gradient is non-zero, the cosine is greatest in the same direction and smallest in the opposite direction. At @, the unit direction of steepest ascent is @. Its opposite gives steepest descent. This tells us about the @instantaneous rate of change at the current point@. We still need to choose a step size.
+3　The multivariable chain rule adds up changes along each path
+Suppose you follow the path @, @. Your altimeter shows just one reading that changes over time, @@@. At @ you reach the point @ from earlier.
+First draw the two paths by which time affects height. The speeds in the middle give the movement per unit time. The partial derivatives in the second half give the change in height per unit of movement along each coordinate.
+Multiply the rates along each path, then add the results for all paths. This is the multivariable chain rule in this setting. When @ is differentiable and @ are differentiable,
+At @, we get @@@. We want the change per unit time, so keep the velocity vector at its original length.
+@Check by a different route.@ Substitute the coordinates into the original expression first, then differentiate with respect to the single variable.
+Substituting 1 gives @. If the answers differ, check the diagram for a missing path. If time also affects height directly, as in @@@, there’s an extra path straight from @ to @. Add @ as well.
+The words ‘along the path’ tell you to follow the given route. If the question says ‘with respect to @, holding @ fixed’, you only need the partial derivative with respect to @. Circle these phrases before deciding how many arrows to draw.
+4　Mini project · Improve a printer’s time estimates
+Return to the @printer example from Chapter 13@. This time we have a different machine with unknown parameters. Use two fictional measurements to learn how to fit a model.
+Page count @
+Actual time @ (seconds)
+Assume each job requires a warm-up. The predicted time is @. Here @ is the printing time in seconds per page and @ is the fixed time in seconds per job. The little hat marks a prediction. During training we hold the page counts and measured times fixed. The two variables we adjust are now @.
+Calculate predictions and errors
+Start at @. Define the residual as @@@. A negative residual means an underestimate. The subscript @ identifies the observation.
+Pages
+Prediction
+Actual time
+Residual
+Squared residual
+Square the residuals and take their mean to get the mean squared error (MSE). We’ll use this as the loss function we want to reduce.
+The initial loss is @, measured in seconds squared. Squaring first prevents a positive error from cancelling out a negative one. Keeping track of units also reminds you that a loss of 5 doesn’t mean the printer was 5 seconds slower on average.
+Find the partial derivative for each parameter
+Look at the second observation first. The outer operation is squaring, and the inner expression is @. Differentiating with respect to @ gives @ by the chain rule. Differentiating with respect to @ gives @. Include the first observation and divide by 2 to get
+At the old parameter values, @@@. The first component has a larger absolute value partly because the prediction for a 3-page job is more sensitive to changes in @. The size also depends on the units, so you can’t rank the parameters’ importance by this number alone.
+Update both parameters together using the same old gradient
+Gradient descent takes each step in the direction of the negative gradient. The positive number @ that controls the step size is the learning rate. In the units above, use @.
+Return to the original data and predict again. Printing 1 page takes a predicted 3.4 seconds and 3 pages takes 7.4 seconds. Both estimates are 0.4 seconds too high. The new loss is @@@, a clear drop from 5.
+In code, store both gradient components before updating either parameter. If you change @, recalculate the residuals using the new @ and then update @, you’re mixing information from two different points. The result will differ from your calculation by hand.
+How can a step in the right direction go too far?
+Keep the same starting point and write the learning rate as a symbol for now. After one step the parameters are @@@, so the new residuals are @ and @. Substitute them into the loss function.
+Learning rate
+Updated parameters
+Loss
+For this step to strictly reduce the loss, we need @@@. Since @, we get @@@. This range applies to @these two observations, this starting point and this particular update@. With different training data, repeat the analysis.
+You can also check using the systems of equations from Chapter 18. Set both residuals to zero and solve @ and @ to get @, where the loss is zero. Our first step took us to @, short of the minimum. Even an exact fit to two training examples tells us little about prediction accuracy for a different batch of jobs.
+5　Tea temperatures — When do you need a sequence and when do you need a series?
+The room stays at 20 °C and a cup of tea starts at 80 °C. Begin with a discrete model. Each minute, the @temperature difference@ between the tea and the room falls to 80% of the previous minute’s difference. At the end of minute @, denote the temperature by @ and the difference by @. Start at @.
+Minute @
+Temperature difference @
+Temperature @
+Temperature drop this minute
+Multiplying by the same number each time gives a geometric sequence. A rule for generating the next term from the previous one is a recurrence. A formula that gives term @ directly without first calculating all earlier terms is called the general term.
+As @ increases, the difference tends to 0 and the temperature tends to 20. Multiplying the temperature itself by 0.8 each time would predict that the tea approaches 0 °C, which conflicts with our room temperature assumption.
+List the readings in order and add up the drops
+A sequence describes the terms in order and how they change. A series describes what happens as you keep adding terms. To find the total cooling over the first @ minutes, add the drops for each minute. The temperature falls by @ degrees in the first minute. Each subsequent drop is 0.8 times the previous one.
+@ is the partial sum of the first @ terms. From the table, @@@. Subtracting @ gives the same result. Adding the individual drops should agree with comparing just the first and last readings.
+For a general first term @ and common ratio @, multiply the entire partial sum by @ and subtract one line from the other.
+When @, @@@. If @, direct addition gives @. For the tea, the total drop is exactly @.
+Can we really finish adding infinitely many numbers?
+We define the sum of an infinite series as the limit of its partial sums. If this limit exists and is finite, the series converges. For @, @ tends to 0, so
+The total drop in the tea’s temperature approaches 60 degrees, exactly the initial temperature difference. For a series with a non-zero first term and common ratio @, the partial sums alternate between two distinct values. You can’t substitute @ into the infinite sum formula.
+@One convergence test works in only one direction.@ If the partial sums @ tend to some number @, then term @, given by @, tends to @. So if the terms fail to tend to zero, the series must diverge. The converse fails. Terms tending to zero alone don’t guarantee convergence. Consider the harmonic series.
+The terms in the first pair of brackets sum to at least @, and those in the second pair sum to at least @. Keep doubling the size of each group. Each group adds at least @, so the partial sums have no finite upper bound even though the terms tend to zero.
+6　From readings every minute to the rate of change at every instant
+Now use a continuous-time model. Keep the room at 20 °C and the initial tea temperature at 80 °C. Following Newton’s law of cooling, assume the instantaneous rate of temperature change is proportional to the difference between the tea and its surroundings, with the temperature moving towards room temperature.
+Time @ is measured in minutes and @ in inverse minutes. When @ is above 20, the right-hand side is negative. Below 20, it’s positive. Checking the sign can catch a misplaced minus sign before you start calculating.
+The unknown is an entire function @. The equation contains its derivative with respect to a single independent variable, so it’s an ordinary differential equation (ODE). The highest derivative here is the first derivative, making this a first-order equation. We also have an initial value @, so this is an initial value problem.
+Before separating variables, look for solutions you might lose by dividing
+Let @. Then @. If @ is always zero, both sides agree. This gives the equilibrium solution @. It doesn’t match the tea’s initial temperature, but keep it if the question asks for all solutions of the equation.
+Now consider an interval where @. Divide both sides by @ to leave only changes involving @ on the left and time on the right. This method is called separation of variables.
+The second step uses the single-variable chain rule. When @, @@@, whose derivative is still @. Integrating both sides gives
+On an interval where the temperature difference is non-zero, its sign stays fixed. Combine the sign and @ into one non-zero constant @. Including the equilibrium solution we checked separately allows @ to be zero as well.
+Substitute the initial value to get @. @Check two things.@ First, setting @ gives @. Second, differentiating gives @@@, and the right-hand side of the original equation, @, also equals @.
+How can we match the table in Section 5?
+After one minute, the continuous model retains a fraction @ of the temperature difference. To retain exactly 80%, we need @, giving @@@. With this @, the result at every whole minute matches Section 5.
+If we measure a different parameter, @, the temperature at the end of the first minute is @. An instantaneous rate constant of 0.2 per minute and a 20% drop in the original temperature difference over a minute are different assumptions. Let’s calculate using the new parameter.
+7　Estimate the temperature after a minute using only arithmetic
+How can we estimate @? Work near @. The function @ has value 1 at zero, and its slope and all its higher derivatives there also equal 1. Let’s find a polynomial with the same value, slope, second derivative and third derivative at zero.
+Quantity to match at 0
+Value from the polynomial
+Required coefficient
+Function value
+First derivative
+Second derivative
+Third derivative
+Where does the 6 come from? Differentiating @ three times gives @, then @, then 6. In general, differentiating @ a total of @ times gives the factorial @@@, with @ by convention.
+Matching derivatives at a centre @ up to order @ gives a Taylor polynomial. The notation @ means the derivative of order @ evaluated at @. Order zero means the original function.
+A Taylor polynomial centred at zero is also called a Maclaurin polynomial. Return to the exponential function.
+Substituting the full polynomial value into the temperature model gives @@@ °C. A calculator check gives @@@ °C.
+How can we guarantee accuracy without a calculator?
+The Taylor remainder is @@@. Suppose the function has a continuous derivative of order one higher than the polynomial’s degree on an interval containing the centre @ and target point @. If this derivative of order @ has absolute value at most @ throughout the interval, the Lagrange form of the remainder gives
+For a cubic approximation to @, check the fourth derivative. It’s still @, with maximum value 1 on @. Therefore
+The temperature formula multiplies the exponential term by 60, so the error from using the polynomial to calculate temperature is at most @@@ °C. This bound covers only the error from the mathematical approximation. Measurement error, variations in room temperature and differences between the model and reality need separate estimates.
+@Try changing the sign.@ For a target of @, the interval becomes @ and @ is too small. The remainder estimate must cover the whole interval. Checking the derivative only at the centre won’t do.
+8　From a finite polynomial to an infinite Taylor series
+A cubic polynomial has just four terms. Keep matching the fourth, fifth, sixth and higher derivatives to produce a sequence of polynomials. For a fixed target point @, will the polynomial values approach the true function value as the degree increases?
+For the expansion of @ about zero, the error bound in Section 7 works for any degree. Between 0 and a fixed @, the absolute value of every derivative is at most @. Hence
+When @, the polynomial and the function always agree. When @, call the right-hand side @. Comparing consecutive terms gives @@@. For sufficiently large @, this ratio is less than @. From then on, the error bound at least halves at every step and tends to zero. We can now justify writing an equals sign.
+For other functions, check the range of validity. The geometric series in Section 5 tells us that @@@ holds for @. At @, the left-hand side still equals @, but the partial sums on the right alternate between 1 and 0. Check three things separately. Is the function defined? Does the infinite series converge? Does its sum equal the original function?
+@Language for review@　‘The bound applies throughout the interval between the expansion point and the target.’ This means the bound must hold at every point along that interval. Specify the interval and the order of the derivative so others can check your accuracy claim.
+9　Five exercises to try on your own
+Each question is worth 20 marks. Write your derivation and independent check separately. Keep any mistakes you discover along the way. No answers are provided.
+Question 1 · Two rates of change
+Let @@@. Find the gradient at @ and the rate of change per unit distance in the direction of @. Now follow the path @, @. Use the chain rule to find the rate of change per unit time at @. Check by substituting the path directly and differentiating. Explain the difference between the rates in one English sentence.
+Question 2 · Adjust the parameters again
+You have two observations, @@@. Use @ and the mean squared error defined in this chapter. Starting from @, write down the original loss and both partial derivatives. Take one step with a learning rate of 0.1 and another from the same starting point with a learning rate of 0.5. Recalculate both losses and explain the difference.
+Question 3 · A machine that processes work in batches
+A queue starts with 120 units of work. Each round the machine processes a quarter of the remaining work, which can be divided into arbitrarily small amounts. Write expressions for the work left after round @ and the total work completed in the first @ rounds. Check by summing a geometric series and by subtracting the final amount from the initial amount. Can the machine finish all the work in finitely many rounds? Find the first round after which less than 1 unit remains.
+Question 4 · A cold drink warms up
+The room is at 24 °C. A drink starts at 6 °C and warms to 15 °C after 10 minutes. Assume its temperature satisfies @@@. Write down the equilibrium solution. Separate variables to find the function and the value of @ that fit the readings, then check the sign of the derivative. Find when the drink first reaches 21 °C and check by substituting your result into the original formula.
+Question 5 · An error budget
+Use the fourth-degree Taylor polynomial for @ about zero to estimate @, with angles in radians. List the required derivatives and coefficients in order. Use the fifth derivative to give an upper bound on the error. If the height of a device in metres is @, does this bound guarantee that the height estimate at that point is accurate to within less than 0.5 millimetres? Show the unit conversion.
+Question
+Self-marking guide
+Section to revisit
+Gradient 4, unit direction 4, chain rule 5, check 4, English explanation 3
+Sections 1–3
+Original loss 3, partial derivatives 5, two updates 6, recalculation and explanation 6
+Section 4
+Work remaining 4, partial sum and check 6, finite completion 4, round number and boundary check 6
+Section 5
+Equilibrium solution 3, separation of variables 5, parameter and sign 5, time and substitution 7
+Section 6
+Derivatives and coefficients 6, estimate 4, error bound and conditions 6, units and conclusion 4
+Sections 7–8
+Keep two checks from this chapter on the first page of your notes. When you see a gradient, ask where it was calculated. When you see an approximation, ask which interval its error bound covers. In the next chapter, you’ll use sets and relations to describe discrete objects and practise specifying exactly which inputs are allowed.
+@← Chapter 19 · Advanced linear algebra@ · @Study home@ · @Weekly plan@ · @Chapter 21 · Sets, relations and functions →@

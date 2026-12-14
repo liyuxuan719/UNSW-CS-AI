@@ -1,0 +1,133 @@
+@← Chapter 25 · Graph theory@ · @Study home@ · @Week 13 plan@ · @Project source code@ · @Chapter 27 · Recursion and searching →@
+Chapter 26　Computer systems — How can one byte mean several things?
+When you brighten a photo, a white area might have a brightness of 255. Open a debugger and it might show those very same eight bits as @. Pass the eight bits to a program that reads files and it might even think it’s reached the end of the file. Where did things go wrong?
+Start by separating three questions. @Which bits are stored? How do we interpret them? What extra states must the result in the program represent?@ Keep these questions in mind as you work through the maths, C programs and register exercises in this chapter.
+This chapter prepares you for @COMP1521 Computer Systems Fundamentals@. Work with bytes on Monday, manipulate individual bits on Tuesday, read files on Wednesday, trace MIPS code on Thursday and finish the @byte viewer@ and check your registers on Friday. Set the weekend aside for individual practice. The project and exercises are original.
+1 · Apply what you know about decimal numbers to binary
+You read 305 as three hundred and five because you know the 0 holds the tens place. In decimal, each step to the left multiplies the place value by 10. In binary, each position holds either 0 or 1 and each step to the left multiplies the place value by 2.
+A position that holds 0 or 1 is a bit. In this chapter a byte has 8 bits. We number the rightmost bit, the least significant bit (LSB), 0 and the leftmost bit, the most significant bit (MSB), 7.
+Bit number
+Unsigned weight
+Example
+Add up just the weights of the positions containing a 1.
+To go the other way and write 77 in eight binary digits, start with the largest weight. 128 is too big, so write 0. Take away 64 to leave 13. Both 32 and 16 are too big. Take away 8 to leave 5, then 4 to leave 1. Skip 2 and finally take away 1. Record these eight choices from left to right to get the original pattern.
+Each of eight positions has two choices, giving @ patterns in total. An unsigned interpretation starts at 0, so the last value is 255. Check this by adding up the whole row of weights.
+Write less with hexadecimal
+Hexadecimal (hex for short) uses 0 to 9, then A to F for 10 to 15. Four binary digits give exactly @ patterns, so you can replace each group of four bits with one hex digit.
+So @ represents @@@. The prefix @ simply tells you to read the number that follows as hexadecimal. The D in the low four bits is already in the units place, so don’t multiply it by 16 again. The viewer prints two hex digits, writing even 5 as @ to keep the columns aligned.
+2 · How can the same bits represent a negative number?
+In the table of weights above, change the 128 for bit 7 to @ and keep the other seven weights. That gives you the rule for reading an eight-bit two’s complement number.
+Bit pattern
+Unsigned
+Eight-bit two’s complement
+Reason
+No bits are set to 1
+All seven bits on the right are 1
+Only the most significant bit is 1
+Let the unsigned reading be @. When the top bit is 0, both readings agree. When it’s 1, replacing 128 with @ reduces the total by 256. In C, check whether @ is at least 128. If it is, use @ to calculate the negative value. First make sure the subtraction uses a signed type that can represent negative numbers. This project uses @.
+Why does ‘invert the bits and add one’ work?
+Write down the eight-bit pattern for positive 13. Swap every 0 for a 1 and every 1 for a 0, then add one.
+The original pattern and its inverse add up to a 1 in every position, giving 255. Adding one to the inverse gives @. Reading that value in two’s complement gives @.
+Eight-bit two’s complement ranges from @ to 127. Try the same procedure on @ and keep only eight bits. You get the original pattern back because positive 128 is outside the range. @Write down the bit width and interpretation before discussing the result.@
+Moving to a wider type
+To store the eight bits @ as 253 in a 16-bit unsigned number, add eight 0s on the left. This is zero extension. To preserve the value @ in 16-bit two’s complement, add eight 1s instead. This is sign extension. Check the latter by finding the unsigned value of @, which is 65533, then subtracting @.
+In C, operations on @ often start with integer promotion. In this chapter’s environment, adding two @ values, 255 and 1, first gives an @ value of 256. You get 0 only when you store it back in an eight-bit @. Don’t apply this unsigned conversion rule to signed addition beyond the range of @. Signed overflow can cause undefined behaviour. To work with a fixed eight-bit result, you can explicitly apply @ to an unsigned value.
+3 · How do you control just one of eight lights?
+Imagine eight classroom lights in a row. The pattern @ records which lights are on, with light 0 on the far right. To control light 3 alone, prepare a number with a 1 only in bit 3, namely @. This is a mask.
+You can build the mask with @. The suffix @ gives 1 an unsigned type. Shifting it left 3 places gives 8. Each row below starts with the original pattern.
+Operation
+Other positions where the mask is 0
+Target position where the mask is 1
+Result here
+Bitwise AND
+Set to 0
+Keep
+Bitwise OR
+Keep
+Set to 1
+AND with the inverted mask
+Keep
+Set to 0
+Bitwise XOR
+Keep
+Flip
+The first row shows the bit pattern of @. The full assignment to @ also compares the result with zero, so @ ends up as the integer 1. If you write @, you compare 8 with 1 in this example and incorrectly report that the light is off.
+The expression @ inverts the whole @, including all the high bits to the left of the eight bits we’re looking at. In the example, @ only has data in the low eight bits, so the higher bits stay zero after the AND operation.
+Read several consecutive bits at once
+Write @ as @. Count from bit 0 on the right. To extract bits 5 down to 3, read the three bits in order, 1, 1, 0.
+So @ gives 6. In general, shift the lowest bit of a field to bit 0, then AND the result with a mask that has a run of 1s at the low end. For three bits the mask is @.
+@Check these three things when debugging.@
+The operator @ works bit by bit, while @ tests whether both operands are non-zero. The expression @ gives 0 and @ gives 1.
+Keep the brackets in @. Without them, @ takes precedence over @.
+This chapter uses bit numbers 0 to 7. In C, a shift count must be non-negative and smaller than the bit width of the left operand after integer promotion. Shift unsigned values to avoid relying on how a particular implementation right-shifts negative numbers.
+4 · Why can writing one character add several bytes to a file?
+Think of a file as an ordered sequence of bytes. A program needs a convention for interpreting them as text, pixels or numbers. Use @ for the first experiment so you can control the final newline precisely without typing the input by hand.
+In a Linux, WSL or macOS terminal, the three files have sizes of 1, 2 and 1 bytes respectively. The command @ counts bytes. The operator @ overwrites an existing file of the same name, so work in a fresh practice directory.
+Contents
+File bytes in hex
+Meaning
+ASCII character 9, with value 57
+@ followed by a newline
+An extra newline character with value 10
+An octal escape in the shell, with decimal value 9, representing a horizontal tab
+Chinese character U+4E2D
+This character takes three bytes in UTF-8
+The call @ interprets digits in text, converting the character @ to the integer 9. The call @ reads one byte at a time and returns 57 for the first byte of the same file. It’s the better choice for examining raw file contents.
+Combining two bytes into an integer also requires a byte order. For the integer @, big-endian order stores @ then @, while little-endian order stores @ then @. Each individual byte is read in the same way. The two bytes alone can’t tell you which convention a file uses.
+5 · Thursday · Run a loop in registers
+Think of registers as small storage cells the CPU uses directly for calculations. Draw four boxes on paper and label them @, @, @ and @. Use the first three for the running sum, current number and stopping value. Use the last box to return the result.
+First, express the idea in C.
+In @UNSW’s MIPS instruction guide@, look up @, @ and @. We’ll trace the code below in the course’s @mipsy web simulator@. Paste it into the editor and step through to just before @, then inspect the registers. A standard @ command can’t compile these instructions as C.
+Reading @ always gives 0. The third operand of @ is an immediate, a number written directly in the instruction. The first three instructions initialise the registers.
+The instruction @ adds the values of the last two registers and puts the result in the first. Here @ appears on both sides of the assignment, so the old value is read before the new one is stored.
+The instruction @ means ‘branch if not equal’. By the time it compares the values, @ has already increased by 1. If the two values differ, execution returns to @. If they match, execution continues down the page. The name @ marks the location of an instruction and is called a label.
+The instruction @ leaves these registers unchanged. The last @ adds zero to the sum and writes it to @, then @ jumps to the return address. The code has no instruction to print a number. Look for the result in the register.
+Iteration
+@ on entry
+@ on entry
+@ after addition
+@ after increment
+Branch back?
+Yes
+Yes
+No
+Notice that the condition comes at the end of the loop. With a fixed start of 1 and stopping value of 4, the first iteration must run, so the result matches the C loop above. If callers could choose any start and stop values, they might choose equal values. The C loop would run zero times, but the assembly code would already have performed one addition. In questions like this, mark where the condition is first checked.
+6 · Friday project · Build a byte viewer
+‘One byte at a time’ reminds you to include spaces and newlines. ‘For every byte’ means empty input produces no output. ‘End of file’ is abbreviated to EOF. For this project, print four columns per line, use upper-case hex digits, put one space between columns and end each line with a newline.
+Reading needs room for one more state than a byte can hold
+With eight-bit bytes, a successful call to @ returns a value from 0 to 255 as an @. At the end of input or on error, it returns the negative value @. That means we need at least 257 distinct states. Storing the result in an eight-bit @ first would merge at least two states. For example, on a typical system with signed @ and @ equal to @, narrowing the byte @ could make it look like the end marker.
+Store the result in @ first and compare it with @ before using any bitwise operations on the byte. Once the loop ends, use @ to check whether a read error occurred.
+Work it out by hand, then compile
+Pass 5 to @. The loop reads bits 7 down to 0. The first five are all 0, and the last three are 1, 0, 1. The expression @ gives the character @, so the expected output on paper is @. The variable @ is a signed integer so the loop can end naturally when it reaches @.
+Save the code as @bytes.c@. The constant @ comes from @. A static assertion makes the compiler check our assumption that a byte has eight bits. The format @ prints at least two upper-case hex digits, padding on the left with 0 if necessary.
+Run the commands in the @ directory. A backslash in the input string is followed by three octal digits. The value of @ is @@@.
+The first line shows that a byte with value 0 didn’t stop the program reading. Look closely at the last two lines. The two’s complement reading of @ is @, yet the program continues and reads the newline. It never uses the fourth column to decide whether it’s reached the end of the file.
+7 · Check the project independently
+Run three more tests in the same directory. The last assumes your terminal uses UTF-8.
+Input
+First check the line count
+Then check individual columns
+Empty
+No extra heading or blank line
+Digit 9 followed by a newline
+Column three contains 57 on the first line and 10 on the second
+Chinese character U+4E2D
+The first column reads E4, B8, AD in order
+To inspect a file, run @ in the directory you used in Section 4. The shell connects the file to the program’s standard input. You can also run @ in the project root.
+When a result surprises you, narrow down the cause in three steps. If the line count is wrong, check the actual number of input bytes and how you handled @. If the line count is right but the binary width is wrong, check that you kept all eight bits, including leading zeros. If only the last column is wrong, revisit the boundary at 128.
+8 · Saturday self-assessment · Five exercises
+Each question is worth 4 marks, for a total of 20. Finish the work on paper before checking it with a program. Answers are omitted.
+@Eight bytes.@ Write each of @ in eight-bit binary, unsigned decimal and two’s complement decimal. Pick one byte whose top bit is 1 and check it using both the negative weight and subtraction methods.
+@Read a state value.@ Given @, extract the three-bit unsigned value in bits 6 down to 4. Then start again from the original value and flip only bits 2 and 5. For each task, give the C expression and work out the result by hand. Explain in English why @ can’t extract a field.
+@Two ways to read a file.@ A file contains only the two hex bytes @. Interpret them as an unsigned 16-bit integer in big-endian and little-endian order. Show both calculations and explain whether running the viewer alone tells you which interpretation to use.
+@Three iterations in registers.@ In Section 5, change the initial sum to 2, the current number to 3 and the stopping value to 9. Increase the current number by 2 each time. Write down the instructions you need to change, complete a trace table for three iterations and draw the path taken out of the loop at the final branch.
+@Modify the viewer.@ Add a column to a copy of the viewer showing how many bits in the current byte are 1. Leave the first four columns unchanged. Design an input containing a zero byte, a byte with its high bit set and a repeated byte, then test an empty file separately. Explain how your program distinguishes a zero byte from the end of input.
+Question
+Marking guide
+Bit patterns 1, unsigned values 1, two’s complement values 1, both checks 1
+Each expression 1, results 1, explanation in English 1
+Each calculation 1, byte order explanation 1, conclusion 1
+Instructions 1, trace table 2, branch direction 1
+New column 1, original behaviour preserved 1, two tests 1, end-of-input check 1
+On Sunday, revisit a sign-bit question you got wrong and write it out in two lines. Draw just the bits on the first line. Add the bit width and interpretation on the second. Keeping these two lines separate will help you explain how 255, @ and the end of a file could get mixed up in the opening example.
+@← Chapter 25 · Graph theory@ · @Study home@ · @Weekly plan@ · @Chapter 27 · Recursion and searching →@

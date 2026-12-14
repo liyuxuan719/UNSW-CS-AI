@@ -1,0 +1,51 @@
+@← Study home@ · @Chapter 1@ · @Study plan@
+Free study resources and where to start
+Programming fundamentals
+@@The Unix Shell@@ (Programming · 1511)　Start with lessons 1–4, then come back to lesson 7.
+@@CS50x@@ (Programming · 1511, 2521)　Weeks 1–5 cover C, arrays, algorithms, memory and data structures in that order. If you’ve never programmed before, start with Scratch in Week 0. Save Week 6 on Python until you’re comfortable with C. When you come across CS50 library functions such as get_int, try the exercise again using standard C input. Leave web development and SQL for later.
+@@Python Tutorial@@ (Programming · 3411)　Once you know the basics of C, work through Chapters 3–5, 7, 8 and 12.
+Maths fundamentals
+@@MIT 18.01SC@@ (Maths · 1A, 1B)　Start with differentiation in Unit 1A, optimisation in 2B and definite integrals in 3A. Then study integration techniques in Unit 4 and Taylor series in 5B. Solve 3 problems on your own in each subsection.
+@@MIT 18.06SC@@ (Maths · 1A, 1B)　Study elimination and matrix multiplication in Unit I, then projections and eigenvalues in Unit II.
+@@MIT Mathematics for Computer Science@@ (Maths · 1081, 3121)　Read Chapters 1, 3, 4, 5, 9, 12 and 15. Add Chapters 17–19 for probability.
+How the notes match your courses
+Course and 2027 Handbook entry
+Where to start
+Try it yourself
+Revise algebra in @Chapter 13@, then study continuity, the conditions for applying theorems, integration, matrices and elimination in Chapters 14–18
+Sketch the graphs first, then compare them with the @three interactive labs@. Finish by using back-substitution to check your solution to a system of equations
+Study vector spaces and eigenvalues in @Chapter 19@, then partial derivatives, series and ordinary differential equations in @Chapter 20@
+Pick a vector and check the matrix multiplication. Work through one gradient update by hand and see how the loss changes. The course also covers probability distributions. Start with the Bernoulli and binomial distributions in @Chapter 33@
+Work through @Chapters 21–25@ in order, covering sets, logic, proof, number theory, counting and graph theory
+Negate a statement containing a quantifier on paper. Then use the @quantifier example@ to see how changing the order of the loops affects the result
+The Handbook entries for Mathematics 1A and 1B both mention the Maple computer algebra system and assignments that involve typesetting maths. Use the C programs in this guide to prepare and check numerical results. Check the instructions for your term to see which software and submission formats to use. If you’re preparing for Higher Mathematics (MATH1141 or MATH1241), practise stating all the conditions of each theorem and writing complete proofs. These chapters introduce selected topics. The university courses cover more ground.
+Getting started with AI
+@@CS50 AI@@ (AI · 3411)　Begin with Search, Knowledge and Uncertainty. Then work through Optimization, Learning, Neural Networks and Language in order.
+@@Google ML Crash Course@@ (AI · 9417, 9444)　Start with linear regression, classification, data and overfitting. Finish with neural networks.
+@@NumPy@@ (AI · 9417, 9517)　Study arrays, shapes, slicing, broadcasting and axes. Work out each result by hand before running the code.
+Three experiments using these resources
+Watch Search in CS50 AI, then return to @Chapter 29@. Trace the visit order by hand, first using a queue and then using a stack. Once you’ve solved the maze, read about heuristic search in @Chapter 34@.
+Read about indexing, slicing and broadcasting in the NumPy beginner’s guide. Use the table in @Chapter 32@ to calculate the mean of each column, then the mean of each row. Explain which calculation gives you two numbers and why.
+After covering linear regression, data splitting and overfitting in the Google ML Crash Course, use @Chapter 36@ to compare a baseline with two regression models. Before starting the neural networks unit, work through one forward pass by hand in @Chapter 35@.
+Practice problems and labs
+@@HackerRank C@@ (Practice · 1511)　Try Hello World, Playing With Characters, Sum and Difference of Two Numbers, Functions, Conditional Statements and For Loop in that order. Come back to Pointers and Bitwise Operators later.
+@@UNSW Week 1 labs@@ (Practice · 1511, 2521)　Compile a program on your computer first, then try debugging memory problems in C in the 2521 lab.
+@@UNSW MathSoc@@ (Practice · 1081, 1A, 1B)　Find your course code under Revision Seminars Slides, then practise with the Exam Bank. The student society produces these resources.
+How to use the public COMP1511 labs
+This guide spreads C preparation over 8 weeks. The week numbers below follow the UNSW teaching calendar for Term 3, 2026, which runs at a different pace from the @study plan@. Choose exercises by topic. Read the question, close your notes and give it a go.
+The @Week 2 lab@ covers C input and output, arithmetic expressions, comparisons and if statements. After Chapters 2 and 3 of this guide, read each question in English and list the inputs, outputs and boundary cases.
+The @Week 3 lab@ combines conditions with while loops and introduces enums and structs. Start by tracing the loop variables.
+The @Week 4 lab@ covers arrays, arrays of structs and functions. Think back to your average mark project. What would you need to store to see all the marks again in the order you entered them?
+The @Week 5 lab@ covers two-dimensional arrays, functions, end of file and strings. Work through @Chapter 5@ to @Chapter 7@. Label the rows and columns on paper, then trace each read operation.
+The @Week 7 lab@ covers pointers, characters and reading to the end of the input. After @Chapter 9@, mark which function receives an address and which memory location will change.
+The @Week 8 lab@ brings together structs, pointers, memory allocation and linked lists. Use @Chapter 10@ and @Chapter 11@ to identify which part of the program allocates each block of memory and which part frees it.
+The @Week 9 lab@ covers more complex linked list operations, including lists of lists. After @Chapter 12@, start by drawing an outer list with just two nodes, one of which has an empty inner list.
+Using MathSoc
+At @UNSW MathSoc@, select Revision Seminars Slides and find MATH1081, MATH1131/1141 or MATH1231/1241. Once you’ve revised, open First Year Exam Bank 2026 and try the Lab Test exercises for your course under timed conditions. Use the society’s resources for practice and check the course outline for your term to see what’s covered.
+You can search for the files @ and @ by name. For Mathematics 1B, look for the two MATH1231/1241 resources on Algebra and Calculus from Term 2, 2026. Time yourself before checking the solutions. You may need a UNSW account to submit work to the university or access some older materials.
+Tools used in UNSW courses
+@COMP1511 · Linux and dcc@
+@COMP1531 · JavaScript, TypeScript and Git@
+@COMP2521 · C and memory debugging@
+@COMP2511 · Java and Gradle@
+@← Study home@ · @Chapter 1@ · @Study plan@

@@ -1,0 +1,142 @@
+@← Chapter 9 · Pointers@ · @Study home@ · @Week 8 plan@ · @Project source code@
+Chapter 10　Dynamic memory · Finding space for the marks you read
+In Chapter 4, each time the tutor called out a mark, you added it to the total. Now the tutor has a different request. ‘I’ll tell you how many students there are first. When I finish, read all the marks back to me in reverse order, starting with the last student.’
+Suppose all you remember is a total of 172 and a count of 3. Did you hear 72, 0, 100 or 60, 60, 52? Both sets have exactly the same total and count. Those two numbers can’t tell them apart. If the tutor reads the marks only once and you need to repeat them backwards, you’ll need a place for every mark.
+Once we know the student count, we’ll request a row of cells, work from right to left after reading the marks, then release the row. @Before each step, ask yourself three questions. Which cells belong to me? Which ones have I written to? Who releases them at the end?@
+@Week 8, Monday · 5 hours@ Spend 45 minutes reading Sections 1–3 and drawing diagrams, 60 typing the code, 45 tracing input and exit paths, 75 changing inputs and running checks, 60 on exercises and 15 reviewing from memory. Today you’ll manage one block of memory. Tomorrow you’ll join several blocks into a linked list. This project practises C fundamentals for COMP1511 and COMP2521. The input limits and marking scheme are for self-study.
+1　Which disappears first, a pointer or its target?
+Compare two forms from the last chapter. Write these two lines inside a function.
+The array @ has space for three integers. On the second line, the array name converts to a pointer to its first element. The variable @ stores only an address. Write @, then inspect @. You’ll read 88. Both names let you reach the same cell.
+When execution leaves the block containing these two local variables, both lifetimes end. Even if you’ve copied the first element’s address outside the function, you can no longer use those three integers. Imagine writing down the number of a study room. Writing down the room number doesn’t extend your booking.
+If the class has at most 1,000 students, declaring @ would also solve today’s problem. It reserves 1,000 slots every time. To request space according to the actual count, or to keep data alive after the function that created it returns, use @dynamic memory allocation@. You decide when to request the memory and when to release it.
+Question
+Ordinary local array @
+Three dynamically allocated integers
+When do you get the space?
+C provides it automatically when the block runs
+When a call to @ succeeds
+How do you locate it?
+Use the array name and an index
+Keep the starting address returned and use an index
+Who keeps track of the length?
+You can calculate it from the array type where the array is declared
+The program keeps the student count
+When does the lifetime end?
+Automatically on leaving the block
+In this chapter, when we explicitly call @
+Can you read it immediately?
+You can’t read an ordinary local array like this without first initialising its elements
+Write first, then read
+Common implementations store ordinary local variables on the stack and dynamically allocated storage on the heap. These terms are useful when drawing diagrams. To judge whether the program is correct, focus on when each block of memory is valid.
+2　Start by allocating one integer
+2.1　Requesting one cell
+You can put this code inside a function that returns @. Add @ at the top of the file for the declarations of @ and @.
+Read the code line by line. Focus first on the slip of paper called @ and the cell at the address written on it.
+The argument to @ is a number of bytes. The expression @ gives the number of bytes in one @. The type is fixed here, so @ doesn’t need to evaluate the dereference. It can work out the size even before @ receives an address.
+On success, @ gives you the starting address of a block of memory. In C, you can assign the generic pointer it returns, @, directly to an @. On failure it returns a null pointer, @. Check for failure before using the cell.
+@ writes 72 into the cell. The next line copies this integer into another variable, @.
+@ releases the whole block. You can still read the independent integer @. You can no longer use the old address to access the original cell.
+@ puts a null value on the slip. You can skip this step if you’re about to leave the function. If you’ll check @ later, setting it to null helps you recognise that it has no usable target.
+@ gives you space without setting each cell to zero. Writing a definite value for the first time is called initialisation. Don’t try to discover a ‘default’ value by printing newly allocated memory. Even if you happen to see zero once, you can’t rely on it next time.
+2.2　From one cell to a row
+Suppose you’ve checked that @ is 3 and the multiplication won’t overflow. You can write the following.
+Read this as ‘three cells times the number of bytes per cell’. The unsigned integer type @ represents object sizes and is the result type of @. We validate the count before converting it to this type. Converting a negative number directly could give a very large positive value.
+On a machine where @ is 4, three integers need 12 bytes. The addresses in this diagram are just examples.
+The expression @ moves forward by one integer. The compiler accounts for the size of the integer, so you don’t have to multiply the index by 4. You can calculate the address one past the end, @, but you can’t read or write through it or pass it to @.
+Code
+What it actually does
+Possible consequence
+Request count bytes
+Usually too little space for count integers
+Allow the size of one pointer per cell
+A pointer and an integer may differ in size
+Allow the size of one element per cell
+Suitable for a validated count
+To compare these sizes on your machine, temporarily add a line after the declaration of @ in the project. Use @. The format @ prints a @. Even if the two sizes happen to match, you can’t infer the student count from the pointer’s size. Remove this line afterwards to restore the project’s output.
+2.3　Multiplication can go wrong before allocation
+Imagine a calculator that displays only 0 to 99. For 30 cells of 4 bytes each, you need 120 bytes. If the display wraps around to 20 and the clerk gives you 20 bytes, you get a valid slip with an address but too little space. That’s the risk of unsigned wraparound. Checking the return value against @ won’t catch this error.
+In C, @ is the largest value a @ can represent. It’s defined in @. Divide first to find how many whole elements can fit, then decide whether it’s safe to multiply. On our imaginary calculator, 99 ÷ 4 rounded down gives a limit of 24 elements. You must reject a request for 25.
+The project limits the count to 0 through 1,000, so the product easily fits on typical computers. Keeping the check below shows where to test the size when you work with larger arrays. Handle a count of zero as an empty class straight away, avoiding the different results that @ can give on different implementations.
+3　Before reading a number, check that someone has written it
+Draw a diagram for input @. The first 3 is the student count. The next three numbers are the marks. A @ means no valid mark has been written yet. That’s quite different from a mark of 0.
+When the loop variable @ is about to start a new iteration, indices 0 through @ have been filled. The next cell @ doesn’t yet contain a mark, but the cell exists. You can pass its address @ to the input function. It’s like handing someone a blank form and asking them to fill in a number in a specific field.
+With input @, only two cells have been filled when the file ends. You can’t call the print function now. The whole batch has failed, so release the entire block and report an error. A single allocation needs only one release, even if you fail halfway through.
+4　Monday project · Reading marks back in reverse order
+@Input rules.@ Separate items with spaces, tabs or newlines. Each item may contain only decimal digits 0 to 9. Leading zeros are fine. Signs, decimal points and other characters are forbidden. The first item is the student count @, from 0 to 1,000. Read exactly @ marks, each from 0 to 100. Stop after the required number and ignore any later items. For interactive input, press Enter after the last number.
+@Output rules.@ For a count of zero, print @. Otherwise print the marks in reverse order with one space between numbers and a newline at the end. Both cases exit with status 0. For a missing or invalid count, print @. For a missing or invalid mark, print @. If there’s insufficient memory or the required size is too large to represent, print @. Each failure prints just one line and exits with status 1.
+On your first reading, find @ at the bottom. Think of @ as a classmate checking each item for you. Give them the address to write to and the maximum allowed value. Only use the data if you get 1 back. On your second reading, look at how they check the input.
+Complete source code · dynamic.c
+A closer look at the two helper functions
+@Why read one character at a time?@ If the last mark is written as @, a simple @ can successfully read the initial 40 and leave the decimal point behind. If the program ends straight away, it misses the error. Passing a long string of digits outside the range of @ to @ is also unsafe. Reading one digit at a time lets us check the entire item and spot an excessive value early.
+@ reads one character at a time or returns the end-of-file marker @. Store the result in an @ so you can distinguish ordinary characters from the marker. The function @ comes from @ and recognises whitespace such as spaces and newlines.
+After skipping leading whitespace, return 0 if there’s no data left. Otherwise, while you’re still within the same item, check each character is a digit. The expression @ converts a digit character to its numeric value.
+For @, first calculate 0 × 10 + 7 to get 7, then 7 × 10 + 2 to get 72. Check the upper limit after each step. The previous value can be at most 1,000, so the largest result before the next check is 10,009. That’s within the range C guarantees for @. Revisit this reasoning if you raise the limit later.
+The file may end immediately after the last digit. Use @ to rule out a read error. Execute @ only after the whole item passes validation. A return value of 1 means success, while the mark written to the cell can be 0. On an input error, the main program exits without trying to skip the error and read again.
+@Where does reverse order start?@ The function @ receives the starting address and the student count. The type @ prevents the function from changing elements through this pointer. The loop variable @ counts how many numbers remain to print. The index to access is @.
+Numbers left, i
+Index to read
+Print
+Add a space?
+Yes
+Yes
+No
+No access
+Loop ends
+Add a newline after the loop
+Throughout the process, 72 stays at the far left of the array. We change the order of access and leave the original data in place. Each mark is read once and printed once. Doubling the class size roughly doubles the work, giving a time complexity of O(n). Storing the marks takes n integers, so the extra space complexity is O(n).
+5　Who releases the memory and how do we release it just once?
+@Ownership@ is an agreement between programmers. Here @ allocates and releases the memory. The function @ borrows one cell to write to, while @ borrows the whole row to read. A function call copies the address and leaves the row itself in place. The C compiler usually won’t check who’s responsible for releasing it.
+Keep a tally for every exit path. Each successful allocation leaves you owing one release. By the time you reach @ along any path, you should owe nothing.
+Path
+Successful allocations
+Releases on this path
+How many marks can you read?
+Invalid count or empty class
+Size too large or allocation failed
+Input failed at cell i, counting from index 0
+Before release, i valid marks are available, but this project prints none of them
+All marks read
+Read n marks before release and zero afterwards
+The code contains two calls to @. Look at the @ in the error branch. It prevents that run from reaching the end of the function. To detect a double free, trace one execution path at a time.
+Four errors that are easy to miss
+Suppose you write @ after a successful allocation. The variable @ is an alias, like a second slip with the same address.
+@Memory leak@ You lose the last copy of the address before releasing the block. For example, if only @ holds the starting address, executing @ loses it. Erasing the slip doesn’t release the memory. In a function called repeatedly, the lost space builds up.
+@Dangling pointer@ The object no longer exists, but an old pointer remains. Reading released storage through @ is called use after free. Setting @ to null doesn’t change @. Stop using the old value and assign a new value directly to the alias if needed.
+@Double free@ If the print function releases the block on its own and the main program releases it again, you have an error. The call @ safely does nothing. That rule doesn’t apply to an old address you’ve already freed.
+@Invalid free@ Passing @, the starting address of a local array or @ is invalid. In this project we pass only the original starting address from a successful allocation to @. Even if we filled just two cells, we still release the whole block.
+Out-of-bounds access, use after free, double free and invalid free all cause undefined behaviour. The program might stop, print a plausible result or fail later in an unrelated place. A successful run alone can’t prove the memory operations are correct.
+6　Test both success and failure partway through
+Open a terminal and go to the directory containing @. Recompile after every change.
+The first test should print @ and exit with status 0. The second is missing a mark, so it should print @ and exit with status 1. When the command on the left of the pipe finishes, the program reaches the end of input. If you type the second test yourself, pressing Enter simply starts another line. The program is still waiting for a third mark. In a Linux or macOS terminal, press @Ctrl+D@ on a blank line to end the input.
+More tests to try
+Expected output
+Error to rule out
+No input, @ or @
+Allocating before validating the count
+Treating an empty class as an allocation failure
+Mistaking a zero mark for an empty class
+Checking only the numeric prefix
+Allowing a mark one above the limit
+Reading past the specified count or dropping repeated marks
+Using tools to find memory problems
+If your GCC or Clang installation includes the required runtime libraries, enable AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan). The @ option keeps the debugging information needed to locate source lines. Give the checked build a separate name so you can tell it apart from the ordinary build.
+The @ in the second run is our intended message. If a sanitiser also reports a problem, find the first error type and then look in the call stack for @ and a line number.
+Report keyword
+What to check in the code
+How many bytes did you allocate and what was the largest index accessed?
+Where was the memory last released and which copy of the address is still in use?
+Which two places on the same path released the block?
+Which early exit skipped the release?
+On some platforms, enabling ASan also enables LeakSanitizer. Support varies by system. ASan can’t reliably detect every uninitialised read either. Even with no report, check the range of filled cells from Section 3 and the release tally from Section 5.
+@How can you test allocation failure safely?@ Save a separate practice copy in your editor. Change only @ to @. Recompile that copy and enter @. It should print @ and exit with status 1. This simulates the allocation result without exhausting your computer’s memory. Return to the original file afterwards and check normal input again.
+7　Five independent exercises
+No answers are provided here. Complete each exercise independently. For programming exercises, you may reuse @ and the project’s input and error rules. Include your source code or hand-drawn diagrams, test results and a brief explanation in your submission.
+@Draw the readable range@ Trace @ and @ separately. Before and after each input function call, draw the pointer, the state of every cell and the loop variable. Mark the last point when you can legally read 22 and the point when you must release the memory.
+@Two slips of paper@ Assume @ and a successful allocation. Someone writes @, @, @, @, @ and @ in that order. Identify the risks on paper, choose one owner and rewrite the code to print 9 safely. Then explain the path for allocation failure. Don’t run the original snippet.
+@Alternate between the two ends@ Read the marks using the project rules. Print the first, last, second and second-last marks in turn, continuing until every student appears once. Use the original rule for an empty class. Test counts of 0, 1, an odd number and an even number. Explain how you avoid printing the middle student twice.
+@Students above the mean@ Store the marks in dynamically allocated memory. After reading them all, print the marks strictly above the mean in their original order. Print @ if no one qualifies and @ for an empty class. Test equal marks, a fractional mean and a missing final mark. Explain whether the type you chose for the total can hold the largest possible sum.
+@Improvement between two tests@ Read the student count, then the first test marks for the whole class, followed by the second test marks in the same order. Allocate one block for each test. Once all marks are in, print each student’s second mark minus their first, one difference per line in the original order. Draw the exit paths for a failed second allocation and an invalid last mark on the second test. Compare what you have to release in each case.
+@Self-assessment · 100 marks@ Each exercise is worth 20 marks. Award 8 for correct behaviour or tracing, 6 for a memory diagram or allocation and release tally, 4 for boundary checks and 2 for explaining one English technical term in your own words. Fix any out-of-bounds access or read after free before moving to the next chapter.
+Closed-book review
+Close the notes and write out the five steps from memory. Allocate, check, fill, use and release. Now try a variation. Suppose even the tutor doesn’t know the class size and calls out marks as assignments arrive. How can you find space for each new mark and still retrieve all the earlier ones at the end?
+@← Chapter 9@ · @Study home@ · @Week 8 plan@ · @Chapter 11 · Linked lists →@

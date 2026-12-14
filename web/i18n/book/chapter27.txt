@@ -1,0 +1,111 @@
+@← Chapter 26 · Computer systems@ · @Study home@ · @Week 14 plan@ · @Project source code@ · @Chapter 28 · Data structures →@
+Chapter 27　Recursion, complexity and sorting — How do you find the first occurrence?
+An event registration list is sorted by session number. You want to find the first person registered for session 4. The list contains three 4s, and when you open the spreadsheet the number right in the middle is 4. Can you stop searching?
+If you only need to know whether 4 appears, you’re done. If you need its first occurrence, there are two more 4s to discover on the left. One word changes the stopping condition of the whole program.
+This chapter prepares you for @COMP2521 Data Structures and Algorithms@. In Week 14, study recursion and the call stack on Monday, then complexity and binary search on Tuesday. On Wednesday and Thursday, read ahead about @stacks, queues and search trees in the next chapter@. Come back on Friday to complete the project on searching sorted data. You can split the sorting section into two experiments on paper.
+1 · Where do we keep unfinished work?
+You have three cards showing 2, 5 and 4. To find the sum, you could keep a running total from start to finish. Or you could take the 4 off the end, ask a classmate to add up the first two cards and add 4 when they come back. Your classmate could pass the same problem to a third person, with one fewer card each time.
+When a function calls itself, we call it recursion. Give it an array and a number @ to tell it to process only the first @ elements. Assume the array has at least that many elements, @ is non-negative and every intermediate sum fits in an @.
+@Base case@ Return 0 when there are no cards. Check this first to avoid accessing @.
+@Recursive step@ Find the sum of the first @ elements, then add the last element.
+@Why it stops@ Each call reduces @ by 1. It starts as a non-negative integer, so it must reach 0.
+Trace one input on the way down and back up
+Let @. Start with @. Give each call a sticky note showing its own @ and what to do when the result comes back. Take the newest note off first. This pile of notes is a model of the call stack.
+When the last call returns 0, the call with @ resumes first. Only when it receives 0 can it finish initialising its own @. Each call has its own local variables, but they all use elements of the same input array. Revisit @Chapter 6@ to review parameters and array parameters.
+Think of a stack frame as a record of the work one active function call needs to save. With ordinary unoptimised calls, the example above has at most four @ calls active at once. A compiler may optimise the implementation. When analysing the algorithm, start by estimating the extra space with one record per level.
+Why is the recursion correct? Write down its contract first
+Use induction on @. With no elements, the empty sum is 0, so the return value is correct. Assume the recursive call correctly sums the first @ elements. Adding the element at index @ gives exactly the sum of the first @ elements. This is how to apply @proof by induction from Chapter 23@ to a program.
+What happens if you replace @ with @? For a non-empty input, the problem stays the same size at every call and never reaches the base case. On typical systems the program may run out of stack space. Once you’ve written a base case, prove that every recursive path reaches it.
+2 · Decide what to measure before comparing programs
+A faster run on a new computer tells you little about how much extra work the program does when the input doubles. To analyse time complexity, choose an input size @ and an operation you can count. For searching, we often use the number of elements for the size and count key comparisons to measure the work.
+Linear search
+This function finds the target’s first occurrence even in an unsorted array. If the target is first and @, it makes just one comparison. If the target is missing or first appears at the end, it has to check all @ elements.
+An average-case analysis needs a probability distribution. Suppose the target appears exactly once and is equally likely to be at any position. The first position takes one comparison, the second takes two, and so on. The average is
+If most queries fail to find a match, or you always look for the few IDs at the front, that distribution no longer fits.
+What does big O leave out?
+Let @ be a non-negative measure of work that varies with input size. Writing @@@ means we can find a positive constant @ and a starting point @ such that for every @ we have @@@. This is an asymptotic upper bound.
+If each element takes 3 basic operations and there are 7 extra operations, then @. For @, we have @, so the work is @. It is also always at least @. With constant multiples of @ bounding it above and below, we can write the tighter bound @, meaning it grows at the same rate.
+The function @ also satisfies @, but this is a looser upper bound. When asked how fast something grows, aim for a tight bound. For the worst case, first find the maximum cost over all allowed inputs of a given size. Then analyse how this cost grows with the size.
+The table lists growth functions. Exact comparison counts also depend on the loop bounds. To understand the logarithmic column, picture halving the size at each step. Doubling the original list usually adds just one round.
+Look beyond the number of nested loops
+Suppose the outer index @ runs from 0 to @ and the inner index @ runs from 0 to @. The inner loop runs @@@ times in total, giving a growth rate of @. Change the inner loop to check a fixed 8 flags and the total becomes @, growing as @. Both versions have two nested loops. What matters is whether the inner count depends on @.
+Look back at Section 1. Recursive summation removes one element at a time, performs @ additions and takes @ time. Saving a record at each level takes linear extra space. A loop and a running total reduce the extra space to @. When measuring extra space, exclude the original input array.
+3 · Tuesday · When can you discard half the candidates?
+Binary search can rule out a large block of positions at once because the data follows a known order. Suppose the IDs are in non-decreasing order, with duplicates allowed. If the middle value is below the target, the middle value and everything to its left are too small.
+Take 3 as the midpoint of @ and search for 9. The reasoning above would discard the actual answer. @Sorted input is a precondition.@ The complete program later in this chapter checks it as it reads.
+Rephrase the problem as finding a boundary
+First find the first position whose value is greater than or equal to the target. This is the lower bound. If every element is smaller than the target, use position @, just past the last element. For the opening array and target 4, write down whether @ is true or false at each position.
+When searching for 5, the first value that meets the condition is 8. This tells us where to insert 5. To establish whether 5 is present, check for equality separately once you’ve found the boundary.
+Let @ mark the left end of the unclassified region and @ its right end, which is excluded. We write this region as the half-open interval @. Its length is @.
+The following three properties must hold at the start of every iteration. Together they form the loop invariant.
+Every valid element with index below @ is strictly less than the target.
+Every valid element with index at least @ is greater than or equal to the target.
+Start with @ and @. Both classified regions are empty, so no element can violate either requirement. The lower bound itself can equal @. A position already known to satisfy the condition is a candidate for the boundary.
+Which positions does each branch rule out?
+When @, calculate @. The difference is non-negative, so integer division in C rounds down. This gives @@@. Using @ could first produce a sum above the maximum value of @.
+If @, everything on the left up to and including @ is too small. Set @.
+Otherwise, the midpoint and everything to its right meet the ‘greater than or equal to’ condition. Set @. Keep searching to the left even when the middle value equals the target.
+Both branches strictly shrink the unknown region and preserve all three properties. On exit, @. Everything on the left is too small and everything on the right meets the condition. The lower bound is exactly @.
+4 · Trace a complete search with six cards
+The input is still @. The target is 4. Write down the bounds before looking at the middle element in each round.
+Round
+@ on entry
+@ on entry
+Unknown interval after the update
+Now @ is 1. First check @, then confirm @. The function returns 1. Stopping at the 4 in round 1 would have returned 3 by mistake.
+Now search for 20. First, @ is too small, so set @ to 4. Next, @ is still too small, so set @ to 6. Now @ and the boundary is just past the end of the list. In C, @ tests @ first. If it’s false, it skips @ on the right. This short-circuit evaluation avoids accessing @.
+What’s the maximum number of comparisons?
+Suppose a round starts with @ unclassified elements. Whichever branch you take, at most @ remain for the next round. For @, the slowest reduction follows @. For @, the search can take four rounds along @@@.
+More generally, after @ rounds the unclassified region contains at most @@@ elements. To reduce that bound to 0, we need @. For @, the worst-case number of rounds is
+When the target is at most the first element, every round executes @, reaching this upper bound exactly. An empty array takes no iterations. Each round evaluates @ once, with at most one extra equality check at the end. The iterative search uses @ extra space.
+The guessing game in Chapter 13 guaranteed the target existed, so you didn’t have to ask about the last candidate. Here the target can be missing, and you must locate a boundary between indices 0 and @ inclusive. The two problems can have different exact counts.
+5 · What if the data starts out unsorted?
+Imagine grouping students by session as they arrive. We’ll look at two ways to sort the same data into non-decreasing order. The letters in @ and @ show the original order only. Compare just the numbers at the front.
+Insertion sort — put each new card into the sorted section on the left
+Insertion sort assumes a section on the left is already sorted. Pick up the new card, move each old card with a strictly greater value one place to the right, then put the new card in the gap.
+Moving only greater values preserves the original order of records with equal keys. This property is called stability. The function fragment below works on an integer array. At the start of each iteration, the section from index 0 to @ is already sorted.
+If the array is already in ascending order, each check stops the shifting immediately, giving @ time. For strictly decreasing input, insertion number @ moves @ elements. This gives @ moves in total and a worst-case time of @. This implementation uses a fixed number of extra variables.
+Merge sort — give two smaller groups a share of the work
+Merge sort splits an array into two halves, sorts each half and merges the two sorted sequences. A sequence of length 0 or 1 is already sorted. This is the base case for the recursion.
+To merge, point one finger at the first unused element on each side. Take 1 from the right, then 2 from the left. Both sides now show 4. Break the tie by taking 4a from the left first to preserve the original order, then copy the remaining 4b.
+Use an extra array for the merged result. Each element needs a fixed number of copies per level, so the total work at one level grows at the same rate as @. Suppose first that @. Halving the array @ times gives single-element arrays, so there are @ levels of merging. This gives standard array merge sort a running time of @. For other sizes, the two halves differ in length by at most 1, with at most @@@ levels. The order of growth stays the same. A standard implementation needs linear extra space for merging and a call stack of logarithmic depth.
+One query or a thousand?
+For a single ID, a linear search examines at most @ elements. For @ queries on the same fixed data, the worst-case cost of linear searches is @. Sort once with merge sort, then run @ binary searches. For @, this takes @@@ in total. There’s also a practical issue. Sorting changes indices. To preserve each person’s original registration position, store the original index alongside the ID. The project below requires sorted input, so indices refer to positions in that input.
+6 · Friday project · Enter a query and find the first match
+Break the specification into input, preconditions and output. The word @ means the target itself is excluded from the array. The word @ allows equal neighbouring values. The term @ means the first index must be 0.
+The local program uses the following rules so you can test it directly in a terminal.
+The first ID is required. It can be followed by 0 to 64 data IDs separated by whitespace, ending at EOF. You can use one or several lines.
+Each ID contains only decimal digits and has a value from 0 to 9999. Leading zeros are allowed, but plus and minus signs are forbidden. If the target is missing, an ID is invalid or a read fails, print @.
+For each valid data ID, first check whether the array is full. If so, print @. If there’s still room but the new value is smaller than the previous one, print @. Stop at the first error with exit status 1.
+For valid input, print the index or @ and exit with status 0. End every output line with a newline. A search that finds no match still counts as a completed query.
+Study the search and the input separately
+Open @search.c@. On your first pass, read only @ and trace it line by line using the table in Section 4. Next, read @ and check whether it establishes the sorted input precondition before calling the search function. Finally, see how @ distinguishes a number, normal end of input and an input error.
+When @ reads a new digit @, the next calculation is @. First require the following condition.
+Check the condition on the right before multiplying by 10 so a long sequence of digits can’t push the integer out of range. This version also rejects partial numbers such as @. The function @ recognises whitespace and receives a non-EOF byte value from @.
+Run the project
+Run the commands below in the @ directory. Each @ represents a separate run.
+The outputs in order are @, @ and @. In the third run, the program reads the target 7 partway through, but it still has to check the rest of the data before deciding whether the input is valid.
+7 · Saturday check · Find mistakes with boundary cases
+Case to check
+Input
+Expected output
+Target only
+Match in a one-element array
+Target smaller than every element
+Target larger than every element
+Target between two values
+Several copies of the target
+Try the six cases first, then run @ from the repository root. For another independent check, generate many small sorted arrays and use the linear search from Section 2 on the same inputs. If the two functions give different indices, write down the shortest failing input.
+@What if just one line is wrong?@ On paper, change @ to @. Suppose the unknown region contains just one value that’s too small. Then @ and the new assignment leaves the boundary unchanged. The loop could run forever. Now try replacing @ with @. This also skips the last unknown element to the left of the midpoint. Keep the update rules for closed intervals and half-open intervals separate when writing binary search.
+One last question to answer aloud
+Someone says, ‘This program only takes logarithmic time.’ Ask which line they started timing from. The search function receives an already sorted array. For @, its worst-case time is @. The whole program also reads and validates every byte. For valid input of @ bytes, reading and validation take @, including spaces, newlines and leading zeros. The array in this project holds at most 64 elements. The asymptotic analysis describes how the same algorithm would grow as we increased that capacity.
+8 · Five individual exercises
+Each question is worth 4 marks, for a total of 20. Write down your expected results first and check them after you’ve worked independently. Answers are omitted.
+@Recursion with sticky notes.@ Trace the calls to @ for the array @ with @. Draw the order of calls and the order of returns separately. List each return value and state how many @ calls are active at once at the deepest point. Explain what happens with empty input.
+@Counting and growth.@ For a positive integer @, the outer loop variable @ runs from 1 to @. The inner loop repeats the same basic operation @ times. Find the work for @, then derive the total count and a tight order of growth. Explain the derivation in one sentence in English.
+@Trace each round.@ In @, search separately for 2, 6 and 10. Record both bounds, the midpoint and the comparison result in each round. Give the final lower bound and the function’s return value. Explain when they differ.
+@Test stability.@ Using @, draw each round of insertion sort, then draw the tree of splits and merges for merge sort. Explain how to handle equal elements to keep their original order. Give one example of breaking a tie incorrectly and show its effect.
+@Extend the project.@ In a copy, add a function that returns the total number of occurrences of the target in a sorted array. Avoid scanning the duplicates one by one. The worst-case search time must be @. Keep input validation in the main program. List at least six boundary tests and state the invariant for each search interval.
+@Self-assessment@ Question 1 awards 1 mark each for calls, returns, depth and empty input. Question 2 awards 1 each for the example, derivation, order of growth and English explanation. Question 3 gives 1 for each trace and 1 for explaining the difference. Question 4 gives 1 for each sorting process and 1 each for correct and incorrect tie handling. Question 5 gives 2 for the program and 1 each for boundary cases and invariants.
+On Sunday, insert a sorted sequence of numbers into an ordinary binary search tree one at a time. The next chapter explains why the halving you rely on in a sorted array can disappear entirely in this tree.
+@← Chapter 26 · Computer systems@ · @Study home@ · @Weekly plan@ · @Chapter 28 · Stacks, queues, trees and hash tables →@

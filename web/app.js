@@ -1,6 +1,6 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
-const data = JSON.parse($('content').textContent);
+const data = edition.loadData(JSON.parse($('content').textContent));
 const { book, chapters, quiz, placement, errors } = data;
 const checker = Object.keys(book).find((id) => book[id].startsWith('<h1>practice/check_c.py</h1>'));
 const repo = 'https://github.com/liyuxuan719/UNSW-CS-AI';
@@ -634,8 +634,11 @@ function render() {
   else if (id === 'install') content = installView();
   else if (id === 'today') content = study.todayView();
   else if (id === 'bank') content = study.bankView(hash);
-  else if (id === 'drill') content = study.drill(hash);
-  else if (id === 'review') content = study.review();
+  else if (id === 'drill') {
+    const choice = edition.pick;
+    edition.pick = undefined;
+    content = study.drill(hash, /^[012]$/.test(choice) ? +choice : undefined);
+  } else if (id === 'review') content = study.review();
   else if (id === 'notes') content = study.notes();
   else if (id === 'play') content = playView(hash);
   else if (id === 'practice') content = practice();
@@ -924,6 +927,8 @@ window.addEventListener('storage', (event) => {
 window.addEventListener('pagehide', accountTime);
 setInterval(accountTime, 10000);
 step = Math.min(11, state.places.length);
+if (Number.isInteger(edition.step) && edition.step >= 0 && edition.step <= step) step = edition.step;
+study.resume(edition.practice);
 toggleMenu(false);
 render();
 

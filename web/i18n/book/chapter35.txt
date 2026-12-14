@@ -1,0 +1,136 @@
+@← Chapter 34 · Machine learning@ · @Study home@ · @Week 19 plan@ · @Project source code@ · @Chapter 36 · Capstone project →@
+Chapter 35　Neural networks — why does one light depend on two switches?
+There’s a switch at each end of a corridor. Label the two positions of each switch 0 and 1. Suppose the light is wired to turn on when the positions differ and off when they match. Flipping either switch changes the state of the light. Can a program learn this rule by looking only at the two switch positions?
+To control the light, @ would be enough. We’ll use this small problem to practise building a neural network because it has only four possible inputs. You can check every number the model sees and every mistake it makes on a single sheet of paper.
+@Optional reading for Week 19.@ Finish @linear regression@ first. In your first study session, read Sections 1–4 and calculate one prediction by hand. In the second, read Sections 5–7 and follow one path to calculate a partial derivative. Finally, run the experiment in Section 8 and check the two intermediate features in Section 9. If matrix shapes or the chain rule trip you up, revisit @Chapter 32@ and @Chapter 20@ first.
+This chapter connects with topics such as feedforward networks and backpropagation in the @2027 Handbook entry for COMP9444@. The switch data, parameters and program are original teaching examples.
+1　Why can’t we find a straight line that separates the classes?
+Call the two inputs @ and the correct state of the light the label @. This relationship is called exclusive OR (XOR).
+ID
+Switch @
+Switch @
+Label @
+Draw a square and put the four rows of data at its corners. Use @ for the horizontal coordinate and @ for the vertical coordinate. Try cutting the paper along a straight line that leaves both solid dots on one side and both hollow dots on the other.
+How can we prove that no cut will work? Let a linear classifier calculate a score @@@. Predict 1 when @ and 0 otherwise. Substitute each of the four corners.
+Requirement
+Implied condition
+00 off
+01 on
+10 on
+11 off
+Adding the two conditions for the light being on gives @. Adding the two conditions for it being off gives @. The same number can’t meet both conditions. This is the proof by contradiction introduced in @Chapter 23@.
+Try describing the problem differently. Ask two classmates different questions, then listen to their answers.
+Is at least one switch set to 1?
+Are both switches set to 1?
+Turn the light on when the first answer is true and the second is false. We can solve the problem by first calculating two useful intermediate features and then combining them. Now we’ll let the model adjust these two features using data.
+2　How does a neuron calculate its output?
+Imagine someone assigning a score. Each input has a weight that determines how much it affects the total. A fixed bias allows a starting score even when all inputs are zero. This gives the weighted sum below.
+If @@@, input 10 gives @, while input 11 gives only @. The second input has a negative weight, so changing it from 0 to 1 reduces the score by 1.
+A neuron then passes the score through an activation function. The hidden layer in this chapter uses the hyperbolic tangent.
+Approximate value of @
+It maps real numbers into @. Near zero, changes in the score noticeably affect the output. When the score is already very large or very negative, a further small change barely affects the output. This is called saturation. We’ll see how it relates to the size of the gradient.
+@Why introduce nonlinearity?@ Suppose you first transform an input into @ and then into @. Expanding the brackets gives @. The two layers together still describe a straight line. The same idea applies with several variables. Without a nonlinear transformation between the two layers, we get
+Treat @ and @ as new parameters and we’re back to the model that Section 1 showed was inadequate. Adding @ generally prevents this simplification.
+Meet three common functions
+Name
+Calculation
+Role in this chapter
+Hyperbolic tangent (tanh)
+Hidden layer, providing both positive and negative signals
+Rectified linear unit (ReLU)
+Another common hidden-layer choice. You can sketch its bend by hand
+Logistic function (sigmoid)
+Output layer, mapping real numbers to values between 0 and 1
+Distinguish the roles of the layers first. Here the hidden layer extracts information and the output layer estimates the probability that the light is on. A hidden-layer value of @ is perfectly valid. It has no interpretation as a negative probability.
+3　Forward propagation — from one input row to one prediction
+Fix the structure first. Two inputs connect to two hidden neurons, which both connect to one output. Computing from one layer to the next in this direction is called forward propagation.
+We write each input as a row, with each column of @ corresponding to a hidden neuron. The entry @ is the weight from input @ to hidden neuron @. The first index gives the row and the second gives the column.
+There are @ parameters to learn. We’ve chosen two distinct starting points by hand for reproducibility. Throughout this chapter we use the same initial values as the program.
+In the question, @forward pass@ means calculating forwards once, @both@ reminds you to write down the two hidden outputs and @logit@ means the real-valued score before its final conversion to a probability. Work through the 01 record step by step.
+@Step 1. Take a dot product with each column and remember the bias.@
+@Step 2. Apply the activation function to each number separately.@
+@Step 3. Combine the two intermediate features.@
+The plus sign here comes from multiplying two negative numbers. If you get about @, check the second output weight.
+@Step 4. Convert the result to an estimated probability that the light is on.@
+Predict that the light is on when @, which is equivalent to @. This record gets a prediction of 1, matching its label. That only tells us our first calculation happened to give the correct class. Apply the same parameters to all four rows to see the problem.
+Input
+Initial score @
+Initial probability @
+Initial prediction
+True value
+Calculate the 10 row by hand. If the program replaces @ with @, exactly one row changes its initial classification.
+4　Why can a correct answer still incur a loss?
+Fix the label at 1. Model A reports 0.51 and model B reports 0.99. Both are correct at the threshold above. If you use the predictions to allocate resources later, you may also want to distinguish their levels of confidence.
+Binary cross-entropy (BCE) assigns a loss to each record. Here @ is the natural logarithm.
+When @, the second term vanishes, leaving only @. When @, the first term vanishes, leaving only @. So find the probability the model assigned to the correct class, take its natural logarithm and negate it.
+For a true label of 1, reporting 0.51 gives a loss of about 0.6733. Reporting 0.99 gives about 0.0101.
+For a true label of 0, reporting 0.99 assigns only 0.01 to the correct class, giving a loss of about 4.6052.
+Although the 01 record above was classified correctly, its loss is still @@@. Write @ for the mean loss across all four records.
+Why doesn’t @ appear in the code?
+When the score is very large, floating-point arithmetic may round @ to 1. Calculating @ directly then leads to @. Rewriting the expression in terms of the score @ can reduce such problems. Since @@@ and @@@, substituting and combining terms gives
+NumPy’s @ computes @ in a numerically stable way. The code uses @ to obtain the first term above. It calculates the probability using @@@. This avoids having to calculate a potentially huge exponential yourself first.
+5　Backpropagation by hand — how does the error reach the first weight?
+If you increase a parameter slightly, will the loss rise or fall? The partial derivative of the loss with respect to that parameter tells you the local direction and rate of change. Backpropagation uses the chain rule to calculate and reuse these derivatives, working from the loss back towards the inputs.
+Start with just the 01 record. Write the path from @ to the loss and follow it backwards with your finger.
+@Start at the last step.@ Differentiate @@@ from the previous section.
+Call this derivative @. Here @@@ and @, so @@@. The negative sign means that increasing the score slightly at this point will reduce the loss. Train directly with the continuous score. Rounding the probability to 0 or 1 first would discard the information about changes that we need here.
+@Calculate the output layer first.@ Since @@@, differentiating with respect to @ gives @. Therefore
+@Now go back to the hidden layer.@ The derivative of @ with respect to @ is @. Applying the quotient rule to the exponential form of @ gives
+The second form lets us reuse @ directly from the forward pass. Finally, the derivative of @ with respect to @ is @. Multiply the local derivatives along the path.
+Both @ and @ connect to the first hidden neuron. This time @, so the derivative with respect to @ is 0. Changing only this weight can’t affect the forward score for this record. The next input has @, which changes the situation.
+When several records use the same parameter
+The mean loss adds four terms and divides by 4. To find its partial derivatives, add and average the corresponding derivatives in the same way. For @, the four individual derivatives in the order 00, 01, 10, 11 are approximately
+The corresponding component of the mean gradient is therefore about @. The 01 record favours increasing the parameter. The 11 record favours decreasing it and has the stronger effect. Take one gradient descent step with learning rate @.
+Backpropagation calculates the gradient, and the update rule changes the parameters. Compute all nine partial derivatives with the same old parameter vector. The program finishes calculating @ before doing any subtraction. After the first simultaneous update of all nine parameters, the mean loss across the four rows is about 0.751556. Use this as a checkpoint when debugging locally.
+6　Express the four hand calculations as matrices
+The program feeds all four rows through the network at once, a full-batch calculation. In the table below, @ denotes the number of samples. Substitute @ first, then consider which shapes would change if you added a record.
+Code
+Shape
+What one row or item represents
+Two switches
+Each column of weights corresponds to a hidden unit. Biases are shared across rows
+Two hidden outputs
+@, scalar
+Two output weights and one output bias
+Each has shape @
+One score, probability or label per sample
+At this stage, the program uses @ to divide each row’s contribution by @ straight away. There’s no need to average again when summing later.
+The expression @ takes each hidden unit’s outputs across all samples, multiplies them by the corresponding error signals and adds the products. The two numbers correspond to the two output weights.
+The expression @ changes @ to @. Multiplying by @ gives @. Each row can now pass its own error signal to both hidden units.
+Multiply element by element by @ to obtain @. Each element is the partial derivative of the mean loss with respect to one hidden weighted sum for that sample.
+The multiplication in @ has shapes @, giving @. In mathematical indexing, the second row and first column contain the @ we just calculated. In Python, access that position with @.
+Each record adds the bias directly once, so @ sums along the sample axis and @ collects all contributions from the output layer.
+@A subtle bug.@ If the labels have shape @ and the probabilities have shape @, subtracting directly may broadcast to @. Checking shapes at the start can save you the trouble of debugging a whole table of incorrect derivatives at the end.
+7　How can we check the derivation?
+Return to the @difference quotient in Chapter 16@. Arrange the nine parameters in a vector @. To check derivative number @, change only the corresponding parameter by a small amount, once upwards and once downwards, calculating the loss each time.
+The vector @ has a 1 in position @ and zeros everywhere else. The program uses @@@. Find the absolute difference between each of the nine numerical derivatives and its analytical counterpart, then take the largest difference. This is a gradient check.
+Agree on the parameter order first. The program flattens @ row by row, then appends @. So the @ from our hand calculation is at @. Check @ for its gradient. If you arrange parameters by row and gradients by column, the comparison will fail even with correct formulas.
+Checking nine parameters takes 18 evaluations with perturbed values. That would be too slow at every training step. Once the check passes, use backpropagation to calculate all the derivatives together. The numerical check only compares changes near this point. It can pass even if you copied a label incorrectly or chose the wrong objective function.
+8　Full experiment · Learn XOR with NumPy
+Run the program from the repository root. Use the Python and NumPy environment you set up in @Chapter 32@. Each run starts from the same initial values and needs no data download.
+When reading the @complete source code@, first find the four records in @ and then the first three values returned by @. The function @ runs just once before training starts.
+Reference output appears below. The last few digits of floating-point results can vary slightly between environments.
+Try two small experiments to pinpoint errors
+@Update just once.@ In a copy, change @ to @ and check that the mean loss after the update is close to 0.751556. To inspect a gradient, find @ and insert @ immediately before it. It should match the four-row average from Section 5.
+@Deliberately omit a step in the chain rule.@ In another copy, temporarily simplify the line for @ to @. The forward loss hasn’t changed, but the analytical gradient is missing the derivative of the activation function. You should see @ before training starts. Restore the correct expression and run again to check. Avoid loosening the threshold to silence this warning.
+9　What did the network learn and how far does it apply?
+To inspect the hidden layer, add two lines in @ after the training loop and before printing the results. Give them the same indentation as the line containing @.
+After 2,000 training steps, the two hidden units give the following approximate values.
+Input
+First unit
+Second unit
+For now, read a positive value as “yes”. The first column is positive whenever at least one switch is 1. The second is positive only when both are 1. The output layer has weights of about @ and @, with a bias of about @. For 11, the first unit raises the score and the second pulls it back down. For 01 and 10, both signals raise the score. This matches the two classmates’ answers at the start of the chapter.
+This is one representation learnt from a particular set of initial values. Swapping the two hidden units along with their corresponding output weights leaves the predictions unchanged. The first column in this run resembles “at least one”, but the first column of another network needn’t have the same meaning.
+From one layer to deep learning
+Passing one hidden layer’s output to another lets the network repeatedly combine existing features. In image processing, for example, some convolutional neural networks (CNNs) reuse the same weights across many local regions. Earlier layers may respond to edges, while later layers combine local signals into more complex patterns. You still need to inspect the data to see what the network has actually learnt.
+Deeper networks also face new problems. If @ is already close to 1 or @ somewhere, the local derivative @ is close to zero. Multiplying many small derivatives along a path can leave a very weak signal for earlier layers. This is called the vanishing gradient problem. Weight magnitudes and the paths involved also affect the final result. Adding depth doesn’t guarantee a lower loss or better performance on new data.
+@What do four correct rows tell us?@ Two binary XOR inputs have exactly four combinations. If the task is limited to this truth table, you can check every case. This experiment trains on all four rows and shows results on the same four rows. It doesn’t assess generalisation to noise or new tasks. A number like 0.9976 is just the model’s probability estimate. It gives no basis for claiming 99.76% accuracy on real devices. In the next chapter, we’ll hold future records aside.
+10　Five independent exercises
+Each exercise is worth 20 marks. Keep your hand calculations and program copies. Write your predictions before running the checks. No answers are provided.
+@Expressive power.@ Change the target to “the light turns on if at least one switch is 1”. Find values of @ that let the linear classifier from Section 1 handle all four rows correctly. Substitute each row, then explain in one English sentence which step of the XOR proof by contradiction fails.
+@Forward propagation.@ Keep the initial parameters except for @, which you should change to @. For input 11, calculate both hidden outputs, the final score, probability, prediction and loss by hand. Check with a single row of input and explain why the input needs to retain a sample dimension.
+@One backward pass.@ Using the original initial values and input 00, find the three partial derivatives of this record’s loss with respect to @. Write out the three paths and the local derivative at each step. Check one non-zero derivative with a central difference quotient.
+@What can the checker detect?@ In a copy of the program, swap the order in which the two elements of @ are returned. Leave all other calculations unchanged. Print the nine numerical and analytical derivatives before the error occurs. Identify the indices that first reveal the problem and explain why the mean loss before training stays the same.
+@Design a controlled experiment.@ Use the same data and learning rate for two training runs. Start one with the given parameters and the other with all nine parameters set to zero. Record the loss and four predictions at steps 0, 1, 100 and 2,000. Explain the differences using the first gradient, then write two English sentences on which conclusions the table supports and which it doesn’t.
+@Marking guide@　For each exercise, award 4 marks for assumptions or shapes, 8 for reasoning, 4 for an independent check and 4 for the explanation and scope. Even when the program gives the correct output, you should be able to identify the connection for a particular parameter and trace the operations involved in differentiating it.
+@← Chapter 34@ · @Study home@ · @Week 19 plan@ · @Project source code@ · @Chapter 36 · AI capstone project →@

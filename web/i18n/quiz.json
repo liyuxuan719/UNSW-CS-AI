@@ -1,0 +1,290 @@
+[
+  {
+    "ch": 1,
+    "q": "You successfully built a program with cc hello.c -o hello. You change the greeting in hello.c to Hi, save it and run ./hello straight away. Why do you still see the old greeting?",
+    "options": ["The terminal caches the last output until you reopen it", "You’re still running the file from the previous compilation", "You need to commit the change to Git before running the program"],
+    "answer": 1,
+    "hints": ["Write down hello.c and hello separately. Which one changed when you saved your work?", "The command ./hello only tells the system which file to run. Which command rebuilds that file?"],
+    "why": "Your editor saved the source file hello.c. Run cc hello.c -o hello again, check that it compiled successfully, then run ./hello to see the change. Git keeps track of versions."
+  },
+  {
+    "ch": 2,
+    "q": "What do these two lines of C display?\ndouble x = 13 / 4;\nprintf(\"%.2f\", x);",
+    "options": ["3.00", "3.25", "3"],
+    "answer": 0,
+    "hints": ["Cover the left side of the assignment and look at the two operands of the division.", "The assignment to a double and the formatting to two decimal places both happen after the division."],
+    "why": "Both 13 and 4 are integers, so integer division gives 3. Assigning it to x converts it to the floating-point value 3.0, which prints as 3.00. Using 13.0 / 4 would give 3.25."
+  },
+  {
+    "ch": 3,
+    "q": "A lab admits anyone who is at least 18 and has completed training, or anyone accompanied by a supervisor. The variables trained and guided indicate training and supervision respectively. Which C condition expresses this rule?",
+    "options": ["age >= 18 && (trained || guided)", "(age > 18 && trained) || guided", "(age >= 18 && trained) || guided"],
+    "answer": 2,
+    "hints": ["Write down the two independent reasons for admission, then combine them.", "Check two easy-to-miss cases. One visitor is 17 and accompanied. The other has just turned 18, has completed training and comes alone."],
+    "why": "The first reason requires both an age of at least 18 and completed training. The second requires only supervision. Join the reasons with ||. Applying the age limit to both would exclude accompanied visitors under 18."
+  },
+  {
+    "ch": 4,
+    "q": "What is the value of count after this C code runs?\nint count = 0;\nfor (int i = 9; i > 0; i -= 3) {\n    count++;\n}",
+    "options": ["3", "4", "0"],
+    "answer": 0,
+    "hints": ["Write down the value of i before each condition check. Stop at the first failed check.", "When i reaches 0, the condition is checked once more. Count the checks and the executions of the loop body separately."],
+    "why": "The loop increments count once for each of 9, 6 and 3. When i reaches 0, the test 0 > 0 is false and the loop ends. There are four checks and three executions of the body."
+  },
+  {
+    "ch": 5,
+    "q": "Only the three recorded values in this C array are valid entries. Where should you write 7 to append it while keeping all existing entries?\nint a[6] = {8, 3, 5};\nint count = 3;",
+    "options": ["a[2]", "a[6]", "a[3]"],
+    "answer": 2,
+    "hints": ["Draw six boxes, starting at index 0. Fill in 8, 3 and 5.", "Distinguish the capacity, the number of entries and the index of the last entry. Check that there’s room before appending."],
+    "why": "The entries occupy a[0] to a[2]. Since count is less than the capacity of 6, write to a[count], then increment count. Writing to a[2] would overwrite 5, and a[6] is out of bounds."
+  },
+  {
+    "ch": 6,
+    "q": "Given this C function, what is the value of twice(twice(3) + 1)?\nint twice(int x) {\n    return 2 * x;\n}",
+    "options": ["13", "14", "8"],
+    "answer": 1,
+    "hints": ["Replace the innermost function call with its return value first.", "Which pair of parentheses encloses + 1? The outer call receives the value of the entire argument expression."],
+    "why": "The inner call twice(3) returns 6. The outer call receives 6 + 1, which is 7, and returns 2 × 7 = 14. You’d get 13 if you added 1 after the outer call."
+  },
+  {
+    "ch": 7,
+    "q": "The input consists of the letters cat followed immediately by a newline. Using a buffer declared as char buf[4], you call fgets(buf, sizeof buf, stdin) twice. Both calls succeed. What string does the second call read?",
+    "options": ["\"t\\n\"", "\"\"", "\"\\n\""],
+    "answer": 2,
+    "hints": ["How many of the four bytes must you reserve for the terminating null byte?", "When the first read fills the buffer, the newline is still in the input stream. When fgets reads a newline, it keeps it."],
+    "why": "The first call stores c, a, t and '\\0' in the four bytes. The second call reads the newline, stops and adds '\\0'. The second string has length 1, even though it looks blank when printed."
+  },
+  {
+    "ch": 8,
+    "q": "The struct Card has just two int fields, id and points. Card a has ID 4 and 12 points. How many points do a and b have, respectively, after these two lines?\nstruct Card b = a;\nb.points += 5;",
+    "options": ["17 and 17", "12 and 17", "12 and 5"],
+    "answer": 1,
+    "hints": ["Draw separate cards for a and b. Fill in both fields as they stand immediately after the copy.", "The statement b.points += 5 starts with the points already on b. Check which card appears to the left of the dot."],
+    "why": "Initialising b copies the values of both integer fields. Only the points on b then change, giving 12 + 5 = 17. Card a still has 12 points and both IDs are still 4."
+  },
+  {
+    "ch": 9,
+    "q": "What are the values of a[0] and a[1], respectively, after this C code runs?\nint a[] = {4, 7};\nint *p = &a[1];\n*p = a[0] + 2;\na[0] = 9;",
+    "options": ["9 and 6", "9 and 11", "9 and 7"],
+    "answer": 0,
+    "hints": ["Draw the two boxes of a, then draw an arrow from p to one of them.", "The right-hand side is evaluated when you assign to *p. Changing a[0] later won’t run the previous line again."],
+    "why": "The pointer p points to a[1], so *p = a[0] + 2 writes 4 + 2 into the second box. The final line changes only the first box to 9."
+  },
+  {
+    "ch": 10,
+    "q": "In this C code, malloc succeeds and the two assignments shown are the only writes. Which two elements can you read as known scores before freeing the memory?\nint *a = malloc(3 * sizeof *a);\na[0] = 10;\na[2] = 30;",
+    "options": ["a[0] and a[1]", "a[1] and a[2]", "a[0] and a[2]"],
+    "answer": 2,
+    "hints": ["Treat allocating storage and writing known values as two separate steps.", "A valid index just means the slot lies within the allocated space. There’s no guarantee that malloc sets each slot to 0."],
+    "why": "Only the slots at indices 0 and 2 have been written to. The middle slot a[1] is uninitialised, so you can’t use it as a score. Call free(a) once when you’ve finished using this memory."
+  },
+  {
+    "ch": 11,
+    "q": "A singly linked list starts as A → B → C → NULL. The pointer p points to A, and fresh points to a new node D. After these two lines run in order, which nodes can you visit starting at A?\nfresh->next = p->next;\np->next = fresh;",
+    "options": ["A → D → B → C", "A → D", "A → B → D → C"],
+    "answer": 0,
+    "hints": ["Draw just the arrow changed by the first line. Which node follows A at this point?", "The first line copies the address of the current successor. The second line changes only A’s arrow, leaving the address stored in D intact."],
+    "why": "First D links to the original successor B, then A points to D. The link from B to C stays the same, so the path from A goes through D, B and C."
+  },
+  {
+    "ch": 12,
+    "q": "A review list starts empty. F means an incorrect answer and P a correct answer. On a mistake, add the question type to the front unless it’s already listed, in which case it stays in place. A correct answer removes that type. After F4 F3 F4 P3, what are the correct answers/attempts for type 4 and the final list?",
+    "options": ["0/1, list 4", "0/2, list 4", "0/2, list 4 → 4"],
+    "answer": 1,
+    "hints": ["Keep a record of every attempt on the left. On the right, list only the types that still need review.", "When the same type appears again, should the attempt count and the list length both increase?"],
+    "why": "Both F4 entries count as attempts, with zero correct answers. The list goes from 4 to 3 → 4, stays at 3 → 4, then returns to 4. A repeated mistake adds no duplicate, and P3 removes only type 3."
+  },
+  {
+    "ch": 13,
+    "q": "Which real value of x satisfies log₂(x + 1) = 3?",
+    "options": ["5", "7", "8"],
+    "answer": 1,
+    "hints": ["Read the equation aloud. To what power must you raise 2 to get the quantity in parentheses?", "Find the value of the whole expression in parentheses, then solve for x. Finally, check that x + 1 is positive."],
+    "why": "The logarithm gives x + 1 = 2³ = 8, so x = 7. Substituting back gives a positive argument of 8, and 2 cubed is exactly 8."
+  },
+  {
+    "ch": 14,
+    "q": "A point starts at the far right of a rotating disc and moves anticlockwise at a constant speed, completing one turn every 12 seconds. What angle does it sweep out in the first 4 seconds, in radians?",
+    "options": ["π/3", "4π/3", "2π/3"],
+    "answer": 2,
+    "hints": ["What fraction of the time for a full turn is 4 seconds?", "Half a turn is π radians. Multiply the angle for a full turn by the fraction of time that has elapsed."],
+    "why": "At constant speed, 4/12 = 1/3 of a turn corresponds to 2π × 1/3 = 2π/3 radians. You can check this using one third of 360°, which is 120°."
+  },
+  {
+    "ch": 15,
+    "q": "For x ≠ 2, let f(x) = (x² − 4)/(x − 2). Set f(2) = 9. What is the limit of f(x) as x approaches 2?",
+    "options": ["4", "9", "The limit does not exist"],
+    "answer": 0,
+    "hints": ["A limit looks at nearby points. Write the numerator as a product of two linear factors.", "When x ≠ 2, you can cancel x − 2. Check which value the expression approaches from each side."],
+    "why": "For x ≠ 2, the fraction equals x + 2. Both sides approach 4. Setting f(2) = 9 changes the value at that point and makes the function discontinuous there, but leaves the limit unchanged."
+  },
+  {
+    "ch": 16,
+    "q": "Given f(x) = (3x + 1)², what is the slope of the tangent to the curve at x = 1?",
+    "options": ["8", "16", "24"],
+    "answer": 2,
+    "hints": ["Let u = 3x + 1. Find the rate of change of u² with respect to u and the rate of change of u with respect to x.", "Remember to multiply by the inner derivative in the chain rule. Substituting directly into the original function gives the height."],
+    "why": "The outer derivative is 2u and the inner derivative is 3. Multiplying gives f′(x) = 6(3x + 1), so f′(1) = 24. The original function value of 16 gives the height at that point."
+  },
+  {
+    "ch": 17,
+    "q": "A tank starts with 10 litres of water. Water flows in at 3 litres per minute for the first 2 minutes, then drains at 4 litres per minute for 1 minute. There are no other flows. How much water is in the tank after 3 minutes?",
+    "options": ["2 litres", "12 litres", "20 litres"],
+    "answer": 1,
+    "hints": ["Draw a timeline with inflow above the horizontal axis and outflow below it.", "Multiply each flow rate by its duration. Add the signed changes to the starting volume."],
+    "why": "The tank gains 3 × 2 = 6 litres and loses 4 × 1 = 4 litres, a net gain of 2 litres. The final volume is 10 + 2 = 12 litres. Report the net change and final volume separately."
+  },
+  {
+    "ch": 18,
+    "q": "The unit prices of two stationery items form the column vector (2, 5)ᵀ. Each row of matrix A represents an order. The rows are (3, 1) and (0, 4), in that order. What two totals do you get, in row order, by multiplying A by the price vector?",
+    "options": ["11 and 20", "6 and 25", "5 and 10"],
+    "answer": 0,
+    "hints": ["Start with the first order and calculate the cost of each type of item.", "Each output is the dot product of one whole row of the matrix and the price vector."],
+    "why": "The first row gives 3 × 2 + 1 × 5 = 11. The second gives 0 × 2 + 4 × 5 = 20. Each entry in the resulting column vector corresponds to one order, in row order."
+  },
+  {
+    "ch": 19,
+    "q": "A real matrix A has 3 rows and 4 columns. Its row echelon form has exactly two pivots. What is the dimension of the solution space of Ax = 0?",
+    "options": ["2", "1", "4"],
+    "answer": 0,
+    "hints": ["Each input variable corresponds to one column. Count the unknowns and the pivots.", "In a homogeneous system, each non-pivot column gives one free variable. Start with the column count."],
+    "why": "Four columns give four input coordinates. The two pivots give rank 2, leaving 4 − 2 = 2 free variables. The solution space is the kernel of A and has dimension 2."
+  },
+  {
+    "ch": 20,
+    "q": "A model’s two parameters are currently (2, 1). The loss gradient at this point is (4, −2). With a learning rate of 0.1, what are the new parameters after one standard gradient descent step?",
+    "options": ["(2.4, 0.8)", "(1.6, 0.8)", "(1.6, 1.2)"],
+    "answer": 2,
+    "hints": ["Multiply each component of the gradient by the learning rate, keeping the signs.", "Subtract these components from the old parameters. What happens when you subtract a negative number in the second component?"],
+    "why": "Multiplying the gradient by the learning rate gives (0.4, −0.2). Updating both parameters together gives (2 − 0.4, 1 − (−0.2)) = (1.6, 1.2). An individual parameter can increase during gradient descent."
+  },
+  {
+    "ch": 21,
+    "q": "Three students, A, B and C, each choose one of two time slots, morning or afternoon. A and B choose morning. C chooses afternoon. Which statement describes the mapping from students to their chosen time slots?",
+    "options": ["Two students chose the same slot, so it isn’t a function", "It’s surjective but not injective", "It’s injective but not surjective"],
+    "answer": 1,
+    "hints": ["Does each student have exactly one time slot? Does every slot have at least one student?", "An injective function sends different inputs to different outputs. A surjective function covers every time slot in the codomain."],
+    "why": "Each student has exactly one slot, so the mapping is a function. Both time slots are covered, making it surjective. A and B share a slot, so it fails the test for injectivity."
+  },
+  {
+    "ch": 22,
+    "q": "Which single file would disprove the rule “If a file is archived, then it has a backup”?",
+    "options": ["Archived, no backup", "Unarchived, with a backup", "Unarchived, no backup"],
+    "answer": 0,
+    "hints": ["Write the rule as P ⇒ Q. Which files must meet its requirement?", "The rule says nothing about unarchived files. Look for a case where the premise holds and the conclusion fails."],
+    "why": "One archived file without a backup disproves the rule. An unarchived file cannot make the implication false, whether it has a backup or not."
+  },
+  {
+    "ch": 23,
+    "q": "You want to prove P(n) for every positive integer n. You’ve proved P(1) and shown that P(k) ⇒ P(k + 2) for any positive integer k. Which one extra statement would let you use this reasoning to cover all positive integers?",
+    "options": ["P(3)", "P(2)", "P(4)"],
+    "answer": 1,
+    "hints": ["Start at 1 and add 2 each time. List the first four numbers you reach.", "You still need a chain of reasoning that covers every positive even integer. The step works only forwards."],
+    "why": "From P(1) you can prove P(3), P(5) and all the other odd cases. Adding P(2) lets you prove P(4), P(6) and all the other even cases. Starting at 4 would miss 2."
+  },
+  {
+    "ch": 24,
+    "q": "In a student society, 14 people are in the programming group and 9 are in the maths group. Five are in both. How many people belong to at least one group?",
+    "options": ["23 people", "13 people", "18 people"],
+    "answer": 2,
+    "hints": ["Imagine joining the two membership lists. How many times does each person in both groups appear?", "Count each person once. Keep one copy of each name in the intersection."],
+    "why": "The lists have 14 + 9 = 23 entries, with five names each listed one extra time. By inclusion–exclusion, there are 23 − 5 = 18 people. Subtracting the overlap twice would count only people in exactly one group."
+  },
+  {
+    "ch": 25,
+    "q": "An undirected graph has four vertices A, B, C and D. Its only edges are AB, BC, CA and CD. Removing which single edge would disconnect the graph?",
+    "options": ["AB", "CA", "CD"],
+    "answer": 2,
+    "hints": ["Draw a triangle using three edges, then add the fourth vertex.", "For each candidate edge, try to get from one endpoint to the other without using that edge."],
+    "why": "A, B and C form a triangle, so removing any one of its edges leaves another route. Only one edge touches D. Removing CD isolates D, so CD is a bridge."
+  },
+  {
+    "ch": 26,
+    "q": "What value does the bit pattern 1111 1000 represent as an 8-bit two’s complement integer?",
+    "options": ["−8", "248", "−120"],
+    "answer": 0,
+    "hints": ["First use the bit weights to calculate the unsigned value.", "For an 8-bit two’s complement number with a leading 1, subtract 2⁸ from the unsigned value. Treating the first bit as a separate sign would use a different encoding."],
+    "why": "The unsigned value is 128 + 64 + 32 + 16 + 8 = 248. In 8-bit two’s complement, 248 − 256 = −8. You can also give the highest bit a weight of −128."
+  },
+  {
+    "ch": 27,
+    "q": "You’re looking for the first 4 in the sorted array [1, 4, 4, 4, 9], with indices starting at 0. Using this chapter’s binary search, you start with lo = 0, hi = 5 and mid = 2. What should you do after the first comparison?",
+    "options": ["Return index 2 immediately", "Set hi = 2 and keep searching further left", "Set lo = 3 and search the right half"],
+    "answer": 1,
+    "hints": ["How does finding the first 4 differ from finding any 4?", "When the middle value matches, another match may lie to its left. Keep the midpoint as a possible final boundary."],
+    "why": "The search uses the half-open interval [lo, hi) to find the first index whose value is at least the target. The middle value qualifies, so set hi = mid. Searching further left leads to index 1. Finally, check that its value is 4."
+  },
+  {
+    "ch": 28,
+    "q": "A stack and a queue both start empty and have plenty of space. Add A then B to each, remove one item from each, then add C to each. What comes out of the stack and the queue on the next removal?",
+    "options": ["Stack B, queue A", "Stack A, queue C", "Stack C, queue B"],
+    "answer": 2,
+    "hints": ["Draw two pictures. Think of a stack of books and a queue at a checkout.", "After the first removal, each structure holds a different letter. Now add C to each."],
+    "why": "The stack removes B, the most recent addition, leaving A. The queue removes A, the earliest arrival, leaving B. After adding C, the top of the stack is C and the front of the queue is still B."
+  },
+  {
+    "ch": 29,
+    "q": "There are two routes from S to T. Each edge on S → A → T takes 5 minutes and each edge on S → B → C → T takes 1 minute. These are the only directed edges. Ordinary breadth-first search (BFS) counts each edge as one step. Which route will it find?",
+    "options": ["Via B and C, taking 3 minutes", "Via A, taking 10 minutes", "Both routes take the same number of steps, so it depends only on the visit order"],
+    "answer": 1,
+    "hints": ["Label all vertices one step from the start as level 1, then mark level 2.", "BFS compares the number of edges here. Two edges could take longer to travel than three."],
+    "why": "BFS reaches T via A at level 2. Going via B and C takes three steps. BFS finds the two-step route, which takes 10 minutes. To minimise travel time, you’d need to account for the time on each edge."
+  },
+  {
+    "ch": 30,
+    "q": "The team has agreed that a function must leave the caller’s array unchanged. Does this JavaScript function keep that promise?\nfunction preview(scores) {\n    const draft = scores;\n    draft[0] = 0;\n    return draft;\n}\nThe input array before the call is [85, 90].",
+    "options": ["No, the original array becomes [0, 90]", "Yes, const copies the array automatically", "The call always fails because const prevents changes to array elements"],
+    "answer": 0,
+    "hints": ["Draw one array. Where do the names scores and draft point?", "The keyword const prevents reassignment of the variable. Check whether anyone copied the array before changing an element."],
+    "why": "Both names refer to the same array after the assignment, so writing to draft[0] also changes what the caller sees. For this one-dimensional array of numbers, you can make a copy first with const draft = [...scores]."
+  },
+  {
+    "ch": 31,
+    "q": "What does this Python code print?\nreport = {\"passed\": 2}\nx = report.get(\"failed\", 0)\nprint(x, len(report))",
+    "options": ["0 2", "0 1", "It raises KeyError"],
+    "answer": 1,
+    "hints": ["List the keys in the original dictionary. Which key does the code look up?", "The get method can return a default value when a key is missing. Does it also add the key to the dictionary?"],
+    "why": "The key \"failed\" is missing, so get returns the default value 0 for x. The dictionary still has just one key, \"passed\", so its length is 1. Direct indexing with a missing key would raise an error."
+  },
+  {
+    "ch": 32,
+    "q": "A NumPy array X has two rows, [2, 4, 9] and [6, 8, 1]. What does X.mean(axis=0) return?",
+    "options": ["[5, 5]", "A single number, 5", "[4, 6, 5]"],
+    "answer": 2,
+    "hints": ["Before calculating, work out how many numbers should remain after taking the mean.", "With axis=0, the calculation combines values as the row index changes. Circle the two numbers in each column."],
+    "why": "Averaging over axis 0 combines the two rows, leaving three columns. The means are (2 + 6)/2 = 4, (4 + 8)/2 = 6 and (9 + 1)/2 = 5. Taking a mean for each row would give two numbers."
+  },
+  {
+    "ch": 33,
+    "q": "Of the 100 emails received one day, 15 are spam. A filter flags 20 messages as suspicious and 12 of those are spam. If you pick one flagged message uniformly at random, what is the probability that it is spam?",
+    "options": ["60%", "80%", "12%"],
+    "answer": 0,
+    "hints": ["Set aside all unflagged messages. How many are left to choose from?", "The denominator depends on the group you sample from. A denominator of 15 would ask what fraction of spam messages were flagged."],
+    "why": "You choose from 20 flagged messages, of which 12 are spam. The conditional probability is 12/20 = 60%. The fraction 12/15 gives the reverse conditional probability, and 12/100 gives the proportion of all messages that are both flagged and spam."
+  },
+  {
+    "ch": 34,
+    "q": "Two models are tested on the same validation samples. Their errors in minutes, calculated as predicted minus actual, are [−4, 0, 0, 4] for A and [−1, 1, −1, 1] for B. If you choose solely on the lowest mean absolute error (MAE), which model wins?",
+    "options": ["B, with an MAE of 1 minute", "A, with an MAE of 0 minutes", "A tie with both MAEs at 0 minutes"],
+    "answer": 0,
+    "hints": ["Take the absolute value of each error before adding the four values.", "If you average signed errors first, early and late predictions can cancel out."],
+    "why": "Model A’s MAE is (4 + 0 + 0 + 4)/4 = 2 minutes. Model B’s is (1 + 1 + 1 + 1)/4 = 1 minute. Under the stated rule, choose B."
+  },
+  {
+    "ch": 35,
+    "q": "A neuron has inputs 1 and 1, with weights 2 and −3 respectively and a bias of 1. It adds the bias to the weighted sum to get s, then outputs 1/(1 + e⁻ˢ). What is the output?",
+    "options": ["0", "1", "0.5"],
+    "answer": 2,
+    "hints": ["Start the forward pass by multiplying each input by its weight. Add the two products, then add the bias.", "The intermediate score s still has to go through the sigmoid activation function. What is e to the power of zero?"],
+    "why": "The score is s = 1 × 2 + 1 × (−3) + 1 = 0. This gives e⁻ˢ = 1, so the neuron outputs 1/(1 + 1) = 0.5. The question asks for the continuous output before any threshold is applied to assign a class."
+  },
+  {
+    "ch": 36,
+    "q": "In a printer experiment, the data are split by time and the model is fixed. For the last four jobs, predicted wait minus actual wait is −2, −3, −1 and −2 seconds. Which statement best fits the experiment report?",
+    "options": ["The model will underestimate every future wait by 2 seconds", "It underestimated all four waits, by an average of 2 seconds. We should check later records", "It overestimated these waits by 2 seconds on average, so the printer must be faster"],
+    "answer": 1,
+    "hints": ["Suppose one job actually takes 10 seconds to start. What wait would the screen show for an error of −2 seconds?", "Check the direction of the errors and their mean across the four jobs. How much do these observations tell you about future jobs?"],
+    "why": "All four errors are negative, so every predicted wait was too short. The mean error is −8/4 = −2 seconds. This calls for further checks. Four records alone can’t establish the cause or guarantee future performance."
+  }
+]

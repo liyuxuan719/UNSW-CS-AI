@@ -1,0 +1,145 @@
+@← Chapter 32 · NumPy@ · @Study home@ · @Week 18 plan@ · @Experiment source code@ · @Chapter 34 · Artificial intelligence and machine learning →@
+Chapter 33　Probability and statistics — how many flagged LEDs really are faulty?
+You’ve bought a batch of LEDs for your club’s sign. The supplier says that about 2% of this model are usually defective. A tester flags 90% of defective LEDs and occasionally raises a false alarm. You pick up one of the LEDs the tester flagged. Is there a 90% chance it’s actually defective?
+Write down your first instinct. There’s one more fact you need. @The tester also flags 3% of working LEDs.@ Imagine two boxes on the table, one holding all the LEDs and one holding only those the tester flagged. Before you draw, ask yourself which box you’re reaching into.
+This chapter uses fictional quality control data to introduce conditional probability, Bayes’ theorem and random variables. It links to probability distributions in @MATH1231@ and prepares you to evaluate classifiers in machine learning. The calculations draw on @counting in Chapter 24@ and @Python in Chapter 31@. The program uses only the Python standard library.
+Week 18
+Reading
+What you’ll produce
+Wednesday
+Sections 1–4
+A two-by-two table and a calculation using Bayes’ theorem by hand
+Thursday
+Sections 5–6
+Derive the mean and variance from the possible values, then calculate a binomial probability
+Friday
+Sections 7–8
+A reproducible simulation record and two boundary tests
+Saturday and Sunday
+Section 9
+Complete five self-test questions, explain a choice of denominator in English and revisit one gradient update from @Chapter 20@
+1　From “how many ways?” to “how likely?”
+Four LEDs labelled A, B, C and D sit on the table. Only A and B are scratched. Close your eyes, mix them thoroughly and draw one. Each LED has an equal chance of being drawn.
+All possible elementary outcomes form the sample space, written @@@.
+A set of outcomes we’re interested in is called an event. For example, @ represents drawing a scratched LED.
+The remaining outcomes form the complement, here @.
+When there are finitely many equally likely elementary outcomes, we can calculate an event’s probability by counting.
+If A and B are in an outer pocket where they’re particularly easy to reach, the four LEDs may have different chances of being drawn. In that case, add the individual probabilities of A and B. @Listing four possible outcomes doesn’t guarantee a probability of one quarter for each.@
+Check the result using combinations
+Keep the draws equally likely. This time draw two LEDs in succession without replacing the first. If we care only which two we draw, there are six unordered pairs, AB, AC, AD, BC, BD and CD. The pairs with exactly one scratched LED are AC, AD, BC and BD.
+The first factor in the numerator chooses one of the two scratched LEDs. The second chooses one of the other two. Each unordered pair corresponds to two equally likely orders of drawing, so we can use combinations in the denominator. Counting ordered outcomes works too. There are @ in total, and 8 meet the condition. Both methods give the same result if you count the same way in the numerator and denominator.
+2　Conditional probability — narrow down the contents of the box first
+Let @ mean the first LED is scratched and @ mean the second is scratched. Keep drawing without replacement. Before you look at the first LED, any of the four is equally likely to be second, so @. Open your hand and suppose the first LED is scratched. Just 3 remain on the table, exactly 1 of them scratched.
+Read the vertical bar as @given@. The right side specifies which outcomes to keep. The left side tells you what to count among those outcomes. In general, when @, the following formula applies.
+The intersection @ means both events occur. Multiply both sides by the denominator to get the multiplication rule. In our example, the probability that both LEDs are scratched is
+This also corresponds to AB, the only matching pair among the six. If you replace the first LED, mix again and then draw, the chance of a scratch on the second draw returns to @.
+How do mutual exclusivity and independence differ?
+Relationship
+Mathematical check
+Example
+Mutually exclusive
+The events can’t occur together. Their intersection is empty
+Drawing A and drawing C on the same draw
+Independent
+Whether the first and second LEDs are scratched, with replacement and independent mixing each time
+For mutually exclusive events that both have positive probability, the probability of their intersection is zero while the product of their probabilities is positive. They therefore aren’t independent. When @, independence is also equivalent to @@@. Without replacement, the difference between @ and @ above is enough to rule out independence.
+If you condition on “the first LED is both A and C”, no outcomes remain. Under this chapter’s definition, the conditional probability is then undefined. We’ll meet a similar zero denominator in the program later.
+3　Which LEDs did the tester flag? Start with 10,000
+Return to the tester at the start of the chapter. Let @ stand for defective and @ for flagged. Translate the wording of the English question into probabilities one phrase at a time.
+Wording in the question
+Group to count within
+Probability
+All LEDs
+Actually defective LEDs
+Actually working LEDs
+All flagged LEDs
+Find @
+Build a table for an imaginary batch of 10,000 LEDs. Use the given proportions exactly to help interpret the probabilities. In a real sample, the cell counts would fluctuate.
+Defective LEDs make up 2%, so this row contains 200 LEDs. The remaining 9,800 go in the working row.
+Of the defective LEDs, the tester flags @@@ and misses the other 20.
+Of the working LEDs, the tester wrongly flags @@@ and leaves the other 9,506 unflagged.
+Add down each column and check that the two column totals still add up to 10,000.
+Actual condition
+Flagged @
+Unflagged @
+Row total
+Defective @
+Working @
+Column total
+Now cover the unflagged column with a sheet of paper. You can only reach into the box of 474 flagged LEDs, of which 180 really are defective.
+That’s about @37.97%@. Even though the tester catches nine out of ten defective LEDs, there are 49 times as many working LEDs as defective ones. A small false alarm rate applied to a large group can produce more false alarms than true ones.
+Three proportions that people often confuse all come from the same table.
+Recall is @. What fraction of the defective LEDs did the tester find?
+Precision is @. What fraction of the flagged LEDs really are defective? Here “defective” is the positive class.
+Accuracy is @@@. What fraction of all the decisions were correct?
+A simple rule that always reports “working” would achieve 98% accuracy on this table while missing every defective LED. If you’re responsible for quality control, work out the costs of missing a defect and of rechecking a working LED before choosing a metric.
+4　Derive Bayes’ theorem from the same intersection
+If there are many LEDs or the proportions don’t give convenient whole numbers, write the counting process in symbols. First calculate the probability of being both defective and flagged. Whether you begin with the actual condition or the tester’s result, you end up in the top-left cell of the table.
+When @, divide both sides by @ to obtain Bayes’ theorem. Then use the law of total probability to split the flagged LEDs in the denominator into two groups by actual condition.
+The first term is the proportion of all LEDs that produce true alarms. The second is the proportion that produce false alarms. The events are mutually exclusive and every alarm falls into one of the two groups, so we can add the terms.
+The prior probability @ is the chance of a defect before seeing a flag. Assuming the LED really is defective, the probability of seeing this evidence, @, is the likelihood here. The updated probability @ after seeing the flag is the posterior probability.
+Same tester, different batch
+Suppose 10% of a new batch is defective and the tester’s conditional probabilities stay the same for both groups of LEDs. We then get
+The same 90% and 3% give different levels of confidence in a flag for the two batches. When evaluating a machine learning classifier, changes in the mix of input classes can change precision even if the model’s performance within each class is stable.
+5　What do random variables, expectation and variance tell us?
+A random variable is a function that maps the outcome of an experiment to a real number. For example, inspect a randomly chosen LED and set @ if it’s defective and @ if it works. Listing the possible values and their probabilities gives the probability distribution.
+A binary random variable like this one follows a Bernoulli distribution. Let @ be the probability of getting 1. The expectation is an average weighted by probability. For the finite discrete random variables in this chapter, multiply each value by its probability and add the products.
+Here the expectation is 0.02. A single inspection can yield only 0 or 1. The value 0.02 describes the long-run average over repeated trials, an impossible result for any single trial.
+Is knowing the mean enough?
+Two students each take two practice tests. The first scores 70 and 70, the second 40 and 100. If you select one of each student’s marks with equal probability, both have an expected mark of 70. The first always scores exactly 70, while the second is always 30 marks away from 70.
+Averaging signed deviations directly lets positive and negative values cancel. Variance squares the deviations first, then averages them using their probabilities. Write @ and expand the square to obtain
+The two students’ variances are 0 and 900 respectively, measured in marks squared. Taking the square root of the variance gives the standard deviation, respectively 0 marks and 30 marks. Here we treat each student’s two known marks as a complete distribution of equally likely outcomes and weight them by their probabilities.
+A Bernoulli variable has a convenient property. Both 0 and 1 satisfy @, so
+For the LEDs, the variance of the indicator variable for a defect is @@@. For the indicator of whether the tester flags an LED, the parameter changes to @. One LED can give rise to two random variables. Always specify what a 1 means first.
+6　Why do combinations appear when we inspect a batch?
+Suppose the LEDs have independent outcomes and each has the same probability of being defective. Inspect a fixed number of LEDs, @. For LED @, denote the indicator of a defect by @. The total number of defects @@@ follows a binomial distribution.
+Imagine inspecting 10 LEDs with defects only at positions 2 and 7. Independence gives the probability @ for that particular sequence. If the question asks for “exactly two”, choose 2 of the 10 positions. The events for different choices of positions are mutually exclusive. This gives
+Take @. The probability of exactly two defective LEDs is @@@. For “at least one”, it’s quicker to calculate the complement directly.
+If you know there’s a fixed number of defective LEDs in the box and you draw without replacement, the conditional probability of drawing a defective one changes. Return to the combinations in Section 1 and check the assumptions before using a binomial distribution.
+How many flags should we expect from 1,000 LEDs?
+Expectation is linear. The expectation of a finite sum is the sum of the individual expectations, even without independence. For independent trials, the variance of the sum is also the sum of the individual variances. Under the binomial model this gives
+Now we’re counting flags, @. Under this independent model, @ has parameters @ and @. The calculation gives
+Observing 44 flags in one run puts us only about half a standard deviation from the expectation. If you have a sample of 44 flags and want to estimate the proportion of true alarms, the denominator is 44. Let’s check with a program.
+7　Friday project · Simulate quality control in Python
+First, match the numbers to the two steps each LED goes through. Generate a random number uniformly distributed on @ to simulate the true condition. If it’s less than 0.02, mark the LED as defective. Draw a fresh random number to simulate the tester’s output. The threshold for this step depends on the true condition you just generated.
+The program generates the two random numbers separately. If both steps used the same number, anything below 0.02 would necessarily be below 0.90 as well. Every defective LED would trigger a flag, so the simulated tester would behave differently from the one in the question.
+Download @bayes.py@ or create a file of that name in the Chapter 33 directory. Read the functions, then try rewriting the loop without looking at the example.
+Run the program from the repository root
+A fixed random seed of 3 reproduces the results below. The same seed lets two students replay the same sequence of pseudorandom numbers and compare each step. Every call to @ reinitialises the random number generator. The larger samples therefore start with the same LEDs as the smaller ones. These four lines don’t represent four independent experiments.
+Step through the first four iterations
+LED number
+Draw for actual condition
+Condition
+Draw for flag
+Threshold this time
+Action
+Working
+No flag
+Working
+No flag
+Working
+No flag
+Defective
+Add one true alarm
+The table shows six decimal places, but the program compares the unrounded values. None of the first three LEDs triggers a flag, so the program can’t calculate the proportion of true alarms. The first ten produce just one flag, which happens to be a true alarm, so the observed proportion is 1. With a denominator of just 1, this tells you very little.
+8　Why don’t the results exactly match the hand calculation?
+Working out the chance of an event from assumptions is a probability calculation. Using observations to estimate an unknown proportion is statistical estimation. This project uses both to check that the simulation is reasonable.
+After 1,000 LEDs, the simulation estimate is @@@. If you write @ by mistake, you’re estimating the probability that a randomly chosen LED is both defective and flagged.
+After 100,000 LEDs, the estimate is @@@. The difference from the theoretical value is about 0.000720, or about 0.072 percentage points.
+If the model and independence assumptions hold and the probability of a flag is positive, the relative frequencies of true alarms and of all flags among all LEDs approach their respective probabilities as the sample grows. Their ratio therefore approaches the target posterior probability. The law of large numbers allows fluctuations along the way.
+Estimate the size of the fluctuations
+Let @@@. In this chapter’s model of independent, identically distributed trials, suppose the total number of flags is @. Among these @ flags, the number of true alarms @ follows a binomial distribution with parameters @. Each flagged LED has the same conditional probability @ of being a true alarm. Converting the count to a proportion @ divides the standard deviation by @ as well.
+With 44 flags, the standard deviation of the proportion is about 0.0732. With 4,749 flags, it’s about 0.00704. This gives a typical scale for the fluctuations. Individual errors can exceed it. Halving that scale takes about four times as many flagged samples.
+Try two boundary checks
+In the @ directory, create @. Predict which case should allow the simulation to continue and which should stop the theoretical calculation.
+The first line gives @. A flag is possible in theory, but this run happened to produce none. The second line prints @ because this imaginary tester never flags any LED, giving a theoretical denominator of zero. In the first case you can collect more samples. In the second, no amount of extra sampling will define this posterior probability.
+9　Five independent exercises
+Write down the events and given conditions on paper first, then check with a program. Each exercise is worth 20 marks. No answers are provided.
+@Sampling.@ A box holds 9 individually numbered LEDs, of which 3 are scratched. Draw 2 without replacement. Calculate the probability that exactly one is scratched using both combinations and ordered draws. Now draw independently with replacement each time. Recalculate and explain which step in your reasoning changed.
+@Reading in English.@ A scanner flags 85% of faulty switches and 4% of working switches. One in 20 switches is faulty. Given that a switch was flagged, how likely is it to be faulty? Choose a convenient total, draw a two-by-two table, write down the posterior probability and explain in one English sentence which switches belong in the denominator.
+@Counts and variation.@ Each of 30 independent connectors has a probability of 0.04 of making poor contact. Find the probability of at least one poor contact and the expectation and standard deviation of the number of poor contacts. Now suppose the same batch fault affects all the connectors. Which calculations would you need to reconsider?
+@Compare simulations.@ Use the parameters from Exercise 2 and choose 5 different seeds. For each seed, run samples of 200 and 20,000 trials. Save the true alarms, false alarms, denominator and estimate for each run. Record how you handle runs without flags. Compare the variation in the two groups. Is the larger sample closer to the hand calculation in every pair?
+@Change the evaluation goal.@ Use the switches from Exercise 2 again. Inspect 2,000 switches. Suppose a missed fault costs 15 yuan, a false alarm costs 1 yuan and other outcomes cost 0 yuan. Compare the expected total losses for the original scanner, passing every switch and failing every switch. Then compare their expected accuracies. Write two English sentences to the purchasing officer explaining which criterion you would use to choose a strategy.
+@Marking guide@　For Exercise 1, award 6 marks for each method and 8 for the case with replacement and its explanation. For Exercise 2, award 8 for the events and table, 8 for the posterior and 4 for English. For Exercise 3, award 5 for each of the three values and 5 for analysing the assumptions. For Exercise 4, award 8 for reproducible records, 6 for the proportions and zero denominator and 6 for the explanation. For Exercise 5, award 9 for the three losses, 6 for accuracy and 5 for the recommendation.
+@Sunday review@　Draw the two-by-two table from Section 3. Cover one column and state a conditional probability, then cover one row and state another. Return to @Chapter 20@ and calculate one gradient update by hand. In the next chapter, we’ll put predictions and true labels in the same table to see whether a model is useful in practice.
+@← Chapter 32 · NumPy@ · @Study home@ · @Week 18 plan@ · @Experiment source code@ · @Chapter 34 · Artificial intelligence and machine learning →@

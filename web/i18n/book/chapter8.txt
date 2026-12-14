@@ -1,0 +1,166 @@
+@← Chapter 7 · Characters and strings@ · @Study home@ · @Week 7 plan@ · @Project source code@
+Chapter 8　Structs and student marks
+Two students scored 90 and 61. Your program calculates a mean of 75.5, a maximum of 90 and a minimum of 61. Every figure is correct. Yet when you hand back the results, both students say their marks are wrong.
+@If the summary figures are all correct, whose mark could still be wrong?@ This time we need to store who each mark belongs to and keep that link intact when we copy, look up and move data.
+This chapter covers Monday’s topic in Week 7, ‘Records and structs’. By the end, you should be able to draw an array of structs as a table, distinguish an index from an ID and a student count, and write a function that takes and returns a whole record. The project uses fictional IDs and a limit of five records so you can trace it by hand. Don’t enter real personal details.
+1　How can both columns be right when the results are wrong?
+Start with the arrays from Chapter 5. The two arrays below use the same index for the same student. We call these @parallel arrays@.
+Draw the table on paper.
+Index i
+You want the smaller ID to come first. If you swap just the two IDs, you get this table.
+Index i
+Both IDs and both marks are still there, yet student 4 has gained 29 marks out of nowhere. A test that checks only the mean won’t catch this. Include a separate check that ID 4 has a mark of 61.
+Parallel arrays work well as long as you update every related column together on each swap, insertion and deletion. Now imagine adding names, lab groups and attendance counts. Every new column means another change to the swap function. In C we can define a type that keeps all the fields on a results card together when we copy it.
+2　Defining the layout of a record
+A @structure (struct for short)@ groups named members into a single value. Let’s define the two items we need for a results card.
+Reading from the top, @ is the struct’s tag. The members @ and @ hold the ID and the mark respectively, both of type @. It’s easy to miss the semicolon after the final closing brace. When you’re starting out, compare the new type with @.
+Code
+What it does
+Introduces our type to the compiler
+Creates a variable that can hold an integer
+Creates a variable that can hold one record
+A type definition is like the design for a blank form. Drawing up the form doesn’t enrol any students. We haven’t defined an alias for this type, so you need to write out @ when declaring a variable. Writing just @ will usually give you an ‘unknown type name’ error.
+Your first runnable program
+This is a standalone experiment. Create @ and copy in the whole program. Later examples marked ‘snippet’ replace only the relevant part of the program. Don’t put several copies of @ together.
+Read @ as ‘the score on the card called first’. The dot is the @member access operator@. The expression on its left gives you a struct, and the name on its right picks out a member. Since @ has type @, you can print it with @ and use it in calculations.
+Try adding @ before the first print statement. The right-hand side reads the old mark and adds two. The assignment writes the new value back to the location on the left. Recompile the program. The first student’s ID is still 82 and their mark is now 92. The second student’s details are unchanged.
+Three ways a record can start out
+The program uses two forms of initialisation.
+@ uses designated initialisers. Each number has its meaning written beside it, so you can reverse the order of the two entries without mixing them up.
+@ initialises members in declaration order. If you swap the two members in the struct definition, the same initialiser will treat 4 as the mark. Both members are integers, so the compiler usually can’t detect the mix-up.
+An ordinary local variable declared inside a function as @ has no explicit initialiser. Assign a value to each member before reading it. To start with all zeros, write @. Under this chapter’s rules, ID zero can’t go on the official list.
+Here’s a subtle detail. The declaration @ uses an initialiser list, so the omitted integer member @ starts at zero. If you later need to tell ‘unmarked’ from ‘received zero’, add a field to record whether the work has been marked.
+3　Does changing a copy affect the original?
+This snippet replaces part of @. Keep the struct definition and the braces around @, then replace everything inside the function body.
+Cover the last column and work down the table yourself. Recording how variables change statement by statement gives you an @execution trace@.
+Step just completed
+ID and mark in original
+ID and mark in draft
+Initialise original
+Yet to be declared
+Initialise draft from original
+Change draft.score
+Run the first printf
+Assign draft to original
+You can assign one struct to another of the same type. Here the two integer members are copied together. Each card then has its own mark. The final assignment copies the ID too. To copy only the mark, write @ explicitly.
+Adding a character array from Chapter 7
+A struct’s members can have different types. To keep a name on a practice card, try this definition and initialiser in another small program.
+In a program that includes @, put this snippet inside @. The output is @. Recall from Chapter 7 that the three letters in @ need a string terminator @ after them. A character array of length 8 has room for all four bytes.
+Writing @ on its own is invalid in C because you can’t assign arrays directly that way. When you copy the whole struct, the contents of its embedded array are copied too. If a struct contains a pointer, the copy receives the pointer’s value. The two pointers may still point to the same data. We’ll explore that difference in the next chapter.
+4　Passing a whole card to a function
+As you saw in Chapter 6, C passes ordinary function arguments by value. The same rule applies to structs. Suppose we want to see what would happen if we added two marks, up to a maximum of 100. Place the following function after the definition of @ and before @.
+Seeing @ twice can be confusing at first. Find the function name @, then read outwards in both directions.
+Position
+Meaning
+@ before the function name
+The type of result the function returns
+@ inside the parentheses
+The function receives a record and calls its local copy record
+Return the entire updated record
+Replace the body of @ with this snippet.
+Execution point
+Just entered adjusted
+Waiting for result
+Add two marks
+Waiting for result
+Cap the mark at 100
+Waiting for result
+Function returns and b is initialised
+Function has finished
+If you write @ on its own, the program still calls the function but discards the result. The value of @ stays at 99. When you decide to use the new mark, write @. The right-hand side calculates the result using the old value of a, then the assignment replaces a with the entire returned record. That’s why the same name can appear on both sides.
+5　From one card to a stack
+An @array of structs@ stores a complete results card in each element. This snippet assumes you’ve already defined @.
+Array index
+How to use it
+First record entered
+Second record entered
+Next available slot for a record
+Unused
+Unused
+The unused slots above contain zeros because we provided a partial initialiser list. The full project in Section 6 declares the array without an initialiser list, so you can’t assume those slots hold zeros. The same rule applies in both cases. @Read only the records at indices 0 through count minus one.@
+How do you read @? First take the whole card at index 1, then select its mark, 61. The expression @ refers to the fifth slot. It has no fixed link to student 4. To find ID 4, check @ in each record on the list.
+We can now perform the swap from the opening example by moving two whole cards.
+The first line saves the record for student 82. After the second line overwrites the first slot, both slots briefly contain student 4. The third line puts the saved card into the second slot. The IDs have changed order and each student has kept their own mark.
+Three quantities that are easy to confuse
+Name
+Value for this list
+Meaning
+capacity
+How many slots are available in total
+count (used length)
+How many valid records are currently stored
+index
+Which slots you can read now
+When you enter the fifth card, @ is 4. Write to @ first, then set @ to 5. The value of @ is valid, but @ is now out of bounds. @For a non-empty list, the number of cards is one greater than the index of the last card.@ An empty list has no last card. Don’t access index -1.
+6　Monday project · Recording marks by ID
+Start with an empty list and read two integers at a time, an ID and a mark. After validating all the data, print the list in input order. That way, even if the last record is invalid, you won’t have printed a partial result that looks like a success.
+Input and output rules
+Each ID must be a positive integer. Marks must be between 0 and 100 inclusive. Students can share a mark, but each must have a unique ID.
+Enter at most five students. Separate the values with whitespace, ideally with one student per line. The program treats newlines as whitespace, so two integers on different lines can form a pair. Finish with an end-of-file signal (EOF).
+As in Chapter 4, assume every input integer fits in an @. The call @ can recognise an integer at the start of a token, so it can’t strictly validate each line’s format. We’re focusing on records and arrays here. Avoid very long numbers.
+For each record, check the ranges first, then check for duplicates and finally check capacity. If a sixth record has the same ID as the first, the program reports the duplicate first. An incomplete pair, a failed read or an out-of-range value produces @.
+On success, print one line per student and exit with status 0. On failure, print just one line with an error message and exit with status 1. All messages go to standard output.
+First, work out the job of each of the three small functions. The complete source is in @records.c@.
+Function
+What it receives
+What it returns or does
+Two integers that have passed validation
+One complete record
+An array of records, the number in use and the ID to find
+The first matching index, or -1 if there’s no match
+A copy of one record
+Prints one line and returns no value
+Complete program
+Three tricky lines explained
+@Reading a pair of integers.@ The return value of @ tells us how many items it successfully assigned. We need 2 before we can use both @ and @. If the file ends after the ID, the call returns 1. Don’t reuse the old @ to make up another record. If the first item fails to match, for example because it starts with a letter, the call usually returns 0. A normal end of input before a new pair returns EOF with no input error. After reading two numbers, the program waits for another pair until it receives the end-of-input signal.
+@Searching only the records already entered.@ The function @ uses @ to prevent changes to records through this array parameter. The caller supplies the length separately. A return value of 0 means the first record matched. Writing @ would treat index 0 as false and the no-match result -1 as true. Compare explicitly using @. A special value such as -1 that can’t be a valid index and signals ‘no match’ is called a sentinel value.
+@Adding a record.@ In @, the right-hand side builds a complete record and the left-hand side stores it in the first free slot. In @, the names after the dots belong to the struct, while the names to the right of the equals signs are function parameters. Increase the student count only after successfully adding the record.
+Tracing a duplicate ID with another record in between
+The input is @, @ and @. Work through each row from left to right.
+Incoming record
+count before writing
+IDs checked in order
+Search result
+Outcome
+None, the loop body runs zero times
+Write at index 0, bringing the count to 1
+Write at index 1, bringing the count to 2
+82, a match
+Reject duplicate ID and exit
+The third search returns index 0. The program prints @ and leaves the first student’s mark unchanged. Use this input to check whether your program mistakes a match in the first slot for a failed search.
+Give yourself a checklist for the end of every iteration. All IDs in the used part of the array must be unique, each ID and mark must be in range, and @ must be between 0 and 5. These conditions hold for the empty list at the start. Completing all three checks before each insertion keeps them true afterwards.
+7　Compiling, testing and debugging
+Run these commands in the directory where you saved @. The first builds the program, the second sends it two records and the third shows the exit status of the previous command.
+The terminal command @ displays the final 0. If you run @ and enter data at the keyboard, press Enter after the last record, then Ctrl+D on a blank line. Restart the program for each row below. ‘Empty input’ means signalling the end of input immediately.
+Input
+Expected output
+Exit status
+What to check
+Empty input
+Unused slots are never read
+A mark of zero is valid
+One line each for IDs 7 and 4, in that order, both with 100
+Equal marks can belong to different IDs
+IDs must be positive
+Mark exceeds the maximum
+Final ID has no mark
+The first ID is repeated
+Print five records in the original order
+Exactly full
+Previous row followed by @
+A sixth distinct ID can’t be added
+If something goes wrong, shorten the input first. If a single record fails, check how many items @ assigned and where you placed @. If problems start with the second record, check whether you wrote @ in the search loop. If the list stays the same after adjusting a mark, check whether you saved the struct returned by the function. Write down the ID, mark and student count each time through the loop and find the first point where they differ from your prediction.
+8　Five independent exercises
+Complete each exercise in a separate file. Use fictional data, design your own tests and record the expected and actual results. Only the requirements are given below.
+@Tool loan cards@ Define a record with a positive integer tool ID, a name of up to 12 English letters and a non-negative stock count. Use designated initialisers to create two cards. Copy the first to a third card and change the first letter of the third card’s name. Print all three cards and draw the location of each name’s string terminator.
+@Trying out a mark adjustment@ Write a function that takes a results record and an adjustment from -10 to 10. Return the updated record with the mark kept between 0 and 100 and the ID unchanged. After the call, print both the original and the proposed record. Test a negative adjustment, a zero adjustment and one that would exceed the upper limit.
+@Swapping two cards@ Start with three records with distinct IDs. Given two indices, swap the complete records if both indices are valid. If either is invalid, leave the list unchanged and report an error. Test two identical indices, a swap of the first and last cards and an index equal to the student count.
+@Correcting a student’s mark@ Look up a student by ID in an existing list. If you find the student and the new mark is valid, update just that mark. Keep the count and order unchanged. If the search fails or the mark is invalid, keep the original list. Test an empty list, matches in the first and last slots, and a missing ID.
+@Ties for the top mark@ Print the ID and mark of every student with the highest mark in the original order of entry. Display a clear message for an empty list. Keep the input array in its original order. Test a single student, a class where everyone scored zero, two students several records apart who tie for first and a last student who alone has the top mark.
+Self-assessment and next steps
+Each exercise is worth 20 marks. Award 8 for correct behaviour and output, 5 for boundary tests, 4 for explaining how variables change and 3 for naming and program structure. If you’re unsure about any of the following, go back and repeat the relevant experiment.
+@@Given a table, I can explain how an ID, an index, the student count and the capacity differ.@
+@@Given @ and @, I can draw the current contents of both records.@
+@@Given a repeated ID, I can say which check stops the program and why it hasn’t yet written to a new slot.@
+In the next chapter, we’ll return to the mark adjustment example. What should we give a function if we want it to edit the caller’s card directly? We’ll draw the addresses and then check our predictions in code.
+@← Chapter 7 · Characters and strings@ · @Study home@ · @Next chapter · Pointers →@

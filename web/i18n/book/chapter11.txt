@@ -1,0 +1,163 @@
+@← Chapter 10 · Dynamic memory@ · @Study home@ · @Week 8 plan@ · @Project source code@ · @Chapter 12 →@
+Chapter 11　Singly linked lists and a to-do list
+You’ve written down three tasks. Task 12 is to submit an assignment, 35 is to buy milk and 28 is to return a book. Every time you think of a new task, you put it at the front. You’ve just bought the milk and want to cross off 35 while keeping the other two tasks in the same relative order.
+With an array, if the tasks have to stay together, deleting one in the middle means shifting the later elements forward. Today we’ll try a different way to record them. Write each task on a card and put the cards in separate drawers. Each card also records @which drawer holds the next card@. To remove the task of buying milk, you only have to change one drawer number and recycle the spare card.
+This is a singly linked list. We’ll use it to practise pointers and dynamic memory from COMP1511 in preparation for data structures in COMP2521. The task IDs, command format and assessment criteria below are for these preparatory exercises.
+@Chapter goals@ Given some linked list code, draw the arrows first, then work out which node the program reads, which address it changes and which block of memory it releases. Starting from an empty list, add, find and remove nodes and clean up the list independently. Explain why removing the first node needs special handling.
+Week 8
+Practical task
+What you should be able to do with the notes closed
+Tuesday
+Link three slips of paper by hand
+Distinguish a node’s contents, its address and the address of the next node
+Wednesday
+Add 12, 35 and 28 in order, then print twice in a row
+Explain the order after insertion at the front and where traversal ends
+Thursday
+Remove a middle node, the head and the tail in separate tests, then free the whole list
+Identify each arrow that needs updating
+Friday
+Compile and test the to-do list
+Check duplicate IDs, invalid commands and early exits
+Saturday and Sunday
+Complete one array exercise and one linked list exercise from memory, then redraw the deletion steps
+Locate an error using the smallest input that reproduces it
+1　Tuesday · Link the cards by hand
+How many fields does a card need?
+Draw three drawers labelled A, B and C. Imagine the letters are memory addresses. Write the task ID in the first field on each card and the next card’s address in the second. Put a sticky note on the desk to remember where the first card is.
+Starting at the desk, open C first and read 28. The second field says B, so open B next. Finally you read 12 in A. Its second field is the null pointer @, so you stop. Rearrange the three rows of the table and follow the arrows again. As long as the address labels and card contents stay the same, you’ll read the tasks in the same order.
+The compiler needs a description of the card’s layout. We use a struct to define a node.
+@ is a type. The semicolon after the closing brace is part of this declaration.
+@ is an integer. Two nodes can share a task ID while each occupies its own storage.
+@ is a pointer that can point to another node of the same type. It holds only an address or a null pointer. If you embedded a whole card of the same type inside each card, that card would need another one inside it, and the compiler could never work out the total size.
+The head pointer @ exists separately. The declaration @ represents an empty list. There’s no first card yet. In a one-node list, @ points to the only card, and that card’s @ is @.
+Practise reading expressions before allocating memory
+In a program that defines @, put this snippet inside @ and make sure you’ve included @. This experiment uses only local variables. Switch back to the project code afterwards.
+The first two lines each print 28. With a struct variable like @, use the dot @ to select a member. With a pointer like @, use the arrow @ to follow the pointer to the struct and select a member. The expressions @ and @ are equivalent. The third line first gets B’s address from C, then opens B to read the ID, so it prints 35.
+Put both index fingers on C. Move your right finger to B. Your left finger can still find C. Similarly, @ copies an address. The next statement, @, moves only the cursor @. If you change @ instead, you change the card itself. Other pointers to the same card can see the change too.
+@Don’t call @ in this experiment.@ All three nodes here are local variables with their own lifetimes. In the project later, we allocate nodes with @ and free them one by one. Don’t pass the addresses of these local variables out of the function and keep using them afterwards.
+When is it safe to follow the links?
+After each operation in this chapter, check three rules. We call them invariants because they should hold however the list changes.
+For an empty list, the head pointer is @. Otherwise it points to the first valid node.
+Following @ visits every remaining node exactly once and ends at @. No arrow leads back to an earlier node.
+In this project, every successfully allocated node is either reachable from the head or has been freed exactly once. No link in the list may point to a freed node.
+2　Wednesday · Put the newest task first
+Suppose the list is @ and you want to put 28 at the front. Label two sticky notes @ and @. Leave the head pointer alone for now.
+The key to inserting at the front is to store the old head in the new node while you still have it.
+The expression @ asks how many bytes a complete node needs. The type has a fixed size here, so @ doesn’t actually read the object through the pointer. The expression @ asks only for the size of the pointer itself, which could leave you with too little space for a node.
+On the first insertion, the old list is empty, so @ naturally stores @. This one assignment handles both empty and non-empty lists.
+The caller needs to take care. The function returns @ if allocation fails. With @, a failure would overwrite the only pointer to B, leaving you unable even to free the old list. The project temporarily stores the result in @ and updates @ only on success. On failure, it keeps the old head for cleanup.
+Keep the head for the next operation while traversing
+Traversal means visiting the list from start to finish. In the order shown below, do just two things on each iteration. Read the current node, then move to the next one.
+The qualifier @ stops you changing the current node’s members through this pointer, but the pointer itself can still move on. The project’s print function also adds a heading and a final newline. Try filling in this trace table one row at a time.
+cur at the condition check
+Can you read a member?
+ID read this time
+cur after the update
+Yes
+Yes
+Yes
+No, exit
+If you write @, you’ll stop at the last card and miss 12. On an empty list it’s worse. The very first condition check tries to open a card that doesn’t exist.
+@Wednesday checkpoint@ Insert 12, 35 and 28 one at a time. Draw the head after each insertion. Print the list twice in a row. Both times you should see 28, 35, 12. If only 28 remains, check whether the new node stored the old head. If 28 repeats forever, check whether the new node’s @ points to itself.
+3　Thursday · Find the link before freeing the node
+Removing 35 from the middle
+Imagine walking down a one-way street. At B you can only see the next stop, A. To take B out of the route, you also need to know where the previous stop, C, is. Use a second pointer @ to remember the predecessor, keeping it one step behind @.
+The @ operator uses short-circuit evaluation. It checks the left side first. If @ is null, the right side never runs. Swapping the two sides could make you dereference a null pointer on an empty list or a failed search. The order of the two lines inside the loop matters too. Save your current position in @ before moving @ forward.
+Stage of the search for 35
+Action
+Start
+28 differs from the target, so move forward
+Second check
+35 matches the target, so stop
+Update link
+Copy the address of A stored in B into C’s next field
+After freeing
+No longer used
+You can still read 28, 12 from head
+The assignment @ copies an address. B still exists at this point, and only @ points to it. Next, @ releases the memory occupied by B. If you free B before reading @, that’s a use after free. Even if you happen to read A on one run, you can’t rely on that result.
+When removing the head, where is the arrow you need to change?
+If the target is 28, the loop body never runs. The value of @ is C and @ is still @. There’s no previous card. The head pointer holds the link to C, so we need to redirect it to B.
+Pay particular attention to the order of the two checks. On an empty list, both @ and @ are null, so handle the case where no node was found first.
+Original list
+Target to remove
+What changes
+Returned list
+Empty
+Nothing
+Empty
+head becomes NULL
+Empty
+head points to the node with ID 35
+The next field of node 35 becomes NULL
+Nothing
+head points to the node with ID 28
+C passes arguments by value. When you call @, the function receives a copy of the head pointer. Changing that copy doesn’t automatically update the caller’s head pointer. That’s why you need to write the call like this.
+If you ignore the return value, removing a middle node may still seem to work. Both pointers lead to the same nodes, so the caller sees the updated address on the card. When you remove the head, the first card has been freed but the caller still holds its address. That leaves a dangling pointer. This is why you must test head removal separately.
+Clearing the whole list
+Cover the card you’re about to free with your hand. Before covering it, you need to record the next stop or you’ll lose the rest of the list. The three lines above save the next stop, free the current card and move to the next stop. At the tail, the saved next stop is @, so the next condition check ends the loop.
+The project calls @ after the final use of the list and never reads the pointer again. To keep accepting tasks after clearing the list, you also need to reset @ to @ in the caller.
+Which operations cost more as the list grows?
+Suppose the list has n nodes. Count only node visits for now, ignoring the time the system takes to allocate memory. Inserting at the front changes a fixed number of locations, so it takes O(1), or constant time. Printing or freeing the entire list takes n steps, or O(n), called linear time. Removing the head takes a constant number of steps, but deleting a given ID may require searching all n nodes in the worst case. Once you know where the node and its predecessor are, changing the links takes only a constant number of steps.
+An array lets you access the 100th item directly by index. A singly linked list remembers only the next stop, so you have to walk from the head. When choosing a data structure, first ask which operations you’ll perform most often.
+4　Friday project · Manage a list with one command per line
+Input and output rules
+Each run starts with an empty list. Enter one command per line using ASCII characters, with no leading or trailing spaces. Separate lines with a newline @. Use LF line endings in input files. The last line may omit the newline.
+Command
+Meaning
+Standard output
+Add task 35 at the front. Duplicates are allowed
+None
+Search from the head and remove the first 35. Leave the list unchanged if none is found
+None
+Print the whole list
+Print @ for an empty list. Otherwise print @ followed by exactly one space before each ID
+Clean up and exit, ignoring any later commands
+None
+IDs must be decimal integers from 1 to 9999 with no leading zeros. Blank lines, unknown commands, missing IDs, @, @, @, @ and @ are all input errors. Print each result on its own line with no trailing spaces. Don’t print input prompts.
+Reaching the end of the file (EOF) normally or reading a valid @ gives exit status 0. Empty input is also a normal exit.
+Stop at the first input error or read failure. Clean up, print @ and exit with status 1. Keep any lines already printed.
+If allocation fails, stop, clean up, print @ and exit with status 2.
+How do you turn individual characters into an ID?
+The function @ reads one character at a time from standard input. Store its result in an @ to distinguish ordinary characters from the special value @. The main loop reads the command character first. For @ or @, it hands control to @ to read the rest of the line. For @ or @, it checks straight away whether the next character ends the line.
+Take @ as an example. The character @ minus the character @ gives the integer 3. For each digit, multiply the number so far by 10 and add the new digit, giving 0 → 3 → 30 → 305. If a fifth digit arrives, the program rejects it before multiplying. Even pasting hundreds of digits can’t overflow the ID calculation. Since valid IDs are always positive, a return value of 0 can signal failure.
+The function @ also checks for read errors using @. A @ in the main loop jumps to the code after the loop, so normal and error exits share a single cleanup point. On your first reading of the complete code, cover the input functions and trace @ to find the four linked list operations. Look at character handling on the second reading.
+Complete source code
+Open @todo.c@ for comparison. Try writing the first four functions yourself, then check which pointer you give back to the caller at each exit.
+Compile and check
+In the terminal, go to the @ directory. Compile successfully before running the program. The shell runs @ in the commands below, and the pipe sends those characters to the to-do list program.
+Check each line. The final 0 comes from @ and means the previous pipeline finished successfully.
+Now deliberately enter a bad command while the list still contains a task. Expect @, then @ and exit status 1. The final query won’t run.
+You can also run @ and type one line at a time. It’s normal to see no output after adding a task. Enter @ and press Enter to see the list. Enter @ and press Enter to quit.
+Does correct output guarantee safe memory use?
+Two programs can print the same result even if one forgets to free memory and causes a memory leak. Keep a tally on paper. Add one for each successful insertion, subtract one for each successful removal and subtract one for each node freed during final cleanup. The tally should end at zero. Also check each card individually to make sure none was freed twice.
+If your compiler supports AddressSanitizer, build a separate version with checks enabled. It can help detect some memory access errors. Leak detection depends on the platform.
+You should see @. If a diagnostic appears, find the first reference to a line number in your own source file. A test with no warning tells you only that this particular run reported no such error.
+Symptom or message
+What to check first
+@, a crash during memory access
+Did you read @ on an empty list or write to @ when removing the head?
+@, reading or writing after release
+Did you look for the next node after calling @? Did you forget to save the removal function’s return value?
+@, freeing the same memory twice
+Did you unlink the node before freeing it? Did the cleanup function run twice?
+Printing never stops
+Did you forget to move the cursor? Does an arrow point to its own node or an earlier one?
+Removing a duplicate ID deletes more than one task
+Did you keep deleting after the first match?
+Every line in the input file looks correct, but the program reports an error
+Check for extra spaces and CRLF line endings
+5　Five independent exercises
+No answers are provided here. Start each exercise from the original project or a blank page. The exercises are independent. Keep your original source and practise on a copy. Each exercise is worth 20 marks, with 10 for correct behaviour or a hand trace, 6 for boundary tests and 4 for your explanation.
+@Trace on paper@ Execute @, @, @, @, @, @ and @ in order. Assign each new node a different letter as its address and draw every arrow at each step. For each removal, mark both pointers when the search stops and list the addresses actually freed. Finish with one more removal from the empty list.
+@Count occurrences@ Implement @. Read the list without printing or modifying it. Test an empty list, no matches, all matches and matching IDs separated by other IDs. Explain when the loop stops.
+@Add a task at the end@ Implement @. On success, return the updated head. On allocation failure, return @ and let the caller keep the original list. Test an empty list, a single node and three consecutive appends. Explain how the number of nodes visited compares with inserting at the front.
+@Remove all matches@ Implement @. Keep the remaining nodes in order and allocate no new nodes. Test consecutive removals from the head, adjacent duplicates in the middle, a matching tail, all matches and no matches. Check your allocation and release tally before submitting.
+@Move the first item to the end@ Implement @. Leave empty and single-node lists alone. Otherwise move the first node to the tail. Don’t allocate or free nodes or swap IDs. Apply the operation three times in a row to a three-node list. Draw each result and explain whether all three invariants still hold.
+Saturday tests and Sunday review
+@@Without looking at the source, complete an array warm-up in 15 minutes. Given a length n and a target ID, remove the first match in place and return the new length. Keep the remaining elements in order. Test arrays of lengths 0, 1 and 4.@
+@@Take another 25 minutes to write linked list removal and cleanup functions independently. Test an empty list, one node, head removal, tail removal, duplicate IDs and no match. Explain which address the removal function returns in each case.@
+@@I can explain why a failed insertion that returns @ requires keeping the old head, while a successful removal that returns @ can give exactly the right new head.@
+@@On Sunday, redraw the steps for removing the head and a middle node. Say ‘head pointer’, ‘current node’, ‘previous node’ and ‘next pointer’ aloud in English and point to each one as you go.@
+For each mistake, record the shortest input, expected output, actual behaviour and first arrow you drew incorrectly. To request feedback, send the exercise number, code, test input and your explanation together.
+@← Chapter 10 · Dynamic memory@ · @Study home@ · @Week 8 plan@ · @Chapter 12 · C capstone project →@
